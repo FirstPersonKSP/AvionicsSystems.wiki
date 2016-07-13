@@ -65,7 +65,7 @@ While not shown in this example, a TEXT node can have `textFile = URL` instead o
 
 Each TEXT node can be configured independently.
 
-The first TEXT block shows most of the config options - including `variable`, which allows a variable to control whether that block of text renders at all.  The example also shows overriding the default font and default color, along with moving the text to a different position than the top left corner.
+The first TEXT block shows most of the config options - including `variable`, which allows a variable to control whether that block of text renders at all (in this case, the text is visible only if RCS is on).  The example also shows overriding the default font and default color, along with moving the text to a different position than the top left corner.
 
 The second TEXT block uses the default font and color (defined in the MASMonitor that is using the page), and it includes an override color and a variable.
 
