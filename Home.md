@@ -4,4 +4,6 @@ Right now, this is a skeletal wiki that will eventually hold the documentation f
 
 Until the real documentation shows up, take a peek at some of the example pages:
 
-[[JSIActionGroupSwitch Example]]
+[[JSIActionGroupSwitch Example]] - using MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.
+
+[[RasterPropMonitor Example]] - using MASMonitor (work in progress).
