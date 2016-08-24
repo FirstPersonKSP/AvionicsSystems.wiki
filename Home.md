@@ -4,7 +4,11 @@ Right now, this is a skeletal wiki that will eventually hold the documentation f
 
 ## Avionics Systems Variable Documentation
 
+* [[MASFlightComputerProxy]] - The interface with the core Flight Computer module.
+* [[MASIChatterer]] - The interface with the Chatterer mod.
 * [[MASIFAR]] - The interface with the Ferram Aerospace Research mod.
+* [[MASIMechJeb]] - The interface with the MechJeb mod.
+* [[MASIRealChute]] - The interface with the RealChute mod (and methods to control stock parachutes).
 
 Until the real documentation shows up, take a peek at some of the example pages:
 
