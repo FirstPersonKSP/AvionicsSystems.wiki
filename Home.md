@@ -4,6 +4,8 @@ Right now, this is a skeletal wiki that will eventually hold the documentation f
 
 ## Avionics Systems Variable Documentation
 
+This documentation is very work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*, but there may be additional methods added as time progresses.
+
 * [[MASFlightComputerProxy]] - The interface with the core Flight Computer module.
 * [[MASIChatterer]] - The interface with the Chatterer mod.
 * [[MASIFAR]] - The interface with the Ferram Aerospace Research mod.
