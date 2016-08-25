@@ -7,13 +7,16 @@
  that are used to do things.
  
 
-*This documentation is automatically generated from source code.*
-
 ##Unassigned Region Category
+
+
+ Variables that have not been assigned to a different category are
+ dumped in this region until I figured out where to put them.
+ 
 
 ###fc.PseudoLog10(double sourceValue)
 
-* `sourceValue`: An input value.
+* `sourceValue`: An input number
 
 **Returns**: A Log10-like representation of the input value.
 
@@ -23,27 +26,47 @@
  The exact formula is:
 
  ```
- if (abs(sourceValue) %lt; 1.0)
+ if (abs(sourceValue) < 1.0)
    return sourceValue;
  else
    return (1 + Log10(abs(sourceValue))) * Sign(sourceValue);
  end
+ ```
  
 
 ###fc.Remap(double value, double bound1, double bound2, double map1, double map2)
 
+* `value`: An input number
+* `bound1`: One of the two bounds of the source range.
+* `bound2`: The other bound of the source range.
+* `map1`: The first value of the destination range.
+* `map2`: The second value of the destination range.
+
 
  Remaps `value` from the range [`bound1`, `bound2`] to the range
  [`map1`, `map2`].
+
+ The order of the bound and map parameters will be interpreted
+ correctly.  For instance, `fc.Remap(var, 1, 0, 0, 1)` will
+ have the same effect as `1 - var`.
  
 
 ###fc.Vector2(double x, double y)
+
+* `x`: The X parameter of the vector
+* `y`: The Y parameter of the vector
+
+**Returns**: An object that represents a two-element vector.
 
 
  Returns a Vector2 proxy object initialized to the specified parameters.
  
 
 ##Abort Category
+
+
+ The Abort action and the GetAbort query belong in this category.
+ 
 
 ###fc.Abort()
 
@@ -58,6 +81,11 @@
  
 
 ##Action Groups Category
+
+
+ Variables and actions related to player-configured action groups are in this
+ category.
+ 
 
 ###fc.ActionGroupHasActions(double groupID)
 
@@ -98,6 +126,10 @@
  
 
 ##Altitudes Category
+
+
+ Variables relating to the current vessel's altitude are found in this category.
+ 
 
 ###fc.Altitude()
 
@@ -143,6 +175,10 @@
  
 
 ##Atmosphere Category
+
+
+ Atmosphere and airflow variables are found in this category.
+ 
 
 ###fc.AtmosphereDepth()
 
@@ -193,6 +229,10 @@
 
 ##Brakes Category
 
+
+ Variables related to a vessel's brakes are in this category.
+ 
+
 ###fc.BrakesHasActions()
 
 
@@ -218,6 +258,11 @@
  
 
 ##Control Input State Category
+
+
+ Variables and actions related to the controls (roll / pitch / yaw / translation)
+ are in this category.
+ 
 
 ###fc.ControlNeutral()
 
@@ -263,6 +308,10 @@
 
 ##Docking Category
 
+
+ Docking control and status are in the Docking category.
+ 
+
 ###fc.Docked()
 
 
@@ -283,6 +332,10 @@
  
 
 ##Engine Category
+
+
+ Engine status and control methods are in the Engine category.
+ 
 
 ###fc.CurrentFuelFlow()
 
@@ -413,6 +466,10 @@
 
 ##Flight Status Category
 
+
+ Flight status variables are in this category.
+ 
+
 ###fc.VesselLanded()
 
 
@@ -446,6 +503,11 @@
 
 ##Gear Category
 
+
+ Variables and control methods for the Gear action group are in this
+ category.
+ 
+
 ###fc.GearHasActions()
 
 
@@ -472,6 +534,10 @@
 
 ##Lights Category
 
+
+ The Lights action group can be controlled and queried through this category.
+ 
+
 ###fc.LightsHasActions()
 
 
@@ -497,6 +563,10 @@
  
 
 ##Maneuver Node Category
+
+
+ Methods for querying and controlling maneuver nodes are in this category.
+ 
 
 ###fc.ClearManeuverNode()
 
@@ -525,6 +595,10 @@
 
 ##Mass Category
 
+
+ TODO
+ 
+
 ###fc.Mass(bool wetMass)
 
 * `wetMass`: wet mass if true, dry mass otherwise
@@ -534,6 +608,13 @@
  
 
 ##Meta Category
+
+
+ Meta variables and functions are variables provide information about the
+ game, as opposed to the vessel.  They also include the `fc.Conditioned()`
+ functions, which can provide some realism by disrupting lighting under
+ low power or high G situations.
+ 
 
 ###fc.Conditioned(bool value)
 
@@ -559,7 +640,7 @@
 
 * `value`: A numeric value
 
-**Returns**: The value if the conditions above are not met.
+**Returns**: `value` if the conditions above are not met.
 
 
  Applies some "realism" conditions to the variable to cause it to
@@ -573,12 +654,20 @@
  is a chance (also defined in the config file) of the variable being
  interrupted.  This chance increases as the g-forces exceed the
  threshold using a square-root curve.
+
+ The variable `fc.Conditioned(1)` behaves the same as the RasterPropMonitor
+ ASET Props custom variable `CUSTOM_ALCOR_POWEROFF`, with an inverted
+ value (`CUSTOM_ALCOR_POWEROFF` returns 1 to indicate "disrupt", but
+ `fc.Conditioned(1)` returns 0 instead).
  
 
 ###fc.HoursPerDay()
 
+**Returns**: 6 for Kerbin time, 24 for Earth time
 
- Returns the number of hours per day.
+
+ Returns the number of hours per day, depending on whether the game
+ is configured for the Earth calendar or the Kerbin calendar.
  
 
 ###fc.KerbinTime()
@@ -590,6 +679,8 @@
 
 ###fc.LogMessage(string message)
 
+* `message`: The string to write.  Strings may be formatted using the Lua string library, or using the `..` concatenation operator.
+
 
  Log messages to the KSP.log.  Messages will be prefixed with
  [MASFlightComputerProxy].
@@ -598,16 +689,23 @@
 ###fc.RecoverVessel()
 
 
- Recover the vessel if it is recoverable.
+ Recover the vessel if it is recoverable.  Has no effect if the craft can not be
+ recovered.
  
 
 ###fc.VesselRecoverable()
+
+**Returns**: 1 if the craft can be recovered, 0 otherwise.
 
 
  Returns 1 if the vessel is recoverable, 0 otherwise.
  
 
 ##Orbit Parameters Category
+
+
+ TODO
+ 
 
 ###fc.Apoapsis()
 
@@ -619,6 +717,14 @@
 
 
  Return the eccentricity of the orbit.
+ 
+
+###fc.Inclination()
+
+**Returns**: Inclination in degrees.
+
+
+ Return the vessel's orbital inclination.
  
 
 ###fc.NextSoI()
@@ -635,6 +741,20 @@
  
 
 ##Orientation Category
+
+
+ Variables related to the vessel's orientation in space, relative to a target,
+ or relative to the surface, are here.
+ 
+
+###fc.AngleOfAttack()
+
+**Returns**: The angle of attack, in degrees
+
+
+ Returns the angle of attack of the vessel.  If FAR is installed,
+ FAR's results are used.
+ 
 
 ###fc.Heading()
 
@@ -771,6 +891,15 @@
  Returns the roll rate of the vessel in degrees/sec
  
 
+###fc.Sideslip()
+
+**Returns**: Sideslip in degrees.
+
+
+ Returns the vessel's current sideslip.  If FAR is installed,
+ it will use FAR's computation of sideslip.
+ 
+
 ###fc.YawAntiNormal()
 
 
@@ -864,70 +993,181 @@
 
 ##Periodic Variables Category
 
+
+ Periodic variables change value over time, based on a requested
+ frequency.
+ 
+
 ###fc.Period(double period)
 
+* `period`: The period of the change, in cycles/second (Hertz).
 
- Returns 0 or 1, changing at the specified frequency
+**Returns**: 0 or 1
+
+
+ Returns a stair-step periodic variable (changes from 0 to 1 to 0 with
+ no ramps between values).
  
 
 ##Persistent Vars Category
 
+
+ Persistent variables are the primary means of data storage in Avionics Systems.
+ As such, there are many ways to set, alter, or query these variables.
+
+ Persistent variables may be numbers or strings.  Several of the setter and
+ getter functions in this category will convert the variable automatically
+ from one to the other (whenever possible), but it is the responsibility
+ of the prop config maker to make sure that text and numbers are not
+ intermingled when a specific persistent variable will be used as a number.
+ 
+
 ###fc.AddPersistent(string persistentName, double amount)
 
+* `persistentName`: The name of the persistent variable to change.
+* `amount`: The amount to add to the persistent variable.
 
- Add an amount to a persistent (converting it to numeric as needed).
+**Returns**: The new value of the persistent variable, or the name of the variable if it could not be converted to a number.
+
+
+ This method adds an amount to the named persistent.  If the variable
+ did not already exist, it is created and initialized to 0 before
+ adding `amount`.  If the variable was a string, it is converted to
+ a number before adding `amount`.
+
+ If the variable cannot converted to a number, the variable's name is
+ returned, instead.
  
 
 ###fc.AddPersistentClamped(string persistentName, double amount, double minValue, double maxValue)
 
+* `persistentName`: The name of the persistent variable to change.
+* `amount`: The amount to add to the persistent variable.
+* `minValue`: The minimum value of the variable.  If adding `amount` to the variable
+ causes it to be less than this value, the variable is set to this value, instead.
+* `maxValue`: The maximum value of the variable.  If adding `amount` to the variable
+ causes it to be greater than this value, the variable is set to this value, instead.
 
- Add an amount to a persistent, converting it to a number if needed,
- and clamp the result between 'minValue' and 'maxValue'
+**Returns**: The new value of the persistent variable, or the name of the variable if it could not be
+ converted to a number.
+
+
+ This method adds an amount to the named persistent.  The result
+ is clamped to the range [minValue, maxValue].
+
+ If the variable
+ did not already exist, it is created and initialized to 0 before
+ adding `amount`.  If the variable was a string, it is converted to
+ a number before adding `amount`.
+
+ If the variable cannot converted to a number, the variable's name is
+ returned, instead.
  
 
 ###fc.AddPersistentWrapped(string persistentName, double amount, double minValue, double maxValue)
 
+* `persistentName`: The name of the persistent variable to change.
+* `amount`: The amount to add to the persistent variable.
+* `minValue`: The minimum value of the variable.  If adding `amount` would make the
+ variable less than `minValue`, MAS sets the variable to `maxValue` minus the
+ difference.
+* `maxValue`: The maximum value of the variable.  If adding `amount` would make the
+ variable greather than `maxValue`, MAS sets the variable to `minValue` plus the overage.
 
- Add an amount to a persistent, converting to a number if needed,
- and wrap the value between 'minValue' and 'maxValue'
+**Returns**: The new value of the persistent variable, or the name of the variable if it could not be
+ converted to a number.
+
+
+ This method adds an amount to the named persistent.  The result
+ wraps around the range [minValue, maxValue].  This feature is used,
+ for instance, for
+ adjusting a heading between 0 and 360 degrees without having to go
+ from 359 all the way back to 0.
+
+ If the variable
+ did not already exist, it is created and initialized to 0 before
+ adding `amount`.  If the variable was a string, it is converted to
+ a number before adding `amount`.
+
+ If the variable cannot converted to a number, the variable's name is
+ returned, instead.
  
 
 ###fc.AppendPersistent(string persistentName, string addon, double maxLength)
 
+* `persistentName`: The name of the persistent variable to change.
+* `amount`: The amount to add to the persistent variable.
+* `maxLength`: The maximum number of characters allowed in the
+ string.  Characters in excess of this amount are not added to the persistent.
 
- Append the string 'addon' to the persistent variable 'persistentName', but
+**Returns**: The new string.
+
+
+ Append the string `addon` to the persistent variable `persistentName`, but
  only up to the specified maximum length.  If the persistent does not exist,
- it is created.  If it is a numeric value, it is converted to a string.
+ it is created and initialized to `addon`.  If the persistent is a numeric value,
+ it is converted to a string, and then `addon` is added.
  
 
 ###fc.GetPersistent(string persistentName)
 
+* `persistentName`: The name of the persistent variable to query.
 
- Return the persistent value (as a string or number, depending on
- its current state).
+**Returns**: The value of the persistent, or its name if it does not exist.
+
+
+ Return value of the persistent.  Strings are returned as strings,
+ numbers are returned as numbers.  If the persistent does not exist
+ yet, the name is returned.
  
 
 ###fc.GetPersistentAsNumber(string persistentName)
 
+* `persistentName`: The name of the persistent variable to query.
 
- Return the persistent value as a number.  If it does not exist, or
- it can not be converted to a number, return 0.
+**Returns**: The numeric value of the persistent, or 0 if it either does not
+ exist, or it cannot be converted to a number.
+
+
+ Return the value of the persistent as a number.  If the persistent
+ does not exist yet, or it is a string that can not be converted to
+ a number, return 0.
  
 
 ###fc.SetPersistent(string persistentName, object value)
 
+* `persistentName`: The name of the persistent variable to change.
+* `value`: The new number or text string to use for this persistent.
 
- Set a persistent to either a string or numeric value.
+**Returns**: `value`
+
+
+ Set a persistent to `value`.  `value` may be either a string or
+ a number.  The existing value of the persistent is replaced.
  
 
 ###fc.TogglePersistent(string persistentName)
 
+* `persistentName`: The name of the persistent variable to change.
 
- Toggle a persistent between 0 and 1 (converting it to a number if
- needed).
+**Returns**: 0 or 1.  If the variable was a string, and it could not be converted
+ to a number, `persistentName` is returned, instead.
+
+
+ Toggle a persistent between 0 and 1.
+
+ If the persistent is a number, it becomes 0 if it was a
+ positive number and it becomes 1 if it was previously %lt;= 0.
+
+ If the persistent was a string, it is converted to a number, and
+ the same rule is applied.
  
 
 ##Position Category
+
+
+ TODO
+ 
 
 ###fc.LandingAltitude()
 
@@ -973,6 +1213,10 @@
  
 
 ##Power Production Category
+
+
+ TODO
+ 
 
 ###fc.AlternatorCount()
 
@@ -1080,6 +1324,10 @@
 
 ##Radar Category
 
+
+ TODO
+ 
+
 ###fc.RadarActive()
 
 
@@ -1100,6 +1348,10 @@
 
 ##Random Category
 
+
+ TODO
+ 
+
 ###fc.Random()
 
 
@@ -1115,6 +1367,10 @@
  
 
 ##RCS Category
+
+
+ TODO
+ 
 
 ###fc.RCSHasActions()
 
@@ -1141,6 +1397,10 @@
  
 
 ##Resources Category
+
+
+ TODO
+ 
 
 ###fc.PowerCurrent()
 
@@ -1335,6 +1595,15 @@
  
 
 ##SAS Category
+
+
+ The SAS section provides methods to control and query the state of
+ a vessel's SAS stability system.
+
+ **CAUTION**: The methods in this seciton will be changing.  Instead of
+ methods like `GetSASModeManeuver()` and `SetSASModeManeuver()` there will
+ be `IsSASMode(9)` and `SetSASMode(9)`.
+ 
 
 ###fc.GetPrecisionMode()
 
@@ -1536,6 +1805,10 @@
 
 ##Speed, Velocity, and Acceleration Category
 
+
+ TODO
+ 
+
 ###fc.Acceleration()
 
 
@@ -1628,6 +1901,10 @@
 
 ##Staging Category
 
+
+ TODO
+ 
+
 ###fc.CurrentStage()
 
 
@@ -1666,10 +1943,25 @@
 
 ##Target and Rendezvous Category
 
+
+ The Target and Rendezvous section providesd functions and methods related to
+ targets and rendezvous operations with a target.  These methods include raw
+ distance and velocities as well as target name and classifiers (is it a vessel,
+ a celestial body, etc).
+ 
+
 ###fc.ClearTarget()
 
 
  Clears any targets being tracked.
+ 
+
+###fc.TargetAltitude()
+
+**Returns**: Target altitude in meters.
+
+
+ Returns the altitude of the target, or 0 if there is no target.
  
 
 ###fc.TargetAngle()
@@ -1680,6 +1972,14 @@
 
  Returns the raw angle between the target and the nose of the vessel,
  or 0 if there is no target.
+ 
+
+###fc.TargetApoapsis()
+
+**Returns**: Target's Ap in meters, or 0 if there is no target.
+
+
+ Returns the target's apoapsis.
  
 
 ###fc.TargetDistance()
@@ -1723,6 +2023,14 @@
  and behind = -Z
  
 
+###fc.TargetInclination()
+
+**Returns**: Target orbital inclination in degrees, or 0 if there is no target.
+
+
+ Returns the orbital inclination of the target, or 0 if there is no target.
+ 
+
 ###fc.TargetIsVessel()
 
 **Returns**: 1 for vessels or docking port targets, 0 otherwise.
@@ -1739,14 +2047,6 @@
  Returns whether the latitude / longitude of the target are
  currently valid.  Only vessels, docking ports, and position
  targets will have valid lat/lon.
- 
-
-###fc.TargetAltitude()
-
-**Returns**: Target altitude in meters.
-
-
- Returns the altitude of the target, or 0 if there is no target.
  
 
 ###fc.TargetLatitude()
@@ -1776,6 +2076,21 @@
 
  Get the name of the current target, or an empty string if there
  is no target.
+ 
+
+###fc.TargetPeriapsis()
+
+**Returns**: Target's Pe in meters, or 0 if there is no target.
+
+
+ Returns the target's periapsis.
+ 
+
+###fc.TargetRelativeInclination()
+
+
+ Returns the relative inclination between the vessel and the target.
+ If there is no target, the value is 0.
  
 
 ###fc.TargetSameSoI()
@@ -1855,6 +2170,10 @@
 
 ##Time Category
 
+
+ TODO
+ 
+
 ###fc.MET()
 
 
@@ -1867,4 +2186,6 @@
 
  Return the current UT (universal time) in seconds.
  
+
+*This documentation is automatically generated from source code.*
 
