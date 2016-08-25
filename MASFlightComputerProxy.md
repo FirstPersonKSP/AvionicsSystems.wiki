@@ -1,18 +1,40 @@
 #MASFlightComputerProxy.cs
 
+
+ The `fc` group contains the core interface between KSP, Avionics
+ Systems, and props in an IVA.  It consists of many 'variable' functions
+ that can be used to get information as well as numerous 'action' functions
+ that are used to do things.
+ 
+
 *This documentation is automatically generated from source code.*
+
+##Unassigned Region Category
 
 ###fc.PseudoLog10(double sourceValue)
 
+* `sourceValue`: An input value.
+
+**Returns**: A Log10-like representation of the input value.
+
 
  Apply a log10-like curve to the value.
+
+ The exact formula is:
+
+ ```
+ if (abs(sourceValue) %lt; 1.0)
+   return sourceValue;
+ else
+   return (1 + Log10(abs(sourceValue))) * Sign(sourceValue);
+ end
  
 
 ###fc.Remap(double value, double bound1, double bound2, double map1, double map2)
 
 
- Remaps 'value' from the range ['bound1', 'bound2'] to the range
- ['map1', 'map2'].
+ Remaps `value` from the range [`bound1`, `bound2`] to the range
+ [`map1`, `map2`].
  
 
 ###fc.Vector2(double x, double y)
@@ -20,6 +42,8 @@
 
  Returns a Vector2 proxy object initialized to the specified parameters.
  
+
+##Abort Category
 
 ###fc.Abort()
 
@@ -33,14 +57,24 @@
  Returns 1 if the Abort action has been triggered.
  
 
+##Action Groups Category
+
 ###fc.ActionGroupHasActions(double groupID)
 
+* `groupID`: A number between 0 and 9 (inclusive).
 
- Returns 1 if at least one action is associated with the action
- group.  0 otherwise.
+**Returns**: 1 if there are actions for this action group, 0 otherwise.
+
+
+ Returns 1 if there is at least one action associated with the action
+ group.  0 otherwise, or if an invalid action group is specified.
  
 
 ###fc.GetActionGroup(double groupID)
+
+* `groupID`: A number between 0 and 9 (inclusive)
+
+**Returns**: 1 if active, 0 if inactive
 
 
  Get the current state of the specified action group.
@@ -48,15 +82,22 @@
 
 ###fc.SetActionGroup(double groupID, bool active)
 
+* `groupID`: A number between 0 and 9 (inclusive)
+* `active`: true or false to set the state.
+
 
  Set the specified action group to the requested state.
  
 
 ###fc.ToggleActionGroup(double groupID)
 
+* `groupID`: A number between 0 and 9 (inclusive)
+
 
  Toggle the action group.
  
+
+##Altitudes Category
 
 ###fc.Altitude()
 
@@ -77,12 +118,17 @@
 
  Returns the distance from the lowest point of the craft to the
  surface of the planet.  Ocean is treated as surface for this
- purpose.  Precision reporting sets in at 500m (until then, it
+ purpose.  Precision reporting sets in at 500m (above 500m it
  reports the same as GetTerrainAltitude(false)).  Distance in
  meters.
  
 
 ###fc.AltitudeTerrain(bool ignoreOcean)
+
+* `ignoreOcean`: When false, returns height above sea level
+ when over the ocean; when true, always returns ground height.
+
+**Returns**: Altitude above the terrain in meters.
 
 
  Returns the height above the terrain, optionally treating the ocean
@@ -95,6 +141,8 @@
  Returns the terrain height relative to the planet's datum (sea
  level or equivalent).  Height in meters.
  
+
+##Atmosphere Category
 
 ###fc.AtmosphereDepth()
 
@@ -117,6 +165,8 @@
  
 
 ###fc.DynamicPressure()
+
+**Returns**: Dynamic pressure in kPa.
 
 
  Returns the current dynamic pressure on the vessel in kPa.  If FAR
@@ -141,6 +191,8 @@
  Returns the static atmospheric pressure in kiloPascals.
  
 
+##Brakes Category
+
 ###fc.BrakesHasActions()
 
 
@@ -164,6 +216,8 @@
 
  Toggle the state of the brakes.
  
+
+##Control Input State Category
 
 ###fc.ControlNeutral()
 
@@ -207,6 +261,8 @@
  Returns the current yaw control state.
  
 
+##Docking Category
+
 ###fc.Docked()
 
 
@@ -225,6 +281,8 @@
 
  Undock / detach (if pre-attached) the active docking node.
  
+
+##Engine Category
 
 ###fc.CurrentFuelFlow()
 
@@ -254,6 +312,35 @@
 
 
  Returns the current thrust-to-weight ratio.
+ 
+
+###fc.DeltaV()
+
+**Returns**: Remaining delta-V in m/s.
+
+
+ **UNIMPLEMENTED:** This function is a placeholder that does not return
+ valid numbers at the present.
+
+ Returns the total delta-V remaining for the vessel,
+ accounting for all stages.
+
+ If MechJeb is installed, its results are used.  Otherwise, a
+ highly inaccurate approximation is used.
+ 
+
+###fc.DeltaVStage()
+
+**Returns**: Remaining delta-V for this stage in m/s.
+
+
+ **UNIMPLEMENTED:** This function is a placeholder that does not return
+ valid numbers at the present.
+
+ Returns the total delta-V remaining for the current stage.
+
+ If MechJeb is installed, its results are used.  Otherwise, a
+ highly inaccurate approximation is used.
  
 
 ###fc.EngineCount()
@@ -300,6 +387,8 @@
 
 ###fc.MaxThrustkN(bool useThrottleLimits)
 
+* `useThrottleLimits`: Apply throttle limits?
+
 
  Returns the maximum thrust in kN for the current altitude.
  
@@ -322,6 +411,8 @@
  Toggles gimbal lock on/off for the current stage.
  
 
+##Flight Status Category
+
 ###fc.VesselLanded()
 
 
@@ -338,17 +429,22 @@
 
 ###fc.VesselSituation()
 
+**Returns**: A number between 0 and 7 (inclusive).
+
 
  Returns the vessel's situation, based on the KSP variable:
- 0 - LANDED
- 1 - SPLASHED
- 2 - PRELAUNCH
- 3 - FLYING
- 4 - SUB_ORBITAL
- 5 - ORBITING
- 6 - ESCAPING
- 7 - DOCKED
+
+ * 0 - LANDED
+ * 1 - SPLASHED
+ * 2 - PRELAUNCH
+ * 3 - FLYING
+ * 4 - SUB_ORBITAL
+ * 5 - ORBITING
+ * 6 - ESCAPING
+ * 7 - DOCKED
  
+
+##Gear Category
 
 ###fc.GearHasActions()
 
@@ -374,6 +470,8 @@
  Toggle the landing gear action group
  
 
+##Lights Category
+
 ###fc.LightsHasActions()
 
 
@@ -397,6 +495,8 @@
 
  Toggle the lights action group.
  
+
+##Maneuver Node Category
 
 ###fc.ClearManeuverNode()
 
@@ -423,13 +523,23 @@
  valid.
  
 
+##Mass Category
+
 ###fc.Mass(bool wetMass)
+
+* `wetMass`: wet mass if true, dry mass otherwise
 
 
  Returns the mass of the vessel
  
 
+##Meta Category
+
 ###fc.Conditioned(bool value)
+
+* `value`: A boolean condition
+
+**Returns**: 1 if the value is true and the conditions above are not met, 0 otherwise
 
 
  Applies some "realism" conditions to the variable to cause it to
@@ -446,6 +556,10 @@
  
 
 ###fc.Conditioned(double value)
+
+* `value`: A numeric value
+
+**Returns**: The value if the conditions above are not met.
 
 
  Applies some "realism" conditions to the variable to cause it to
@@ -493,6 +607,8 @@
  Returns 1 if the vessel is recoverable, 0 otherwise.
  
 
+##Orbit Parameters Category
+
 ###fc.Apoapsis()
 
 
@@ -517,6 +633,8 @@
 
  Returns the orbits periapsis (from datum) in meters.
  
+
+##Orientation Category
 
 ###fc.Heading()
 
@@ -744,11 +862,15 @@
  Yaw of the vessel relative to the target relative retrograde vector.
  
 
+##Periodic Variables Category
+
 ###fc.Period(double period)
 
 
  Returns 0 or 1, changing at the specified frequency
  
+
+##Persistent Vars Category
 
 ###fc.AddPersistent(string persistentName, double amount)
 
@@ -805,6 +927,8 @@
  needed).
  
 
+##Position Category
+
 ###fc.LandingAltitude()
 
 
@@ -847,6 +971,8 @@
 
  Return the vessel's longitude.
  
+
+##Power Production Category
 
 ###fc.AlternatorCount()
 
@@ -952,6 +1078,8 @@
  Deploys / undeploys solar panels.
  
 
+##Radar Category
+
 ###fc.RadarActive()
 
 
@@ -970,6 +1098,8 @@
  Toggle any installed radar from active to inactive.
  
 
+##Random Category
+
 ###fc.Random()
 
 
@@ -983,6 +1113,8 @@
  standard deviation as specified.  The actual result falls in the
  range of (-7, +7) for a standard deviation of 1.
  
+
+##RCS Category
 
 ###fc.RCSHasActions()
 
@@ -1007,6 +1139,8 @@
 
  Toggle RCS off-to-on or vice versa.
  
+
+##Resources Category
 
 ###fc.PowerCurrent()
 
@@ -1200,10 +1334,14 @@
  but users may change that in the MAS config file.
  
 
+##SAS Category
+
 ###fc.GetPrecisionMode()
 
+**Returns**: 1 if the controls are in precision mode, 0 if they are not.
 
- Returns 1 if the vessel is in precision control mode, 0 otherwise
+
+ Returns whether the controls are configured for precision mode.
  
 
 ###fc.GetSAS()
@@ -1214,18 +1352,21 @@
 
 ###fc.GetSASMode()
 
+**Returns**: A number between 0 and 9, inclusive.
+
 
  Returns a number representing the SAS mode:
- 0 = StabilityAssist
- 1 = Prograde
- 2 = Retrograde
- 3 = Normal
- 4 = Anti-Normal
- 5 = Radial In
- 6 = Radial Out
- 7 = Target
- 8 = Anti-Target
- 9 = Maneuver Node
+
+ * 0 = StabilityAssist
+ * 1 = Prograde
+ * 2 = Retrograde
+ * 3 = Normal
+ * 4 = Anti-Normal
+ * 5 = Radial In
+ * 6 = Radial Out
+ * 7 = Target
+ * 8 = Anti-Target
+ * 9 = Maneuver Node
  
 
 ###fc.GetSASModeAntiNormal()
@@ -1393,6 +1534,15 @@
  or in the enums).
  
 
+##Speed, Velocity, and Acceleration Category
+
+###fc.Acceleration()
+
+
+ **UNIMPLEMENTED:** This function is a placeholder that does not return
+ valid numbers at the present.
+ 
+
 ###fc.ApproachSpeed()
 
 
@@ -1476,6 +1626,8 @@
  Returns the vertical speed of the vessel in m/s.
  
 
+##Staging Category
+
 ###fc.CurrentStage()
 
 
@@ -1512,6 +1664,8 @@
  Toggle the stage lock on or off.  Returns the new state.
  
 
+##Target and Rendezvous Category
+
 ###fc.ClearTarget()
 
 
@@ -1520,6 +1674,9 @@
 
 ###fc.TargetAngle()
 
+**Returns**: Returns 0 if the target is directly in front of the vessel, or
+ if there is no target; returns a number up to 180 in all other cases
+
 
  Returns the raw angle between the target and the nose of the vessel,
  or 0 if there is no target.
@@ -1527,11 +1684,16 @@
 
 ###fc.TargetDistance()
 
+**Returns**: The absolute distance in meters.
+
 
  Returns the distance to the current target in meters, or 0 if there is no target.
  
 
 ###fc.TargetDistanceX()
+
+**Returns**: Distance in meters.  Positive means the target is to the right,
+ negative means to the left.
 
 
  Returns the displacement between the target vessel and the reference
@@ -1541,6 +1703,9 @@
 
 ###fc.TargetDistanceY()
 
+**Returns**: Distance in meters.  Positive means the target is above the
+ craft, negative means below.
+
 
  Returns the displacement between the target vessel and the reference
  transform on the vertical (rt-relative) plane in meters, with target
@@ -1548,6 +1713,9 @@
  
 
 ###fc.TargetDistanceZ()
+
+**Returns**: Distance in meters.  Positive indicates a target in front
+ of the craft, negative indicates behind.
 
 
  Returns the displacement between the target vessel and the reference
@@ -1557,11 +1725,15 @@
 
 ###fc.TargetIsVessel()
 
+**Returns**: 1 for vessels or docking port targets, 0 otherwise.
+
 
  Returns 1 if the target is a vessel (vessel or Docking Port); 0 otherwise.
  
 
 ###fc.TargetLatLonValid()
+
+**Returns**: 1 for vessel, docking port, or waypoint targets, 0 otherwise.
 
 
  Returns whether the latitude / longitude of the target are
@@ -1571,11 +1743,16 @@
 
 ###fc.TargetAltitude()
 
+**Returns**: Target altitude in meters.
+
 
  Returns the altitude of the target, or 0 if there is no target.
  
 
 ###fc.TargetLatitude()
+
+**Returns**: Latitude in degrees.  Positive values are north of the
+ equator, and negative values are south.
 
 
  Returns the target latitude for targets that have valid latitudes
@@ -1584,6 +1761,9 @@
 
 ###fc.TargetLongitude()
 
+**Returns**: Longitude in degrees.  Negative values are west of the prime
+ meridian, and positive values are east of it.
+
 
  Returns the target longitude for targets that have valid longitudes
  (vessel, docking port, position targets).
@@ -1591,22 +1771,89 @@
 
 ###fc.TargetName()
 
+**Returns**: The name of the current target, or "" if there is no target.
 
- Returns the name of the current target, or an empty string if there
+
+ Get the name of the current target, or an empty string if there
  is no target.
+ 
+
+###fc.TargetSameSoI()
+
+**Returns**: 1 if the target is in the same SoI; 0 if not, or if there is no target.
+
+
+ Returns 1 if there is a target, and it is in the same SoI as the
+ vessel (for example: both orbiting Kerbin, or both orbiting the Mun, but not
+ one orbiting Kerbin, and the other orbiting the Mun).
  
 
 ###fc.TargetType()
 
+**Returns**: A number between 0 and 5 (inclusive)
 
- Returns a number identifying the target type.  Valid results are
- 0: No target
- 1: Target is a Vessel
- 2: Target is a Docking Port
- 3: Target is a Celestial Body
- 4: Target is a Waypoint
- 5: Target is an asteroid (not implemented)
+
+ Returns a number identifying the target type.  Valid results are:
+
+ * 0: No target
+ * 1: Target is a Vessel
+ * 2: Target is a Docking Port
+ * 3: Target is a Celestial Body
+ * 4: Target is a Waypoint
+ * 5: Target is an asteroid *(not yet implemented)*
  
+
+###fc.TargetVelocityX()
+
+**Returns**: Velocity in m/s.  Positive means the vessel is moving 'right' relative
+ to the target, and negative means 'left'.
+
+
+ **UNTESTED:** signs may be incorrect.  Please report results testing this
+ method.
+
+ Returns the target's velocity relative to the left-right axis of the vessel.
+ 
+
+###fc.TargetVelocityY()
+
+**Returns**: Velocity in m/s.  Positive means the vessel is moving 'up'
+ relative to the target, negative means relative 'down'.
+
+
+ **UNTESTED:** signs may be incorrect.  Please report results testing this
+ method.
+
+ Returns the target's velocity relative to the top-bottom axis of the
+ vessel (the top / bottom of the vessel from the typical inline IVA's
+ perspective).
+ 
+
+###fc.TargetVelocityZ()
+
+**Returns**: Velocity in m/s.  Positive means approaching, negative means departing.
+
+
+ **UNTESTED:** signs may be incorrect.  Please report results testing this
+ method.
+
+ Returns the target's velocity relative to the forward-aft axis of
+ the vessel (the nose of an aircraft, the 'top' of a vertically-launched
+ craft).
+ 
+
+###fc.TransferDeltaV()
+
+**Returns**: Delta-V in m/s. 0 if there is no target.
+
+
+ **UNIMPLEMENTED:** This function is a placeholder that does not return
+ valid numbers at the present.
+
+ Reports the delta-V required to transfer to the target's orbit.
+ 
+
+##Time Category
 
 ###fc.MET()
 
