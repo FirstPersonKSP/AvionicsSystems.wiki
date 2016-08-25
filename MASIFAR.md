@@ -15,20 +15,21 @@
 ###far.DecreaseFlapSetting()
 
 
- Reduce flap setting one step (if possible)
+ Reduce flap setting one step, unless flaps are already at 0.
  
 
 ###far.DynamicPressure()
 
 
- Return the current dynamic pressure in kPa.
+ Returns the current dynamic pressure in kPa.
  
 
 ###far.GetFlapSetting()
 
+**Returns**: 0 (no flaps) through 3 (maximum flaps).
 
- Returns the current flap setting for the vessel.  Valid values
- are from 0 to 3.
+
+ Returns the current flap setting for the vessel.
  
 
 ###far.GetSpoilerSetting()
@@ -40,7 +41,7 @@
 ###far.IncreaseFlapSetting()
 
 
- Increase flap setting one step (if possible)
+ Increase flap setting one step, unless flaps are already at 3.
  
 
 ###far.RefArea()
@@ -51,8 +52,10 @@
 
 ###far.SetSpoilers(bool newState)
 
+* `newState`: true to deploy spoilers, false to retract spoilers.
 
- Set the spoilers to on/off (true/false)
+
+ Deploy or retract spoilers.
  
 
 ###far.StallFraction()
