@@ -1,5 +1,11 @@
 #MASIRealChute.cs
 
+
+ The MASIRealChute component allows Avionics Systems to interact with the
+ RealChute mod.  In addition, it allows some control with the stock
+ parachute systems regardless of whether RealChute is installed.
+ 
+
 *This documentation is automatically generated from source code.*
 
 ###realchute.CutParachute()
@@ -11,7 +17,7 @@
 ###realchute.DeployParachute()
 
 
- Deploys any parachutes (RealChute as well as stock).
+ Deploy all parachutes (RealChute as well as stock).
  
 
 ###realchute.DeploymentSafe()
