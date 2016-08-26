@@ -2,6 +2,10 @@ Welcome to the AvionicsSystems wiki!
 
 Right now, this is a skeletal wiki that will eventually hold the documentation for MOARdV's Avionics Systems (MAS), a replacement plugin for RasterPropMonitor.
 
+## Development Builds
+
+See the [[Dev Builds]] page for info on development builds.
+
 ## Avionics Systems Variable Documentation
 
 This documentation is very work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*, but there may be additional methods added as time progresses.
