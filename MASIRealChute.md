@@ -6,8 +6,6 @@
  parachute systems regardless of whether RealChute is installed.
  
 
-*This documentation is automatically generated from source code.*
-
 ###realchute.CutParachute()
 
 
@@ -54,4 +52,6 @@
 
  Toggles the armed state of any RealChute parachutes.
  
+
+*This documentation is automatically generated from source code.*
 
