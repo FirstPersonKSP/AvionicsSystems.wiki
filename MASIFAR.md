@@ -4,7 +4,13 @@
  MASIFAR is the AvionicsSystems interface with Ferram Aerospace Research (FAR).
  
 
-*This documentation is automatically generated from source code.*
+###far.AngleOfAttack()
+
+**Returns**: Angle of attack in degrees.
+
+
+ Returns the vessel's angle of attack.
+ 
 
 ###far.CoeffLift()
 
@@ -58,9 +64,19 @@
  Deploy or retract spoilers.
  
 
+###far.Sideslip()
+
+**Returns**: Sideslip in degrees.
+
+
+ Returns the sideslip of the vessel.
+ 
+
 ###far.StallFraction()
 
 
  Returns the stall fraction for this vessel.
  
+
+*This documentation is automatically generated from source code.*
 
