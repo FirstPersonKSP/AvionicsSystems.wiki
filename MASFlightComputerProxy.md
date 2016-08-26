@@ -574,16 +574,60 @@
  Clear all scheduled maneuver nodes.
  
 
+###fc.ManeuverNodeAp()
+
+**Returns**: New Ap in meters, or 0 if no node is scheduled.
+
+
+ Returns the apoapsis of the orbit that results from the scheduled maneuver.
+ 
+
 ###fc.ManeuverNodeDV()
 
+**Returns**: ΔV in m/s, or 0 if no node is scheduled.
 
- Delta-V of the scheduled node, or 0 if there is no node.
+
+ Delta-V of the next scheduled node.
+ 
+
+###fc.ManeuverNodeEcc()
+
+**Returns**: New eccentricity, or 0 if no node is scheduled.
+
+
+ Returns the eccentricity of the orbit that results from the scheduled maneuver.
  
 
 ###fc.ManeuverNodeExists()
 
 
  Returns 1 if there is a valid maneuver node; 0 otherwise
+ 
+
+###fc.ManeuverNodeInc()
+
+**Returns**: New inclination in degrees, or 0 if no node is scheduled.
+
+
+ Returns the inclination of the orbit that results from the scheduled maneuver.
+ 
+
+###fc.ManeuverNodePe()
+
+**Returns**: New Pe in meters, or 0 if no node is scheduled.
+
+
+ Returns the periapsis of the orbit that results from the scheduled maneuver.
+ 
+
+###fc.ManeuverNodeRelativeInclination()
+
+**Returns**: New relative inclination in degrees, or 0 if there is no maneuver node,
+ no target, or the target orbits a different body.
+
+
+ Returns the relative inclination of the target that will result from the
+ scheduled maneuver.
  
 
 ###fc.ManeuverNodeTime()
@@ -704,7 +748,7 @@
 ##Orbit Parameters Category
 
 
- TODO
+ Information on the vessel's current orbit are available in this category.
  
 
 ###fc.Apoapsis()
@@ -1600,7 +1644,7 @@
  The SAS section provides methods to control and query the state of
  a vessel's SAS stability system.
 
- **CAUTION**: The methods in this seciton will be changing.  Instead of
+ **CAUTION**: The methods in this section will be changing.  Instead of
  methods like `GetSASModeManeuver()` and `SetSASModeManeuver()` there will
  be `IsSASMode(9)` and `SetSASMode(9)`.
  
@@ -1818,6 +1862,8 @@
 
 ###fc.ApproachSpeed()
 
+**Returns**: Approach speed in m/s.  Returns 0 if there is no target.
+
 
  Returns the approach speed (the rate of closure directly towards
  the target).  Returns 0 if there's no target or all relative
@@ -1982,6 +2028,23 @@
  Returns the target's apoapsis.
  
 
+###fc.TargetClosestApproachDistance()
+
+**Returns**: Distance in meters, or 0 if there is no target.
+
+
+ Returns the distance of the closest approach to the target during the
+ next orbit.
+ 
+
+###fc.TargetClosestApproachTime()
+
+**Returns**: Time to closest approach in seconds, or 0 if there is no target.
+
+
+ Returns the time until the closest approach to the target.
+ 
+
 ###fc.TargetDistance()
 
 **Returns**: The absolute distance in meters.
@@ -2088,9 +2151,11 @@
 
 ###fc.TargetRelativeInclination()
 
+**Returns**: Inclination in degrees.  Returns 0 if there is no target, or the
+ target orbits a different celestial body.
+
 
  Returns the relative inclination between the vessel and the target.
- If there is no target, the value is 0.
  
 
 ###fc.TargetSameSoI()
@@ -2171,21 +2236,45 @@
 ##Time Category
 
 
- TODO
+ The Time section provides access to the various timers in MAS (and KSP).
  
 
 ###fc.MET()
 
+**Returns**: Mission time, in seconds.
 
- Return the current MET (Mission Elapsed Time) for the vessel in
+
+ Fetch the current MET (Mission Elapsed Time) for the vessel in
  seconds.
+ 
+
+###fc.TimeToAp()
+
+**Returns**: Time until Ap in seconds, or 0 if the time would be invalid.
+
+
+ Fetch the time to the next apoapsis.  If the orbit is hyperbolic,
+ or the vessel is not flying, return 0.
+ 
+
+###fc.TimeToPe()
+
+
+ Fetch the time to the next periapsis.  If the vessel is not
+ flying, the value will be zero.  If the vessel is on a hyperbolic
+ orbit, and it has passed the periapsis already, the value will
+ be negative.
  
 
 ###fc.UT()
 
+**Returns**: Universal Time, in seconds.
 
- Return the current UT (universal time) in seconds.
+
+ Fetch the current UT (universal time) in seconds.
  
+
+***
 
 *This documentation is automatically generated from source code.*
 
