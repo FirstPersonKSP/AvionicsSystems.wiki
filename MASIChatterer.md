@@ -6,8 +6,6 @@
  action.
  
 
-*This documentation is automatically generated from source code.*
-
 ###chatterer.Receiving()
 
 **Returns**: 1 if ground control is talking, 0 otherwise.
@@ -30,4 +28,6 @@
 
  Reports whether or not the vessel is transmitting to Mission Control.
  
+
+*This documentation is automatically generated from source code.*
 
