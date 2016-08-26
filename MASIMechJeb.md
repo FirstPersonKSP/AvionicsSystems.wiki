@@ -1,8 +1,15 @@
 #MASIMechJeb.cs
 
-*This documentation is automatically generated from source code.*
+MASIMechJeb provides the interface for controlling and querying
+ MechJeb from Avionics Systems.
 
 ##General Category
+
+
+ The General category provides some non-specific queries and
+ actions (such as whether
+ MechJeb functionality is available on a given craft).
+ 
 
 ###mechjeb.AutopilotActive()
 
@@ -30,6 +37,11 @@
  
 
 ##Ascent Autopilot and Guidance Category
+
+
+ The Ascent Autopilot and Guidance methods provide an interface to MechJeb's
+ Ascent Autopilot.
+ 
 
 ###mechjeb.AscentAutopilotActive()
 
@@ -68,6 +80,12 @@
  
 
 ##Landing Autopilot and Computer Category
+
+
+ The Landing Autopilot and Computer methods provide an interface to MechJeb's
+ Landing Autopilot.  It can also independently trigger the Landing Computer to
+ provide landing predictions.
+ 
 
 ###mechjeb.LandingAutopilotActive()
 
@@ -117,6 +135,10 @@
 
 ##Maneuver Planner and Node Executor Category
 
+
+ TODO
+ 
+
 ###mechjeb.ChangeApoapsis(double newAp)
 
 
@@ -153,6 +175,10 @@
 
 ##Rendezvous Autopilot Category
 
+
+ TODO
+ 
+
 ###mechjeb.RendezvousAutopilotActive()
 
 
@@ -166,6 +192,10 @@
  
 
 ##SmartASS Category
+
+
+ TODO
+ 
 
 ###mechjeb.GetSASSMode()
 
@@ -264,4 +294,6 @@
  * HORIZONTAL_MINUS = 21,
  * VERTICAL_PLUS = 22,
  
+
+*This documentation is automatically generated from source code.*
 
