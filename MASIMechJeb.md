@@ -156,6 +156,8 @@ MASIMechJeb provides the interface for controlling and querying
 
 ###mechjeb.CircularizeAt(double newAlt)
 
+* `newAlt`: The altitude to circularize the orbit at, in meters.
+
 
  Circularize at the specified altitude, in meters.  Command is
  ignored if an invalid altitude is supplied.
@@ -194,7 +196,8 @@ MASIMechJeb provides the interface for controlling and querying
 ##SmartASS Category
 
 
- TODO
+ MechJeb's SmartASS attitude control system can be queried and controlled using
+ methods from this category.
  
 
 ###mechjeb.GetSASSMode()
@@ -295,5 +298,6 @@ MASIMechJeb provides the interface for controlling and querying
  * VERTICAL_PLUS = 22,
  
 
-*This documentation is automatically generated from source code.*
+***
+*This documentation was automatically generated from source code at 13:52 UTC on 28/Aug/2016.*
 
