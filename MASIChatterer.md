@@ -29,5 +29,6 @@
  Reports whether or not the vessel is transmitting to Mission Control.
  
 
-*This documentation is automatically generated from source code.*
+***
+*This documentation was automatically generated from source code at 13:52 UTC on 28/Aug/2016.*
 
