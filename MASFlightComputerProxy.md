@@ -568,6 +568,19 @@
  Methods for querying and controlling maneuver nodes are in this category.
  
 
+###fc.AddManeuverNode(double progradedV, double normaldV, double radialdV, double timeUT)
+
+* `progradedV`: ΔV in the prograde direction at the time of the maneuver, in m/s.
+* `normaldV`: ΔV in the normal direction at the time of the maneuver, in m/s.
+* `radialdV`: ΔV in the radial direction at the time of the maneuver, in m/s.
+* `timeUT`: UT to schedule the maneuver, in seconds.
+
+
+ **UNTESTED**
+
+ Replace any scheduled maneuver nodes with this maneuver node.
+ 
+
 ###fc.ClearManeuverNode()
 
 
@@ -1393,10 +1406,12 @@
 ##Random Category
 
 
- TODO
+ Random number generators are in this category.
  
 
 ###fc.Random()
+
+**Returns**: A uniformly-distributed pseudo-random number in the range [0, 1].
 
 
  Return a random number in the range of [0, 1]
@@ -1404,19 +1419,32 @@
 
 ###fc.RandomNormal(double mean, double stdDev)
 
+* `mean`: The desired mean of the normal distribution.
+* `stdDev`: The desired standard deviation of the normal distribution.
+
+**Returns**: A pseudo-random number that emulates a normal distribution.  See the summary for more detail.
+
 
  Return an approximation of a normal distribution with a mean and
  standard deviation as specified.  The actual result falls in the
- range of (-7, +7) for a standard deviation of 1.
+ range of (-7, +7) for a mean of 0 and a standard deviation of 1.
+
+ fc.RandomNormal uses a Box-Muller approximation method modified
+ to prevent a 0 in the u component (to avoid trying to take the
+ log of 0).  The number was tweaked so for all practical purposes
+ the range of numbers is about (-7, +7), as explained above.
  
 
 ##RCS Category
 
 
- TODO
+ The RCS controls may be accessed in this category along with status
+ variables.
  
 
 ###fc.RCSHasActions()
+
+**Returns**: 1 if any actions are assigned to the RCS group.
 
 
  Returns 1 if the RCS action group has any actions attached to it.
@@ -1424,11 +1452,15 @@
 
 ###fc.GetRCS()
 
+**Returns**: 1 if the RCS group is enabled, 0 otherwise.
+
 
  Returns 1 if RCS is on, 0 otherwise.
  
 
 ###fc.SetRCS(bool active)
+
+* `active`: `true` to enable RCS, `false` to disable RCS.
 
 
  Set the state of RCS.
@@ -1850,7 +1882,8 @@
 ##Speed, Velocity, and Acceleration Category
 
 
- TODO
+ Variables related to the vessels speed, velocity, and accelerations are grouped
+ in this category.
  
 
 ###fc.Acceleration()
@@ -1872,6 +1905,8 @@
 
 ###fc.EquivalentAirspeed()
 
+**Returns**: EAS in m/s.
+
 
  Compute equivalent airspeed.
 
@@ -1880,11 +1915,15 @@
 
 ###fc.GForce()
 
+**Returns**: Current instantaneous force in Gs.
+
 
  Returns the magnitude g-forces currently affecting the craft, in gees.
  
 
 ###fc.HorizontalSpeed()
+
+**Returns**: Horizontal surface speed in m/s.
 
 
  Measure of the surface speed of the vessel after removing the
@@ -1893,11 +1932,15 @@
 
 ###fc.IndicatedAirspeed()
 
+**Returns**: IAS in m/s.
+
 
  Returns the indicated airspeed in m/s.
  
 
 ###fc.OrbitSpeed()
+
+**Returns**: Orbital speed in m/s.
 
 
  Return the orbital speed of the vessel in m/s
@@ -1905,12 +1948,17 @@
 
 ###fc.SpeedDisplayMode()
 
+**Returns**: 1 for "Orbit" mode, 0 for "Surface" mode, and -1 for "Target" mode.
+
 
  Returns +1 if the KSP automatic speed display is set to "Orbit",
- +0 if it's "Surface", and -1 if it's "Target".
+ +0 if it's "Surface", and -1 if it's "Target".  This mode affects
+ SAS behaviors, so it's useful to know.
  
 
 ###fc.SurfaceForwardSpeed()
+
+**Returns**: The vessel's velocity fore/aft velocity in m/s.
 
 
  Returns the component of surface velocity relative to the nose of
@@ -1921,6 +1969,8 @@
 
 ###fc.SurfaceLateralSpeed()
 
+**Returns**: The vessel's left/right velocity in m/s.
+
 
  Returns the lateral (right/left) component of surface velocity in
  m/s.  This value could become zero at extreme roll orientations.
@@ -1929,17 +1979,23 @@
 
 ###fc.SurfaceSpeed()
 
+**Returns**: Surface speed in m/s.
+
 
  Return the surface-relative speed of the vessel in m/s.
  
 
 ###fc.TargetSpeed()
 
+**Returns**: Speed relative to the target in m/s.  0 if there is no target.
+
 
  Target-relative speed in m/s.  0 if no target.
  
 
 ###fc.VerticalSpeed()
+
+**Returns**: Surface-relative vertical speed in m/s.
 
 
  Returns the vertical speed of the vessel in m/s.
@@ -1948,10 +2004,13 @@
 ##Staging Category
 
 
- TODO
+ Controls for staging a vessel, and controlling the stage lock, and information
+ related to both staging and stage locks are all in the Staging category.
  
 
 ###fc.CurrentStage()
+
+**Returns**: A whole number 0 or larger.
 
 
  Returns the current stage.
@@ -1959,11 +2018,15 @@
 
 ###fc.GetStageLocked()
 
+**Returns**: 1 if staging is locked, 0 if staging is unlocked.
+
 
  Returns 1 if staging is locked, 0 otherwise.
  
 
 ###fc.SetStageLocked(bool locked)
+
+* `locked`: `true` to lock staging, `false` to unlock staging.
 
 
  Sets stage locking to the specified setting (true or false).
@@ -1977,11 +2040,15 @@
 
 ###fc.StageReady()
 
+**Returns**: 1 if the vessel can stage, and staging is unlocked; 0 otherwise.
+
 
  Can the vessel stage?
  
 
 ###fc.ToggleStageLocked()
+
+**Returns**: 1 if staging is now locked; 0 if staging is now unlocked.
 
 
  Toggle the stage lock on or off.  Returns the new state.
@@ -2013,7 +2080,7 @@
 ###fc.TargetAngle()
 
 **Returns**: Returns 0 if the target is directly in front of the vessel, or
- if there is no target; returns a number up to 180 in all other cases
+ if there is no target; returns a number up to 180 in all other cases.  Value is in degrees.
 
 
  Returns the raw angle between the target and the nose of the vessel,
@@ -2030,7 +2097,7 @@
 
 ###fc.TargetClosestApproachDistance()
 
-**Returns**: Distance in meters, or 0 if there is no target.
+**Returns**: Closest approach distance in meters, or 0 if there is no target.
 
 
  Returns the distance of the closest approach to the target during the
@@ -2047,7 +2114,7 @@
 
 ###fc.TargetDistance()
 
-**Returns**: The absolute distance in meters.
+**Returns**: Target distance in meters, or 0 if there is no target.
 
 
  Returns the distance to the current target in meters, or 0 if there is no target.
@@ -2096,7 +2163,7 @@
 
 ###fc.TargetIsVessel()
 
-**Returns**: 1 for vessels or docking port targets, 0 otherwise.
+**Returns**: 1 for vessel or docking port targets, 0 otherwise.
 
 
  Returns 1 if the target is a vessel (vessel or Docking Port); 0 otherwise.
@@ -2224,7 +2291,7 @@
 
 ###fc.TransferDeltaV()
 
-**Returns**: Delta-V in m/s. 0 if there is no target.
+**Returns**: ΔV in m/s to transfer to the target. 0 if there is no target.
 
 
  **UNIMPLEMENTED:** This function is a placeholder that does not return
@@ -2259,6 +2326,9 @@
 
 ###fc.TimeToPe()
 
+**Returns**: Time until the next Pe in seconds, or 0 if the time would
+ be invalid.  May return a negative number in hyperbolic orbits.
+
 
  Fetch the time to the next periapsis.  If the vessel is not
  flying, the value will be zero.  If the vessel is on a hyperbolic
@@ -2275,6 +2345,5 @@
  
 
 ***
-
-*This documentation is automatically generated from source code.*
+*This documentation was automatically generated from source code at 13:52 UTC on 28/Aug/2016.*
 
