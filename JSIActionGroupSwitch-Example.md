@@ -105,7 +105,7 @@ PROP
 			transform = GlowBorder
 			passiveColor = 0,0,0,255
 			activeColor = COLOR_BacklightColor
-			variable = ASETBacklightOn()
+			variable = fc.Conditioned(fc.GetPersistentAsNumber("Backlight"))
 		}
 		COLOR_SHIFT
 		{
@@ -113,7 +113,7 @@ PROP
 			transform = TumblerMarkObj
 			passiveColor = 0,0,0,255
 			activeColor = 145,145,145,255
-			variable = ASETBacklightOn()
+			variable = fc.Conditioned(fc.GetPersistentAsNumber("Backlight"))
 		}
 		TEXT_LABEL
 		{
@@ -126,7 +126,7 @@ PROP
 			anchor = MiddleCenter
 			transformOffset = 0.0250, -0.008
 			emissive = active
-			variable = ASETBacklightOn()
+			variable = fc.Conditioned(fc.GetPersistentAsNumber("Backlight"))
 			activeColor = COLOR_BacklightColor
 			passiveColor = COLOR_MOARdV_UnlitText
 			text = PNL LIGHT
@@ -136,24 +136,4 @@ PROP
 ```
 Avionics Systems: one module, six components.  However, there is finer control of the configuration: three of those components replace JSIActionGroupSwitch, allowing the collider event to be defined separately from the animation that is played and the sound that is played.  The audio controller has more control, too.  It can be configured to trigger when its controlling variable is enabled or disabled or both.  Another improvement: for simple binary variables (0 is off, 1 is on), there is no need to define a range for the variable.  MAS recognizes a value of 0 or less as "off", and greater than 0 as "on".
 
-The backlight behavior in RPM is based on CUSTOM_ALCOR_BACKLIGHT_ON, which is based on several other custom variables that must be evaluated.  In Avionics Systems, the backlight behavior is controlled by the Lua function ASETBacklightOn():
-
-```
--- Returns 1.0 if the backlight is on, powered, and the craft is not subjected
--- to high gravity.  Returns 0 otherwise.
-function ASETBacklightOn()
-	-- Is the backlight on?  Do we have power?
-	if fc.GetPersistent("Backlight") > 0 and fc.GetPowered() > 0 then
-		-- Are we subjected to high gravity?  We might have some flicker
-		-- Original design used RANDOM between 0.2 and 0.4, but since RANDOM is
-		-- a uniform distribution, RANDOM > 0.8 has the same effect.
-		if fc.GetGForce() > 8 and fc.GetRandom() > 0.8 then
-			return 0
-		else
-			return 1
-		end
-	else
-		return 0
-	end
-end
-```
+The backlight behavior in RPM is based on CUSTOM_ALCOR_BACKLIGHT_ON, which is based on several other custom variables that must be evaluated.  In Avionics Systems, the backlight behavior is controlled by fc.Conditioned(), which will set a variable to 0 if there is insufficient power in the vessel, or if the vessel is under high g-forces (in which case the lights will flicker).  fc.Conditioned makes the effects applied by CUSTOM_ALCOR_BACKLIGHT_ON part of core MAS, and it allows the effects to be tuned per-pod in the MASFlightComputer node of the pod's config.
