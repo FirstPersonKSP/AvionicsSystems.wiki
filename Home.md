@@ -8,7 +8,7 @@ See the [[Dev Builds]] page for info on development builds.
 
 ## Avionics Systems Variable Documentation
 
-This documentation is very work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*, but there may be additional methods added as time progresses.
+This documentation is very work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*, but there may be additional methods added as time progresses.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
 
 * [[MASFlightComputerProxy]] - The interface with the core Flight Computer module.
 * [[MASIChatterer]] - The interface with the Chatterer mod.
