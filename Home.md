@@ -13,6 +13,7 @@ This documentation is very work-in-progress, and it may change drastically.  The
 * [[MASFlightComputerProxy]] - The interface with the core Flight Computer module.
 * [[MASIChatterer]] - The interface with the Chatterer mod.
 * [[MASIFAR]] - The interface with the Ferram Aerospace Research mod.
+* [[MASIKAC]] - The interface with the Kerbal Alarm Clock mod.
 * [[MASIMechJeb]] - The interface with the MechJeb mod.
 * [[MASINavigation]] - Interfaces to specialized navigation functions, including radio navigation emulation.
 * [[MASIRealChute]] - The interface with the RealChute mod (and methods to control stock parachutes).
