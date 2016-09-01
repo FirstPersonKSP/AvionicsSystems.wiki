@@ -89,17 +89,24 @@ MASIMechJeb provides the interface for controlling and querying
 
 ###mechjeb.LandingAutopilotActive()
 
+**Returns**: 1 if the landing autopilot is active, 0 otherwise
+
 
  Returns 1 if the MechJeb landing autopilot is engaged.
  
 
 ###mechjeb.LandingComputerActive()
 
+**Returns**: 1 if the landing prediction computer is enabled; 0 otherwise.
+
 
  Returns 1 if the MechJeb landing prediction computer is engaged.
  
 
 ###mechjeb.LandingAltitude()
+
+**Returns**: Terrain Altitude in meters at the predicted landing
+ site; 0 if the orbit does not land.
 
 
  When the landing prediction computer is engaged, returns the
@@ -108,6 +115,9 @@ MASIMechJeb provides the interface for controlling and querying
 
 ###mechjeb.LandingLatitude()
 
+**Returns**: Latitude in degrees; north is positive, south is negative; 0
+ if the prediciton computer is off or the orbit does not land.
+
 
  When the landing prediction computer is engaged, returns the
  predicted latitude of the landing site.  Returns 0 otherwise.
@@ -115,9 +125,21 @@ MASIMechJeb provides the interface for controlling and querying
 
 ###mechjeb.LandingLongitude()
 
+**Returns**: Longitude in degrees.  West is negative, east is positive; 0 if the orbit
+ will not land.
+
 
  When the landing prediction computer is engaged, returns the
  predicted longitude of the landing site.  Returns 0 otherwise.
+ 
+
+###mechjeb.LandingTime()
+
+**Returns**: Time in seconds until landing; 0 if the prediction computer is off or the orbit does not land.
+
+
+ When the prediction computer is engaged, returns the predicted time until
+ landing.
  
 
 ###mechjeb.ToggleLandingAutopilot()
@@ -141,6 +163,8 @@ MASIMechJeb provides the interface for controlling and querying
 
 ###mechjeb.ChangeApoapsis(double newAp)
 
+* `newAp`: The new apoapsis in meters.
+
 
  Change apoapsis to the specified altitude in meters.  Command is
  ignored if Ap < Pe or the orbit is hyperbolic and the vessel is
@@ -148,6 +172,8 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ###mechjeb.ChangePeriapsis(double newPe)
+
+* `newPe`: The new periapsis in meters.
 
 
  Change Periapsis to the new altitude in meters.  Command is ignored
@@ -165,8 +191,28 @@ MASIMechJeb provides the interface for controlling and querying
 
 ###mechjeb.ManeuverNodeExecutorActive()
 
+**Returns**: 1 if the node exeuctor is enabled; 0 otherwise.
+
 
  Returns 1 if the maneuver node executor is active, 0 otherwise.
+ 
+
+###mechjeb.MatchVelocities()
+
+
+ Instructs MechJeb to match velocities with the target at
+ closest approach.
+ 
+
+###mechjeb.PlotTransfer()
+
+
+ When a target is selected and the following conditions are met, this
+ method will instruct MechJeb to plot an optimized Hohmann transfer
+ to intercept the target.
+
+ If the target orbits a different body, an interplanetary transfer is
+ calculated.
  
 
 ###mechjeb.ToggleManeuverNodeExecutor()
@@ -178,7 +224,8 @@ MASIMechJeb provides the interface for controlling and querying
 ##Rendezvous Autopilot Category
 
 
- TODO
+ The Rendezvous Autopilot category contains methods to interact with the Rendezvous
+ Autopilot.
  
 
 ###mechjeb.RendezvousAutopilotActive()
@@ -299,5 +346,5 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-*This documentation was automatically generated from source code at 13:52 UTC on 28/Aug/2016.*
+*This documentation was automatically generated from source code at 14:57 UTC on 1/Sep/2016.*
 
