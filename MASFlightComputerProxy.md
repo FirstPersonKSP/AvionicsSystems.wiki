@@ -151,7 +151,7 @@
  Returns the distance from the lowest point of the craft to the
  surface of the planet.  Ocean is treated as surface for this
  purpose.  Precision reporting sets in at 500m (above 500m it
- reports the same as GetTerrainAltitude(false)).  Distance in
+ reports the same as AltitudeTerrain(false)).  Distance in
  meters.
  
 
@@ -163,7 +163,7 @@
 **Returns**: Altitude above the terrain in meters.
 
 
- Returns the height above the terrain, optionally treating the ocean
+ Returns the height above the grond, optionally treating the ocean
  surface as ground.  Altitude in meters.
  
 
@@ -2190,6 +2190,15 @@
  Returns the indicated airspeed in m/s.
  
 
+###fc.MachNumber()
+
+**Returns**: Vessel speed as a factor of the speed of sound.
+
+
+ Returns the vessel's current Mach number (multiple of the speed of sound).
+ This number only makes sense in an atmosphere.
+ 
+
 ###fc.OrbitSpeed()
 
 **Returns**: Orbital speed in m/s.
@@ -2243,6 +2252,22 @@
 
 
  Target-relative speed in m/s.  0 if no target.
+ 
+
+###fc.AltitudeTerrainRate()
+
+**Returns**: Rate of change of terrain altitude in m/s.
+
+
+ Returns the rate at which the vessel's distance to the ground
+ is changing.  This is the vertical speed as measured from vessel
+ to surface, as opposed to measuring from a fixed altitude.  When
+ over an ocean, sea level is used as the ground height (in other
+ words, `fc.AltitudeTerrain(false)`).
+
+ Because terrain may be rough, this value may be noisy.  It is
+ smoothed using exponential smoothing, so the rate is not
+ instantaneously precise.
  
 
 ###fc.VerticalSpeed()
@@ -2669,5 +2694,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:05 UTC on 1/Sep/2016.*
+*This documentation was automatically generated from source code at 18:39 UTC on 2/Sep/2016.*
 
