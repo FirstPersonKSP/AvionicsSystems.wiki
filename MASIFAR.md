@@ -12,6 +12,18 @@
  Returns the vessel's angle of attack.
  
 
+###far.CoeffBallistic()
+
+
+ Return the ballistic coefficient for this vessel.
+ 
+
+###far.CoeffDrag()
+
+
+ Return the coefficient of drag for this vessel.
+ 
+
 ###far.CoeffLift()
 
 
@@ -72,12 +84,26 @@
  Returns the sideslip of the vessel.
  
 
+###far.SpecFuelConsumption()
+
+
+ Returns the thrust specific fuel consumption of the vessel.
+ 
+
 ###far.StallFraction()
 
 
  Returns the stall fraction for this vessel.
  
 
+###far.TerminalVelocity()
+
+**Returns**: Terminal velocity in m/s.
+
+
+ Returns an estimate of the terminal velocity for the current vessel.
+ 
+
 ***
-*This documentation was automatically generated from source code at 13:52 UTC on 28/Aug/2016.*
+*This documentation was automatically generated from source code at 18:39 UTC on 2/Sep/2016.*
 
