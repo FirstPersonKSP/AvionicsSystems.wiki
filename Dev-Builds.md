@@ -6,4 +6,4 @@ Development builds are available at [DropBox](https://www.dropbox.com/s/tlkpfils
 
 I will note on this page when I update the file at the link.  As a rule, I will update all of the documentation pages at about the same time as I update the dev build zip file.
 
-**LATEST UPDATE:**  1/SEP/2016 @ 2215 UTC
+**LATEST UPDATE:**  2/SEP/2016 @ 1900 UTC
