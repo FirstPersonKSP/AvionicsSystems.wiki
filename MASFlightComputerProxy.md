@@ -794,6 +794,39 @@
  Delta-V of the next scheduled node.
  
 
+###fc.ManeuverNodeDVNormal()
+
+**Returns**: ΔV in m/s; negative values indicate anti-normal.
+
+
+ **UNIMPLEMENTED:** This function is a placeholder that does not return
+ valid numbers at the present.
+
+ The normal component of the next scheduled maneuver.
+ 
+
+###fc.ManeuverNodeDVPrograde()
+
+**Returns**: ΔV in m/s; negative values indicate retrograde.
+
+
+ **UNIMPLEMENTED:** This function is a placeholder that does not return
+ valid numbers at the present.
+
+ The prograde component of the next scheduled maneuver.
+ 
+
+###fc.ManeuverNodeDVRadial()
+
+**Returns**: ΔV in m/s; negative values indicate anti-radial.
+
+
+ **UNIMPLEMENTED:** This function is a placeholder that does not return
+ valid numbers at the present.
+
+ The radial component of the next scheduled maneuver.
+ 
+
 ###fc.ManeuverNodeEcc()
 
 **Returns**: New eccentricity, or 0 if no node is scheduled.
@@ -1675,6 +1708,20 @@
  variables.
  
 
+###fc.AnyRCSDisabled()
+
+**Returns**: 1 if any ports are disabled; 0 if all are enabled or there are no RCS ports.
+
+
+ Returns 1 if any RCS ports are disabled on the vessel.
+ 
+
+###fc.EnableAllRCS()
+
+
+ Enables any RCS ports that have been disabled.
+ 
+
 ###fc.RCSHasActions()
 
 **Returns**: 1 if any actions are assigned to the RCS group.
@@ -1691,6 +1738,15 @@
  Returns 1 if RCS is on, 0 otherwise.
  
 
+###fc.GetRCSThrustLimit()
+
+**Returns**: A weighted average between 0 (no thrust) and 1 (full rated thrust).
+
+
+ Returns the thrust-weighted average of the RCS thrust limit for
+ all enabled RCS thrusters.
+ 
+
 ###fc.SetRCS(bool active)
 
 * `active`: `true` to enable RCS, `false` to disable RCS.
@@ -1699,10 +1755,121 @@
  Set the state of RCS.
  
 
+###fc.SetRCSThrustLimit(double limit)
+
+* `limit`: A value between 0 (no thrust) and 1 (full thrust).
+
+
+ Set the maximum thrust limit of the RCS thrusters.
+ 
+
 ###fc.ToggleRCS()
 
 
  Toggle RCS off-to-on or vice versa.
+ 
+
+##Reaction Wheels Category
+
+
+ Methods for controlling and reporting information from reaction wheels are in this
+ category.
+
+ Unlike other categories, the reaction wheels methods can be used to inspect the
+ reaction wheels installed in the current pod (when `currentPod` is true), or the
+ methods can be used to inspect all reaction wheels *not* in the current pod (when
+ `currentPod` is false).  To inspect values for all reaction wheels (current pod
+ and rest of vessel), sum the results together (with the exception of ReactionWheelState).
+ 
+
+###fc.ReactionWheelPitch(bool currentPod, bool absoluteTorque)
+
+* `currentPod`: If `true`, the state of the current pod's reaction wheel is reported.
+ If `false`, the state of all other reaction wheels are reported.
+* `absoluteTorque`: If `true`, returns the pitch torque in kN.  If `false`, returns the
+ torque as a percentage of maximum.
+
+**Returns**: Pitch torque.  Negative values indicate pitch down.  See summary for details.
+
+
+ Returns the current amount of torque being applied for pitch.
+
+ When `absoluteTorque` is true, the value that is returns is a signed
+ value that ranges from the -PitchTorque to + PitchTorque.
+
+ When `absoluteTorque` is false, the value is a percentage of maximum,
+ ranging from -1 to +1, where -1 indicates maximum torque in the negative
+ direction.
+ 
+
+###fc.ReactionWheelRoll(bool currentPod, bool absoluteTorque)
+
+* `currentPod`: If `true`, the state of the current pod's reaction wheel is reported.
+ If `false`, the state of all other reaction wheels are reported.
+* `absoluteTorque`: If `true`, returns the roll torque in kN.  If `false`, returns the
+ torque as a percentage of maximum.
+
+**Returns**: Roll torque.  Negative values indicate roll anti-clockwise.  See summary for details.
+
+
+ Returns the current amount of torque being applied for roll.
+
+ When `absoluteTorque` is true, the value that is returns is a signed
+ value that ranges from the -PitchRoll to + PitchRoll.
+
+ When `absoluteTorque` is false, the value is a percentage of maximum,
+ ranging from -1 to +1, where -1 indicates maximum torque in the negative
+ direction.
+ 
+
+###fc.ReactionWheelState(bool currentPod)
+
+* `currentPod`: If `true`, the state of the current pod's reaction wheel is reported.
+ If `false`, the state of all other reaction wheels are reported.
+
+**Returns**: -1, 0, or 1 as described in the summary.
+
+
+ Returns the state of any reaction wheels installed in the current IVA pod.
+ Possible values are:
+
+ * **-1**: Reaction wheel damaged, disabled, or not installed.
+ * **0**: Reaction wheel enabled and idle.
+ * **+1**: Reaction wheel enabled and applying torque.
+
+ When `currentPod` is `false`, the value indicates whether *any* wheel is
+ applying torque.  If none are active, the value indicates whether *any*
+ wheel is idle.
+ 
+
+###fc.ToggleReactionWheel(bool currentPod)
+
+* `currentPod`: If `true`, the current pod's reaction wheel is toggled.
+ If `false`, all other reaction wheels are toggled.
+
+
+ Toggle the reaction wheels, either on the current pod or all wheels
+ outside of the current pod.
+ 
+
+###fc.ReactionWheelYaw(bool currentPod, bool absoluteTorque)
+
+* `currentPod`: If `true`, the state of the current pod's reaction wheel is reported.
+ If `false`, the state of all other reaction wheels are reported.
+* `absoluteTorque`: If `true`, returns the yaw torque in kN.  If `false`, returns the
+ torque as a percentage of maximum.
+
+**Returns**: Yaw torque.  Negative values indicate yaw left.  See summary for details.
+
+
+ Returns the current amount of torque being applied for yaw.
+
+ When `absoluteTorque` is true, the value that is returns is a signed
+ value that ranges from the -YawRoll to +YawRoll.
+
+ When `absoluteTorque` is false, the value is a percentage of maximum,
+ ranging from -1 to +1, where -1 indicates maximum torque in the negative
+ direction.
  
 
 ##Resources Category
@@ -2140,9 +2307,10 @@
 
 ###fc.Acceleration()
 
+**Returns**: Acceleration in m/s^2.
 
- **UNIMPLEMENTED:** This function is a placeholder that does not return
- valid numbers at the present.
+
+ Returns the current acceleration of the vessel from engines, in m/s^2.
  
 
 ###fc.ApproachSpeed()
@@ -2230,7 +2398,7 @@
 
 ###fc.SurfaceLateralSpeed()
 
-**Returns**: The vessel's left/right velocity in m/s.
+**Returns**: The vessel's left/right velocity in m/s.  Right is positive; left is negative.
 
 
  Returns the lateral (right/left) component of surface velocity in
@@ -2694,5 +2862,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:39 UTC on 2/Sep/2016.*
+*This documentation was automatically generated from source code at 17:14 UTC on 3/Sep/2016.*
 
