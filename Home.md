@@ -6,6 +6,10 @@ Right now, this is a skeletal wiki that will eventually hold the documentation f
 
 See the [[Dev Builds]] page for info on development builds.
 
+## Configuring Avionics Systems
+
+The config file [[AvionicsSystems.cfg]] contains a number of parameters that can be altered to change the gameplay experience or to configure MAS differently.
+
 ## Avionics Systems Variable Documentation
 
 This documentation is very work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*, but there may be additional methods added as time progresses.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
