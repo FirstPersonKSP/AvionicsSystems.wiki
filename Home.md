@@ -24,6 +24,8 @@ This documentation is very work-in-progress, and it may change drastically.  The
 
 Until the real documentation shows up, take a peek at some of the example pages:
 
+[[Lua Scripting Example]] - contains a breakdown of a custom Lua script used in MAS development.
+
 [[JSIActionGroupSwitch Example]] - using MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.
 
 [[RasterPropMonitor Example]] - using MASMonitor (work in progress).
