@@ -8,7 +8,7 @@ See the [[Dev Builds]] page for info on development builds.
 
 ## Configuring Avionics Systems
 
-The config file [[AvionicsSystems.cfg]] contains a number of parameters that can be altered to change the gameplay experience or to configure MAS differently.
+Avionics Systems can be configured by accessing the difficulty options from the in-game menu.
 
 ## Avionics Systems Variable Documentation
 
