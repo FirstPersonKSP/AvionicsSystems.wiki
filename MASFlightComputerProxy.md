@@ -5,8 +5,13 @@
  Systems, and props in an IVA.  It consists of many 'variable' functions
  that can be used to get information as well as numerous 'action' functions
  that are used to do things.
+
+ *NOTE:* If a variable listed below includes an entry for 'Required Mod(s)',
+ then the mod listed (or any of the mods, if more than one) must be installed
+ for that particular feature to work.
  
 
+***
 ##Unassigned Region Category
 
 
@@ -62,6 +67,7 @@
  Returns a Vector2 proxy object initialized to the specified parameters.
  
 
+***
 ##Abort Category
 
 
@@ -80,6 +86,7 @@
  Returns 1 if the Abort action has been triggered.
  
 
+***
 ##Action Groups Category
 
 
@@ -125,6 +132,7 @@
  Toggle the action group.
  
 
+***
 ##Altitudes Category
 
 
@@ -174,6 +182,7 @@
  level or equivalent).  Height in meters.
  
 
+***
 ##Atmosphere Category
 
 
@@ -227,6 +236,210 @@
  Returns the static atmospheric pressure in kiloPascals.
  
 
+***
+##Body Category
+
+
+ Information about the Celestial Bodies may be fetched using the
+ methods in this category.
+
+ Most of these methods function in one of two ways: by name or
+ by number.  By name means using the name of the body to select
+ it (eg, `fc.BodyMass("Jool")`).  However, since strings are
+ slightly slower than numbers for lookups, these methods will
+ accept numbers.  The number for a world can be fetched using
+ `fc.BodyIndex`, or one of two special values may be used:
+
+ * -1: Return information about the body the vessel is currently
+ orbiting.
+ * -2: Return information about the body currently being targeted.
+
+ Obviously, if no body is being targted, no data will be returned
+ when -2 is used.
+ 
+
+###fc.SelectBody(object id)
+
+* `id`: A string or number identifying the celestial body.
+
+
+ Private method to map a string or number to a CelestialBody.
+ 
+
+###fc.BodyArea(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: Surface area of the planet in m^2.
+
+
+ Returns the surface area of the selected body.
+ 
+
+###fc.BodyAtmosphereTop(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: The altitude of the top of the atmosphere, in meters, or 0.
+
+
+ Returns the altitude of the top of the selected body's
+ atmosphere.  If the body does not have an atmosphere, or
+ an invalid body is selected, 0 is returned.
+ 
+
+###fc.BodyEscapeVelocity(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: Escape velocity in m/s, or 0 if the body was invalid.
+
+
+ Returns the escape velocity of the body.
+ 
+
+###fc.BodyGeeASL(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: Acceleration in G's, or 0 if the body was invalid.
+
+
+ Returns the acceleration from gravity as the surface
+ for the selected body.
+ 
+
+###fc.BodyGM(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: GM in m^3/s^2, or 0 if the body is invalid.
+
+
+ Returns the standard gravitational parameter of the body.
+ 
+
+###fc.BodyHasAtmosphere(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: 1 if the body has an atmosphere, 0 if it does not, or an invalid body was selected.
+
+
+ Indicates if the selected body has an atmosphere.
+ 
+
+###fc.BodyHasOxygen(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: 1 if the body has an atmosphere that contains oxygen, 0 if it does not, or an invalid body was selected.
+
+
+ Indicates if the selected body's atmosphere has oxygen.
+ 
+
+###fc.BodyIndex(object id)
+
+* `bodyName`: The name of the body, eg. `"Kerbin"` or one of the indices (including -1 and -2).
+
+**Returns**: An index from 0 to (number of Celestial Bodies - 1), or -1 if the named body was not found.
+
+
+ Returns the numeric identifier for the named body.  If the name is invalid
+ (no such body exists), returns -1.  May also use the index, which is useful
+ for -1 and -2.
+ 
+
+###fc.BodyMass(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: Mass in kg.
+
+
+ Returns the mass of the requested body.
+ 
+
+###fc.BodyName(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: The name of the body, or an empty string if invalid.
+
+
+ Returns the name of the requested body.  While this method can be used
+ with a name for its parameter, that is kind of pointless.
+ 
+
+###fc.BodyRadius(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: Radius in meters, or 0 if the body is invalid.
+
+
+ Returns the radius of the selected body.
+ 
+
+###fc.BodyRotationPeriod(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: Rotation period in seconds, or 0.
+
+
+ Returns the rotation period of the body.  If the body does not
+ rotate, 0 is returned.
+ 
+
+###fc.BodySoI(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: SoI in meters
+
+
+ Returns the radius of the body's Sphere of Influence.
+ 
+
+###fc.BodySurfaceTemp(object id, bool useKelvin)
+
+* `id`: The name or index of the body of interest.
+* `useKelvin`: If true, temperature is in Kelvin; if false, temperature is in Celsius.
+
+**Returns**: Surface temperature in K or C; 0 if the selected object was invalid
+
+
+ Returns the temperature of the body at sea level.
+ 
+
+###fc.BodySyncOrbitSMA(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: SMA in meters, or 0 if the body is invalid, or the synchronous orbit
+ is out side the body's SoI.
+
+
+ Returns the semi-major axis of a synchronous orbit with the selected body.
+ When a vessel's SMA matches the sync orbit SMA, a craft is in a synchronous
+ orbit.
+ 
+
+###fc.BodySyncOrbitVelocity(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: Velocity in m/s, or 0 if there is no synchronous orbit.
+
+
+ Returns the speed of a synchronous orbit.  Provided an orbit is
+ perfectly circular, an orbit that has this velocity will be
+ synchronous.
+ 
+
+***
 ##Brakes Category
 
 
@@ -257,6 +470,67 @@
  Toggle the state of the brakes.
  
 
+***
+##CommNet Category
+
+
+ Variables related to CommNet connectivity are in this category.
+ 
+
+###fc.CommNetConnected()
+
+**Returns**: 1 if the vessel is connected, 0 otherwise.
+
+
+ Reports if the vessel is connected to CommNet.
+ 
+
+###fc.CommNetConnectedHome()
+
+**Returns**: 1 if the vessel can talk to home, 0 otherwise.
+
+
+ Reports if the vessel has a connection home.
+ 
+
+###fc.CommNetControlState()
+
+**Returns**: A value between -1 and +2
+
+
+ Returns the current control state of the vessel:
+
+ * 2: Full Kerbal control
+ * 1: Partial Kerbal control
+ * 0: No Kerbal control
+ * -1: Other control state
+ 
+
+###fc.CommNetEndpoint()
+
+**Returns**: The name of the endpoint.
+
+
+ Returns the name of the endpoint of the CommNet connection.
+ 
+
+###fc.CommNetSignalDelay()
+
+**Returns**: Delay in seconds.
+
+
+ Returns the signal delay between the vessel and its CommNet endpoint.
+ 
+
+###fc.CommNetSignalStrength()
+
+**Returns**: A value between 0 (no signal) and 1 (maximum signal strength).
+
+
+ Returns the signal strength of the CommNet signal.
+ 
+
+***
 ##Control Input State Category
 
 
@@ -306,6 +580,7 @@
  Returns the current yaw control state.
  
 
+***
 ##Crew Category
 
 
@@ -497,6 +772,7 @@
  valid and there is a Kerbal in the given seat, and returns 0 in all other instances.
  
 
+***
 ##Docking Category
 
 
@@ -522,6 +798,7 @@
  Undock / detach (if pre-attached) the active docking node.
  
 
+***
 ##Engine Category
 
 
@@ -562,29 +839,24 @@
 
 **Returns**: Remaining delta-V in m/s.
 
+**Required Mod(s)**: MechJeb
 
- **UNIMPLEMENTED:** This function is a placeholder that does not return
- valid numbers at the present.
 
- Returns the total delta-V remaining for the vessel,
- accounting for all stages.
+ If MechJeb is installed, returns the total delta-V remaining for the vessel.
 
- If MechJeb is installed, its results are used.  Otherwise, a
- highly inaccurate approximation is used.
+ Otherwise, 0 is returned.
  
 
 ###fc.DeltaVStage()
 
 **Returns**: Remaining delta-V for this stage in m/s.
 
+**Required Mod(s)**: MechJeb
 
- **UNIMPLEMENTED:** This function is a placeholder that does not return
- valid numbers at the present.
 
- Returns the total delta-V remaining for the current stage.
+ If MechJeb is installed, returns the total delta-V remaining for the current stage.
 
- If MechJeb is installed, its results are used.  Otherwise, a
- highly inaccurate approximation is used.
+ Otherwise, 0 is returned.
  
 
 ###fc.EngineCount()
@@ -655,6 +927,7 @@
  Toggles gimbal lock on/off for the current stage.
  
 
+***
 ##Flight Status Category
 
 
@@ -692,6 +965,7 @@
  * 7 - DOCKED
  
 
+***
 ##Gear Category
 
 
@@ -723,6 +997,7 @@
  Toggle the landing gear action group
  
 
+***
 ##Lights Category
 
 
@@ -753,6 +1028,7 @@
  Toggle the lights action group.
  
 
+***
 ##Maneuver Node Category
 
 
@@ -874,6 +1150,7 @@
  valid.
  
 
+***
 ##Mass Category
 
 
@@ -890,6 +1167,7 @@
  Returns the mass of the vessel
  
 
+***
 ##Meta Category
 
 
@@ -899,29 +1177,9 @@
  low power or high G situations.
  
 
-###fc.Conditioned(bool value)
+###fc.Conditioned(object value)
 
-* `value`: A boolean condition
-
-**Returns**: 1 if the value is true and the conditions above are not met, 0 otherwise
-
-
- Applies some "realism" conditions to the variable to cause it to
- return zero under two general conditions:
-
- 1) When there is no power available (the config-file-specified
- power variable is below 0.0001), or
-
- 2) The craft is under high g-loading.  G-loading limits are defined
- in the per-pod config file.  When these limits are exceeded, there
- is a chance (also defined in the config file) of the variable being
- interrupted.  This chance increases as the g-forces exceed the
- threshold using a square-root curve.
- 
-
-###fc.Conditioned(double value)
-
-* `value`: A numeric value
+* `value`: A numeric value or a boolean
 
 **Returns**: `value` if the conditions above are not met.
 
@@ -942,6 +1200,9 @@
  ASET Props custom variable `CUSTOM_ALCOR_POWEROFF`, with an inverted
  value (`CUSTOM_ALCOR_POWEROFF` returns 1 to indicate "disrupt", but
  `fc.Conditioned(1)` returns 0 instead).
+
+ For boolean parameters, `true` is treated as 1, and `false` is treated
+ as 0.
  
 
 ###fc.HoursPerDay()
@@ -984,6 +1245,7 @@
  Returns 1 if the vessel is recoverable, 0 otherwise.
  
 
+***
 ##Orbit Parameters Category
 
 
@@ -1017,12 +1279,30 @@
  'escape', and 0 if the orbit is not changing SoI.
  
 
+###fc.OrbitPeriod()
+
+**Returns**: Orbital period, seconds.
+
+
+ Returns the orbital period, in seconds.
+ 
+
 ###fc.Periapsis()
 
 
  Returns the orbits periapsis (from datum) in meters.
  
 
+###fc.SemiMajorAxis()
+
+**Returns**: SMA in meters.
+
+
+ Returns the semi-major axis of the current orbit.  When the SMA
+ matches a body's synchronous orbit SMA, the vessel is in a synchronous orbit.
+ 
+
+***
 ##Orientation Category
 
 
@@ -1274,6 +1554,7 @@
  Yaw of the vessel relative to the target relative retrograde vector.
  
 
+***
 ##Periodic Variables Category
 
 
@@ -1292,6 +1573,7 @@
  no ramps between values).
  
 
+***
 ##Persistent Vars Category
 
 
@@ -1446,34 +1728,34 @@
  the same rule is applied.
  
 
+***
 ##Position Category
 
 
- TODO
+ The Position category provides information about the vessel's position
+ relative to a body (latitude and longitude) as well as landing predictions
+ and the like.
  
 
 ###fc.LandingAltitude()
 
 
- Returns the predicted altitude of landing.  Automatically uses
- MechJeb if its landing computer is active; otherwise it uses the
- less-accurate built-in Avionics Systems predictor.
+ Returns the predicted altitude of landing.  Uses
+ MechJeb if its landing computer is active.
  
 
 ###fc.LandingLatitude()
 
 
- Returns the predicted latitude of landing.  Automatically uses
- MechJeb if its landing computer is active; otherwise it uses the
- less-accurate built-in Avionics Systems predictor.
+ Returns the predicted latitude of landing.  Uses
+ MechJeb if its landing computer is active.
  
 
 ###fc.LandingLongitude()
 
 
- Returns the predicted longitude of landing.  Automatically uses
- MechJeb if its landing computer is active; otherwise it uses the
- less-accurate built-in Avionics Systems predictor.
+ Returns the predicted longitude of landing.  Uses
+ MechJeb if its landing computer is active.
  
 
 ###fc.LandingPredictorActive()
@@ -1495,6 +1777,7 @@
  Return the vessel's longitude.
  
 
+***
 ##Power Production Category
 
 
@@ -1640,6 +1923,7 @@
  Deploys / undeploys solar panels.
  
 
+***
 ##Radar Category
 
 
@@ -1669,6 +1953,7 @@
  Toggle any installed radar from active to inactive.
  
 
+***
 ##Random Category
 
 
@@ -1701,6 +1986,7 @@
  the range of numbers is about (-7, +7), as explained above.
  
 
+***
 ##RCS Category
 
 
@@ -1769,6 +2055,7 @@
  Toggle RCS off-to-on or vice versa.
  
 
+***
 ##Reaction Wheels Category
 
 
@@ -1872,6 +2159,7 @@
  direction.
  
 
+***
 ##Resources Category
 
 
@@ -2089,6 +2377,7 @@
  but users may change that in the MAS config file.
  
 
+***
 ##SAS Category
 
 
@@ -2298,6 +2587,7 @@
  or in the enums).
  
 
+***
 ##Speed, Velocity, and Acceleration Category
 
 
@@ -2446,6 +2736,7 @@
  Returns the vertical speed of the vessel in m/s.
  
 
+***
 ##Staging Category
 
 
@@ -2499,6 +2790,7 @@
  Toggle the stage lock on or off.  Returns the new state.
  
 
+***
 ##Target and Rendezvous Category
 
 
@@ -2745,10 +3037,22 @@
  Reports the delta-V required to transfer to the target's orbit.
  
 
+***
 ##Time Category
 
 
  The Time section provides access to the various timers in MAS (and KSP).
+ 
+
+###fc.HourOfDay(double time)
+
+* `time`: Time in seconds (eg, `fc.UT()`).
+
+**Returns**: The hour of the day, accounting for Kerbin time vs. Earth time.
+
+
+ Returns the hour of the day (0-5.999... using the Kerbin clock, 0-23.999... using the
+ Earth clock).  Fraction of the hour is retained.
  
 
 ###fc.MET()
@@ -2784,6 +3088,27 @@
  values are converted to positive.
  
 
+###fc.TimeToAltitude(double altitude)
+
+* `altitude`: Altitude above the datum, in meters.
+
+**Returns**: Time in seconds until the altitude is crossed, or 0 if the orbit does not cross that altitude.
+
+
+ Given an altitude in meters, return the number of seconds until the vessel
+ next crosses that altitude.  If the vessel is on a hyperbolic orbit, or
+ if the orbit never crosses the given altitude, return 0.0.
+ 
+
+###fc.TimeToANEq()
+
+**Returns**: Time to AN, seconds, or 0 if the orbit is hyperbolic.
+
+
+ For non-hyperbolic orbits, returns time to the next equatorial
+ Ascending Node.
+ 
+
 ###fc.TimeToAp()
 
 **Returns**: Time until Ap in seconds, or 0 if the time would be invalid.
@@ -2798,25 +3123,30 @@
 **Returns**: Time until the atmosphere boundary is crossed, in seconds; 0 for invalid times.
 
 
- **UNIMPLEMENTED:** This function is a placeholder that does not return
- valid numbers at the present.
-
  Fetch the time until the vessel's orbit next enters or exits the
  body's atmosphere.  If there is no atmosphere, or the orbit does not
  cross that threshold, return 0.
+ 
+
+###fc.TimeToDNEq()
+
+**Returns**: Time in seconds to the next descending node, or 0 if the orbit is hyperbolic.
+
+
+ Returns the time to the equatorial descending node, in seconds.
  
 
 ###fc.TimeToLanding()
 
 **Returns**: Time in seconds until landing; 0 for invalid times.
 
+**Required Mod(s)**: MechJeb
 
- **INCOMPLETE:** This function is a placeholder that does not return
- valid numbers unless MechJeb is used.
 
  Returns the time until the vessel lands.  If MechJeb is available and the
- landing prediction module is enabled, MechJeb's results are used.  Otherwise,
- a less accurate MAS predictor is used.  If the orbit does not intercept the
+ landing prediction module is enabled, MechJeb's results are used.
+
+ If the orbit does not intercept the
  surface, 0 is returned.
  
 
@@ -2862,5 +3192,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:14 UTC on 3/Sep/2016.*
+*This documentation was automatically generated from source code at 17:39 UTC on 17/Oct/2016.*
 
