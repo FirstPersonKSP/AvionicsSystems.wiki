@@ -574,6 +574,30 @@
  Returns the current Z translation state.
  
 
+###fc.StickTrimPitch()
+
+**Returns**: Trim setting, between -1 and +1
+
+
+ Returns the current pitch trim setting.
+ 
+
+###fc.StickTrimRoll()
+
+**Returns**: Trim setting, between -1 and +1
+
+
+ Returns the current roll trim setting.
+ 
+
+###fc.StickTrimYaw()
+
+**Returns**: Trim setting, between -1 and +1
+
+
+ Returns the current yaw trim setting.
+ 
+
 ###fc.StickYaw()
 
 
@@ -2212,6 +2236,65 @@
  ElectricCharge.
  
 
+###fc.PropellantCurrent()
+
+**Returns**: Current amount of active propellants on board.
+
+
+ Returns the total quantity of all resources consumed as engine
+ propellant.  Massless resources (ElectricCharge) are not included.
+ 
+
+###fc.PropellantDelta()
+
+**Returns**: Resource change rate in units/sec.
+
+
+ Returns the current instantaneous consumption rate of all active
+ propellants.  Massless propellants are not included.
+ 
+
+###fc.PropellantMax()
+
+**Returns**: Max amount of propellants in units.
+
+
+ Returns the maximum capacity of active propellants on the vessel.
+ Massless propellants are not included.
+ 
+
+###fc.PropellantPercent()
+
+**Returns**: Ratio of propellant in the range [0, 1].
+
+
+ Returns the current amount of propellant on the vessel as a ratio of
+ the current amount / max amount.  Massless propellants are not included.
+ 
+
+###fc.PropellantStage()
+
+
+ Returns the amount of propellant left on the current stage.
+ Massless propellants are not included.
+ 
+
+###fc.PropellantStageMax()
+
+
+ Returns the maximum amount of propellant on the current stage.
+ Massless propellants are not included.
+ 
+
+###fc.PropellantStagePercent()
+
+**Returns**: Propellant remaining in the range [0, 1].
+
+
+ Returns the ratio of the amount of propellant remaining on the current
+ stage.  Massless propellants are not included.
+ 
+
 ###fc.ResourceCount()
 
 
@@ -2890,6 +2973,15 @@
  and behind = -Z
  
 
+###fc.TargetEccentricity()
+
+**Returns**: Returns the target orbit's eccentricity.
+
+
+ Returns the eccentricity of the target's orbit, or 0 if there is no
+ target.
+ 
+
 ###fc.TargetInclination()
 
 **Returns**: Target orbital inclination in degrees, or 0 if there is no target.
@@ -2972,6 +3064,22 @@
  one orbiting Kerbin, and the other orbiting the Mun).
  
 
+###fc.TargetTimeToAp()
+
+**Returns**: Time to Ap in seconds, or 0 if there's no target.
+
+
+ Returns the time until the target's next apoapsis.
+ 
+
+###fc.TargetTimeToPe()
+
+**Returns**: Time to Pe in seconds, or 0 if there's no target.
+
+
+ Returns the time until the target's next periapsis.
+ 
+
 ###fc.TargetType()
 
 **Returns**: A number between 0 and 5 (inclusive)
@@ -3035,6 +3143,56 @@
  valid numbers at the present.
 
  Reports the delta-V required to transfer to the target's orbit.
+ 
+
+***
+##Thermal Category
+
+
+ The Thermal section contains temperature monitoring values.
+ 
+
+###fc.AmbientTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Ambient temperature in Kelvin or Celsius.
+
+
+ Returns the current atmosphere / ambient temperature outside the
+ craft.
+ 
+
+###fc.ExternalTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: External temperature in Kelvin or Celsius.
+
+
+ Returns the current temperature outside the vessel.
+ 
+
+###fc.HottestEngineTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Current temperature of the hottest engine in Kelvin or Celsius.
+
+
+ Returns the current temperature of the hottest engine, where hottest engine
+ is defined as "closest to its maximum temperature".
+ 
+
+###fc.HottestEngineTemperatureMax(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Current temperature of the hottest engine in Kelvin or Celsius.
+
+
+ Returns the maximum temperature of the hottest engine, where hottest engine
+ is defined as "closest to its maximum temperature".
  
 
 ***
@@ -3192,5 +3350,25 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:39 UTC on 17/Oct/2016.*
+##Vessel Info Category
+
+
+ The Vessel Info group contains non-flight information about the vessel (such
+ as vessel name, type, etc.).
+ 
+
+###fc.VesselName()
+
+
+ Returns the name of the vessel.
+ 
+
+###fc.VesselType()
+
+
+ Returns a string naming the type of vessel.
+ 
+
+***
+*This documentation was automatically generated from source code at 14:09 UTC on 26/Oct/2016.*
 
