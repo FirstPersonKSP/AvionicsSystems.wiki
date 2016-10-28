@@ -5,6 +5,76 @@ The MASITransfer module does calculations to find phase angles
  equivalent to the Protractor mod, but focused strictly on computations
  involving the current vessel and a target (either another vessel or a
  Celestial Body).
+
+ Note that MASITransfer assumes the target has a small relative inclination.
+ It will generate erroneous results for high inclination and retrograde relative
+ orbits.
+ 
+
+***
+##Ejection Angle Category
+
+
+ The Ejection Angle provides information on the ejection angle.  The
+ ejection angle is used on interplanetary transfers to determine when
+ the vessel should start its burn to escape the world it currently orbits.
+
+ When the vessel is orbiting a moon in preparation for an interplanetary
+ transfer, the target ejection angle will reflect the ejection angle
+ required to take advantage of the Oberth effect during the ejection.
+ 
+
+###transfer.CurrentEjectionAngle()
+
+**Returns**: Current ejection angle in degrees, or 0 if there is no ejection angle.
+
+
+ Reports the vessel's current ejection angle.  When this value matches
+ the transfer ejection angle, it is time to start an interplanetary burn.
+ 
+
+###transfer.RelativeEjectionAngle()
+
+**Returns**: Relative ejection angle in degrees, or 0 if there is no ejection angle.
+
+
+ Reports the difference between the vessel's current ejection angle
+ and the transfer ejection angle.  When this value is 0, it is time to
+ start an interplanetary burn.
+ 
+
+###transfer.TimeUntilEjection()
+
+**Returns**: Time until the relative ejection angle is 0, in seconds, or 0 if there is no ejection angle.
+
+
+ Provides the time until the vessel reaches the transfer ejection angle.
+ 
+
+###transfer.TransferEjectionAngle()
+
+**Returns**: Transfer ejection angle in degrees, or 0 if there is no ejection angle.
+
+
+ Reports the ejection angle when an interplanetary Hohmann transfer
+ orbit should begin.  This is of use for transfers from one planet
+ to another - once the transfer phase angle has been reached, the
+ vessel should launch when the next transfer ejection angle is reached.
+ 
+
+***
+##Phase Angle Category
+
+
+ The Phase Angle section provides measurements of the phase angle, the
+ measure of the angle created by drawing lines from the object being
+ orbited to the vessel and to the target.  This angle shows relative
+ position of the two objects, and it is continuously changing as long as
+ the craft are not in the same orbit.
+
+ To do a Hohmann transfer between orbits, the vessel should initiate a
+ burn when its current phase angle reaches the transfer phase angle.
+ Alternatively, when the relative phase angle reaches 0, initiate a burn.
  
 
 ###transfer.CurrentPhaseAngle()
@@ -13,8 +83,6 @@ The MASITransfer module does calculations to find phase angles
 
 
  Returns the current phase angle between the vessel and its target.
-
- **BUG:** Currently, this value is always between 0 and 180, not 0 and 360.
  
 
 ###transfer.RelativePhaseAngle()
@@ -27,8 +95,15 @@ The MASITransfer module does calculations to find phase angles
  and the transfer phase angle.  When this value reaches 0, it is time
  to start the transfer burn.  If there is no valid target, this value
  is 0.
+ 
 
- **BUG:** Currently, this value is always between 0 and 180.
+###transfer.TimeUntilPhaseAngle()
+
+**Returns**: Time until transfer, in seconds, or 0 if there is no solution.
+
+
+ Returns the time in seconds until the vessel reaches the correct
+ phase angle for initiating a burn to transfer to the target.
  
 
 ###transfer.TransferPhaseAngle()
@@ -45,6 +120,18 @@ The MASITransfer module does calculations to find phase angles
  Returns 0 if there is no active target.
  
 
+###transfer.ProjectAngle2D(Vector3d a, Vector3d b)
+
+* `a`: First ray
+* `b`: Second ray
+
+**Returns**: Angle between the two vectors in degrees [0, 360).
+
+
+ Project vectors onto a plane, measure the angle
+ between them.
+ 
+
 ###transfer.UpdateTransferParameters()
 
 
@@ -53,5 +140,5 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-*This documentation was automatically generated from source code at 18:15 UTC on 17/Oct/2016.*
+*This documentation was automatically generated from source code at 15:11 UTC on 28/Oct/2016.*
 
