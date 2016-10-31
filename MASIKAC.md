@@ -15,6 +15,13 @@
  is zero.
  
 
+###kac.Available()
+
+
+ Returns 1 if Kerbal Alarm Clock is installed and available on this craft, 0 if it
+ is not available.
+ 
+
 ###kac.TimeToAlarm()
 
 **Returns**: Time to the next alarm for the current vessel, in seconds; 0 if there are no alarms.
@@ -26,5 +33,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:43 UTC on 31/Aug/2016.*
+*This documentation was automatically generated from source code at 14:28 UTC on 31/Oct/2016.*
 
