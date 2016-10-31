@@ -6,6 +6,13 @@
  parachute systems regardless of whether RealChute is installed.
  
 
+###realchute.Available()
+
+
+ Returns 1 if RealChute is installed and available on this craft, 0 if it
+ is not available.
+ 
+
 ###realchute.CutParachute()
 
 
@@ -54,5 +61,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:52 UTC on 28/Aug/2016.*
+*This documentation was automatically generated from source code at 14:28 UTC on 31/Oct/2016.*
 
