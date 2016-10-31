@@ -2921,7 +2921,9 @@
 
 
  Returns the distance of the closest approach to the target during the
- next orbit.
+ next orbit.  If the target is a celestial body, the closest approach
+ distance reports the predicted periapsis, with a value of 0 indicating
+ lithobraking (impact).
  
 
 ###fc.TargetClosestApproachTime()
@@ -3370,5 +3372,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:09 UTC on 26/Oct/2016.*
+*This documentation was automatically generated from source code at 13:46 UTC on 29/Oct/2016.*
 
