@@ -12,6 +12,13 @@
  Returns the vessel's angle of attack.
  
 
+###far.Available()
+
+
+ Returns 1 if FAR is installed and available on this craft, 0 if it
+ is not available.
+ 
+
 ###far.CoeffBallistic()
 
 
@@ -105,5 +112,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:39 UTC on 2/Sep/2016.*
+*This documentation was automatically generated from source code at 14:28 UTC on 31/Oct/2016.*
 
