@@ -120,18 +120,6 @@ The MASITransfer module does calculations to find phase angles
  Returns 0 if there is no active target.
  
 
-###transfer.ProjectAngle2D(Vector3d a, Vector3d b)
-
-* `a`: First ray
-* `b`: Second ray
-
-**Returns**: Angle between the two vectors in degrees [0, 360).
-
-
- Project vectors onto a plane, measure the angle
- between them.
- 
-
 ###transfer.UpdateTransferParameters()
 
 
@@ -140,5 +128,5 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-*This documentation was automatically generated from source code at 15:11 UTC on 28/Oct/2016.*
+*This documentation was automatically generated from source code at 19:08 UTC on 28/Oct/2016.*
 
