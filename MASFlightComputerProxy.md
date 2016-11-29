@@ -477,6 +477,79 @@
  Variables related to CommNet connectivity are in this category.
  
 
+###fc.AntennaCount()
+
+**Returns**: The number of deployable antennae on the vessel.
+
+
+ Returns the number of antennae on the vessel.
+ 
+
+###fc.AntennaDamaged()
+
+**Returns**: 1 if all antennae are damaged; 0 otherwise.
+
+
+ Returns 1 if all antennae are damaged.
+ 
+
+###fc.AntennaDeployable()
+
+**Returns**: 1 if any antenna is retracted and available to deploy; 0 otherwise.
+
+
+ Returns 1 if at least one antenna may be deployed.
+ 
+
+###fc.AntennaMoving()
+
+**Returns**: 1 if any antenna is moving (deploying or retracting).
+
+
+ Returns 1 if at least one antenna is moving.
+ 
+
+###fc.AntennaPosition()
+
+**Returns**: Antenna Position (a number between 0 and 4); 1 if no antennae are installed.
+
+
+ Returns a number representing deployable antenna position:
+
+ * 0 = Broken
+ * 1 = Retracted
+ * 2 = Retracting
+ * 3 = Extending
+ * 4 = Extended
+
+ If there are multiple antennae, the first non-broken antenna's state
+ is reported; if all antennae are broken, the state will be 0.
+ 
+
+###fc.AntennaRetractable()
+
+**Returns**: 1 if a antenna is deployed, and it may be retracted; 0 otherwise.
+
+
+ Returns 1 if at least one antenna is retractable.
+ 
+
+###fc.CommNetCanCommunicate()
+
+**Returns**: 1 if the vessel can communicate, 0 otherwise.
+
+
+ Reports if the vessel can communicate.
+ 
+
+###fc.CommNetCanScience()
+
+**Returns**: 1 if the vessel can transmit science, 0 otherwise.
+
+
+ Reports if the vessel can transmit science.
+ 
+
 ###fc.CommNetConnected()
 
 **Returns**: 1 if the vessel is connected, 0 otherwise.
@@ -528,6 +601,12 @@
 
 
  Returns the signal strength of the CommNet signal.
+ 
+
+###fc.ToggleAntenna()
+
+
+ Deploys / undeploys antennae.
  
 
 ***
@@ -1022,6 +1101,39 @@
  
 
 ***
+##Life Support Category
+
+
+ The Life Support region provides specialized functionality for interfacing with
+ the MASClimateControl cabin temperature system.
+ 
+
+###fc.ClimateControlLoad()
+
+**Returns**: A value between 0 and 1.
+
+
+ When the MASClimateControl module is installed, returns the current load on
+ the heating / cooling system as a percentage (from 0 to 1).  If the module is
+ off, or it is not installed, this method returns 0.
+ 
+
+###fc.GetClimateControl()
+
+**Returns**: 1 if MASClimateControl is installed and active, 0 otherwise.
+
+
+ Returns 1 if the MASClimateControl module is installed in this pod, and it
+ is enabled.  Returns 0 otherwise.
+ 
+
+###fc.ToggleClimateControl()
+
+
+ Toggle the MASClimateControl module on or off.
+ 
+
+***
 ##Lights Category
 
 
@@ -1201,6 +1313,17 @@
  low power or high G situations.
  
 
+###fc.AssemblyLoaded(string assemblyName)
+
+**Returns**: 1 if the named assembly is loaded, 0 otherwise.
+
+
+ Checks for the existence of the named assembly (eg, `fc.AssemblyLoaded("MechJeb2")`).
+ This can be used to determine
+ if a particular mod has been installed when that mod is not directly supported by
+ Avionics Systems.
+ 
+
 ###fc.Conditioned(object value)
 
 * `value`: A numeric value or a boolean
@@ -1254,6 +1377,15 @@
  [MASFlightComputerProxy].
  
 
+###fc.MASVersion()
+
+**Returns**: MAS Version in string format.
+
+
+ Returns the version number of the MAS plugin, as a string,
+ such as `1.0.1.12331`.
+ 
+
 ###fc.RecoverVessel()
 
 
@@ -1297,6 +1429,8 @@
  
 
 ###fc.NextSoI()
+
+**Returns**: 0 if the orbit does not transition.  1 if the vessel will encounter a body, -1 if the vessel will escape the current body.
 
 
  Returns 1 if the next SoI change is an 'encounter', -1 if it is an
@@ -2236,65 +2370,6 @@
  ElectricCharge.
  
 
-###fc.PropellantCurrent()
-
-**Returns**: Current amount of active propellants on board.
-
-
- Returns the total quantity of all resources consumed as engine
- propellant.  Massless resources (ElectricCharge) are not included.
- 
-
-###fc.PropellantDelta()
-
-**Returns**: Resource change rate in units/sec.
-
-
- Returns the current instantaneous consumption rate of all active
- propellants.  Massless propellants are not included.
- 
-
-###fc.PropellantMax()
-
-**Returns**: Max amount of propellants in units.
-
-
- Returns the maximum capacity of active propellants on the vessel.
- Massless propellants are not included.
- 
-
-###fc.PropellantPercent()
-
-**Returns**: Ratio of propellant in the range [0, 1].
-
-
- Returns the current amount of propellant on the vessel as a ratio of
- the current amount / max amount.  Massless propellants are not included.
- 
-
-###fc.PropellantStage()
-
-
- Returns the amount of propellant left on the current stage.
- Massless propellants are not included.
- 
-
-###fc.PropellantStageMax()
-
-
- Returns the maximum amount of propellant on the current stage.
- Massless propellants are not included.
- 
-
-###fc.PropellantStagePercent()
-
-**Returns**: Propellant remaining in the range [0, 1].
-
-
- Returns the ratio of the amount of propellant remaining on the current
- stage.  Massless propellants are not included.
- 
-
 ###fc.ResourceCount()
 
 
@@ -3165,6 +3240,18 @@
  craft.
  
 
+###fc.CabinTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Cabin temperature in Kelvin or Celsius.
+
+
+ Returns the temperature of the current IVA's cabin atmosphere, if the
+ pod has the appropriate PartModule (MASClimateControl).  Otherwise,
+ the part's internal temperature is provided.
+ 
+
 ###fc.ExternalTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
@@ -3195,6 +3282,113 @@
 
  Returns the maximum temperature of the hottest engine, where hottest engine
  is defined as "closest to its maximum temperature".
+ 
+
+###fc.InternalTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Current temperature of the interior of the current IVA pod in Kelvin or Celsius.
+
+
+ Returns the interior temperature of the current IVA pod.  This is the part's interior
+ temperature.  For cabin temperature (with the appropriate mods), use
+ `fc.CabinTemperature()`.
+ 
+
+###fc.RadiatorActive()
+
+**Returns**: 1 if any radiators are active, or 0 if no radiators are active or no radiators
+ are installed.
+
+
+ Returns 1 if there is at least one radiator active on the vessel.
+ 
+
+###fc.RadiatorDamaged()
+
+
+ Returns 1 if the deployable radiators are damaged.
+ 
+
+###fc.RadiatorDeployable()
+
+**Returns**: 1 if any radiators may be deployed, or 0 if no radiators may be deployed
+ or no radiators are installed.
+
+
+ Returns 1 if at least one radiator may be deployed.
+ 
+
+###fc.RadiatorInactive()
+
+**Returns**: 1 if any radiators are inactive, or 0 if no radiators are inactive or no radiators
+ are installed.
+
+
+ Returns 1 if there is at least one radiator inactive on the vessel.
+ 
+
+###fc.RadiatorMoving()
+
+**Returns**: 1 if a deployable radiator is moving, or 0 if none are moving.
+
+
+ Returns 1 if at least one radiator on the vessel is deploying or
+ retracting.
+ 
+
+###fc.RadiatorPosition()
+
+**Returns**: Radiator Position (a number between 0 and 4); 1 if no radiators are installed.
+
+
+ Returns a number representing deployable radiator position:
+
+ * 0 = Broken
+ * 1 = Retracted
+ * 2 = Retracting
+ * 3 = Extending
+ * 4 = Extended
+
+ If there are multiple radiators, the first non-broken radiator's state
+ is reported; if all radiators are broken, the state will be 0.
+ 
+
+###fc.RadiatorRetractable()
+
+**Returns**: 1 if a deployable radiator may be retracted, or 0 if none may be
+ retracted or no deployable radiators are installed.
+
+
+ Returns 1 if at least one radiator on the vessel may be retracted or
+ undeployed.
+ 
+
+###fc.RadiatorUtilization()
+
+**Returns**: Current utilization, in the range of 0 to 1.  If no active radiators are installed,
+ or none are active, returns 0.
+
+
+ Returns current radiator utilization as a percentage of maximum of active
+ radiators.
+ 
+
+###fc.SkinTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Current temperature of the interior of the current IVA pod in Kelvin or Celsius.
+
+
+ Returns the skin temperature of the current IVA pod.
+ 
+
+###fc.ToggleRadiator()
+
+
+ Deploys deployable radiators, or retracts retractable radiators.
  
 
 ***
@@ -3248,6 +3442,17 @@
  values are converted to positive.
  
 
+###fc.TimeOfDay(double time)
+
+**Returns**: Number of seconds since the latest day began.
+
+
+ Similar to `fc.HourOfDay()`, but returning the answer in seconds instead
+ of hours.
+
+ When used with `fc.UT()`, for instance, it returns the number of seconds since midnight UT.
+ 
+
 ###fc.TimeToAltitude(double altitude)
 
 * `altitude`: Altitude above the datum, in meters.
@@ -3267,6 +3472,16 @@
 
  For non-hyperbolic orbits, returns time to the next equatorial
  Ascending Node.
+ 
+
+###fc.TimeToANTarget()
+
+**Returns**: Time in seconds to the next ascending node, in seconds, or 0.
+
+
+ Returns the time until the next ascending node with the current target,
+ provided the target is orbiting the same body as the vessel (and the target
+ exists).
  
 
 ###fc.TimeToAp()
@@ -3294,6 +3509,16 @@
 
 
  Returns the time to the equatorial descending node, in seconds.
+ 
+
+###fc.TimeToDNTarget()
+
+**Returns**: Time in seconds to the next descending node, in seconds, or 0.
+
+
+ Returns the time until the next descending node with the current target,
+ provided the target is orbiting the same body as the vessel (and the target
+ exists).
  
 
 ###fc.TimeToLanding()
@@ -3327,9 +3552,6 @@
 **Returns**: Time until transition in seconds; 0 if the orbit does not cross a
  Sphere of Influence.
 
-
- **UNIMPLEMENTED:** This function is a placeholder that does not return
- valid numbers at the present.
 
  Returns the number of seconds until the vessel's orbit transitions to
  another sphere of influence (leaving the current one and entering another).
@@ -3372,5 +3594,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:46 UTC on 29/Oct/2016.*
+*This documentation was automatically generated from source code at 16:14 UTC on 29/Nov/2016.*
 
