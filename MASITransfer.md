@@ -31,6 +31,8 @@ The MASITransfer module does calculations to find phase angles
 
  Reports the vessel's current ejection angle.  When this value matches
  the transfer ejection angle, it is time to start an interplanetary burn.
+
+ This angle is a measurement of the vessel from the planet's prograde direction.
  
 
 ###transfer.RelativeEjectionAngle()
@@ -41,6 +43,8 @@ The MASITransfer module does calculations to find phase angles
  Reports the difference between the vessel's current ejection angle
  and the transfer ejection angle.  When this value is 0, it is time to
  start an interplanetary burn.
+
+ **NOT IMPLEMENTED**
  
 
 ###transfer.TimeUntilEjection()
@@ -49,6 +53,8 @@ The MASITransfer module does calculations to find phase angles
 
 
  Provides the time until the vessel reaches the transfer ejection angle.
+
+ **NOT IMPLEMENTED**
  
 
 ###transfer.TransferEjectionAngle()
@@ -60,6 +66,8 @@ The MASITransfer module does calculations to find phase angles
  orbit should begin.  This is of use for transfers from one planet
  to another - once the transfer phase angle has been reached, the
  vessel should launch when the next transfer ejection angle is reached.
+
+ **NOT IMPLEMENTED**
  
 
 ***
@@ -120,6 +128,34 @@ The MASITransfer module does calculations to find phase angles
  Returns 0 if there is no active target.
  
 
+###transfer.ProjectAngle2D(Vector3d a, Vector3d b)
+
+* `a`: First ray
+* `b`: Second ray
+
+**Returns**: Angle between the two vectors in degrees [0, 360).
+
+
+ Project vectors onto a plane, measure the angle
+ between them.
+ 
+
+###transfer.GetSolarOrbit(Orbit orbit, out int numHops)
+
+
+ For
+ 
+
+###transfer.GetCommonOrbits(ref Orbit vesselOrbit, ref Orbit destinationOrbit, out int vesselOrbitSteps)
+
+
+ Find the orbits we can use to determine phase angle.  These orbits
+ need to share a common reference body.  We also report how many parent
+ bodies we had to look at to find the returned vesselOrbit, so we can
+ compute the correct ejection angle (either ejection angle, or moon ejection
+ angle for Oberth transfers).
+ 
+
 ###transfer.UpdateTransferParameters()
 
 
@@ -128,5 +164,5 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-*This documentation was automatically generated from source code at 19:08 UTC on 28/Oct/2016.*
+*This documentation was automatically generated from source code at 13:36 UTC on 3/Nov/2016.*
 
