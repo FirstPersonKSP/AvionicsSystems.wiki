@@ -1,4 +1,4 @@
-#MASFlightComputerProxy.cs
+# MASFlightComputerProxy.cs
 
 
  The `fc` group contains the core interface between KSP, Avionics
@@ -12,7 +12,7 @@
  
 
 ***
-##Unassigned Region Category
+## Unassigned Region Category
 
 
  Variables that have not been assigned to a different category are
@@ -39,7 +39,7 @@
  ```
  
 
-###fc.Remap(double value, double bound1, double bound2, double map1, double map2)
+### fc.Remap(double value, double bound1, double bound2, double map1, double map2)
 
 * `value`: An input number
 * `bound1`: One of the two bounds of the source range.
