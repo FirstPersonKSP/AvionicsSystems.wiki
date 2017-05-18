@@ -1,4 +1,4 @@
-#MASIChatterer.cs
+# MASIChatterer.cs
 
 
  The MASIChatterer class provides an interface between the Chatterer mod
@@ -6,7 +6,7 @@
  action.
  
 
-###chatterer.Receiving()
+### chatterer.Receiving()
 
 **Returns**: 1 if ground control is talking, 0 otherwise.
 
@@ -14,14 +14,14 @@
  Reports on whether or not Mission Control is communicating with the capsule.
  
 
-###chatterer.StartTalking()
+### chatterer.StartTalking()
 
 
  If the comm channel is idle, start a chatter sequence.  If there is
  already an exchange active, do nothing.
  
 
-###chatterer.Transmitting()
+### chatterer.Transmitting()
 
 **Returns**: 1 if the vessel is transmitting, 0 otherwise.
 
@@ -30,5 +30,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:52 UTC on 28/Aug/2016.*
+*This documentation was automatically generated from source code at 18:09 UTC on 10/May/2017.*
 
