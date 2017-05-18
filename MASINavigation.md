@@ -1,4 +1,4 @@
-#MASINavigation.cs
+# MASINavigation.cs
 
 **CAUTION:** These methods are subject to change as this code matures.
 
@@ -13,8 +13,7 @@
  Equations adapted from http://www.movable-type.co.uk/scripts/latlong.html.
  
 
-***
-###nav.Bearing(double latitude1, double longitude1, double latitude2, double longitude2)
+### nav.Bearing(double latitude1, double longitude1, double latitude2, double longitude2)
 
 * `latitude1`: Latitude of position 1 in degrees.  Negative values indicate south, positive is north.
 * `longitude1`: Longitude of position 1 in degrees.  Negative values indicate west, positive is east.
@@ -29,8 +28,7 @@
  Returns the great-circle route bearing from (lat1, lon1) to (lat2, lon2).
  
 
-***
-###nav.BearingFromVessel(double latitude, double longitude)
+### nav.BearingFromVessel(double latitude, double longitude)
 
 * `latitude`: Latitude of the destination point in degrees.  Negative values indicate south, positive is north.
 * `longitude`: Longitude of destination point in degrees.  Negative values indicate west, positive is east.
@@ -44,8 +42,7 @@
  lat/lon coordinates.
  
 
-***
-###nav.DestinationLatitude(double latitude, double longitude, double range, double bearing)
+### nav.DestinationLatitude(double latitude, double longitude, double range, double bearing)
 
 * `latitude`: Latitude of the point of origin.  Negative values indicate south, positive is north.
 * `longitude`: Longitude of the point of origin.  Negative values indicate west, positive is east.
@@ -64,8 +61,7 @@
  so computations do not need to be made twice.
  
 
-***
-###nav.DestinationLatitudeFromVessel(double range, double bearing)
+### nav.DestinationLatitudeFromVessel(double range, double bearing)
 
 * `range`: Distance to travel along the bearing, in meters.
 * `bearing`: Bearing in degrees to travel.
@@ -78,8 +74,7 @@
  Returns the latitude found at the given range along the given bearing from the current vessel.
  
 
-***
-###nav.DestinationLongitude(double latitude, double longitude, double range, double bearing)
+### nav.DestinationLongitude(double latitude, double longitude, double range, double bearing)
 
 * `latitude`: Latitude of the point of origin.  Negative values indicate south, positive is north.
 * `longitude`: Longitude of the point of origin.  Negative values indicate west, positive is east.
@@ -94,8 +89,7 @@
  Returns the longitude found at the given range along the given bearing from the point of origin.
  
 
-***
-###nav.DestinationLongitudeFromVessel(double range, double bearing)
+### nav.DestinationLongitudeFromVessel(double range, double bearing)
 
 * `range`: Distance to travel along the bearing, in meters.
 * `bearing`: Bearing in degrees to travel.
@@ -108,8 +102,7 @@
  Returns the longitude found at the given range along the given bearing from the current vessel.
  
 
-***
-###nav.GroundDistance(double latitude1, double longitude1, double latitude2, double longitude2)
+### nav.GroundDistance(double latitude1, double longitude1, double latitude2, double longitude2)
 
 * `latitude1`: Latitude of position 1 in degrees.  Negative values indicate south, positive is north.
 * `longitude1`: Longitude of position 1 in degrees.  Negative values indicate west, positive is east.
@@ -125,8 +118,7 @@
  over.  Uses the sea-level altitude.
  
 
-***
-###nav.GroundDistanceFromVessel(double latitude, double longitude)
+### nav.GroundDistanceFromVessel(double latitude, double longitude)
 
 * `latitude`: Latitude of the destination point in degrees.  Negative values indicate south, positive is north.
 * `longitude`: Longitude of destination point in degrees.  Negative values indicate west, positive is east.
@@ -140,8 +132,7 @@
  Uses the sea-level altitude.
  
 
-***
-###nav.LineOfSight(double altitude)
+### nav.LineOfSight(double altitude)
 
 * `altitude`: Altitude above sea level, in meters.
 
@@ -157,5 +148,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:03 UTC on 8/Sep/2016.*
+*This documentation was automatically generated from source code at 18:09 UTC on 10/May/2017.*
 
