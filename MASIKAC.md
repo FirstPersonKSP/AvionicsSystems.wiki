@@ -1,10 +1,10 @@
-#MASIKAC.cs
+# MASIKAC.cs
 
 
  The MASIKAC object encapsulates the interface with Kerbal Alarm Clock.
  
 
-###kac.AlarmCount()
+### kac.AlarmCount()
 
 **Returns**: Count of alarms for this vessel; 0 or more.
 
@@ -15,14 +15,14 @@
  is zero.
  
 
-###kac.Available()
+### kac.Available()
 
 
  Returns 1 if Kerbal Alarm Clock is installed and available on this craft, 0 if it
  is not available.
  
 
-###kac.TimeToAlarm()
+### kac.TimeToAlarm()
 
 **Returns**: Time to the next alarm for the current vessel, in seconds; 0 if there are no alarms.
 
@@ -33,5 +33,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:28 UTC on 31/Oct/2016.*
+*This documentation was automatically generated from source code at 18:09 UTC on 10/May/2017.*
 
