@@ -19,26 +19,6 @@
  dumped in this region until I figured out where to put them.
  
 
-###fc.PseudoLog10(double sourceValue)
-
-* `sourceValue`: An input number
-
-**Returns**: A Log10-like representation of the input value.
-
-
- Apply a log10-like curve to the value.
-
- The exact formula is:
-
- ```
- if (abs(sourceValue) < 1.0)
-   return sourceValue;
- else
-   return (1 + Log10(abs(sourceValue))) * Sign(sourceValue);
- end
- ```
- 
-
 ### fc.Remap(double value, double bound1, double bound2, double map1, double map2)
 
 * `value`: An input number
@@ -56,7 +36,7 @@
  have the same effect as `1 - var`.
  
 
-###fc.Vector2(double x, double y)
+### fc.Vector2(double x, double y)
 
 * `x`: The X parameter of the vector
 * `y`: The Y parameter of the vector
@@ -68,33 +48,35 @@
  
 
 ***
-##Abort Category
+## Abort Category
 
 
  The Abort action and the GetAbort query belong in this category.
  
 
-###fc.Abort()
+### fc.Abort()
+
+**Returns**: 1 (abort is always a SET, not a toggle).
 
 
  Trigger the Abort action group.
  
 
-###fc.GetAbort()
+### fc.GetAbort()
 
 
  Returns 1 if the Abort action has been triggered.
  
 
 ***
-##Action Groups Category
+## Action Groups Category
 
 
  Variables and actions related to player-configured action groups are in this
  category.
  
 
-###fc.ActionGroupHasActions(double groupID)
+### fc.ActionGroupHasActions(double groupID)
 
 * `groupID`: A number between 0 and 9 (inclusive).
 
@@ -105,7 +87,7 @@
  group.  0 otherwise, or if an invalid action group is specified.
  
 
-###fc.GetActionGroup(double groupID)
+### fc.GetActionGroup(double groupID)
 
 * `groupID`: A number between 0 and 9 (inclusive)
 
@@ -115,7 +97,7 @@
  Get the current state of the specified action group.
  
 
-###fc.SetActionGroup(double groupID, bool active)
+### fc.SetActionGroup(double groupID, bool active)
 
 * `groupID`: A number between 0 and 9 (inclusive)
 * `active`: true or false to set the state.
@@ -124,7 +106,7 @@
  Set the specified action group to the requested state.
  
 
-###fc.ToggleActionGroup(double groupID)
+### fc.ToggleActionGroup(double groupID)
 
 * `groupID`: A number between 0 and 9 (inclusive)
 
@@ -133,27 +115,27 @@
  
 
 ***
-##Altitudes Category
+## Altitudes Category
 
 
  Variables relating to the current vessel's altitude are found in this category.
  
 
-###fc.Altitude()
+### fc.Altitude()
 
 
  Returns the vessel's altitude above the datum (sea level where
  applicable), in meters.
  
 
-###fc.AltitudeAtmospheric()
+### fc.AltitudeAtmospheric()
 
 
  Returns altitude above datum (or sea level) for vessels in an
  atmosphere.  Returns 0 otherwise.  Altitude in meters.
  
 
-###fc.AltitudeBottom()
+### fc.AltitudeBottom()
 
 
  Returns the distance from the lowest point of the craft to the
@@ -163,7 +145,7 @@
  meters.
  
 
-###fc.AltitudeTerrain(bool ignoreOcean)
+### fc.AltitudeTerrain(bool ignoreOcean)
 
 * `ignoreOcean`: When false, returns height above sea level
  when over the ocean; when true, always returns ground height.
@@ -175,7 +157,7 @@
  surface as ground.  Altitude in meters.
  
 
-###fc.TerrainHeight()
+### fc.TerrainHeight()
 
 
  Returns the terrain height relative to the planet's datum (sea
@@ -183,33 +165,33 @@
  
 
 ***
-##Atmosphere Category
+## Atmosphere Category
 
 
  Atmosphere and airflow variables are found in this category.
  
 
-###fc.AtmosphereDepth()
+### fc.AtmosphereDepth()
 
 
  Returns the atmospheric depth as reported by the KSP atmosphere
  gauge, a number ranging between 0 and 1.
  
 
-###fc.AtmosphereTop()
+### fc.AtmosphereTop()
 
 
  Returns the altitude of the top of atmosphere, or 0 if there is no
  atmo.  Altitude in meters.
  
 
-###fc.AtmosphericDensity()
+### fc.AtmosphericDensity()
 
 
  Returns the atmospheric density.
  
 
-###fc.DynamicPressure()
+### fc.DynamicPressure()
 
 **Returns**: Dynamic pressure in kPa.
 
@@ -218,26 +200,26 @@
  is installed, this variable uses FAR's computation instead.
  
 
-###fc.HasAtmosphere()
+### fc.HasAtmosphere()
 
 
  Returns 1 if the body the vessel is orbiting has an atmosphere.
  
 
-###fc.StaticPressureAtm()
+### fc.StaticPressureAtm()
 
 
  Returns the static atmospheric pressure in standard atmospheres.
  
 
-###fc.StaticPressureKPa()
+### fc.StaticPressureKPa()
 
 
  Returns the static atmospheric pressure in kiloPascals.
  
 
 ***
-##Body Category
+## Body Category
 
 
  Information about the Celestial Bodies may be fetched using the
@@ -258,7 +240,7 @@
  when -2 is used.
  
 
-###fc.SelectBody(object id)
+### fc.SelectBody(object id)
 
 * `id`: A string or number identifying the celestial body.
 
@@ -266,7 +248,7 @@
  Private method to map a string or number to a CelestialBody.
  
 
-###fc.BodyArea(object id)
+### fc.BodyArea(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -276,7 +258,7 @@
  Returns the surface area of the selected body.
  
 
-###fc.BodyAtmosphereTop(object id)
+### fc.BodyAtmosphereTop(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -288,7 +270,7 @@
  an invalid body is selected, 0 is returned.
  
 
-###fc.BodyEscapeVelocity(object id)
+### fc.BodyEscapeVelocity(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -298,7 +280,7 @@
  Returns the escape velocity of the body.
  
 
-###fc.BodyGeeASL(object id)
+### fc.BodyGeeASL(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -309,7 +291,7 @@
  for the selected body.
  
 
-###fc.BodyGM(object id)
+### fc.BodyGM(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -319,7 +301,7 @@
  Returns the standard gravitational parameter of the body.
  
 
-###fc.BodyHasAtmosphere(object id)
+### fc.BodyHasAtmosphere(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -329,7 +311,7 @@
  Indicates if the selected body has an atmosphere.
  
 
-###fc.BodyHasOxygen(object id)
+### fc.BodyHasOxygen(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -339,7 +321,7 @@
  Indicates if the selected body's atmosphere has oxygen.
  
 
-###fc.BodyIndex(object id)
+### fc.BodyIndex(object id)
 
 * `bodyName`: The name of the body, eg. `"Kerbin"` or one of the indices (including -1 and -2).
 
@@ -351,7 +333,7 @@
  for -1 and -2.
  
 
-###fc.BodyMass(object id)
+### fc.BodyMass(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -361,7 +343,7 @@
  Returns the mass of the requested body.
  
 
-###fc.BodyName(object id)
+### fc.BodyName(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -372,7 +354,7 @@
  with a name for its parameter, that is kind of pointless.
  
 
-###fc.BodyRadius(object id)
+### fc.BodyRadius(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -382,7 +364,7 @@
  Returns the radius of the selected body.
  
 
-###fc.BodyRotationPeriod(object id)
+### fc.BodyRotationPeriod(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -393,7 +375,7 @@
  rotate, 0 is returned.
  
 
-###fc.BodySoI(object id)
+### fc.BodySoI(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -403,7 +385,7 @@
  Returns the radius of the body's Sphere of Influence.
  
 
-###fc.BodySurfaceTemp(object id, bool useKelvin)
+### fc.BodySurfaceTemp(object id, bool useKelvin)
 
 * `id`: The name or index of the body of interest.
 * `useKelvin`: If true, temperature is in Kelvin; if false, temperature is in Celsius.
@@ -414,7 +396,7 @@
  Returns the temperature of the body at sea level.
  
 
-###fc.BodySyncOrbitSMA(object id)
+### fc.BodySyncOrbitSMA(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -427,7 +409,7 @@
  orbit.
  
 
-###fc.BodySyncOrbitVelocity(object id)
+### fc.BodySyncOrbitVelocity(object id)
 
 * `id`: The name or index of the body of interest.
 
@@ -440,44 +422,44 @@
  
 
 ***
-##Brakes Category
+## Brakes Category
 
 
  Variables related to a vessel's brakes are in this category.
  
 
-###fc.BrakesHasActions()
+### fc.BrakesHasActions()
 
 
  Returns 1 if the brakes action group has at least one action assigned to it.
  
 
-###fc.GetBrakes()
+### fc.GetBrakes()
 
 
  Returns the current state of the Brakes action group
  
 
-###fc.SetBrakes(bool active)
+### fc.SetBrakes(bool active)
 
 
  Set the brakes to the specified state.
  
 
-###fc.ToggleBrakes()
+### fc.ToggleBrakes()
 
 
  Toggle the state of the brakes.
  
 
 ***
-##CommNet Category
+## CommNet Category
 
 
  Variables related to CommNet connectivity are in this category.
  
 
-###fc.AntennaCount()
+### fc.AntennaCount()
 
 **Returns**: The number of deployable antennae on the vessel.
 
@@ -485,7 +467,7 @@
  Returns the number of antennae on the vessel.
  
 
-###fc.AntennaDamaged()
+### fc.AntennaDamaged()
 
 **Returns**: 1 if all antennae are damaged; 0 otherwise.
 
@@ -493,7 +475,7 @@
  Returns 1 if all antennae are damaged.
  
 
-###fc.AntennaDeployable()
+### fc.AntennaDeployable()
 
 **Returns**: 1 if any antenna is retracted and available to deploy; 0 otherwise.
 
@@ -501,7 +483,7 @@
  Returns 1 if at least one antenna may be deployed.
  
 
-###fc.AntennaMoving()
+### fc.AntennaMoving()
 
 **Returns**: 1 if any antenna is moving (deploying or retracting).
 
@@ -509,7 +491,7 @@
  Returns 1 if at least one antenna is moving.
  
 
-###fc.AntennaPosition()
+### fc.AntennaPosition()
 
 **Returns**: Antenna Position (a number between 0 and 4); 1 if no antennae are installed.
 
@@ -526,7 +508,7 @@
  is reported; if all antennae are broken, the state will be 0.
  
 
-###fc.AntennaRetractable()
+### fc.AntennaRetractable()
 
 **Returns**: 1 if a antenna is deployed, and it may be retracted; 0 otherwise.
 
@@ -534,7 +516,7 @@
  Returns 1 if at least one antenna is retractable.
  
 
-###fc.CommNetCanCommunicate()
+### fc.CommNetCanCommunicate()
 
 **Returns**: 1 if the vessel can communicate, 0 otherwise.
 
@@ -542,7 +524,7 @@
  Reports if the vessel can communicate.
  
 
-###fc.CommNetCanScience()
+### fc.CommNetCanScience()
 
 **Returns**: 1 if the vessel can transmit science, 0 otherwise.
 
@@ -550,7 +532,7 @@
  Reports if the vessel can transmit science.
  
 
-###fc.CommNetConnected()
+### fc.CommNetConnected()
 
 **Returns**: 1 if the vessel is connected, 0 otherwise.
 
@@ -558,7 +540,7 @@
  Reports if the vessel is connected to CommNet.
  
 
-###fc.CommNetConnectedHome()
+### fc.CommNetConnectedHome()
 
 **Returns**: 1 if the vessel can talk to home, 0 otherwise.
 
@@ -566,7 +548,7 @@
  Reports if the vessel has a connection home.
  
 
-###fc.CommNetControlState()
+### fc.CommNetControlState()
 
 **Returns**: A value between -1 and +2
 
@@ -579,7 +561,7 @@
  * -1: Other control state
  
 
-###fc.CommNetEndpoint()
+### fc.CommNetEndpoint()
 
 **Returns**: The name of the endpoint.
 
@@ -587,7 +569,7 @@
  Returns the name of the endpoint of the CommNet connection.
  
 
-###fc.CommNetSignalDelay()
+### fc.CommNetSignalDelay()
 
 **Returns**: Delay in seconds.
 
@@ -595,7 +577,7 @@
  Returns the signal delay between the vessel and its CommNet endpoint.
  
 
-###fc.CommNetSignalStrength()
+### fc.CommNetSignalStrength()
 
 **Returns**: A value between 0 (no signal) and 1 (maximum signal strength).
 
@@ -603,57 +585,57 @@
  Returns the signal strength of the CommNet signal.
  
 
-###fc.ToggleAntenna()
+### fc.ToggleAntenna()
 
 
  Deploys / undeploys antennae.
  
 
 ***
-##Control Input State Category
+## Control Input State Category
 
 
  Variables and actions related to the controls (roll / pitch / yaw / translation)
  are in this category.
  
 
-###fc.ControlNeutral()
+### fc.ControlNeutral()
 
 
  Returns 1 when roll/translation controls are near neutral.
  
 
-###fc.StickPitch()
+### fc.StickPitch()
 
 
  Returns the current pitch control state.
  
 
-###fc.StickRoll()
+### fc.StickRoll()
 
 
  Returns the current roll control state.
  
 
-###fc.StickTranslationX()
+### fc.StickTranslationX()
 
 
  Returns the current X translation state.
  
 
-###fc.StickTranslationY()
+### fc.StickTranslationY()
 
 
  Returns the current Y translation state.
  
 
-###fc.StickTranslationZ()
+### fc.StickTranslationZ()
 
 
  Returns the current Z translation state.
  
 
-###fc.StickTrimPitch()
+### fc.StickTrimPitch()
 
 **Returns**: Trim setting, between -1 and +1
 
@@ -661,7 +643,7 @@
  Returns the current pitch trim setting.
  
 
-###fc.StickTrimRoll()
+### fc.StickTrimRoll()
 
 **Returns**: Trim setting, between -1 and +1
 
@@ -669,7 +651,7 @@
  Returns the current roll trim setting.
  
 
-###fc.StickTrimYaw()
+### fc.StickTrimYaw()
 
 **Returns**: Trim setting, between -1 and +1
 
@@ -677,14 +659,14 @@
  Returns the current yaw trim setting.
  
 
-###fc.StickYaw()
+### fc.StickYaw()
 
 
  Returns the current yaw control state.
  
 
 ***
-##Crew Category
+## Crew Category
 
 
  The Crew category provides information about the crew aboard the vessel.
@@ -703,7 +685,7 @@
  any number between 0 and fc.NumberSeats(false) - 1 may be used.
  
 
-###fc.CrewBadS(bool localSeat, double seatNumber)
+### fc.CrewBadS(bool localSeat, double seatNumber)
 
 * `localSeat`: When `true`, only seats in the current IVA pod are considered;
  when `false`, all seats in the current vessel are considered.
@@ -720,7 +702,7 @@
  not possess the 'BadS' trait.
  
 
-###fc.CrewExperience(bool localSeat, double seatNumber)
+### fc.CrewExperience(bool localSeat, double seatNumber)
 
 * `localSeat`: When `true`, only seats in the current IVA pod are considered;
  when `false`, all seats in the current vessel are considered.
@@ -735,7 +717,7 @@
  Returns the number of experience points for the selected crew member.
  
 
-###fc.CrewLevel(bool localSeat, double seatNumber)
+### fc.CrewLevel(bool localSeat, double seatNumber)
 
 * `localSeat`: When `true`, only seats in the current IVA pod are considered;
  when `false`, all seats in the current vessel are considered.
@@ -750,7 +732,7 @@
  Returns the experience level of the selected crew member.
  
 
-###fc.CrewName(bool localSeat, double seatNumber)
+### fc.CrewName(bool localSeat, double seatNumber)
 
 * `localSeat`: When `true`, only seats in the current IVA pod are considered;
  when `false`, all seats in the current vessel are considered.
@@ -768,7 +750,7 @@
  empty string.
  
 
-###fc.CrewPanic(bool localSeat, double seatNumber)
+### fc.CrewPanic(bool localSeat, double seatNumber)
 
 * `localSeat`: When `true`, only seats in the current IVA pod are considered;
  when `false`, all seats in the current vessel are considered.
@@ -783,7 +765,7 @@
  Returns the 'PANIC' level of the selected crew member.
  
 
-###fc.CrewStupidity(bool localSeat, double seatNumber)
+### fc.CrewStupidity(bool localSeat, double seatNumber)
 
 * `localSeat`: When `true`, only seats in the current IVA pod are considered;
  when `false`, all seats in the current vessel are considered.
@@ -798,7 +780,7 @@
  Returns the stupidity rating of the selected crew member.
  
 
-###fc.CrewTitle(bool localSeat, double seatNumber)
+### fc.CrewTitle(bool localSeat, double seatNumber)
 
 * `localSeat`: When `true`, only seats in the current IVA pod are considered;
  when `false`, all seats in the current vessel are considered.
@@ -814,7 +796,7 @@
  Returns the job title of the selected crew member.
  
 
-###fc.CrewWhee(bool localSeat, double seatNumber)
+### fc.CrewWhee(bool localSeat, double seatNumber)
 
 * `localSeat`: When `true`, only seats in the current IVA pod are considered;
  when `false`, all seats in the current vessel are considered.
@@ -829,7 +811,7 @@
  Returns the 'WHEE' level of the selected crew member.
  
 
-###fc.NumberSeats(bool localSeat)
+### fc.NumberSeats(bool localSeat)
 
 * `localSeat`: When `true`, the number of seats in the current IVA pod is returned;
  when `false`, the total number of seats in the current vessel is returned.
@@ -844,7 +826,7 @@
  vessel, depending on whether `localSeat` is true or false.
  
 
-###fc.SeatExists(bool localSeat, double seatNumber)
+### fc.SeatExists(bool localSeat, double seatNumber)
 
 * `localSeat`: When `true`, only seats in the current IVA pod are considered;
  when `false`, all seats in the current vessel are considered.
@@ -859,7 +841,7 @@
  Returns 1 if the `seatNumber` refers to a valid seat index.  0 otherwise.
  
 
-###fc.SeatOccupied(bool localSeat, double seatNumber)
+### fc.SeatOccupied(bool localSeat, double seatNumber)
 
 * `localSeat`: When `true`, only seats in the current IVA pod are considered;
  when `false`, all seats in the current vessel are considered.
@@ -876,69 +858,104 @@
  
 
 ***
-##Docking Category
+## Docking Category
 
 
  Docking control and status are in the Docking category.
+
+ Many of these methods use the concept of "Primary Docking Port".
+ The primary docking port is defined as the first or only docking
+ port found on the vessel.  These features are primarily centered
+ around CTV / OTV type spacecraft where there is a single dock,
+ not space stations or large craft with many docks.
  
 
-###fc.Docked()
+### fc.Docked()
 
 
  Return 1 if the dock is attached to something (either in-flight
  docking or attached in the VAB); return 0 otherwise.
  
 
-###fc.DockReady()
+### fc.DockReady()
 
 
  Return 1 if the dock is ready; return 0 otherwise.
  
 
-###fc.Undock()
+### fc.GetPodIsReference()
+
+
+ Returns 1 if the current IVA pod is the reference transform.  Returns 0 otherwise.
+ 
+
+### fc.GetDockIsReference()
+
+
+ Returns 1 if the primary docking port on the vessel is the current reference transform.
+
+ Returns 0 if the primary docking port is not the reference transform, or if there is no docking port,
+ or if a docking port other than the primary port is the reference transform.
+ 
+
+### fc.SetPodToReference()
+
+
+ Set the current IVA pod to be the reference transform.
+ 
+
+### fc.SetDockToReference()
+
+
+ Set the primary docking port to be the reference transform.
+ 
+
+### fc.Undock()
+
+**Returns**: If the active dock undocked from something.
 
 
  Undock / detach (if pre-attached) the active docking node.
  
 
 ***
-##Engine Category
+## Engine Category
 
 
  Engine status and control methods are in the Engine category.
  
 
-###fc.CurrentFuelFlow()
+### fc.CurrentFuelFlow()
 
 
  Returns the current fuel flow in grams/second
  
 
-###fc.CurrentIsp()
+### fc.CurrentIsp()
 
 
  Return the current specific impulse in seconds.
  
 
-###fc.CurrentThrust(bool useThrottleLimits)
+### fc.CurrentThrust(bool useThrottleLimits)
 
 
  Returns the current thrust output, from 0.0 to 1.0.
  
 
-###fc.CurrentThrustkN()
+### fc.CurrentThrustkN()
 
 
  Returns the current thrust in kiloNewtons
  
 
-###fc.CurrentTWR()
+### fc.CurrentTWR()
 
 
  Returns the current thrust-to-weight ratio.
  
 
-###fc.DeltaV()
+### fc.DeltaV()
 
 **Returns**: Remaining delta-V in m/s.
 
@@ -950,7 +967,7 @@
  Otherwise, 0 is returned.
  
 
-###fc.DeltaVStage()
+### fc.DeltaVStage()
 
 **Returns**: Remaining delta-V for this stage in m/s.
 
@@ -962,49 +979,49 @@
  Otherwise, 0 is returned.
  
 
-###fc.EngineCount()
+### fc.EngineCount()
 
 
  Returns a count of the number of engines tracked.
  
 
-###fc.EngineFlameout()
+### fc.EngineFlameout()
 
 
  Returns 1 if any active engines are in a flameout condition.
  
 
-###fc.GetEnginesEnabled()
+### fc.GetEnginesEnabled()
 
 
  Returns 1 if at least one engine is enabled.
  
 
-###fc.GetGimbalsLocked()
+### fc.GetGimbalsLocked()
 
 
  Returns 1 if at least one active gimbal is locked.
  
 
-###fc.GetThrottle()
+### fc.GetThrottle()
 
 
  Returns the current main throttle setting, from 0.0 to 1.0.
  
 
-###fc.MaxFuelFlow()
+### fc.MaxFuelFlow()
 
 
  Returns the maximum fuel flow in grams/second
  
 
-###fc.MaxIsp()
+### fc.MaxIsp()
 
 
  Returns the maximum specific impulse in seconds.
  
 
-###fc.MaxThrustkN(bool useThrottleLimits)
+### fc.MaxThrustkN(bool useThrottleLimits)
 
 * `useThrottleLimits`: Apply throttle limits?
 
@@ -1012,46 +1029,46 @@
  Returns the maximum thrust in kN for the current altitude.
  
 
-###fc.MaxTWR()
+### fc.MaxTWR()
 
 
  Returns the maximum thrust-to-weight ratio.
  
 
-###fc.ToggleEnginesEnabled()
+### fc.ToggleEnginesEnabled()
 
 
  Turns on/off engines for the current stage
  
 
-###fc.ToggleGimbalLock()
+### fc.ToggleGimbalLock()
 
 
  Toggles gimbal lock on/off for the current stage.
  
 
 ***
-##Flight Status Category
+## Flight Status Category
 
 
  Flight status variables are in this category.
  
 
-###fc.VesselLanded()
+### fc.VesselLanded()
 
 
  Returns 1 if the vessel is in a landed state (LANDED, SPLASHED,
  or PRELAUNCH); 0 otherwise
  
 
-###fc.VesselFlying()
+### fc.VesselFlying()
 
 
  Returns 1 if the vessel is in a flying state (FLYING, SUB_ORBITAL,
  ORBITING, ESCAPING, DOCKED).
  
 
-###fc.VesselSituation()
+### fc.VesselSituation()
 
 **Returns**: A number between 0 and 7 (inclusive).
 
@@ -1069,46 +1086,46 @@
  
 
 ***
-##Gear Category
+## Gear Category
 
 
  Variables and control methods for the Gear action group are in this
  category.
  
 
-###fc.GearHasActions()
+### fc.GearHasActions()
 
 
  Returns 1 if there are actions assigned to the landing gear AG.
  
 
-###fc.GetGear()
+### fc.GetGear()
 
 
  Returns 1 if the landing gear action group is active.
  
 
-###fc.SetGear(bool active)
+### fc.SetGear(bool active)
 
 
  Set the landing gear action group to the specified state.
  
 
-###fc.ToggleGear()
+### fc.ToggleGear()
 
 
  Toggle the landing gear action group
  
 
 ***
-##Life Support Category
+## Life Support Category
 
 
  The Life Support region provides specialized functionality for interfacing with
  the MASClimateControl cabin temperature system.
  
 
-###fc.ClimateControlLoad()
+### fc.ClimateControlLoad()
 
 **Returns**: A value between 0 and 1.
 
@@ -1118,7 +1135,7 @@
  off, or it is not installed, this method returns 0.
  
 
-###fc.GetClimateControl()
+### fc.GetClimateControl()
 
 **Returns**: 1 if MASClimateControl is installed and active, 0 otherwise.
 
@@ -1127,51 +1144,51 @@
  is enabled.  Returns 0 otherwise.
  
 
-###fc.ToggleClimateControl()
+### fc.ToggleClimateControl()
 
 
  Toggle the MASClimateControl module on or off.
  
 
 ***
-##Lights Category
+## Lights Category
 
 
  The Lights action group can be controlled and queried through this category.
  
 
-###fc.LightsHasActions()
+### fc.LightsHasActions()
 
 
  Returns 1 if the Lights action group has at least one action assigned to it.
  
 
-###fc.GetLights()
+### fc.GetLights()
 
 
  Returns 1 if the Lights action group is active.
  
 
-###fc.SetLights(bool active)
+### fc.SetLights(bool active)
 
 
  Set the state of the lights action group.
  
 
-###fc.ToggleLights()
+### fc.ToggleLights()
 
 
  Toggle the lights action group.
  
 
 ***
-##Maneuver Node Category
+## Maneuver Node Category
 
 
  Methods for querying and controlling maneuver nodes are in this category.
  
 
-###fc.AddManeuverNode(double progradedV, double normaldV, double radialdV, double timeUT)
+### fc.AddManeuverNode(double progradedV, double normaldV, double radialdV, double timeUT)
 
 * `progradedV`: ΔV in the prograde direction at the time of the maneuver, in m/s.
 * `normaldV`: ΔV in the normal direction at the time of the maneuver, in m/s.
@@ -1184,13 +1201,15 @@
  Replace any scheduled maneuver nodes with this maneuver node.
  
 
-###fc.ClearManeuverNode()
+### fc.ClearManeuverNode()
+
+**Returns**: 1 if any nodes were cleared, 0 if no nodes were cleared.
 
 
  Clear all scheduled maneuver nodes.
  
 
-###fc.ManeuverNodeAp()
+### fc.ManeuverNodeAp()
 
 **Returns**: New Ap in meters, or 0 if no node is scheduled.
 
@@ -1198,7 +1217,7 @@
  Returns the apoapsis of the orbit that results from the scheduled maneuver.
  
 
-###fc.ManeuverNodeDV()
+### fc.ManeuverNodeDV()
 
 **Returns**: ΔV in m/s, or 0 if no node is scheduled.
 
@@ -1206,7 +1225,7 @@
  Delta-V of the next scheduled node.
  
 
-###fc.ManeuverNodeDVNormal()
+### fc.ManeuverNodeDVNormal()
 
 **Returns**: ΔV in m/s; negative values indicate anti-normal.
 
@@ -1217,7 +1236,7 @@
  The normal component of the next scheduled maneuver.
  
 
-###fc.ManeuverNodeDVPrograde()
+### fc.ManeuverNodeDVPrograde()
 
 **Returns**: ΔV in m/s; negative values indicate retrograde.
 
@@ -1228,7 +1247,7 @@
  The prograde component of the next scheduled maneuver.
  
 
-###fc.ManeuverNodeDVRadial()
+### fc.ManeuverNodeDVRadial()
 
 **Returns**: ΔV in m/s; negative values indicate anti-radial.
 
@@ -1239,7 +1258,7 @@
  The radial component of the next scheduled maneuver.
  
 
-###fc.ManeuverNodeEcc()
+### fc.ManeuverNodeEcc()
 
 **Returns**: New eccentricity, or 0 if no node is scheduled.
 
@@ -1247,13 +1266,13 @@
  Returns the eccentricity of the orbit that results from the scheduled maneuver.
  
 
-###fc.ManeuverNodeExists()
+### fc.ManeuverNodeExists()
 
 
  Returns 1 if there is a valid maneuver node; 0 otherwise
  
 
-###fc.ManeuverNodeInc()
+### fc.ManeuverNodeInc()
 
 **Returns**: New inclination in degrees, or 0 if no node is scheduled.
 
@@ -1261,7 +1280,7 @@
  Returns the inclination of the orbit that results from the scheduled maneuver.
  
 
-###fc.ManeuverNodePe()
+### fc.ManeuverNodePe()
 
 **Returns**: New Pe in meters, or 0 if no node is scheduled.
 
@@ -1269,7 +1288,7 @@
  Returns the periapsis of the orbit that results from the scheduled maneuver.
  
 
-###fc.ManeuverNodeRelativeInclination()
+### fc.ManeuverNodeRelativeInclination()
 
 **Returns**: New relative inclination in degrees, or 0 if there is no maneuver node,
  no target, or the target orbits a different body.
@@ -1279,7 +1298,7 @@
  scheduled maneuver.
  
 
-###fc.ManeuverNodeTime()
+### fc.ManeuverNodeTime()
 
 
  Returns time in seconds until the maneuver node; 0 if no node is
@@ -1287,13 +1306,13 @@
  
 
 ***
-##Mass Category
+## Mass Category
 
 
  Vessel mass may be queried with these methods.
  
 
-###fc.Mass(bool wetMass)
+### fc.Mass(bool wetMass)
 
 * `wetMass`: wet mass if true, dry mass otherwise
 
@@ -1304,7 +1323,58 @@
  
 
 ***
-##Meta Category
+## Math Category
+
+
+ Provides MAS-native methods for common math primitives.  These methods generally
+ duplicate the functions in the Lua math table, but by placing them in MAS, MAS
+ can use native delegates instead of having to call into Lua (which is slower).
+ 
+
+### fc.Max(double a, double b)
+
+* `a`: The first value to test.
+* `b`: The second value to test.
+
+**Returns**: `a` if `a` is larger than `b`; `b` otherwise.
+
+
+ Return the larger value
+ 
+
+### fc.Min(double a, double b)
+
+* `a`: The first value to test.
+* `b`: The second value to test.
+
+**Returns**: `a` if `a` is smaller than `b`; `b` otherwise.
+
+
+ Return the smaller value
+ 
+
+### fc.PseudoLog10(double sourceValue)
+
+* `sourceValue`: An input number
+
+**Returns**: A Log10-like representation of the input value.
+
+
+ Apply a log10-like curve to the value.
+
+ The exact formula is:
+
+ ```
+ if (abs(sourceValue) < 1.0)
+   return sourceValue;
+ else
+   return (1 + Log10(abs(sourceValue))) * Sign(sourceValue);
+ end
+ ```
+ 
+
+***
+## Meta Category
 
 
  Meta variables and functions are variables provide information about the
@@ -1313,7 +1383,7 @@
  low power or high G situations.
  
 
-###fc.AssemblyLoaded(string assemblyName)
+### fc.AssemblyLoaded(string assemblyName)
 
 **Returns**: 1 if the named assembly is loaded, 0 otherwise.
 
@@ -1324,7 +1394,7 @@
  Avionics Systems.
  
 
-###fc.Conditioned(object value)
+### fc.Conditioned(object value)
 
 * `value`: A numeric value or a boolean
 
@@ -1352,7 +1422,7 @@
  as 0.
  
 
-###fc.HoursPerDay()
+### fc.HoursPerDay()
 
 **Returns**: 6 for Kerbin time, 24 for Earth time
 
@@ -1361,14 +1431,14 @@
  is configured for the Earth calendar or the Kerbin calendar.
  
 
-###fc.KerbinTime()
+### fc.KerbinTime()
 
 
  Returns 1 if KSP is configured for the Kerbin calendar (6 hour days);
  returns 0 for Earth days (24 hour).
  
 
-###fc.LogMessage(string message)
+### fc.LogMessage(string message)
 
 * `message`: The string to write.  Strings may be formatted using the Lua string library, or using the `..` concatenation operator.
 
@@ -1377,7 +1447,7 @@
  [MASFlightComputerProxy].
  
 
-###fc.MASVersion()
+### fc.MASVersion()
 
 **Returns**: MAS Version in string format.
 
@@ -1386,14 +1456,16 @@
  such as `1.0.1.12331`.
  
 
-###fc.RecoverVessel()
+### fc.RecoverVessel()
+
+**Returns**: 1 if the craft can be recovered (although it is also recovered immediately), 0 otherwise.
 
 
  Recover the vessel if it is recoverable.  Has no effect if the craft can not be
  recovered.
  
 
-###fc.VesselRecoverable()
+### fc.VesselRecoverable()
 
 **Returns**: 1 if the craft can be recovered, 0 otherwise.
 
@@ -1402,25 +1474,25 @@
  
 
 ***
-##Orbit Parameters Category
+## Orbit Parameters Category
 
 
  Information on the vessel's current orbit are available in this category.
  
 
-###fc.Apoapsis()
+### fc.Apoapsis()
 
 
  Returns the orbit's apoapsis (from datum) in meters.
  
 
-###fc.Eccentricity()
+### fc.Eccentricity()
 
 
  Return the eccentricity of the orbit.
  
 
-###fc.Inclination()
+### fc.Inclination()
 
 **Returns**: Inclination in degrees.
 
@@ -1428,7 +1500,7 @@
  Return the vessel's orbital inclination.
  
 
-###fc.NextSoI()
+### fc.NextSoI()
 
 **Returns**: 0 if the orbit does not transition.  1 if the vessel will encounter a body, -1 if the vessel will escape the current body.
 
@@ -1437,21 +1509,21 @@
  'escape', and 0 if the orbit is not changing SoI.
  
 
-###fc.OrbitPeriod()
+### fc.OrbitPeriod()
 
-**Returns**: Orbital period, seconds.
+**Returns**: Orbital period, seconds.  Zero if the craft is not in flight.
 
 
  Returns the orbital period, in seconds.
  
 
-###fc.Periapsis()
+### fc.Periapsis()
 
 
  Returns the orbits periapsis (from datum) in meters.
  
 
-###fc.SemiMajorAxis()
+### fc.SemiMajorAxis()
 
 **Returns**: SMA in meters.
 
@@ -1461,14 +1533,14 @@
  
 
 ***
-##Orientation Category
+## Orientation Category
 
 
  Variables related to the vessel's orientation in space, relative to a target,
  or relative to the surface, are here.
  
 
-###fc.AngleOfAttack()
+### fc.AngleOfAttack()
 
 **Returns**: The angle of attack, in degrees
 
@@ -1477,31 +1549,31 @@
  FAR's results are used.
  
 
-###fc.Heading()
+### fc.Heading()
 
 
  Return heading relative to the surface in degrees [0, 360)
  
 
-###fc.Pitch()
+### fc.Pitch()
 
 
  Return pitch relative to the surface [-90, 90]
  
 
-###fc.PitchAntiNormal()
+### fc.PitchAntiNormal()
 
 
  Pitch of the vessel relative to the orbit anti-normal vector.
  
 
-###fc.PitchAntiTarget()
+### fc.PitchAntiTarget()
 
 
  Pitch of the vessel relative to the vector pointing away from the target.
  
 
-###fc.PitchDockingAlignment()
+### fc.PitchDockingAlignment()
 
 
  Returns the pitch component of the angle between a target docking
@@ -1510,79 +1582,79 @@
  port.
  
 
-###fc.PitchManeuver()
+### fc.PitchManeuver()
 
 
  Pitch of the vessel relative to the next scheduled maneuver vector.
  
 
-###fc.PitchNormal()
+### fc.PitchNormal()
 
 
  Pitch of the vessel relative to the orbit normal vector.
  
 
-###fc.PitchRate()
+### fc.PitchRate()
 
 
  Returns the pitch rate of the vessel in degrees/sec
  
 
-###fc.PitchPrograde()
+### fc.PitchPrograde()
 
 
  Pitch of the vessel relative to the orbital prograde vector.
  
 
-###fc.PitchRadialIn()
+### fc.PitchRadialIn()
 
 
  Pitch of the vessel relative to the orbital Radial In vector.
  
 
-###fc.PitchRadialOut()
+### fc.PitchRadialOut()
 
 
  Pitch of the vessel relative to the orbital Radial Out vector.
  
 
-###fc.PitchRetrograde()
+### fc.PitchRetrograde()
 
 
  Pitch of the vessel relative to the orbital retrograde vector.
  
 
-###fc.PitchSurfacePrograde()
+### fc.PitchSurfacePrograde()
 
 
  Pitch of the vessel relative to the surface prograde vector.
  
 
-###fc.PitchSurfaceRetrograde()
+### fc.PitchSurfaceRetrograde()
 
 
  Pitch of the vessel relative to the surface retrograde vector.
  
 
-###fc.PitchTarget()
+### fc.PitchTarget()
 
 
  Pitch of the vessel relative to the vector pointing at the target.
  
 
-###fc.PitchTargetPrograde()
+### fc.PitchTargetPrograde()
 
 
  Pitch of the vessel relative to the target relative prograde vector.
  
 
-###fc.PitchTargetRetrograde()
+### fc.PitchTargetRetrograde()
 
 
  Pitch of the vessel relative to the target relative retrograde vector.
  
 
-###fc.ReferenceTransformType()
+### fc.ReferenceTransformType()
 
 
  Returns a number identifying what the current reference transform is:
@@ -1593,26 +1665,26 @@
  0: Unknown.
  
 
-###fc.Roll()
+### fc.Roll()
 
 
  Return roll relative to the surface. [-180, 180]
  
 
-###fc.RollDockingAlignment()
+### fc.RollDockingAlignment()
 
 
  Returns the roll angle between the vessel's reference transform and a targeted docking port.
  If the target is not a docking port, returns 0;
  
 
-###fc.RollRate()
+### fc.RollRate()
 
 
  Returns the roll rate of the vessel in degrees/sec
  
 
-###fc.Sideslip()
+### fc.Sideslip()
 
 **Returns**: Sideslip in degrees.
 
@@ -1621,106 +1693,106 @@
  it will use FAR's computation of sideslip.
  
 
-###fc.YawAntiNormal()
+### fc.YawAntiNormal()
 
 
  Yaw of the vessel relative to the orbit's anti-normal vector.
  
 
-###fc.YawAntiTarget()
+### fc.YawAntiTarget()
 
 
  Yaw of the vessel relative to the vector pointing away from the target.
  
 
-###fc.YawDockingAlignment()
+### fc.YawDockingAlignment()
 
 
  Returns the yaw angle between the vessel's reference transform and a targeted docking port.
  If the target is not a docking port, returns 0;
  
 
-###fc.YawManeuver()
+### fc.YawManeuver()
 
 
  Yaw of the vessel relative to the next scheduled maneuver vector.
  
 
-###fc.YawNormal()
+### fc.YawNormal()
 
 
  Yaw of the vessel relative to the orbit's normal vector.
  
 
-###fc.YawRate()
+### fc.YawRate()
 
 
  Returns the yaw rate of the vessel in degrees/sec
  
 
-###fc.YawPrograde()
+### fc.YawPrograde()
 
 
  Yaw of the vessel relative to the orbital prograde vector.
  
 
-###fc.YawRadialIn()
+### fc.YawRadialIn()
 
 
  Yaw of the vessel relative to the radial in vector.
  
 
-###fc.YawRadialOut()
+### fc.YawRadialOut()
 
 
  Yaw of the vessel relative to the radial out vector.
  
 
-###fc.YawRetrograde()
+### fc.YawRetrograde()
 
 
  Yaw of the vessel relative to the orbital retrograde vector.
  
 
-###fc.YawSurfacePrograde()
+### fc.YawSurfacePrograde()
 
 
  Yaw of the vessel relative to the surface prograde vector.
  
 
-###fc.YawSurfaceRetrograde()
+### fc.YawSurfaceRetrograde()
 
 
  Yaw of the vessel relative to the surface retrograde vector.
  
 
-###fc.YawTarget()
+### fc.YawTarget()
 
 
  Yaw of the vessel relative to the vector pointing at the target.
  
 
-###fc.YawTargetPrograde()
+### fc.YawTargetPrograde()
 
 
  Yaw of the vessel relative to the target relative prograde vector.
  
 
-###fc.YawTargetRetrograde()
+### fc.YawTargetRetrograde()
 
 
  Yaw of the vessel relative to the target relative retrograde vector.
  
 
 ***
-##Periodic Variables Category
+## Periodic Variables Category
 
 
  Periodic variables change value over time, based on a requested
  frequency.
  
 
-###fc.Period(double period)
+### fc.Period(double period)
 
 * `period`: The period of the change, in cycles/second (Hertz).
 
@@ -1732,7 +1804,7 @@
  
 
 ***
-##Persistent Vars Category
+## Persistent Vars Category
 
 
  Persistent variables are the primary means of data storage in Avionics Systems.
@@ -1745,7 +1817,7 @@
  intermingled when a specific persistent variable will be used as a number.
  
 
-###fc.AddPersistent(string persistentName, double amount)
+### fc.AddPersistent(string persistentName, double amount)
 
 * `persistentName`: The name of the persistent variable to change.
 * `amount`: The amount to add to the persistent variable.
@@ -1762,7 +1834,7 @@
  returned, instead.
  
 
-###fc.AddPersistentClamped(string persistentName, double amount, double minValue, double maxValue)
+### fc.AddPersistentClamped(string persistentName, double amount, double minValue, double maxValue)
 
 * `persistentName`: The name of the persistent variable to change.
 * `amount`: The amount to add to the persistent variable.
@@ -1787,7 +1859,7 @@
  returned, instead.
  
 
-###fc.AddPersistentWrapped(string persistentName, double amount, double minValue, double maxValue)
+### fc.AddPersistentWrapped(string persistentName, double amount, double minValue, double maxValue)
 
 * `persistentName`: The name of the persistent variable to change.
 * `amount`: The amount to add to the persistent variable.
@@ -1805,7 +1877,13 @@
  wraps around the range [minValue, maxValue].  This feature is used,
  for instance, for
  adjusting a heading between 0 and 360 degrees without having to go
- from 359 all the way back to 0.
+ from 359 all the way back to 0.  `maxValue` is treated as an alias
+ for `minValue`, so if adding to a persistent value makes it equal
+ exactly `maxValue`, it is set to `minValue` instead.  With the heading
+ example above, for instance, you would use `fc.AddPersistentWrapped("SomeVariableName", 1, 0, 360)`.
+
+ To make a counter that runs from 0 to 2 before wrapping back to 0
+ again, `fc.AddPersistentWrapped("SomeVariableName", 1, 0, 3)`.
 
  If the variable
  did not already exist, it is created and initialized to 0 before
@@ -1816,7 +1894,7 @@
  returned, instead.
  
 
-###fc.AppendPersistent(string persistentName, string addon, double maxLength)
+### fc.AppendPersistent(string persistentName, string addon, double maxLength)
 
 * `persistentName`: The name of the persistent variable to change.
 * `amount`: The amount to add to the persistent variable.
@@ -1832,7 +1910,7 @@
  it is converted to a string, and then `addon` is added.
  
 
-###fc.GetPersistent(string persistentName)
+### fc.GetPersistent(string persistentName)
 
 * `persistentName`: The name of the persistent variable to query.
 
@@ -1844,7 +1922,7 @@
  yet, the name is returned.
  
 
-###fc.GetPersistentAsNumber(string persistentName)
+### fc.GetPersistentAsNumber(string persistentName)
 
 * `persistentName`: The name of the persistent variable to query.
 
@@ -1857,7 +1935,7 @@
  a number, return 0.
  
 
-###fc.SetPersistent(string persistentName, object value)
+### fc.SetPersistent(string persistentName, object value)
 
 * `persistentName`: The name of the persistent variable to change.
 * `value`: The new number or text string to use for this persistent.
@@ -1869,7 +1947,7 @@
  a number.  The existing value of the persistent is replaced.
  
 
-###fc.TogglePersistent(string persistentName)
+### fc.TogglePersistent(string persistentName)
 
 * `persistentName`: The name of the persistent variable to change.
 
@@ -1887,7 +1965,7 @@
  
 
 ***
-##Position Category
+## Position Category
 
 
  The Position category provides information about the vessel's position
@@ -1895,48 +1973,48 @@
  and the like.
  
 
-###fc.LandingAltitude()
+### fc.LandingAltitude()
 
 
  Returns the predicted altitude of landing.  Uses
  MechJeb if its landing computer is active.
  
 
-###fc.LandingLatitude()
+### fc.LandingLatitude()
 
 
  Returns the predicted latitude of landing.  Uses
  MechJeb if its landing computer is active.
  
 
-###fc.LandingLongitude()
+### fc.LandingLongitude()
 
 
  Returns the predicted longitude of landing.  Uses
  MechJeb if its landing computer is active.
  
 
-###fc.LandingPredictorActive()
+### fc.LandingPredictorActive()
 
 
  Returns 1 if landing predictions are valid.  Automatically selects
  MechJeb if its landing computer is active.
  
 
-###fc.Latitude()
+### fc.Latitude()
 
 
  Return the vessel's latitude.
  
 
-###fc.Longitude()
+### fc.Longitude()
 
 
  Return the vessel's longitude.
  
 
 ***
-##Power Production Category
+## Power Production Category
 
 
  Queries and controls related to power production belong in this category.
@@ -1945,7 +2023,7 @@
  in the MAS config file, these components will track that resource instead.
  
 
-###fc.AlternatorCount()
+### fc.AlternatorCount()
 
 **Returns**: Number of alternator modules.
 
@@ -1953,7 +2031,7 @@
  Returns the number of alternators on the vessel.
  
 
-###fc.AlternatorOutput()
+### fc.AlternatorOutput()
 
 **Returns**: Units of ElectricCharge/second
 
@@ -1961,7 +2039,7 @@
  Returns the current net output of the alternators.
  
 
-###fc.FuelCellCount()
+### fc.FuelCellCount()
 
 **Returns**: Number of fuel cells.
 
@@ -1971,7 +2049,7 @@
  the player-selected override is in the MAS config file).
  
 
-###fc.FuelCellOutput()
+### fc.FuelCellOutput()
 
 **Returns**: Units of ElectricCharge/second.
 
@@ -1979,7 +2057,7 @@
  Returns the current output of installed fuel cells.
  
 
-###fc.GeneratorCount()
+### fc.GeneratorCount()
 
 **Returns**: Number of generator.s
 
@@ -1988,7 +2066,7 @@
  are and ModuleGenerator that outputs `ElectricCharge`.
  
 
-###fc.GeneratorOutput()
+### fc.GeneratorOutput()
 
 **Returns**: Output in ElectricCharge/sec.
 
@@ -1996,7 +2074,7 @@
  Returns the current output of installed generators.
  
 
-###fc.GetFuelCellActive()
+### fc.GetFuelCellActive()
 
 **Returns**: 1 if any fuel cell is switched on; 0 otherwise.
 
@@ -2004,7 +2082,7 @@
  Returns 1 if at least one fuel cell is enabled; 0 otherwise.
  
 
-###fc.SolarPanelCount()
+### fc.SolarPanelCount()
 
 **Returns**: The number of solar panel modules on the vessel.
 
@@ -2012,7 +2090,7 @@
  Returns the number of solar panels on the vessel.
  
 
-###fc.SolarPanelDamaged()
+### fc.SolarPanelDamaged()
 
 **Returns**: 1 is all solar panels are damaged; 0 otherwise.
 
@@ -2020,7 +2098,7 @@
  Returns 1 if all solar panels are damaged.
  
 
-###fc.SolarPanelDeployable()
+### fc.SolarPanelDeployable()
 
 **Returns**: 1 if any solar panel is retracted and available to deploy; 0 otherwise.
 
@@ -2028,7 +2106,7 @@
  Returns 1 if at least one solar panel may be deployed.
  
 
-###fc.SolarPanelMoving()
+### fc.SolarPanelMoving()
 
 **Returns**: 1 if any solar panels are moving (deploying or retracting).
 
@@ -2036,7 +2114,7 @@
  Returns 1 if at least one solar panel is moving.
  
 
-###fc.SolarPanelOutput()
+### fc.SolarPanelOutput()
 
 **Returns**: Solar panel output in ElectricCharge/sec.
 
@@ -2044,7 +2122,7 @@
  Returns the current output of installed solar panels.
  
 
-###fc.SolarPanelPosition()
+### fc.SolarPanelPosition()
 
 **Returns**: Panel Position (a number between 0 and 4); 1 if no panels are installed.
 
@@ -2061,7 +2139,7 @@
  is reported; if all panels are broken, the state will be 0.
  
 
-###fc.SolarPanelRetractable()
+### fc.SolarPanelRetractable()
 
 **Returns**: 1 if a solar panel is deployed, and it may be retracted; 0 otherwise.
 
@@ -2069,27 +2147,27 @@
  Returns 1 if at least one solar panel is retractable.
  
 
-###fc.ToggleFuelCellActive()
+### fc.ToggleFuelCellActive()
 
 
  Toggles fuel cells from off to on or vice versa.
  
 
-###fc.ToggleSolarPanel()
+### fc.ToggleSolarPanel()
 
 
  Deploys / undeploys solar panels.
  
 
 ***
-##Radar Category
+## Radar Category
 
 
  The Radar category provides the interface for controlling MASRadar
  modules installed on the craft.
  
 
-###fc.RadarActive()
+### fc.RadarActive()
 
 **Returns**: 1 if any radar is switched on; 0 otherwise.
 
@@ -2097,7 +2175,7 @@
  Returns 1 if any radars are turned on; 0 otherwise.
  
 
-###fc.RadarCount()
+### fc.RadarCount()
 
 **Returns**: The count of the number of radar units installed on the vessel, 0 or higher.
 
@@ -2105,20 +2183,20 @@
  Returns the number of radar modules available on the vessel.
  
 
-###fc.ToggleRadar()
+### fc.ToggleRadar()
 
 
  Toggle any installed radar from active to inactive.
  
 
 ***
-##Random Category
+## Random Category
 
 
  Random number generators are in this category.
  
 
-###fc.Random()
+### fc.Random()
 
 **Returns**: A uniformly-distributed pseudo-random number in the range [0, 1].
 
@@ -2126,7 +2204,7 @@
  Return a random number in the range of [0, 1]
  
 
-###fc.RandomNormal(double mean, double stdDev)
+### fc.RandomNormal(double mean, double stdDev)
 
 * `mean`: The desired mean of the normal distribution.
 * `stdDev`: The desired standard deviation of the normal distribution.
@@ -2145,14 +2223,14 @@
  
 
 ***
-##RCS Category
+## RCS Category
 
 
  The RCS controls may be accessed in this category along with status
  variables.
  
 
-###fc.AnyRCSDisabled()
+### fc.AnyRCSDisabled()
 
 **Returns**: 1 if any ports are disabled; 0 if all are enabled or there are no RCS ports.
 
@@ -2160,13 +2238,13 @@
  Returns 1 if any RCS ports are disabled on the vessel.
  
 
-###fc.EnableAllRCS()
+### fc.EnableAllRCS()
 
 
  Enables any RCS ports that have been disabled.
  
 
-###fc.RCSHasActions()
+### fc.RCSHasActions()
 
 **Returns**: 1 if any actions are assigned to the RCS group.
 
@@ -2174,7 +2252,7 @@
  Returns 1 if the RCS action group has any actions attached to it.
  
 
-###fc.GetRCS()
+### fc.GetRCS()
 
 **Returns**: 1 if the RCS group is enabled, 0 otherwise.
 
@@ -2182,7 +2260,7 @@
  Returns 1 if RCS is on, 0 otherwise.
  
 
-###fc.GetRCSThrustLimit()
+### fc.GetRCSThrustLimit()
 
 **Returns**: A weighted average between 0 (no thrust) and 1 (full rated thrust).
 
@@ -2191,7 +2269,7 @@
  all enabled RCS thrusters.
  
 
-###fc.SetRCS(bool active)
+### fc.SetRCS(bool active)
 
 * `active`: `true` to enable RCS, `false` to disable RCS.
 
@@ -2199,7 +2277,7 @@
  Set the state of RCS.
  
 
-###fc.SetRCSThrustLimit(double limit)
+### fc.SetRCSThrustLimit(double limit)
 
 * `limit`: A value between 0 (no thrust) and 1 (full thrust).
 
@@ -2207,14 +2285,14 @@
  Set the maximum thrust limit of the RCS thrusters.
  
 
-###fc.ToggleRCS()
+### fc.ToggleRCS()
 
 
  Toggle RCS off-to-on or vice versa.
  
 
 ***
-##Reaction Wheels Category
+## Reaction Wheels Category
 
 
  Methods for controlling and reporting information from reaction wheels are in this
@@ -2227,7 +2305,7 @@
  and rest of vessel), sum the results together (with the exception of ReactionWheelState).
  
 
-###fc.ReactionWheelPitch(bool currentPod, bool absoluteTorque)
+### fc.ReactionWheelPitch(bool currentPod, bool absoluteTorque)
 
 * `currentPod`: If `true`, the state of the current pod's reaction wheel is reported.
  If `false`, the state of all other reaction wheels are reported.
@@ -2247,7 +2325,7 @@
  direction.
  
 
-###fc.ReactionWheelRoll(bool currentPod, bool absoluteTorque)
+### fc.ReactionWheelRoll(bool currentPod, bool absoluteTorque)
 
 * `currentPod`: If `true`, the state of the current pod's reaction wheel is reported.
  If `false`, the state of all other reaction wheels are reported.
@@ -2267,7 +2345,7 @@
  direction.
  
 
-###fc.ReactionWheelState(bool currentPod)
+### fc.ReactionWheelState(bool currentPod)
 
 * `currentPod`: If `true`, the state of the current pod's reaction wheel is reported.
  If `false`, the state of all other reaction wheels are reported.
@@ -2287,7 +2365,7 @@
  wheel is idle.
  
 
-###fc.ToggleReactionWheel(bool currentPod)
+### fc.ToggleReactionWheel(bool currentPod)
 
 * `currentPod`: If `true`, the current pod's reaction wheel is toggled.
  If `false`, all other reaction wheels are toggled.
@@ -2297,7 +2375,7 @@
  outside of the current pod.
  
 
-###fc.ReactionWheelYaw(bool currentPod, bool absoluteTorque)
+### fc.ReactionWheelYaw(bool currentPod, bool absoluteTorque)
 
 * `currentPod`: If `true`, the state of the current pod's reaction wheel is reported.
  If `false`, the state of all other reaction wheels are reported.
@@ -2318,7 +2396,7 @@
  
 
 ***
-##Resources Category
+## Resources Category
 
 
  The resource methods report the availability of various resources aboard the
@@ -2341,28 +2419,28 @@
  really quickly.
  
 
-###fc.PowerCurrent()
+### fc.PowerCurrent()
 
 
  Returns the current level of available power for the designated
- "Power" resource;by default, this is ElectricCharge.
+ "Power" resource; by default, this is ElectricCharge.
  
 
-###fc.PowerDelta()
+### fc.PowerDelta()
 
 
  Returns the rate of change in available power (units/sec) for the
  designated "Power" resource; by default, this is ElectricCharge.
  
 
-###fc.PowerMax()
+### fc.PowerMax()
 
 
  Returns the maximum capacity of the resource defined as "power" in
  the config.  By default, this is ElectricCharge.
  
 
-###fc.PowerPercent()
+### fc.PowerPercent()
 
 
  Returns the current percentage of maximum capacity of the resource
@@ -2370,162 +2448,162 @@
  ElectricCharge.
  
 
-###fc.ResourceCount()
+### fc.ResourceCount()
 
 
  Returns the total number of resources found on this vessel.
  
 
-###fc.ResourceCurrent(double resourceId)
+### fc.ResourceCurrent(double resourceId)
 
 
  Returns the current amount of the Nth resource from a name-sorted
  list of resources.
  
 
-###fc.ResourceCurrent(string resourceName)
+### fc.ResourceCurrent(string resourceName)
 
 
  Return the current amount of the named resource, or zero if the
  resource does not exist.
  
 
-###fc.ResourceDelta(double resourceId)
+### fc.ResourceDelta(double resourceId)
 
 
  Returns the instantaneous change-per-second of the Nth resource,
  or zero if the Nth resource is invalid.
  
 
-###fc.ResourceDelta(string resourceName)
+### fc.ResourceDelta(string resourceName)
 
 
  Returns the instantaneous change-per-second of the resource, or
  zero if the resource wasn't found.
  
 
-###fc.ResourceDensity(double resourceId)
+### fc.ResourceDensity(double resourceId)
 
 
  Returns the density of the Nth resource, or zero if it is invalid.
  
 
-###fc.ResourceDensity(string resourceName)
+### fc.ResourceDensity(string resourceName)
 
 
  Returns the density of the named resource, or zero if it wasn't found.
  
 
-###fc.ResourceExists(double resourceId)
+### fc.ResourceExists(double resourceId)
 
 
  Returns 1 if resourceId is valid (there is a resource with that
  index on the craft).
  
 
-###fc.ResourceExists(string resourceName)
+### fc.ResourceExists(string resourceName)
 
 
  Returns 1 if the named resource is valid (the vessel has storage for
  that resource).
  
 
-###fc.ResourceMass(double resourceId)
+### fc.ResourceMass(double resourceId)
 
 
  Returns the current mass of the Nth resource.
  
 
-###fc.ResourceMass(string resourceName)
+### fc.ResourceMass(string resourceName)
 
 
  Returns the mass of the current resource supply
  in (units).
  
 
-###fc.ResourceMassMax(double resourceId)
+### fc.ResourceMassMax(double resourceId)
 
 
  Returns the maximum mass of the Nth resource.
  
 
-###fc.ResourceMassMax(string resourceName)
+### fc.ResourceMassMax(string resourceName)
 
 
  Returns the maximum mass of the resource in (units).
  
 
-###fc.ResourceMax(double resourceId)
+### fc.ResourceMax(double resourceId)
 
 
  Returns the maximum quantity of the Nth resource.
  
 
-###fc.ResourceMax(string resourceName)
+### fc.ResourceMax(string resourceName)
 
 
  Return the maximum capacity of the resource, or zero if the resource
  doesn't exist.
  
 
-###fc.ResourceName(double resourceId)
+### fc.ResourceName(double resourceId)
 
 
  Returns the name of the Nth resource, or an empty string if it doesn't
  exist.
  
 
-###fc.ResourcePercent(double resourceId)
+### fc.ResourcePercent(double resourceId)
 
 
  Returns the amount of the Nth resource remaining as a percentage in
  the range [0, 1].
  
 
-###fc.ResourcePercent(string resourceName)
+### fc.ResourcePercent(string resourceName)
 
 
  Returns the amount of the resource remaining as a percentage in the
  range [0, 1].
  
 
-###fc.ResourceStageCurrent(double resourceId)
+### fc.ResourceStageCurrent(double resourceId)
 
 
  Returns the current amount of the Nth resource in the current stage.
  
 
-###fc.ResourceStageCurrent(string resourceName)
+### fc.ResourceStageCurrent(string resourceName)
 
 
  Returns the amount of the resource remaining in the current stage.
  
 
-###fc.ResourceStageMax(double resourceId)
+### fc.ResourceStageMax(double resourceId)
 
 
  Returns the max amount of the Nth resource in the current stage.
  
 
-###fc.ResourceStageMax(string resourceName)
+### fc.ResourceStageMax(string resourceName)
 
 
  Returns the maximum amount of the resource in the current stage.
  
 
-###fc.ResourceStagePercent(double resourceId)
+### fc.ResourceStagePercent(double resourceId)
 
 
  Returns the max amount of the Nth resource in the current stage.
  
 
-###fc.ResourceStagePercent(string resourceName)
+### fc.ResourceStagePercent(string resourceName)
 
 
  Returns the maximum amount of the resource in the current stage.
  
 
-###fc.VesselPowered()
+### fc.VesselPowered()
 
 **Returns**: 1 if there is ElectricCharge, 0 otherwise.
 
@@ -2536,18 +2614,14 @@
  
 
 ***
-##SAS Category
+## SAS Category
 
 
  The SAS section provides methods to control and query the state of
  a vessel's SAS stability system.
-
- **CAUTION**: The methods in this section will be changing.  Instead of
- methods like `GetSASModeManeuver()` and `SetSASModeManeuver()` there will
- be `IsSASMode(9)` and `SetSASMode(9)`.
  
 
-###fc.GetPrecisionMode()
+### fc.GetPrecisionMode()
 
 **Returns**: 1 if the controls are in precision mode, 0 if they are not.
 
@@ -2555,13 +2629,13 @@
  Returns whether the controls are configured for precision mode.
  
 
-###fc.GetSAS()
+### fc.GetSAS()
 
 
  Returns 1 if SAS is on, 0 otherwise.
  
 
-###fc.GetSASMode()
+### fc.GetSASMode()
 
 **Returns**: A number between 0 and 9, inclusive.
 
@@ -2580,180 +2654,90 @@
  * 9 = Maneuver Node
  
 
-###fc.GetSASModeAntiNormal()
-
-
- Returns 1 if SAS is currently set for anti-normal.
- 
-
-###fc.GetSASModeAntiTarget()
-
-
- Returns 1 if SAS is currently set for anti-target.
- 
-
-###fc.GetSASModeManeuver()
-
-
- Returns 1 if SAS is currently set for maneuver.
- 
-
-###fc.GetSASModeNormal()
-
-
- Returns 1 if SAS is currently set for normal.
- 
-
-###fc.GetSASModePrograde()
-
-
- Returns 1 if SAS is currently set for prograde.
- 
-
-###fc.GetSASModeRadialIn()
-
-
- Returns 1 if SAS is currently set for radial in.
- 
-
-###fc.GetSASModeRadialOut()
-
-
- Returns 1 if SAS is currently set for radial out.
- 
-
-###fc.GetSASModeRetrograde()
-
-
- Returns 1 if SAS is currently set for retrograde.
- 
-
-###fc.GetSASModeStabilityAssist()
-
-
- Returns 1 if SAS is currently set for stability assist.
- 
-
-###fc.GetSASModeTarget()
-
-
- Returns 1 if SAS is currently set for target +.
- 
-
-###fc.GetSASSpeedMode()
+### fc.GetSASSpeedMode()
 
 
  Return the current speed display mode: 1 for orbit, 0 for surface,
  and -1 for target.
  
 
-###fc.SASHasActions()
+### fc.SASHasActions()
 
 
  Returns 1 if the SAS action group has actions assigned to it.
  
 
-###fc.SetSAS(bool active)
+### fc.SetSAS(bool active)
 
 
  Set the SAS state to on or off per the parameter.
  
 
-###fc.SetSASModeAntiNormal()
+### fc.SetSASMode(double mode)
+
+* `mode`: One of the modes listed above.  If an invalid value is provided, Stability Assist is set.
+
+**Returns**: 1 if the mode was set, 0 if an invalid mode was specified
 
 
- Sets SAS mode to anti-normal.
+ Set the SAS mode.  Note that while you can set this mode when SAS is off, KSP
+ sets it back to Stability Assist when SAS is switched on.  Valid modes are:
+
+ * 0 = StabilityAssist
+ * 1 = Prograde
+ * 2 = Retrograde
+ * 3 = Normal
+ * 4 = Anti-Normal
+ * 5 = Radial In
+ * 6 = Radial Out
+ * 7 = Target
+ * 8 = Anti-Target
+ * 9 = Maneuver Node
  
 
-###fc.SetSASModeAntiTarget()
+### fc.TogglePrecisionMode()
 
-
- Sets SAS mode to anti-target.
- 
-
-###fc.SetSASModeManeuver()
-
-
- Sets SAS mode to maneuver.
- 
-
-###fc.SetSASModeNormal()
-
-
- Sets SAS mode to normal.
- 
-
-###fc.SetSASModePrograde()
-
-
- Sets SAS mode to prograde.
- 
-
-###fc.SetSASModeRadialIn()
-
-
- Sets SAS mode to radial in.
- 
-
-###fc.SetSASModeRadialOut()
-
-
- Sets SAS mode to radial out.
- 
-
-###fc.SetSASModeRetrograde()
-
-
- Sets SAS mode to retrograde.
- 
-
-###fc.SetSASModeStabilityAssist()
-
-
- Sets SAS mode to stability assist.
- 
-
-###fc.SetSASModeTarget()
-
-
- Sets SAS mode to target +.
- 
-
-###fc.TogglePrecisionMode()
+**Returns**: 1 if precision mode is now on, 0 if it is now off.
 
 
  Toggle precision control mode
  
 
-###fc.ToggleSAS()
+### fc.ToggleSAS()
+
+**Returns**: 1 if SAS is now on, 0 if it is now off.
 
 
  Toggles SAS on-to-off or vice-versa
  
 
-###fc.ToggleSASSpeedMode()
+### fc.ToggleSASSpeedMode()
+
+**Returns**: The new speed mode (see `fc.GetSASSpeedMode()`).
 
 
  Toggles the SAS speed mode.
  
 
-###fc.UpdateSASModeToggleButtons(VesselAutopilot.AutopilotMode newMode)
+### fc.TrySetSASMode(VesselAutopilot.AutopilotMode mode)
+
+* `mode`: Mode to set
 
 
- Internal method to update the mode buttons in the UI.
+ Internal method to set SAS mode and update the UI.
  TODO: Radial Out / Radial In may be backwards (either in the display,
  or in the enums).
  
 
 ***
-##Speed, Velocity, and Acceleration Category
+## Speed, Velocity, and Acceleration Category
 
 
  Variables related to the vessels speed, velocity, and accelerations are grouped
  in this category.
  
 
-###fc.Acceleration()
+### fc.Acceleration()
 
 **Returns**: Acceleration in m/s^2.
 
@@ -2761,7 +2745,7 @@
  Returns the current acceleration of the vessel from engines, in m/s^2.
  
 
-###fc.ApproachSpeed()
+### fc.ApproachSpeed()
 
 **Returns**: Approach speed in m/s.  Returns 0 if there is no target.
 
@@ -2771,17 +2755,27 @@
  movement is perpendicular to the approach direction.
  
 
-###fc.EquivalentAirspeed()
+### fc.CurrentSpeedModeSpeed()
+
+**Returns**: Current speed in m/s.
+
+
+ Returns the speed selected by the speed mode (surface, orbit, or target)
+ in m/s.
+ This value is equivalent to the speed displayed over the NavBall in the UI.
+ 
+
+### fc.EquivalentAirspeed()
 
 **Returns**: EAS in m/s.
 
 
- Compute equivalent airspeed.
+ Compute equivalent airspeed based on current surface speed and atmospheric density.
 
  https://en.wikipedia.org/wiki/Equivalent_airspeed
  
 
-###fc.GForce()
+### fc.GForce()
 
 **Returns**: Current instantaneous force in Gs.
 
@@ -2789,7 +2783,7 @@
  Returns the magnitude g-forces currently affecting the craft, in gees.
  
 
-###fc.HorizontalSpeed()
+### fc.HorizontalSpeed()
 
 **Returns**: Horizontal surface speed in m/s.
 
@@ -2798,15 +2792,15 @@
  vertical component, in m/s.
  
 
-###fc.IndicatedAirspeed()
+### fc.IndicatedAirspeed()
 
 **Returns**: IAS in m/s.
 
 
- Returns the indicated airspeed in m/s.
+ Returns the indicated airspeed in m/s, based on current surface speed, atmospheric density, and Mach number.
  
 
-###fc.MachNumber()
+### fc.MachNumber()
 
 **Returns**: Vessel speed as a factor of the speed of sound.
 
@@ -2815,7 +2809,7 @@
  This number only makes sense in an atmosphere.
  
 
-###fc.OrbitSpeed()
+### fc.OrbitSpeed()
 
 **Returns**: Orbital speed in m/s.
 
@@ -2823,7 +2817,7 @@
  Return the orbital speed of the vessel in m/s
  
 
-###fc.SpeedDisplayMode()
+### fc.SpeedDisplayMode()
 
 **Returns**: 1 for "Orbit" mode, 0 for "Surface" mode, and -1 for "Target" mode.
 
@@ -2833,7 +2827,7 @@
  SAS behaviors, so it's useful to know.
  
 
-###fc.SurfaceForwardSpeed()
+### fc.SurfaceForwardSpeed()
 
 **Returns**: The vessel's velocity fore/aft velocity in m/s.
 
@@ -2844,7 +2838,7 @@
  cockpit configuration.
  
 
-###fc.SurfaceLateralSpeed()
+### fc.SurfaceLateralSpeed()
 
 **Returns**: The vessel's left/right velocity in m/s.  Right is positive; left is negative.
 
@@ -2854,7 +2848,7 @@
  Positive values are to the right, negative to the left.
  
 
-###fc.SurfaceSpeed()
+### fc.SurfaceSpeed()
 
 **Returns**: Surface speed in m/s.
 
@@ -2862,7 +2856,7 @@
  Return the surface-relative speed of the vessel in m/s.
  
 
-###fc.TargetSpeed()
+### fc.TargetSpeed()
 
 **Returns**: Speed relative to the target in m/s.  0 if there is no target.
 
@@ -2870,7 +2864,7 @@
  Target-relative speed in m/s.  0 if no target.
  
 
-###fc.AltitudeTerrainRate()
+### fc.AltitudeTerrainRate()
 
 **Returns**: Rate of change of terrain altitude in m/s.
 
@@ -2886,7 +2880,7 @@
  instantaneously precise.
  
 
-###fc.VerticalSpeed()
+### fc.VerticalSpeed()
 
 **Returns**: Surface-relative vertical speed in m/s.
 
@@ -2895,14 +2889,14 @@
  
 
 ***
-##Staging Category
+## Staging Category
 
 
  Controls for staging a vessel, and controlling the stage lock, and information
  related to both staging and stage locks are all in the Staging category.
  
 
-###fc.CurrentStage()
+### fc.CurrentStage()
 
 **Returns**: A whole number 0 or larger.
 
@@ -2910,7 +2904,7 @@
  Returns the current stage.
  
 
-###fc.GetStageLocked()
+### fc.GetStageLocked()
 
 **Returns**: 1 if staging is locked, 0 if staging is unlocked.
 
@@ -2918,7 +2912,7 @@
  Returns 1 if staging is locked, 0 otherwise.
  
 
-###fc.SetStageLocked(bool locked)
+### fc.SetStageLocked(bool locked)
 
 * `locked`: `true` to lock staging, `false` to unlock staging.
 
@@ -2926,13 +2920,15 @@
  Sets stage locking to the specified setting (true or false).
  
 
-###fc.Stage()
+### fc.Stage()
+
+**Returns**: 1 if the vessel staged; 0 otherwise.
 
 
  Activate the next stage.
  
 
-###fc.StageReady()
+### fc.StageReady()
 
 **Returns**: 1 if the vessel can stage, and staging is unlocked; 0 otherwise.
 
@@ -2940,7 +2936,7 @@
  Can the vessel stage?
  
 
-###fc.ToggleStageLocked()
+### fc.ToggleStageLocked()
 
 **Returns**: 1 if staging is now locked; 0 if staging is now unlocked.
 
@@ -2949,7 +2945,7 @@
  
 
 ***
-##Target and Rendezvous Category
+## Target and Rendezvous Category
 
 
  The Target and Rendezvous section providesd functions and methods related to
@@ -2958,13 +2954,15 @@
  a celestial body, etc).
  
 
-###fc.ClearTarget()
+### fc.ClearTarget()
+
+**Returns**: 1 if the target was cleared, 0 otherwise.
 
 
  Clears any targets being tracked.
  
 
-###fc.TargetAltitude()
+### fc.TargetAltitude()
 
 **Returns**: Target altitude in meters.
 
@@ -2972,7 +2970,7 @@
  Returns the altitude of the target, or 0 if there is no target.
  
 
-###fc.TargetAngle()
+### fc.TargetAngle()
 
 **Returns**: Returns 0 if the target is directly in front of the vessel, or
  if there is no target; returns a number up to 180 in all other cases.  Value is in degrees.
@@ -2982,7 +2980,7 @@
  or 0 if there is no target.
  
 
-###fc.TargetApoapsis()
+### fc.TargetApoapsis()
 
 **Returns**: Target's Ap in meters, or 0 if there is no target.
 
@@ -2990,7 +2988,7 @@
  Returns the target's apoapsis.
  
 
-###fc.TargetClosestApproachDistance()
+### fc.TargetClosestApproachDistance()
 
 **Returns**: Closest approach distance in meters, or 0 if there is no target.
 
@@ -3001,7 +2999,7 @@
  lithobraking (impact).
  
 
-###fc.TargetClosestApproachTime()
+### fc.TargetClosestApproachTime()
 
 **Returns**: Time to closest approach in seconds, or 0 if there is no target.
 
@@ -3009,7 +3007,7 @@
  Returns the time until the closest approach to the target.
  
 
-###fc.TargetDistance()
+### fc.TargetDistance()
 
 **Returns**: Target distance in meters, or 0 if there is no target.
 
@@ -3017,7 +3015,7 @@
  Returns the distance to the current target in meters, or 0 if there is no target.
  
 
-###fc.TargetDistanceX()
+### fc.TargetDistanceX()
 
 **Returns**: Distance in meters.  Positive means the target is to the right,
  negative means to the left.
@@ -3028,7 +3026,7 @@
  meters, with target to the right = +X and left = -X.
  
 
-###fc.TargetDistanceY()
+### fc.TargetDistanceY()
 
 **Returns**: Distance in meters.  Positive means the target is above the
  craft, negative means below.
@@ -3039,7 +3037,7 @@
  up = +Y and down = -Y.
  
 
-###fc.TargetDistanceZ()
+### fc.TargetDistanceZ()
 
 **Returns**: Distance in meters.  Positive indicates a target in front
  of the craft, negative indicates behind.
@@ -3050,7 +3048,7 @@
  and behind = -Z
  
 
-###fc.TargetEccentricity()
+### fc.TargetEccentricity()
 
 **Returns**: Returns the target orbit's eccentricity.
 
@@ -3059,7 +3057,7 @@
  target.
  
 
-###fc.TargetInclination()
+### fc.TargetInclination()
 
 **Returns**: Target orbital inclination in degrees, or 0 if there is no target.
 
@@ -3067,7 +3065,7 @@
  Returns the orbital inclination of the target, or 0 if there is no target.
  
 
-###fc.TargetIsVessel()
+### fc.TargetIsVessel()
 
 **Returns**: 1 for vessel or docking port targets, 0 otherwise.
 
@@ -3075,7 +3073,7 @@
  Returns 1 if the target is a vessel (vessel or Docking Port); 0 otherwise.
  
 
-###fc.TargetLatLonValid()
+### fc.TargetLatLonValid()
 
 **Returns**: 1 for vessel, docking port, or waypoint targets, 0 otherwise.
 
@@ -3085,7 +3083,7 @@
  targets will have valid lat/lon.
  
 
-###fc.TargetLatitude()
+### fc.TargetLatitude()
 
 **Returns**: Latitude in degrees.  Positive values are north of the
  equator, and negative values are south.
@@ -3095,7 +3093,7 @@
  (vessel, docking port, position targets).
  
 
-###fc.TargetLongitude()
+### fc.TargetLongitude()
 
 **Returns**: Longitude in degrees.  Negative values are west of the prime
  meridian, and positive values are east of it.
@@ -3105,7 +3103,7 @@
  (vessel, docking port, position targets).
  
 
-###fc.TargetName()
+### fc.TargetName()
 
 **Returns**: The name of the current target, or "" if there is no target.
 
@@ -3114,7 +3112,7 @@
  is no target.
  
 
-###fc.TargetPeriapsis()
+### fc.TargetPeriapsis()
 
 **Returns**: Target's Pe in meters, or 0 if there is no target.
 
@@ -3122,7 +3120,7 @@
  Returns the target's periapsis.
  
 
-###fc.TargetRelativeInclination()
+### fc.TargetRelativeInclination()
 
 **Returns**: Inclination in degrees.  Returns 0 if there is no target, or the
  target orbits a different celestial body.
@@ -3131,7 +3129,7 @@
  Returns the relative inclination between the vessel and the target.
  
 
-###fc.TargetSameSoI()
+### fc.TargetSameSoI()
 
 **Returns**: 1 if the target is in the same SoI; 0 if not, or if there is no target.
 
@@ -3141,7 +3139,7 @@
  one orbiting Kerbin, and the other orbiting the Mun).
  
 
-###fc.TargetTimeToAp()
+### fc.TargetTimeToAp()
 
 **Returns**: Time to Ap in seconds, or 0 if there's no target.
 
@@ -3149,7 +3147,7 @@
  Returns the time until the target's next apoapsis.
  
 
-###fc.TargetTimeToPe()
+### fc.TargetTimeToPe()
 
 **Returns**: Time to Pe in seconds, or 0 if there's no target.
 
@@ -3157,7 +3155,7 @@
  Returns the time until the target's next periapsis.
  
 
-###fc.TargetType()
+### fc.TargetType()
 
 **Returns**: A number between 0 and 5 (inclusive)
 
@@ -3172,7 +3170,7 @@
  * 5: Target is an asteroid *(not yet implemented)*
  
 
-###fc.TargetVelocityX()
+### fc.TargetVelocityX()
 
 **Returns**: Velocity in m/s.  Positive means the vessel is moving 'right' relative
  to the target, and negative means 'left'.
@@ -3184,7 +3182,7 @@
  Returns the target's velocity relative to the left-right axis of the vessel.
  
 
-###fc.TargetVelocityY()
+### fc.TargetVelocityY()
 
 **Returns**: Velocity in m/s.  Positive means the vessel is moving 'up'
  relative to the target, negative means relative 'down'.
@@ -3198,7 +3196,7 @@
  perspective).
  
 
-###fc.TargetVelocityZ()
+### fc.TargetVelocityZ()
 
 **Returns**: Velocity in m/s.  Positive means approaching, negative means departing.
 
@@ -3211,7 +3209,7 @@
  craft).
  
 
-###fc.TransferDeltaV()
+### fc.TransferDeltaV()
 
 **Returns**: ΔV in m/s to transfer to the target. 0 if there is no target.
 
@@ -3223,13 +3221,13 @@
  
 
 ***
-##Thermal Category
+## Thermal Category
 
 
  The Thermal section contains temperature monitoring values.
  
 
-###fc.AmbientTemperature(bool useKelvin)
+### fc.AmbientTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
 
@@ -3240,7 +3238,7 @@
  craft.
  
 
-###fc.CabinTemperature(bool useKelvin)
+### fc.CabinTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
 
@@ -3252,7 +3250,7 @@
  the part's internal temperature is provided.
  
 
-###fc.ExternalTemperature(bool useKelvin)
+### fc.ExternalTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
 
@@ -3262,7 +3260,7 @@
  Returns the current temperature outside the vessel.
  
 
-###fc.HottestEngineTemperature(bool useKelvin)
+### fc.HottestEngineTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
 
@@ -3273,7 +3271,7 @@
  is defined as "closest to its maximum temperature".
  
 
-###fc.HottestEngineTemperatureMax(bool useKelvin)
+### fc.HottestEngineTemperatureMax(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
 
@@ -3284,7 +3282,7 @@
  is defined as "closest to its maximum temperature".
  
 
-###fc.InternalTemperature(bool useKelvin)
+### fc.InternalTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
 
@@ -3296,7 +3294,7 @@
  `fc.CabinTemperature()`.
  
 
-###fc.RadiatorActive()
+### fc.RadiatorActive()
 
 **Returns**: 1 if any radiators are active, or 0 if no radiators are active or no radiators
  are installed.
@@ -3305,13 +3303,13 @@
  Returns 1 if there is at least one radiator active on the vessel.
  
 
-###fc.RadiatorDamaged()
+### fc.RadiatorDamaged()
 
 
  Returns 1 if the deployable radiators are damaged.
  
 
-###fc.RadiatorDeployable()
+### fc.RadiatorDeployable()
 
 **Returns**: 1 if any radiators may be deployed, or 0 if no radiators may be deployed
  or no radiators are installed.
@@ -3320,7 +3318,7 @@
  Returns 1 if at least one radiator may be deployed.
  
 
-###fc.RadiatorInactive()
+### fc.RadiatorInactive()
 
 **Returns**: 1 if any radiators are inactive, or 0 if no radiators are inactive or no radiators
  are installed.
@@ -3329,7 +3327,7 @@
  Returns 1 if there is at least one radiator inactive on the vessel.
  
 
-###fc.RadiatorMoving()
+### fc.RadiatorMoving()
 
 **Returns**: 1 if a deployable radiator is moving, or 0 if none are moving.
 
@@ -3338,7 +3336,7 @@
  retracting.
  
 
-###fc.RadiatorPosition()
+### fc.RadiatorPosition()
 
 **Returns**: Radiator Position (a number between 0 and 4); 1 if no radiators are installed.
 
@@ -3355,7 +3353,7 @@
  is reported; if all radiators are broken, the state will be 0.
  
 
-###fc.RadiatorRetractable()
+### fc.RadiatorRetractable()
 
 **Returns**: 1 if a deployable radiator may be retracted, or 0 if none may be
  retracted or no deployable radiators are installed.
@@ -3365,7 +3363,7 @@
  undeployed.
  
 
-###fc.RadiatorUtilization()
+### fc.RadiatorUtilization()
 
 **Returns**: Current utilization, in the range of 0 to 1.  If no active radiators are installed,
  or none are active, returns 0.
@@ -3375,7 +3373,7 @@
  radiators.
  
 
-###fc.SkinTemperature(bool useKelvin)
+### fc.SkinTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
 
@@ -3385,20 +3383,20 @@
  Returns the skin temperature of the current IVA pod.
  
 
-###fc.ToggleRadiator()
+### fc.ToggleRadiator()
 
 
  Deploys deployable radiators, or retracts retractable radiators.
  
 
 ***
-##Time Category
+## Time Category
 
 
  The Time section provides access to the various timers in MAS (and KSP).
  
 
-###fc.HourOfDay(double time)
+### fc.HourOfDay(double time)
 
 * `time`: Time in seconds (eg, `fc.UT()`).
 
@@ -3409,7 +3407,7 @@
  Earth clock).  Fraction of the hour is retained.
  
 
-###fc.MET()
+### fc.MET()
 
 **Returns**: Mission time, in seconds.
 
@@ -3418,7 +3416,7 @@
  seconds.
  
 
-###fc.MinutesOfHour(double time)
+### fc.MinutesOfHour(double time)
 
 * `time`: Time in seconds (eg, `fc.MET()`).
 
@@ -3430,7 +3428,7 @@
  values are converted to positive.
  
 
-###fc.SecondsOfMinute(double time)
+### fc.SecondsOfMinute(double time)
 
 * `time`: Time in seconds (eg, `fc.MET()`).
 
@@ -3442,7 +3440,7 @@
  values are converted to positive.
  
 
-###fc.TimeOfDay(double time)
+### fc.TimeOfDay(double time)
 
 **Returns**: Number of seconds since the latest day began.
 
@@ -3453,7 +3451,7 @@
  When used with `fc.UT()`, for instance, it returns the number of seconds since midnight UT.
  
 
-###fc.TimeToAltitude(double altitude)
+### fc.TimeToAltitude(double altitude)
 
 * `altitude`: Altitude above the datum, in meters.
 
@@ -3465,7 +3463,7 @@
  if the orbit never crosses the given altitude, return 0.0.
  
 
-###fc.TimeToANEq()
+### fc.TimeToANEq()
 
 **Returns**: Time to AN, seconds, or 0 if the orbit is hyperbolic.
 
@@ -3474,7 +3472,7 @@
  Ascending Node.
  
 
-###fc.TimeToANTarget()
+### fc.TimeToANTarget()
 
 **Returns**: Time in seconds to the next ascending node, in seconds, or 0.
 
@@ -3484,7 +3482,7 @@
  exists).
  
 
-###fc.TimeToAp()
+### fc.TimeToAp()
 
 **Returns**: Time until Ap in seconds, or 0 if the time would be invalid.
 
@@ -3493,7 +3491,7 @@
  or the vessel is not flying, return 0.
  
 
-###fc.TimeToAtmosphere()
+### fc.TimeToAtmosphere()
 
 **Returns**: Time until the atmosphere boundary is crossed, in seconds; 0 for invalid times.
 
@@ -3503,7 +3501,7 @@
  cross that threshold, return 0.
  
 
-###fc.TimeToDNEq()
+### fc.TimeToDNEq()
 
 **Returns**: Time in seconds to the next descending node, or 0 if the orbit is hyperbolic.
 
@@ -3511,7 +3509,7 @@
  Returns the time to the equatorial descending node, in seconds.
  
 
-###fc.TimeToDNTarget()
+### fc.TimeToDNTarget()
 
 **Returns**: Time in seconds to the next descending node, in seconds, or 0.
 
@@ -3521,7 +3519,7 @@
  exists).
  
 
-###fc.TimeToLanding()
+### fc.TimeToLanding()
 
 **Returns**: Time in seconds until landing; 0 for invalid times.
 
@@ -3535,7 +3533,7 @@
  surface, 0 is returned.
  
 
-###fc.TimeToPe()
+### fc.TimeToPe()
 
 **Returns**: Time until the next Pe in seconds, or 0 if the time would
  be invalid.  May return a negative number in hyperbolic orbits.
@@ -3547,7 +3545,7 @@
  be negative.
  
 
-###fc.TimeToSoI()
+### fc.TimeToSoI()
 
 **Returns**: Time until transition in seconds; 0 if the orbit does not cross a
  Sphere of Influence.
@@ -3557,7 +3555,7 @@
  another sphere of influence (leaving the current one and entering another).
  
 
-###fc.UT()
+### fc.UT()
 
 **Returns**: Universal Time, in seconds.
 
@@ -3565,7 +3563,7 @@
  Fetch the current UT (universal time) in seconds.
  
 
-###fc.WarpRate()
+### fc.WarpRate()
 
 **Returns**: 1 for normal speed, larger values for various warps.
 
@@ -3574,25 +3572,25 @@
  
 
 ***
-##Vessel Info Category
+## Vessel Info Category
 
 
  The Vessel Info group contains non-flight information about the vessel (such
  as vessel name, type, etc.).
  
 
-###fc.VesselName()
+### fc.VesselName()
 
 
  Returns the name of the vessel.
  
 
-###fc.VesselType()
+### fc.VesselType()
 
 
  Returns a string naming the type of vessel.
  
 
 ***
-*This documentation was automatically generated from source code at 16:14 UTC on 29/Nov/2016.*
+*This documentation was automatically generated from source code at 19:48 UTC on 18/May/2017.*
 
