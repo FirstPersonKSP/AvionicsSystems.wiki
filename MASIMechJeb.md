@@ -1,10 +1,10 @@
-#MASIMechJeb.cs
+# MASIMechJeb.cs
 
 MASIMechJeb provides the interface for controlling and querying
  MechJeb from Avionics Systems.
 
 ***
-##General Category
+## General Category
 
 
  The General category provides some non-specific queries and
@@ -12,77 +12,79 @@ MASIMechJeb provides the interface for controlling and querying
  MechJeb functionality is available on a given craft).
  
 
-###mechjeb.AutopilotActive()
+### mechjeb.AutopilotActive()
 
 
  Returns 1 if any of the MechJeb autopilots MAS can control are active.
  
 
-###mechjeb.Available()
+### mechjeb.Available()
 
 
  Returns 1 if MechJeb is installed and available on this craft, 0 if it
  is not available.
  
 
-###mechjeb.ComputerActive()
+### mechjeb.ComputerActive()
 
 
  Returns 1 if any managed autopilots are engaged, or if SmartASS is not OFF.
  
 
-###mechjeb.Reset()
+### mechjeb.Reset()
 
 
  Resets / disables all auto pilots as well as SmartASS.
  
 
 ***
-##Ascent Autopilot and Guidance Category
+## Ascent Autopilot and Guidance Category
 
 
  The Ascent Autopilot and Guidance methods provide an interface to MechJeb's
  Ascent Autopilot.
  
 
-###mechjeb.AscentAutopilotActive()
+### mechjeb.AscentAutopilotActive()
 
 
  Returns 1 if the MJ Ascent Autopilot is enabled; 0 otherwise.
  
 
-###mechjeb.GetDesiredLaunchAltitude()
+### mechjeb.GetDesiredLaunchAltitude()
 
 
  Returns the MJ Ascent Autopilot's targeted launch altitude in meters.
  
 
-###mechjeb.GetDesiredLaunchInclination()
+### mechjeb.GetDesiredLaunchInclination()
 
 
  Returns the MJ Ascent Autopilot's targeted orbital inclination in degrees.
  
 
-###mechjeb.SetDesiredLaunchAltitude(double altitude)
+### mechjeb.SetDesiredLaunchAltitude(double altitude)
 
 
  Set the ascent guidance desired altitude.  Altitude is in meters.
  
 
-###mechjeb.SetDesiredLaunchInclination(double inclination)
+### mechjeb.SetDesiredLaunchInclination(double inclination)
 
 
  Set the desired launch inclination in the ascent guidance.
  
 
-###mechjeb.ToggleAscentAutopilot()
+### mechjeb.ToggleAscentAutopilot()
+
+**Returns**: 1 if the autopilot was engaged, 0 if it was disengaged or unavailable.
 
 
  Toggles the Ascent Autopilot on or off.
  
 
 ***
-##Landing Autopilot and Computer Category
+## Landing Autopilot and Computer Category
 
 
  The Landing Autopilot and Computer methods provide an interface to MechJeb's
@@ -90,7 +92,7 @@ MASIMechJeb provides the interface for controlling and querying
  provide landing predictions.
  
 
-###mechjeb.LandingAutopilotActive()
+### mechjeb.LandingAutopilotActive()
 
 **Returns**: 1 if the landing autopilot is active, 0 otherwise
 
@@ -98,7 +100,7 @@ MASIMechJeb provides the interface for controlling and querying
  Returns 1 if the MechJeb landing autopilot is engaged.
  
 
-###mechjeb.LandingComputerActive()
+### mechjeb.LandingComputerActive()
 
 **Returns**: 1 if the landing prediction computer is enabled; 0 otherwise.
 
@@ -106,7 +108,7 @@ MASIMechJeb provides the interface for controlling and querying
  Returns 1 if the MechJeb landing prediction computer is engaged.
  
 
-###mechjeb.LandingAltitude()
+### mechjeb.LandingAltitude()
 
 **Returns**: Terrain Altitude in meters at the predicted landing
  site; 0 if the orbit does not land.
@@ -116,7 +118,7 @@ MASIMechJeb provides the interface for controlling and querying
  predicted altitude of the landing site.  Returns 0 otherwise.
  
 
-###mechjeb.LandingLatitude()
+### mechjeb.LandingLatitude()
 
 **Returns**: Latitude in degrees; north is positive, south is negative; 0
  if the prediciton computer is off or the orbit does not land.
@@ -126,7 +128,7 @@ MASIMechJeb provides the interface for controlling and querying
  predicted latitude of the landing site.  Returns 0 otherwise.
  
 
-###mechjeb.LandingLongitude()
+### mechjeb.LandingLongitude()
 
 **Returns**: Longitude in degrees.  West is negative, east is positive; 0 if the orbit
  will not land.
@@ -136,7 +138,7 @@ MASIMechJeb provides the interface for controlling and querying
  predicted longitude of the landing site.  Returns 0 otherwise.
  
 
-###mechjeb.LandingTime()
+### mechjeb.LandingTime()
 
 **Returns**: Time in seconds until landing; 0 if the prediction computer is off or the orbit does not land.
 
@@ -145,13 +147,17 @@ MASIMechJeb provides the interface for controlling and querying
  landing.
  
 
-###mechjeb.ToggleLandingAutopilot()
+### mechjeb.ToggleLandingAutopilot()
+
+**Returns**: 1 if the autopilot was switched on, 0 if it was switched off.
 
 
  Toggles the MechJeb landing autopilot on/off.
  
 
-###mechjeb.ToggleLandingComputer()
+### mechjeb.ToggleLandingComputer()
+
+**Returns**: 1 if the prediction computer was switched on, 0 if it was switched off.
 
 
  Toggles the MechJeb landing prediction computer on/off independently
@@ -159,16 +165,18 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-##Maneuver Planner and Node Executor Category
+## Maneuver Planner and Node Executor Category
 
 
  The Maneuver Planner and Node Executor section provides access to the MechJeb autopilot
  and maneuver node planner.
  
 
-###mechjeb.ChangeApoapsis(double newAp)
+### mechjeb.ChangeApoapsis(double newAp)
 
 * `newAp`: The new apoapsis in meters.
+
+**Returns**: 1 on success, 0 on failure
 
 
  Change apoapsis to the specified altitude in meters.  Command is
@@ -176,25 +184,29 @@ MASIMechJeb provides the interface for controlling and querying
  already past the Pe.
  
 
-###mechjeb.ChangePeriapsis(double newPe)
+### mechjeb.ChangePeriapsis(double newPe)
 
 * `newPe`: The new periapsis in meters.
+
+**Returns**: 1 on success, 0 on failure
 
 
  Change Periapsis to the new altitude in meters.  Command is ignored
  if Pe > Ap.
  
 
-###mechjeb.CircularizeAt(double newAlt)
+### mechjeb.CircularizeAt(double newAlt)
 
 * `newAlt`: The altitude to circularize the orbit at, in meters.
+
+**Returns**: 1 on success, 0 on failure
 
 
  Circularize at the specified altitude, in meters.  Command is
  ignored if an invalid altitude is supplied.
  
 
-###mechjeb.ManeuverNodeExecutorActive()
+### mechjeb.ManeuverNodeExecutorActive()
 
 **Returns**: 1 if the node exeuctor is enabled; 0 otherwise.
 
@@ -202,14 +214,18 @@ MASIMechJeb provides the interface for controlling and querying
  Returns 1 if the maneuver node executor is active, 0 otherwise.
  
 
-###mechjeb.MatchVelocities()
+### mechjeb.MatchVelocities()
+
+**Returns**: 1 on success, 0 on failure
 
 
  Instructs MechJeb to match velocities with the target at
  closest approach.
  
 
-###mechjeb.PlotTransfer()
+### mechjeb.PlotTransfer()
+
+**Returns**: 1 on success, 0 on failure
 
 
  When a target is selected and the following conditions are met, this
@@ -220,20 +236,22 @@ MASIMechJeb provides the interface for controlling and querying
  calculated.
  
 
-###mechjeb.ToggleManeuverNodeExecutor()
+### mechjeb.ToggleManeuverNodeExecutor()
+
+**Returns**: 1 if the node exeuctor is enabled; 0 otherwise.
 
 
  Enables / disables Maneuver Node Executor
  
 
 ***
-##Performance Category
+## Performance Category
 
 
  The Performance section provides metrics of vessel performance as computed my MechJeb.
  
 
-###mechjeb.DeltaV()
+### mechjeb.DeltaV()
 
 **Returns**: dV in m/s.
 
@@ -241,7 +259,7 @@ MASIMechJeb provides the interface for controlling and querying
  Returns the dV remaining for the vessel.
  
 
-###mechjeb.StageDeltaV()
+### mechjeb.StageDeltaV()
 
 **Returns**: dV in m/s.
 
@@ -250,34 +268,36 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-##Rendezvous Autopilot Category
+## Rendezvous Autopilot Category
 
 
  The Rendezvous Autopilot category contains methods to interact with the Rendezvous
  Autopilot.
  
 
-###mechjeb.RendezvousAutopilotActive()
+### mechjeb.RendezvousAutopilotActive()
 
 
  Returns 1 if the rendezvous autopilot is engaged.
  
 
-###mechjeb.ToggleRendezvousAutopilot()
+### mechjeb.ToggleRendezvousAutopilot()
+
+**Returns**: 1 if the autopilot was switched on, 0 if it was switched off.
 
 
  Engages / disengages the MechJeb Rendezvous Autopilot
  
 
 ***
-##SmartASS Category
+## SmartASS Category
 
 
  MechJeb's SmartASS attitude control system can be queried and controlled using
  methods from this category.
  
 
-###mechjeb.GetSASSMode()
+### mechjeb.GetSASSMode()
 
 
  Returns the number of the currently active SASS mode, or zero if MechJeb
@@ -308,7 +328,7 @@ MASIMechJeb provides the interface for controlling and querying
  * VERTICAL_PLUS = 22,
  
 
-###mechjeb.GetSASSModeActive(double mode)
+### mechjeb.GetSASSModeActive(double mode)
 
 
  Returns 1 if the current SASS mode matches the listed value.
@@ -338,13 +358,13 @@ MASIMechJeb provides the interface for controlling and querying
  * VERTICAL_PLUS = 22,
  
 
-###mechjeb.SASSOff()
+### mechjeb.SASSOff()
 
 
  Returns true if SmartASS is off
  
 
-###mechjeb.SetSASSMode(double mode)
+### mechjeb.SetSASSMode(double mode)
 
 
  Set the SmartASS pilot to the specified mode.  Some modes may not
@@ -376,5 +396,5 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-*This documentation was automatically generated from source code at 22:37 UTC on 16/Nov/2016.*
+*This documentation was automatically generated from source code at 22:49 UTC on 16/May/2017.*
 
