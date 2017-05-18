@@ -1,3 +1,5 @@
+**NOTE:** The config file is subject to change.  Currently, it requires manual editing.
+
 The config file for AvionicsSystems provides a number of user-tunable parameters, allowing players to adjust MAS to better fit their gameplay preferences.  The config file resides at AvionicsSystems/PluginData/AvionicsSystems.cfg.  The default config values are listed below.
 
 ```
