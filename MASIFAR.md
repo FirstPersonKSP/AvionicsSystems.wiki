@@ -1,10 +1,10 @@
-#MASIFAR.cs
+# MASIFAR.cs
 
 
  MASIFAR is the AvionicsSystems interface with Ferram Aerospace Research (FAR).
  
 
-###far.AngleOfAttack()
+### far.AngleOfAttack()
 
 **Returns**: Angle of attack in degrees.
 
@@ -12,44 +12,44 @@
  Returns the vessel's angle of attack.
  
 
-###far.Available()
+### far.Available()
 
 
  Returns 1 if FAR is installed and available on this craft, 0 if it
  is not available.
  
 
-###far.CoeffBallistic()
+### far.CoeffBallistic()
 
 
  Return the ballistic coefficient for this vessel.
  
 
-###far.CoeffDrag()
+### far.CoeffDrag()
 
 
  Return the coefficient of drag for this vessel.
  
 
-###far.CoeffLift()
+### far.CoeffLift()
 
 
  Return the coefficient of lift for this vessel.
  
 
-###far.DecreaseFlapSetting()
+### far.DecreaseFlapSetting()
 
 
  Reduce flap setting one step, unless flaps are already at 0.
  
 
-###far.DynamicPressure()
+### far.DynamicPressure()
 
 
  Returns the current dynamic pressure in kPa.
  
 
-###far.GetFlapSetting()
+### far.GetFlapSetting()
 
 **Returns**: 0 (no flaps) through 3 (maximum flaps).
 
@@ -57,25 +57,25 @@
  Returns the current flap setting for the vessel.
  
 
-###far.GetSpoilerSetting()
+### far.GetSpoilerSetting()
 
 
  Returns 1 if spoilers are deployed, 0 otherwise.
  
 
-###far.IncreaseFlapSetting()
+### far.IncreaseFlapSetting()
 
 
  Increase flap setting one step, unless flaps are already at 3.
  
 
-###far.RefArea()
+### far.RefArea()
 
 
  Return the RefArea for this vessel.
  
 
-###far.SetSpoilers(bool newState)
+### far.SetSpoilers(bool newState)
 
 * `newState`: true to deploy spoilers, false to retract spoilers.
 
@@ -83,7 +83,7 @@
  Deploy or retract spoilers.
  
 
-###far.Sideslip()
+### far.Sideslip()
 
 **Returns**: Sideslip in degrees.
 
@@ -91,19 +91,19 @@
  Returns the sideslip of the vessel.
  
 
-###far.SpecFuelConsumption()
+### far.SpecFuelConsumption()
 
 
  Returns the thrust specific fuel consumption of the vessel.
  
 
-###far.StallFraction()
+### far.StallFraction()
 
 
  Returns the stall fraction for this vessel.
  
 
-###far.TerminalVelocity()
+### far.TerminalVelocity()
 
 **Returns**: Terminal velocity in m/s.
 
@@ -112,5 +112,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:28 UTC on 31/Oct/2016.*
+*This documentation was automatically generated from source code at 18:09 UTC on 10/May/2017.*
 
