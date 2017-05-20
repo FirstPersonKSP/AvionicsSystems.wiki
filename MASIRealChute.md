@@ -56,10 +56,12 @@
 
 ### realchute.ToggleParachuteArmed()
 
+**Returns**: 1 if parachutes are armed, 0 otherwise
+
 
  Toggles the armed state of any RealChute parachutes.
  
 
 ***
-*This documentation was automatically generated from source code at 18:09 UTC on 10/May/2017.*
+*This documentation was automatically generated from source code at 12:29 UTC on 20/May/2017.*
 
