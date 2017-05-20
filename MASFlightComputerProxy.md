@@ -153,7 +153,7 @@
 **Returns**: Altitude above the terrain in meters.
 
 
- Returns the height above the grond, optionally treating the ocean
+ Returns the height above the ground, optionally treating the ocean
  surface as ground.  Altitude in meters.
  
 
@@ -1037,11 +1037,15 @@
 
 ### fc.ToggleEnginesEnabled()
 
+**Returns**: 1 if engines are now enabled, 0 if they are disabled.
+
 
  Turns on/off engines for the current stage
  
 
 ### fc.ToggleGimbalLock()
+
+**Returns**: 1 if the gimbals are now locked, 0 if they are unlocked.
 
 
  Toggles gimbal lock on/off for the current stage.
@@ -2473,6 +2477,9 @@
 
  Returns the instantaneous change-per-second of the Nth resource,
  or zero if the Nth resource is invalid.
+
+ A positive number means the resource is being consumed (burning fuel,
+ for instance).
  
 
 ### fc.ResourceDelta(string resourceName)
@@ -2480,6 +2487,9 @@
 
  Returns the instantaneous change-per-second of the resource, or
  zero if the resource wasn't found.
+
+ A positive number means the resource is being consumed (burning fuel,
+ for instance).
  
 
 ### fc.ResourceDensity(double resourceId)
@@ -3592,5 +3602,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:48 UTC on 18/May/2017.*
+*This documentation was automatically generated from source code at 00:35 UTC on 20/May/2017.*
 
