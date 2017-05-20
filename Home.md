@@ -6,6 +6,10 @@ Right now, this is a skeletal wiki that will eventually hold the documentation f
 
 See the [[Dev Builds]] page for info on development builds.
 
+## Frequently Asked Questions
+
+The [[FAQ]] will (hopefully) answer common questions.
+
 ## Configuring Avionics Systems
 
 -TODO-
