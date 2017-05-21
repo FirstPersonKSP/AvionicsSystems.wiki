@@ -587,6 +587,8 @@
 
 ### fc.ToggleAntenna()
 
+**Returns**: 1 if any antennas were toggled, 0 otherwise
+
 
  Deploys / undeploys antennae.
  
@@ -2153,11 +2155,16 @@
 
 ### fc.ToggleFuelCellActive()
 
+**Returns**: 1 if fuel cells are now active, 0 if they're off or they could not be toggled.
 
- Toggles fuel cells from off to on or vice versa.
+
+ Toggles fuel cells from off to on or vice versa.  Fuel cells that can
+ not be manually controlled are not toggled.
  
 
 ### fc.ToggleSolarPanel()
+
+**Returns**: 1 if at least one panel is moving; 0 otherwise.
 
 
  Deploys / undeploys solar panels.
@@ -3602,5 +3609,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 00:35 UTC on 20/May/2017.*
+*This documentation was automatically generated from source code at 16:25 UTC on 21/May/2017.*
 
