@@ -6,6 +6,14 @@
  action.
  
 
+### chatterer.Available()
+
+**Returns**: 1 if Chatterer is installed, 0 otherwise
+
+
+ Reports whether the Chatterer mod is installed.
+ 
+
 ### chatterer.Receiving()
 
 **Returns**: 1 if ground control is talking, 0 otherwise.
@@ -15,6 +23,8 @@
  
 
 ### chatterer.StartTalking()
+
+**Returns**: 1 if Chatterer starts transmitting; 0 otherwise.
 
 
  If the comm channel is idle, start a chatter sequence.  If there is
@@ -30,5 +40,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:09 UTC on 10/May/2017.*
+*This documentation was automatically generated from source code at 15:19 UTC on 21/May/2017.*
 
