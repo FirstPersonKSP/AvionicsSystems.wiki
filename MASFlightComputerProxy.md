@@ -202,6 +202,8 @@
 
 ### fc.HasAtmosphere()
 
+**Returns**: 1 if there is an atmosphere, 0 otherwise.
+
 
  Returns 1 if the body the vessel is orbiting has an atmosphere.
  
@@ -213,6 +215,8 @@
  
 
 ### fc.StaticPressureKPa()
+
+**Returns**: Static pressure in kPa.
 
 
  Returns the static atmospheric pressure in kiloPascals.
@@ -885,12 +889,6 @@
  Return 1 if the dock is ready; return 0 otherwise.
  
 
-### fc.GetPodIsReference()
-
-
- Returns 1 if the current IVA pod is the reference transform.  Returns 0 otherwise.
- 
-
 ### fc.GetDockIsReference()
 
 
@@ -900,16 +898,22 @@
  or if a docking port other than the primary port is the reference transform.
  
 
-### fc.SetPodToReference()
+### fc.GetPodIsReference()
 
 
- Set the current IVA pod to be the reference transform.
+ Returns 1 if the current IVA pod is the reference transform.  Returns 0 otherwise.
  
 
 ### fc.SetDockToReference()
 
 
  Set the primary docking port to be the reference transform.
+ 
+
+### fc.SetPodToReference()
+
+
+ Set the current IVA pod to be the reference transform.
  
 
 ### fc.Undock()
@@ -933,13 +937,26 @@
  Returns the current fuel flow in grams/second
  
 
+### fc.CurrentGimbal()
+
+**Returns**: Gimbal limit in degrees.
+
+
+ Returns the current maximum deflection of any active gimbals,
+ accounting for gimbal limits.
+ 
+
 ### fc.CurrentIsp()
+
+**Returns**: The current Isp.
 
 
  Return the current specific impulse in seconds.
  
 
 ### fc.CurrentThrust(bool useThrottleLimits)
+
+**Returns**: Thrust output, ranging from 0 to 1.
 
 
  Returns the current thrust output, from 0.0 to 1.0.
@@ -1236,9 +1253,6 @@
 **Returns**: ΔV in m/s; negative values indicate anti-normal.
 
 
- **UNIMPLEMENTED:** This function is a placeholder that does not return
- valid numbers at the present.
-
  The normal component of the next scheduled maneuver.
  
 
@@ -1247,9 +1261,6 @@
 **Returns**: ΔV in m/s; negative values indicate retrograde.
 
 
- **UNIMPLEMENTED:** This function is a placeholder that does not return
- valid numbers at the present.
-
  The prograde component of the next scheduled maneuver.
  
 
@@ -1257,9 +1268,6 @@
 
 **Returns**: ΔV in m/s; negative values indicate anti-radial.
 
-
- **UNIMPLEMENTED:** This function is a placeholder that does not return
- valid numbers at the present.
 
  The radial component of the next scheduled maneuver.
  
@@ -2501,11 +2509,15 @@
 
 ### fc.ResourceDensity(double resourceId)
 
+**Returns**: Density in kg / unit
+
 
  Returns the density of the Nth resource, or zero if it is invalid.
  
 
 ### fc.ResourceDensity(string resourceName)
+
+**Returns**: Density in kg / unit
 
 
  Returns the density of the named resource, or zero if it wasn't found.
@@ -2528,14 +2540,14 @@
 ### fc.ResourceMass(double resourceId)
 
 
- Returns the current mass of the Nth resource.
+ Returns the current mass of the Nth resource in kg.
  
 
 ### fc.ResourceMass(string resourceName)
 
 
  Returns the mass of the current resource supply
- in (units).
+ in kg.
  
 
 ### fc.ResourceMassMax(double resourceId)
@@ -3609,5 +3621,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:25 UTC on 21/May/2017.*
+*This documentation was automatically generated from source code at 13:31 UTC on 25/May/2017.*
 
