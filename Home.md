@@ -19,6 +19,14 @@ The following modules may be added to parts to enhance the IVA experience, or, i
 * [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences.
 * [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
 * [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
+
+## Avionics Systems Prop Modules
+
+MAS uses two prop modules to provide functionality in IVA.  Each module can contain multiple components.  The two modules are:
+
+* [[MASComponent]] - The general-purpose prop module.  It can be used for handling colliders, animating props, providing labels, and so forth.
+* [[MASMonitor]] - The prop module for MFDs and other "monitor" style displays.
+
 ## Avionics Systems Variable Documentation
 
 This documentation is work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*.  Generally, I update the wiki documentation at about the same time that I update the release, so if you are building MAS locally, some methods may have changed.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
