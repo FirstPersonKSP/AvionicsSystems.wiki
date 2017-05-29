@@ -34,3 +34,11 @@ Until the real documentation shows up, take a peek at some of the example pages:
 [[JSIActionGroupSwitch Example]] - using MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.
 
 [[RasterPropMonitor Example]] - using MASMonitor (work in progress).
+
+## Avionics Systems Part Modules
+
+The following modules may be added to parts to enhance the IVA experience, or, in the case of MASRadar, to enhance gameplay experience in general.
+
+* [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences.
+* [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
+* [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
