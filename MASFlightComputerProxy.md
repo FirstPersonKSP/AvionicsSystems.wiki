@@ -19,6 +19,19 @@
  dumped in this region until I figured out where to put them.
  
 
+### fc.Between(double value, double lowerBound, double upperBound)
+
+* `value`: The value to test.
+* `lowerBound`: The lower bound of the range to test.
+* `upperBound`: The upper bound of the range to test.
+
+**Returns**: 1 if `value` is between `lowerBound` and `upperBound`, 0 otherwise.
+
+
+ Returns 1 if `value` is at least equal to `lowerBound` and not greater
+ than `upperBound`.  Returns 0 otherwise.
+ 
+
 ### fc.Remap(double value, double bound1, double bound2, double map1, double map2)
 
 * `value`: An input number
@@ -454,6 +467,34 @@
 
 
  Toggle the state of the brakes.
+ 
+
+***
+## Cameras Category
+
+
+ The methods in this section are focused around controlling external
+ cameras installed on the vessel.  They provide an interface between
+ the MASCamera part module and CAMERA nodes in a monitor page.
+ 
+
+### fc.CameraCount()
+
+**Returns**: The number of valid MASCamera modules installed on this vessel.
+
+
+ Returns a count of the valid MASCamera modules found on this vessel.
+ 
+
+### fc.GetCameraName(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: The name of the camera, or an empty string.
+
+
+ Returns the name of the camera selected by `index`, or an empty string
+ if the index is invalid.
  
 
 ***
@@ -3621,5 +3662,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:31 UTC on 25/May/2017.*
+*This documentation was automatically generated from source code at 12:19 UTC on 29/May/2017.*
 
