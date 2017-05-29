@@ -12,13 +12,16 @@ Right now, this is a skeletal wiki that will eventually hold the documentation f
 
 The [[FAQ]] will (hopefully) answer common questions.
 
-## Configuring Avionics Systems
+## Avionics Systems Part Modules
 
--TODO-
+The following modules may be added to parts to enhance the IVA experience, or, in the case of MASRadar, to enhance gameplay experience in general.
 
+* [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences.
+* [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
+* [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
 ## Avionics Systems Variable Documentation
 
-This documentation is work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*, but there may be additional methods added as time progresses.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
+This documentation is work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*.  Generally, I update the wiki documentation at about the same time that I update the release, so if you are building MAS locally, some methods may have changed.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
 
 * [[MASFlightComputerProxy]] - The interface with the core Flight Computer module.
 * [[MASIChatterer]] - The interface with the Chatterer mod.
@@ -29,18 +32,14 @@ This documentation is work-in-progress, and it may change drastically.  The meth
 * [[MASIRealChute]] - The interface with the RealChute mod (and methods to control stock parachutes).
 * [[MASITransfer]] - The interface to interplanetary transfer calculations such as those found in the Protractor mod.
 
-Until the real documentation shows up, take a peek at some of the example pages:
+## Configuring Avionics Systems
 
-[[Lua Scripting Example]] - contains a breakdown of a custom Lua script used in MAS development.
+-TODO-
+
+## Examples
+
+Your best source for examples will be found in the ASET_Props and Props folders in the distribution.  The pages below are fairly old.
 
 [[JSIActionGroupSwitch Example]] - using MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.
 
 [[RasterPropMonitor Example]] - using MASMonitor (work in progress).
-
-## Avionics Systems Part Modules
-
-The following modules may be added to parts to enhance the IVA experience, or, in the case of MASRadar, to enhance gameplay experience in general.
-
-* [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences.
-* [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
-* [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
