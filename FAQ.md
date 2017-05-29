@@ -5,15 +5,15 @@ questions):
 
 ## Where are the IVAs?
 
-Short answer: there aren't any.
+There are two IVAs currently included in the MAS package: The Mk3-9 command
+pod from Nertea's Near Future Spacecraft, and the Kane command pod from
+Bluedog Design Bureau.  The Mk3-9 was used for early 2017 testing, and the
+Kane is the current test platform for MAS development.
 
-Long answer: MAS is a toolkit.  Much like alexustas's ASET Props and ASET
+Since MAS is a toolkit, like alexustas's ASET Props and ASET
 Avionics packs, this mod is geared towards modders who want to create advanced
-functional IVAs.  I *may* include IVAs in this pack in the
-future to demonstrate what can be done, but I do not plan on making drop-in
-replacement IVAs for all of the stock pods.  The IVAs I create take a
-long time to prepare, and I don't want to spend hundreds of hours crafting IVAs
-for pods I'm not even using.
+functional IVAs.  Any IVAs beyond those two that I intend to be play-ready
+will be released separately under the Flight Systems Redux mod.
 
 ## How to Get Support?
 
