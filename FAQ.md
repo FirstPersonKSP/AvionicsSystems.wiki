@@ -15,6 +15,10 @@ Avionics packs, this mod is geared towards modders who want to create advanced
 functional IVAs.  Any IVAs beyond those two that I intend to be play-ready
 will be released separately under the Flight Systems Redux mod.
 
+## Localization support?
+
+Currently, MAS does not support the KSP 1.3.0 localization features.  Since the MAS-embedded fonts do not support a full range of characters, it is not yet clear how MAS will incorporate L10N capability.
+
 ## How to Get Support?
 
 Please follow these basic troubleshooting steps before asking for help on the
