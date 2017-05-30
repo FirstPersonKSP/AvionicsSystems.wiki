@@ -22,10 +22,11 @@ The following modules may be added to parts to enhance the IVA experience, or, i
 
 ## Avionics Systems Prop Modules
 
-MAS uses two prop modules to provide functionality in IVA.  Each module can contain multiple components.  The two modules are:
+MAS uses two prop modules to provide functionality in IVA, and one to extend stock behavior.  Each module can contain multiple components.  The two modules are:
 
 * [[MASComponent]] - The general-purpose prop module.  It can be used for handling colliders, animating props, providing labels, and so forth.
 * [[MASMonitor]] - The prop module for MFDs and other "monitor" style displays.
+* [[MASNavBall]] - A drop-in replacement for the stock InternalNavBall module that allows the navball to be switched off, and provides an option to limit the max navball spin rate to simulate mechanical limitations.
 
 ## Avionics Systems Variable Documentation
 
