@@ -110,6 +110,8 @@ CAMERA
 	//camera = fc.GetPersistent("My-Active-Camera-Variable")
 	//variable = fc.GetPersistentAsNumber("ShowCamera")
 	//range = 0.5, 1.1
+	//shader = ""
+	//properties = ""
 }
 ```
 
@@ -124,6 +126,8 @@ is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
 'variable' operates in Threshold Mode; when absent, the 'variable' operates in
 Boolean Mode.
+* **shader**: Optional.  If present, and set to one of the included [[Shaders]], this camera node will apply a post-processing shader effect to the image before showing it.  If the 'shader' is not included, the camera node will display a color image with no effects applied.
+* **properties**: Optional.  Ignored if 'shader' is absent.  The 'properties' field is a semi-colon (;) separated list of name:value pairs that controls various tunable parameters in the shader.  Refer to the [[Shaders]] page for more information.
 
 
 ## HORIZON
