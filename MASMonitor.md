@@ -112,6 +112,7 @@ CAMERA
 	//range = 0.5, 1.1
 	//shader = ""
 	//properties = ""
+	//texture = ""
 }
 ```
 
@@ -128,6 +129,7 @@ is rendered or not.
 Boolean Mode.
 * **shader**: Optional.  If present, and set to one of the included [[Shaders]], this camera node will apply a post-processing shader effect to the image before showing it.  If the 'shader' is not included, the camera node will display a color image with no effects applied.
 * **properties**: Optional.  Ignored if 'shader' is absent.  The 'properties' field is a semi-colon (;) separated list of name:value pairs that controls various tunable parameters in the shader.  Refer to the [[Shaders]] page for more information.
+* **texture**: Optional.  Ignored if 'shader' is absent.  The texture field provides the name of a texture that is used in the shader (where applicable, such as the noise shaders).
 
 
 ## HORIZON
