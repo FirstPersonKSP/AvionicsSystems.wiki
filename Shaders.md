@@ -16,3 +16,15 @@ Converts the image to a monochrome image (black & white or grayscale).  Properti
 * `_ChannelG`: (1.0) Sets the green channel of the displayed image.
 * `_ChannelB`: (1.0) Sets the blue channel of the displayed image.
 * `_Opacity`: (1.0) Sets the alpha channel of the displayed image.
+
+## Basic Noise
+
+Blends a config-supplied noise texture with the color output.  The noise texture is intended to represent analog television signal noise effects, but it could be any image (color or monochrome).  The noise texture may be displaced vertically (in the y direction) with a property.
+
+**Shader:** `MOARdV/ColorNoise`
+
+**Properties:** with defaults listed in parentheses.
+* `_Gain`: (1.0) Brightens / darkens the overall image.
+* `_Blend`: (1.0) Controls the blending between the camera output and the noise texture.  1.0 means no noise, only image; 0.0 means all noise, no image.
+* `_NoiseOffset`: (0.0) Offsets the noise texture in the y-direction, simulating vertical hold errors.  This is a normalized (texture UV) displacement, so 1.0 is the same as 0.0.  0.5 would mean "displace the image by 1/2 its height".
+* `_Opacity`: (1.0) Sets the alpha channel of the displayed image.
