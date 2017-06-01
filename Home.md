@@ -47,7 +47,7 @@ Available fonts (for use on [[MASMonitor]] displays, and for [[MASComponent]] TE
 
 ## Shaders
 
-The [[MASMonitor]] CAMERA node may optionally apply a post-processing shader to the camera output it displays.  The available shaders and the tunable properties of those shaders are described on the [[Fonts]] page.
+The [[MASMonitor]] CAMERA node may optionally apply a post-processing shader to the camera output it displays.  The available shaders and the tunable properties of those shaders are described on the [[Shaders]] page.
 
 ## Configuring Avionics Systems
 
