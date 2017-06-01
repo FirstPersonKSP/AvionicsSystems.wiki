@@ -45,6 +45,10 @@ This documentation is work-in-progress, and it may change drastically.  The meth
 
 Available fonts (for use on [[MASMonitor]] displays, and for [[MASComponent]] TEXT) are detailed on the [[Fonts]] page.
 
+## Shaders
+
+The [[MASMonitor]] CAMERA node may optionally apply a post-processing shader to the camera output it displays.  The available shaders and the tunable properties of those shaders are described on the [[Fonts]] page.
+
 ## Configuring Avionics Systems
 
 -TODO-
