@@ -18,9 +18,9 @@ The [[FAQ]] will (hopefully) answer common questions.
 
 ## Getting Started for Prop Makers
 
-Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you some concrete examples.  [[Tips and Tricks]] will also provide some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.
+Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you concrete examples.  [[Tips and Tricks]] provides some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.  Familiarity with [[Persistent Variables]] is a must for immersive IVA development.  The [[Formatted Rich Text]] used in MAS is very similar to the format used in RasterPropMonitor.
 
-If you're suffering from insomnia, you can peruse the [[Introduction]] for some background information.
+If you're suffering from insomnia, you can always peruse the [[Introduction]] for some background information and rationale for this mod.
 
 ### Avionics Systems Part Modules
 
