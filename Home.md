@@ -8,13 +8,21 @@ Right now, this is a skeletal wiki that will eventually hold the documentation f
 
 **REQUIREMENTS:** Most prop config files in the ASET_Props directory require a recent development build of alexustas' ASET Props.  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with the build).  The demo IVA requires Near Future Spacecraft or Bluedog Design Bureau.  KSP 1.3.0 is required; x64 version very strongly recommended.
 
+## Installation Quick Start
+
+The quick start guide for [[Installation]] should help you through the manual installation process.
+
 ## Frequently Asked Questions
 
 The [[FAQ]] will (hopefully) answer common questions.
 
+## Getting Started for Prop Makers
+
+Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you some concrete examples.  [[Tips and Tricks]] will also provide some guidelines on how to take advantage of MAS.
+
 ## Avionics Systems Part Modules
 
-The following modules may be added to parts to enhance the IVA experience, or, in the case of MASRadar, to enhance gameplay experience in general.
+The following modules may be added to parts to enhance the IVA experience, or, in the case of [[MASRadar]], to enhance gameplay experience in general.
 
 * [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences.
 * [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
