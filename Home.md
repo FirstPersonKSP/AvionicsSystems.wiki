@@ -1,12 +1,12 @@
-Welcome to the AvionicsSystems wiki!
+# MOARdV's Avionics Systems (MAS)
 
-Right now, this is a skeletal wiki that will eventually hold the documentation for MOARdV's Avionics Systems (MAS), a replacement plugin for RasterPropMonitor.
+An updated replacement for RasterPropMonitor, for Kerbal Space Program.
 
 ## Development Builds
 
-**ATTENTION:** I am placing dev builds here for interested IVA creators and anyone else who is interested. There is one incomplete IVA included in this build, and a second one that is more fully-featured. I will update the IVAs when it is convenient to do so, but they are intended to demonstrate MAS capabilities.  They may not be ideally suited for general play.  If you don't know how to create an IVA and edit prop config files, these dev builds probably are not for you.
+**ATTENTION:** I am releasing dev builds here for IVA creators and anyone else who is interested in previewing MAS. There is one incomplete IVA included in this build, and a second one that is more fully-featured. The IVAs are intended to demonstrate MAS capabilities.  They may not be ideally suited for general play.
 
-**REQUIREMENTS:** Most prop config files in the ASET_Props directory require a recent development build of alexustas' ASET Props.  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with the build).  The demo IVA requires Near Future Spacecraft or Bluedog Design Bureau.  KSP 1.3.0 is required; x64 version very strongly recommended.
+**REQUIREMENTS:** Most prop config files in the ASET_Props directory require a recent development build of alexustas' ASET Props.  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVAs require Near Future Spacecraft or Bluedog Design Bureau.  KSP 1.3.0 is required; x64 version very strongly recommended.
 
 ## Installation Quick Start
 
@@ -18,11 +18,11 @@ The [[FAQ]] will (hopefully) answer common questions.
 
 ## Getting Started for Prop Makers
 
-Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you some concrete examples.  [[Tips and Tricks]] will also provide some guidelines on how to take advantage of MAS.
+Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you some concrete examples.  [[Tips and Tricks]] will also provide some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.
 
 If you're suffering from insomnia, you can peruse the [[Introduction]] for some background information.
 
-## Avionics Systems Part Modules
+### Avionics Systems Part Modules
 
 The following modules may be added to parts to enhance the IVA experience, or, in the case of [[MASRadar]], to enhance gameplay experience in general.
 
@@ -30,7 +30,7 @@ The following modules may be added to parts to enhance the IVA experience, or, i
 * [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
 * [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
 
-## Avionics Systems Prop Modules
+### Avionics Systems Prop Modules
 
 MAS uses two prop modules to provide functionality in IVA, and one to extend stock behavior.  Each module can contain multiple components.  The two modules are:
 
@@ -38,7 +38,7 @@ MAS uses two prop modules to provide functionality in IVA, and one to extend sto
 * [[MASMonitor]] - The prop module for MFDs and other "monitor" style displays.
 * [[MASNavBall]] - A drop-in replacement for the stock InternalNavBall module that allows the navball to be switched off, and provides an option to limit the max navball spin rate to simulate mechanical limitations.
 
-## Avionics Systems Variable Documentation
+### Avionics Systems Variable Documentation
 
 This documentation is work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*.  Generally, I update the wiki documentation at about the same time that I update the release, so if you are building MAS locally, some methods may have changed.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
 
@@ -51,11 +51,11 @@ This documentation is work-in-progress, and it may change drastically.  The meth
 * [[MASIRealChute]] - The interface with the RealChute mod (and methods to control stock parachutes).
 * [[MASITransfer]] - The interface to interplanetary transfer calculations such as those found in the Protractor mod.
 
-## Fonts
+### Fonts
 
 Available fonts (for use on [[MASMonitor]] displays, and for [[MASComponent]] TEXT) are detailed on the [[Fonts]] page.
 
-## Shaders
+### Shaders
 
 The [[MASMonitor]] CAMERA node may optionally apply a post-processing shader to the camera output it displays.  The available shaders and the tunable properties of those shaders are described on the [[Shaders]] page.
 
