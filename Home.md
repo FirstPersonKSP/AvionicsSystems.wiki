@@ -20,6 +20,8 @@ The [[FAQ]] will (hopefully) answer common questions.
 
 Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you some concrete examples.  [[Tips and Tricks]] will also provide some guidelines on how to take advantage of MAS.
 
+If you're suffering from insomnia, you can peruse the [[Introduction]] for some background information.
+
 ## Avionics Systems Part Modules
 
 The following modules may be added to parts to enhance the IVA experience, or, in the case of [[MASRadar]], to enhance gameplay experience in general.
