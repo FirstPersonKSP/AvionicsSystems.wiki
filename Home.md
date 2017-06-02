@@ -44,14 +44,14 @@ MAS uses two prop modules to provide functionality in IVA, and one to extend sto
 
 This documentation is work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*.  Generally, I update the wiki documentation at about the same time that I update the release, so if you are building MAS locally, some methods may have changed.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
 
-* [[MASFlightComputerProxy]] - The interface with the core Flight Computer module.
-* [[MASIChatterer]] - The interface with the Chatterer mod.
-* [[MASIFAR]] - The interface with the Ferram Aerospace Research mod.
-* [[MASIKAC]] - The interface with the Kerbal Alarm Clock mod.
-* [[MASIMechJeb]] - The interface with the MechJeb mod.
-* [[MASINavigation]] - Interfaces to specialized planetary navigation functions, including radio navigation emulation.
-* [[MASIRealChute]] - The interface with the RealChute mod (and methods to control stock parachutes).
-* [[MASITransfer]] - The interface to interplanetary transfer calculations such as those found in the Protractor mod.
+* [[MASFlightComputerProxy]] - `fc` - The interface with the core Flight Computer module.
+* [[MASIChatterer]] - `chatterer` - The interface with the Chatterer mod.
+* [[MASIFAR]] - `far` - The interface with the Ferram Aerospace Research mod.
+* [[MASIKAC]] - `kac` - The interface with the Kerbal Alarm Clock mod.
+* [[MASIMechJeb]] - `mechjeb` - The interface with the MechJeb mod.
+* [[MASINavigation]] - `nav` - Interfaces to specialized planetary navigation functions, including radio navigation emulation.
+* [[MASIRealChute]] - `realchute` - The interface with the RealChute mod (and methods to control stock parachutes).
+* [[MASITransfer]] - `transfer` - The interface to interplanetary transfer calculations such as those found in the Protractor mod.  **NOTE:** The computations may be removed during development.
 
 ### Fonts
 
