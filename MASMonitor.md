@@ -307,7 +307,7 @@ IMAGE
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
-* **texture**: Required.  A URI to the texture that will be displayed.
+* **texture**: Required.  A URI to the texture that will be displayed.  May also be the `%FLAG%` [[Keyword]].
 * **position**: Optional.  Default (0,0).  The pixel offset from the upper-left
 corner of the page.
 * **size**: Optional.  Defaults to the native size of the texture.  Specifies the
