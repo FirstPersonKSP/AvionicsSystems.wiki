@@ -6,7 +6,7 @@ In addition, the following fonts are packaged in the MAS asset bundle.  The name
 * `digital-7 (mono)` and `digital-7 (mono italic)` - same fonts with fixed advance, better for LED/LCD displays.
 * `InconsolataGo-Regular` and `InconsolataGo-Bold` - a fixed-width font intended to be easier to read on-screen ([see](http://levien.com/type/myfonts/inconsolata.html)).
 * `repet___` (that's 3 underscores) - the Repetition Scrolling font emulates a dot-matrix LCD display ([see](http://www.1001fonts.com/repetition-scrolling-font.html?text=198.36%20m&size=66&fg=ffffff&bg=000000)).
-* `LiberationSans-Regular`, `LiberationSans-Bold`, `LiberationSans-Italic`, and `LiberationSans-BoldItalic` - the Liberation Sans serif font, which is a font that typographically fits the footprint of the Arial font found on Windows.  When a requested system is not found, MAS will fall back to using the Liberation Sans regular.
+* `LiberationSans-Regular`, `LiberationSans-Bold`, `LiberationSans-Italic`, and `LiberationSans-BoldItalic` - the Liberation Sans serif font, which is a font that typographically fits the footprint of the Arial font found on Windows.  When a requested system is not found, MAS will fall back to using the Liberation Sans regular ([see](https://pagure.io/liberation-fonts)).
 
 **NOTE:** A future MAS update may change the font naming system, so that instead of using a file name, the config will use the font's name (eg, instead of 'LiberationSans-Regular', it would be 'Liberation Sans').
 
