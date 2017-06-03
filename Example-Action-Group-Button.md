@@ -71,5 +71,14 @@ MAS includes a few [[Fonts]] for text, and it can load any OS font installed on 
 At present, MAS does not use TMPro.  It has its own text renderer that predates the KSP migration to TMPro.
 
 The line spacing of 0.9 means that multi-line text will have a slightly smaller row-to-row spacing than what the typeface says it should use.  The text is center justified (`alignment = Center`), and the anchor point for the text is the middle (vertically) center (horizontally) of the text.  There are a variety of options for the anchor, as explained in the entry for [TEXT_LABEL](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#text_label).
+```
+    emissive = active
+    activeColor = COLOR_MOARdV_ActiveBacklightText
+    passiveColor = COLOR_MOARdV_UnlitText
+```
+The `emissive` field controls whether the displayed text has an emissive color or a diffuse color.  Emissive text "glows", allowing it to be read when there is little ambient light.  In this case, the emissive field is set to `active`, which means that the text is emissive any time the controlling variable is greater than minimum value of its range.
+
+The passive color, which is used when the text is not emissive, is the color assigned to COLOR_MOARdV_ActiveBacklightText.  This color is a named color defined in a config file (in this case, in MOARdV/Props/MAS_ColorTable.cfg).  The advantage of named colors is two-fold: first, it allows props to use a common palette of colors.  If the prop author wants to change those colors, only one entry in one file has to change.  Second, each command pod config file can override global colors in [[MASFlightComputer]], so if an IVA maker wants to use existing props, but wants different colors, all the IVA maker has to do is add overrides to the command pod's config file.
+
 
 -- STILL WORKING ON THIS PAGE --
