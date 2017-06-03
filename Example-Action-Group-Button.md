@@ -80,5 +80,34 @@ The `emissive` field controls whether the displayed text has an emissive color o
 
 The passive color, which is used when the text is not emissive, is the color assigned to COLOR_MOARdV_ActiveBacklightText.  This color is a named color defined in a config file (in this case, in MOARdV/Props/MAS_ColorTable.cfg).  The advantage of named colors is two-fold: first, it allows props to use a common palette of colors.  If the prop author wants to change those colors, only one entry in one file has to change.  Second, each command pod config file can override global colors in [[MASFlightComputer]], so if an IVA maker wants to use existing props, but wants different colors, all the IVA maker has to do is add overrides to the command pod's config file.
 
+As should be clear, the active color is the color MAS displays when the controlling variable is in range (active).  Speaking of which...
+```
+    variable = fc.Conditioned(fc.ActionGroupHasActions(1) * fc.GetPersistentAsNumber("Backlight"))
+    blend = true
+    range=0,1
+```
+We'll go over `variable` in a moment.
 
--- STILL WORKING ON THIS PAGE --
+`range` tells MAS that the range of values that we care about falls between 0 and 1.  Both ends of the range may be a number, as we have here, or a variable.  For instance, if we wanted a variable to be in range between the altitudes of 0 (sea level) and the top of the atmosphere, we could use `range = 0, fc.AtmosphereTop()`.
+
+Because we have `blend = true`, MAS is configured to handle the variable in Blend Mode, as opposed to Threshold Mode (if `blend` was `false`, or it was omitted).  This means that MAS will clamp the variable to `range`, and it will smoothly interpolate between the values.  A blend can be used for controlling things altimeter hands, or throttle position, or, as in this case, lamp brightness.
+
+`variable` demonstrates a significant improvement over RPM's variable handling.  First, here's what the in-game experience is like: If the player has assigned any actions to Action Group 1, then this caption will get brighter and dimmer as the player adjusts the instrument backlight.  If the player did not assign actions to AG1, or the parts that the actions were assigned to are no longer on the craft (staged, for instance), then the caption's backlight never switches on.  Even if the backlight is on, it can flicker on and off if the craft is undergoing a high-gee event, provided the IVA maker configured the [[MASFlightComputer]] to respond to those events.  The backlight could also go out if the batteries were drained.
+
+How does the IVA maker do this?
+
+First, `fc.ActionGroupHasActions(1)` returns 1 if there are any actions assigned to AG1.  It returns 0 otherwise.  Second, `fc.GetPersistentAsNumber("Backlight")` returns whatever is in the persistent variable named "Backlight", converted to a number.  When you're making an IVA and configuring a `variable` entry, *always* use `fc.GetPersistentAsNumber`.  `fc.GetPersistent` will return the name of the persistent if it is uninitialized, and it will return a text string instead of a number if the persistent variable is text.  Either of those situations will cause an exception (which MAS will trap) that results in parts of the IVA props not working.
+
+By multiplying `fc.ActionGroupHasActions(1)` by `fc.GetPersistentAsNumber("Backlight")`, we have a way of evaluation a compound condition: if AG1 has actions AND the backlight is on, then we'll show the backlight.
+
+The expression `fc.ActionGroupHasActions(1) * fc.GetPersistentAsNumber("Backlight")` is passed to `fc.Conditioned()`.  `fc.Conditioned()` is an "immersion" function.  When the [[MASFlightComputer]] is configured to check power levels and g-loads, `fc.Conditioned()` does two things: First, it returns 0 if the vessels batteries are drained.  Second, it will randomly return 0 if the vessel is subjected to excessive g-forces.  In flight, this can be used to cause illuminated panels components to go dead if power runs out, and it will cause them to flicker during high acceleration (like when parachutes deploy, or on a hard landing).  Obviously, `fc.Conditioned()` should not be used for every variable - the animation above, for instance, simulated a mechanical button push, and it would look weird if the button flipped repeatedly during parachute deployment.
+```
+    text = AG1
+    oneshot = true
+  }
+```
+And finally, we have the text we want to display: "AG1".  The text may be plain text, as is here, or [[Formatted Rich Text]], or text with a variable.  Since, in this instance, the text is intended to be a label on a control panel, it is simple, static text.  The `oneshot = true` is redundant in this case.  It tells MAS that the text being displayed never changes, but MAS detects this automatically.  The only time you really need to include `oneshot` is if the text you are displaying uses a variable, but you do not want the text to update during play.  (I don't know why you would want to do that, but I am sure someone, somewhere, can come up with a scenario).
+
+The second text label is nearly identical to the first one.  It uses a different `activeColor`, but it treats its `variable` differently: there is no `blend` or `range`, so the variable is treated as a Boolean Mode variable, like the animations.  Once again, the variable multiplies to values together - in this case, `fc.GetActionGroup(1)`, which we discussed for the ANIMATION_PLAYER, and `fc.ActionGroupHasActions(1)`.  In practical terms, what this variable says is "if AG1 is on, and it has any actions, try to turn on the backlight for this text".  If there are no actions in AG1, or AG1 is not switched on, then the light will not illuminate.
+
+Hopefully, this long and drawn out description of a prop helps demonstrate how to configure a simple prop in MAS, and still have some interesting features that are not practical in RasterPropMonitor.
