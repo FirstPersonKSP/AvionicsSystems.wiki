@@ -450,7 +450,7 @@ this node, similar to a Text Label action in MASComponent.
 The 'textfile' is usually the better choice for multi-line text.
 * **font**: Optional. The name of the font to use for rendering
 this text.  If this parameter is omitted, the font listed in the MASMonitor config section is used.
-* **style**: Optional.  Default 'Regular'.  The style of font to use, if available.  Valid options are `Regular` (the default), `Bold`, `Italic`, and `BoldAndItalic`.  Note that the use of [[Formatted Rich Text]] tags that change the style will override the `style` field.
+* **style**: Optional.  Default 'Normal'.  The style of font to use, if available.  Valid options are `Normal` (the default), `Bold`, `Italic`, and `BoldAndItalic`.  Note that the use of [[Formatted Rich Text]] tags that change the style will override the `style` field.
 * **fontSize**: Optional.  The width and height of this text as rendered on the
 screen, in pixels.  If it is omitted, the default fromn MASMonitor is used.
 * **textColor**: Optional.  The default text color for this text.  If the entry is
