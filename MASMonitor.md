@@ -432,7 +432,8 @@ TEXT
   name = Important Text Node
   text = Hello, world!
   //textfile = MOARdV/AvionicsSystems/Sample/helloworld.txt
-  //font = InconsolataGo-Bold
+  //font = InconsolataGo
+  //style = Bold
   //fontSize = 16, 32
   //textColor = 0, 255, 0, 255
   //position = 0,0
@@ -448,7 +449,8 @@ this node, similar to a Text Label action in MASComponent.
 'text' field.  Refers to a text file that contains the text that will be rendered.
 The 'textfile' is usually the better choice for multi-line text.
 * **font**: Optional. The name of the font to use for rendering
-this text.  If this parameter is omitted, the font listed in MASMonitor is used.
+this text.  If this parameter is omitted, the font listed in the MASMonitor config section is used.
+* **style**: Optional.  Default 'Regular'.  The style of font to use, if available.  Valid options are `Regular` (the default), `Bold`, `Italic`, and `BoldAndItalic`.  Note that the use of [[Formatted Rich Text]] tags that change the style will override the `style` field.
 * **fontSize**: Optional.  The width and height of this text as rendered on the
 screen, in pixels.  If it is omitted, the default fromn MASMonitor is used.
 * **textColor**: Optional.  The default text color for this text.  If the entry is
