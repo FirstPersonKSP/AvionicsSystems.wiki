@@ -16,7 +16,8 @@ MODULE
   screenTransform = FlatMon40x10Screen
   //layer = _Emissive
   screenSize = 512, 512
-  font = InconsolataGo-Bold
+  font = InconsolataGo
+  style = Bold
   fontSize = 16, 32
   textColor = 255, 255, 255, 255
   backgroundColor = 0, 0, 32, 255
@@ -40,8 +41,8 @@ The configuration parameters are
 * **layer**: Optional.  Defaults to '_Emissive'.  A space-separated list of the layers in 'screenTransform'
 that will be rendered to.
 * **screenSize**: Required.  The width and height of the render texture that the monitor will use.
-* **font**: Required.  The name of the font (bundled, system, or user) that is used for rendering text.
--TODO: Comma-separated list, and support multiple fonts-
+* **font**: Required.  The name of the [[Fonts]] (bundled, system, or user) that is used for rendering text.
+* **style**: Optional.  Defaults to 'Normal'.  The font style to use rendering the default font.  May be one of 'Normal', 'Bold', 'Italic', or 'BoldAndItalic'.
 * **fontSize**: Required.  The width and height of the text that is rendered on the monitor, in screen
 pixel size.  All texts will be fixed-width, even if the referenced font is not.
 * **textColor**: Required.  The default color of text rendered on the screen.  Colors may be overridden
