@@ -344,7 +344,8 @@ TEXT_LABEL
 	transform = IndicatorNameObj
 	fontSize = 2.3
 	//oneshot = true
-	font = InconsolataGo-Bold
+	font = InconsolataGo
+	style = Bold
 	alignment = Center
 	anchor = MiddleCenter
 	transformOffset = 0.0087,-0.0015
@@ -368,8 +369,9 @@ TEXT_LABEL
 is will never be updated after its initial value is determined.  If no variables are included
 in 'text', it automatically is treated as immutable, so this parameter is only needed for
 text that consumes variables that you know won't need updates after initialization.
-* **font**: Required.  The name of the font to use.  Supported fonts include system fonts (which
-may not be on every computer), Arial, Inconsolata-Go, <-TODO->
+* **font**: Required.  The name of the [[Fonts]] to use.  Supported fonts include system fonts (which
+may not be on every computer) and the fonts included in MAS.
+* **style**: Optional.  Default 'Normal'.  The style of the font.  May be 'Normal', 'Bold', 'Italic', or 'BoldAndItalic'.
 * **alignment**: Optional.  Default 'Left'.  Controls horizontal justification of the text.  Valid
 options are 'Left', 'Right', and 'Center'.
 * **anchor**: Optional.  Default 'UpperLeft'.  Controls vertical justification of the text. Valid
