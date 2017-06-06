@@ -1,5 +1,47 @@
 # MASFlightComputerProxy.cs
 
+## Contents
+
+* [Unassigned Region](#unassigned-region)
+* [Abort](#abort)
+* [Action Groups](#action-groups)
+* [Altitudes](#altitudes)
+* [Atmosphere](#atmosphere)
+* [Body](#body)
+* [Brakes](#brakes)
+* [Cameras](#cameras)
+* [CommNet](#commnet)
+* [Control Input State](#control-input-state)
+* [Crew](#crew)
+* [Docking](#docking)
+* [Engine](#engine)
+* [Flight Status](#flight-status)
+* [Gear](#gear)
+* [Life Support](#life-support)
+* [Lights](#lights)
+* [Maneuver Node](#maneuver-node)
+* [Mass](#mass)
+* [Math](#math)
+* [Meta](#meta)
+* [Orbit Parameters](#orbit-parameters)
+* [Orientation](#orientation)
+* [Periodic Variables](#periodic-variables)
+* [Persistent Vars](#persistent-vars)
+* [Position](#position)
+* [Power Production](#power-production)
+* [Radar](#radar)
+* [Random](#random)
+* [RCS](#rcs)
+* [Reaction Wheels](#reaction-wheels)
+* [Resources](#resources)
+* [SAS](#sas)
+* [Speed, Velocity, and Acceleration](#speed-velocity-and-acceleration)
+* [Staging](#staging)
+* [Target and Rendezvous](#target-and-rendezvous)
+* [Thermal](#thermal)
+* [Time](#time)
+* [Vessel Info](#vessel-info)
+
 
  The `fc` group contains the core interface between KSP, Avionics
  Systems, and props in an IVA.  It consists of many 'variable' functions
@@ -1509,6 +1551,19 @@
 
  Returns the version number of the MAS plugin, as a string,
  such as `1.0.1.12331`.
+ 
+
+### fc.PlayAudio(string sound, double volume)
+
+* `sound`: The name of the sound to play.
+* `volume`: The volume to use for playback, with 1.0 equal to default volume.
+
+**Returns**: Returns 1 if the audio was played, 0 if it was not found or otherwise not played.
+
+
+ Play the audio file specified in `sound`, at the volume specified in `volume`.
+
+ **NOT IMPLEMENTED YET.**
  
 
 ### fc.RecoverVessel()
@@ -3662,5 +3717,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:19 UTC on 29/May/2017.*
+*This documentation was automatically generated from source code at 20:34 UTC on 6/Jun/2017.*
 
