@@ -40,11 +40,30 @@ since the blended variable will be 0 if it is equal to the first range value, an
 
 There are many MASAction objects:
 
+## ANIMATION
+
+This node is used to control an animation by specifying where along the animation the playback should be paused, as opposed to the ANIMATION_PLAYER, below, which displays an animation from beginning to end (or reversed) when a condition is met.
+
+```
+ANIMATION
+{
+	name = ALT/RANGE tape animation
+	animation = AltRangeScaleAnim
+	variable = fc.Conditioned(ARRT_Range())
+	range = 0, 5000
+	speed = 1
+}
+```
+* **name**: Optional.  Default '(anonymous)'.  A name for the action.
+* **animation**: Required.  The name of the animation that is controlled by the variable.
+* **speed**: Optional.  Default 0.0.  Indicates the maximum amount the animation can change per second.  0.0 indicates instantaneous change.  1.0 means the animation requires one second to play back, 2.0 means 1/2 second, etc.
+* **variable**: Required.  The name of the variable script to evaluate.
+* **range**: Required.  Specifies the beginning and ending range of values that will trigger animation.  The animation playback is interpolated based on the variable's position within the range.
 
 ## ANIMATION_PLAYER
 
 This action plays an animation in response to the state of a variable.  It also provides control of the animation playback
-speed.  It can operate in Boolean Mode and Threshold Mode.
+speed.  It can operate in Boolean Mode and Threshold Mode.  The animation player plays the entire clip from beginning to end, as opposed to the ANIMATION node, above, which can controls where in the playback the animation will display.
 
 ```
 ANIMATION_PLAYER
