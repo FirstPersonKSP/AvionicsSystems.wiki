@@ -15,11 +15,15 @@
 
 ### realchute.CutParachute()
 
+**Returns**: The number of parachutes receiving the instruction.
+
 
  Cut all deployed parachutes (RealChute as well as stock).
  
 
 ### realchute.DeployParachute()
+
+**Returns**: The number of parachutes receiving the deploy command.
 
 
  Deploy all parachutes (RealChute as well as stock).
@@ -63,5 +67,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:29 UTC on 20/May/2017.*
+*This documentation was automatically generated from source code at 13:35 UTC on 9/Jun/2017.*
 
