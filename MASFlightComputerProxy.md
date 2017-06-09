@@ -1428,6 +1428,19 @@
  can use native delegates instead of having to call into Lua (which is slower).
  
 
+### fc.Clamp(double value, double a, double b)
+
+* `value`: The value to clamp.
+* `a`: The first bound.
+* `b`: The second bound.
+
+**Returns**: The clamped value.
+
+
+ Clamps `value` to stay within the range `a` to `b`, inclusive.  `a` does not
+ have to be less than `b`.
+ 
+
 ### fc.Max(double a, double b)
 
 * `a`: The first value to test.
@@ -2521,7 +2534,18 @@
  report the state of the resource identified in the MAS config file.  By default,
  this is `ElectricCharge`, but mods may use a different resource for power, instead.
  By using the 'Power' methods, IVA makers do not have to worry about adapting their
- IVA configurations for use with modded configurations.
+ IVA configurations for use with modded configurations, as long as the player has
+ correctly configured MAS to use the alternative power name.
+
+ 'Propellant' methods track all of the active fuel types being used by ModuleEngines
+ and ModuleEnginesFX.  Instead of reporting the current and maximum amounts in units,
+ like the 'Resource' methods do, these methods report amounts in kilograms.  Using
+ the propellant mass allows these methods to track alternate fuel types (such as mods
+ using LHyd + Oxidizer), with the downside being mixed engine configurations, such as
+ solid rockets + liquid-fueled engines) may be less helpful
+
+ 'Rcs' methods work similarly to the 'Propellant' methods, but they track resource types
+ consumed by ModuleRCS and ModuleRCSFX.
 
  'Resource' methods that take a numeric parameter are ordinal resource listers.  The
  numeric parameter is a number from 0 to fc.ResourceCount() - 1.  This allows the
@@ -2529,12 +2553,11 @@
 
  'Resource' methods that take a string parameter return the named resource.  The name
  must match the `name` field of a `RESOURCE_DEFINITION` config node, or 0 will be returned.
-
- At present, there is no support for alternate fuels, since that gets really complex
- really quickly.
  
 
 ### fc.PowerCurrent()
+
+**Returns**: Current units of power.
 
 
  Returns the current level of available power for the designated
@@ -2561,6 +2584,119 @@
  Returns the current percentage of maximum capacity of the resource
  designated as "power" - in a stock installation, this would be
  ElectricCharge.
+ 
+
+### fc.PropellantCurrent()
+
+**Returns**: The current mass of the active propellants in the vessel, in kg.
+
+
+ Reports the total mass, in kg, of resources consumed by all currently-active engines on the vessel.
+ 
+
+### fc.PropellantDelta()
+
+**Returns**: The current propellant consumption rate, in kg/s.
+
+
+ Reports the propellant consumption rate in kg/s for all active engines on the vessel.
+ 
+
+### fc.PropellantMax()
+
+**Returns**: The maximum propellant capacity, in kg.
+
+
+ Reports the maximum amount of propellant, in kg, that may be carried aboard the vessel.
+ 
+
+### fc.PropellantPercent()
+
+**Returns**: The percentage of maximum propellant capacity that contains propellant, between 0 and 1.
+
+
+ Reports the current percentage of propellant aboard the vessel.
+ 
+
+### fc.PropellantStageCurrent()
+
+**Returns**: The current mass of propellant accessible by the current stage, in kg.
+
+
+ Reports the current amount of propellant available, in kg, to active engines on the current stage.
+ 
+
+### fc.PropellantStageMax()
+
+**Returns**: The maximum mass of propellant accessibly by the current stage, in kg.
+
+
+ Reports the maximum amount of propellant available, in kg, to the active engiens on the
+ current stage.
+ 
+
+### fc.PropellantStagePercent()
+
+**Returns**: The percentage of maximum stage propellant capacity that contains propellant, between 0 and 1.
+
+
+ Reports the percentage of propellant remaining on the current stage for the active engines.
+ 
+
+### fc.RcsCurrent()
+
+**Returns**: Total RCS propellant mass in kg.
+
+
+ Tracks the current total mass of all resources consumed by installed RCS thrusters.
+ 
+
+### fc.RcsDelta()
+
+**Returns**: RCS propellant consumption rate in kg/s.
+
+
+ Tracks the current resource consumption rate by installed RCS thrusters.
+ 
+
+### fc.RcsMax()
+
+**Returns**: Maximum propellant capacity in kg.
+
+
+ Tracks the total mass that can be carried in all RCS propellant tanks.
+ 
+
+### fc.RcsPercent()
+
+**Returns**: Current RCS propellant supply, between 0 and 1.
+
+
+ Tracks the percentage of total RCS propellant mass currently onboard.
+ 
+
+### fc.RcsStageCurrent()
+
+**Returns**: Available RCS propellant, in kg.
+
+
+ Reports the current amount of RCS propellant available to the active stage.
+ 
+
+### fc.RcsStageMax()
+
+**Returns**: Maximum stage RCS propellant mass, in kg.
+
+
+ Reports the maximum amount of RCS propellant storage accessible by the current stage.
+ 
+
+### fc.RcsStagePercent()
+
+**Returns**: Current stage percentage, between 0 and 1.
+
+
+ Reports the percentage of RCS propellant mass available to the current stage.
  
 
 ### fc.ResourceCount()
@@ -3717,5 +3853,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:35 UTC on 6/Jun/2017.*
+*This documentation was automatically generated from source code at 11:52 UTC on 9/Jun/2017.*
 
