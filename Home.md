@@ -67,7 +67,9 @@ The [[MASMonitor]] CAMERA node may optionally apply a post-processing shader to 
 
 ## Configuring Avionics Systems
 
--TODO-
+![MAS Settings Button](http://imageshack.com/a/img922/2494/6U07SR.png)
+
+Avionics Systems may be configured using the Application Launcher button from the Space Center scene.  Take a look at [[MAS Settings]] for more detail.
 
 ## Examples
 
