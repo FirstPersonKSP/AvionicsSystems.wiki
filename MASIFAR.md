@@ -39,6 +39,8 @@
 
 ### far.DecreaseFlapSetting()
 
+**Returns**: 1 if flap settings were decreased, 0 otherwise.
+
 
  Reduce flap setting one step, unless flaps are already at 0.
  
@@ -65,6 +67,8 @@
 
 ### far.IncreaseFlapSetting()
 
+**Returns**: 1 if flap settings were increased, 0 otherwise.
+
 
  Increase flap setting one step, unless flaps are already at 3.
  
@@ -78,6 +82,8 @@
 ### far.SetSpoilers(bool newState)
 
 * `newState`: true to deploy spoilers, false to retract spoilers.
+
+**Returns**: 1 if the spoiler state changed, 0 otherwise.
 
 
  Deploy or retract spoilers.
@@ -112,5 +118,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:09 UTC on 10/May/2017.*
+*This documentation was automatically generated from source code at 13:35 UTC on 9/Jun/2017.*
 
