@@ -1,5 +1,15 @@
 # MASIMechJeb.cs
 
+## Contents
+
+* [General](#general-category)
+* [Ascent Autopilot and Guidance](#ascent-autopilot-and-guidance-category)
+* [Landing Autopilot and Computer](#landing-autopilot-and-computer-category)
+* [Maneuver Planner and Node Executor](#maneuver-planner-and-node-executor-category)
+* [Performance](#performance-category)
+* [Rendezvous Autopilot](#rendezvous-autopilot-category)
+* [SmartASS](#smartass-category)
+
 MASIMechJeb provides the interface for controlling and querying
  MechJeb from Avionics Systems.
 
@@ -396,5 +406,5 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-*This documentation was automatically generated from source code at 22:49 UTC on 16/May/2017.*
+*This documentation was automatically generated from source code at 13:35 UTC on 9/Jun/2017.*
 
