@@ -118,7 +118,7 @@ in the text above.
 * **variable**: Required.  The name of the variable script to evaluate.
 * **range**: Optional.  When present, the Audio Player operates in Threshold Mode.  When absent, the player operates
 in Boolean Mode.
-'mustPlayOnce**: Optional.  When true, the audio clip will be played completely, even if the controlling variable goes
+* **mustPlayOnce**: Optional.  When true, the audio clip will be played completely, even if the controlling variable goes
 out of range.  Not valid with trigger = LOOP.
 * **pitch**: Optional.  Default 1.0.  The pitch for the audio playback.  May be a variable or a constant number.
 
