@@ -113,7 +113,7 @@ AUDIO_PLAYER
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
 * **sound**: Required.  The URI to the audio clip to play.
 * **volume**: Optional.  Default 1.0.  The volume at which the audio should be played (a range between 0 and 1).  May use either a variable or a constant number.
-'trigger**: Required.  The conditions under which the audio is played, as explained
+* **trigger**: Required.  The conditions under which the audio is played, as explained
 in the text above.
 * **variable**: Required.  The name of the variable script to evaluate.
 * **range**: Optional.  When present, the Audio Player operates in Threshold Mode.  When absent, the player operates
