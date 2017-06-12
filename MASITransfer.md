@@ -1,5 +1,11 @@
 # MASITransfer.cs
 
+## Contents
+
+* [Delta-V](#delta-v-category)
+* [Ejection Angle](#ejection-angle-category)
+* [Phase Angle](#phase-angle-category)
+
 The MASITransfer module does calculations to find phase angles
  and ejection angles for Hohmann transfer orbits.  It provides functionality
  equivalent to the Protractor mod, but focused strictly on computations
@@ -9,6 +15,72 @@ The MASITransfer module does calculations to find phase angles
  Note that MASITransfer assumes the target has a small relative inclination.
  It will generate erroneous results for high inclination and retrograde relative
  orbits.
+ 
+
+***
+## Delta-V Category
+
+
+ The Delta-V section provides information on the amount of velocity
+ change needed to change orbits.  This information can be computed
+ based on the current target, or a target altitude, depending on the
+ specific method called.
+
+ These values are estimates based on circular orbits, assuming
+ no plane change is required.  Eccentric orbits, or non-coplanar
+ orbits, will not reflect the total ΔV required.
+ 
+
+### transfer.DeltaVFinal()
+
+**Returns**: The ΔV in m/s to finialize the transfer.
+
+
+ Returns an estimate of the ΔV required to circularize a Hohmann transfer at
+ the target's orbit.
+
+ Negative values indicate a retrograde burn.  Positive values indicate a
+ prograde burn.
+ 
+
+### transfer.DeltaVFinal(double destinationAltitude)
+
+* `destinationAltitude`: Destination altitude, in meters.
+
+**Returns**: ΔV in m/s to circularize at the requested altitude, or 0 if the vessel is not in flight.
+
+
+ Returns and estimate of the ΔV required to circularize the vessel's orbit
+ at the altitude provided.
+
+ Negative values indicate a retrograde burn.  Positive values indicate a
+ prograde burn.
+ 
+
+### transfer.DeltaVInitial()
+
+**Returns**: The ΔV in m/s to start the transfer.
+
+
+ Returns an estimate of the ΔV required to start a Hohmann transfer to
+ the target's orbit.
+
+ Negative values indicate a retrograde burn.  Positive values indicate a
+ prograde burn.
+ 
+
+### transfer.DeltaVInitial(double destinationAltitude)
+
+* `destinationAltitude`: Destination altitude, in meters.
+
+**Returns**: ΔV in m/s to reach the requested altitude, or 0 if the vessel is not in flight.
+
+
+ Returns and estimate of the ΔV required to change the vessel's orbit
+ to the altitude provided.
+
+ Negative values indicate a retrograde burn.  Positive values indicate a
+ prograde burn.
  
 
 ***
@@ -75,7 +147,7 @@ The MASITransfer module does calculations to find phase angles
 
 
  The Phase Angle section provides measurements of the phase angle, the
- measure of the angle created by drawing lines from the object being
+ measure of the angle created by drawing lines from the body being
  orbited to the vessel and to the target.  This angle shows relative
  position of the two objects, and it is continuously changing as long as
  the craft are not in the same orbit.
@@ -143,7 +215,11 @@ The MASITransfer module does calculations to find phase angles
 ### transfer.GetSolarOrbit(Orbit orbit, out int numHops)
 
 
- For
+ For a given orbit, find the orbit of the object that orbits the sun.
+
+ If the orbit provided orbits the sun, this orbit is returned.  If the
+ orbit is around a body that orbits the sun, the body's orbit is returned.
+ If the orbit is around a moon, return the orbit of the moon's parent.
  
 
 ### transfer.GetCommonOrbits(ref Orbit vesselOrbit, ref Orbit destinationOrbit, out int vesselOrbitSteps)
@@ -156,6 +232,15 @@ The MASITransfer module does calculations to find phase angles
  angle for Oberth transfers).
  
 
+### transfer.UpdateTransferDeltaV(Orbit startOrbit, Orbit destinationOrbit)
+
+
+ Compute the delta-V required for the injection and circularization burns for the
+ given orbits.
+
+ Equation from http://www.braeunig.us/space/
+ 
+
 ### transfer.UpdateTransferParameters()
 
 
@@ -164,5 +249,5 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-*This documentation was automatically generated from source code at 18:09 UTC on 10/May/2017.*
+*This documentation was automatically generated from source code at 17:39 UTC on 11/Jun/2017.*
 
