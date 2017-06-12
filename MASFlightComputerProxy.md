@@ -413,6 +413,18 @@
  with a name for its parameter, that is kind of pointless.
  
 
+### fc.BodyNumMoons(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: The number of moons, or 0 if an invalid value was provided.
+
+
+ Returns the number of worlds orbiting the selected body.  If the body
+ is a planet, this is the number of moons.  If the body is the Sun, this
+ number is the number of planets.
+ 
+
 ### fc.BodyRadius(object id)
 
 * `id`: The name or index of the body of interest.
@@ -1081,10 +1093,17 @@
  Otherwise, 0 is returned.
  
 
-### fc.EngineCount()
+### fc.EngineCountActive()
 
 
- Returns a count of the number of engines tracked.
+ Returns a count of the total number of engines that are active.
+ 
+
+### fc.EngineCountTotal()
+
+
+ Returns a count of the total number of engines tracked.  This
+ count includes engines that have not staged.
  
 
 ### fc.EngineFlameout()
@@ -1135,6 +1154,17 @@
 
 
  Returns the maximum thrust-to-weight ratio.
+ 
+
+### fc.SetThrottle(double throttlePercentage)
+
+* `throttlePercentage`: Throttle setting, between 0 and 1.
+
+**Returns**: The new throttle setting.
+
+
+ Set the throttle.  May be set to any value between 0 and 1.  Values outside
+ that range are clamped to [0, 1].
  
 
 ### fc.ToggleEnginesEnabled()
@@ -1428,6 +1458,14 @@
  can use native delegates instead of having to call into Lua (which is slower).
  
 
+### fc.Abs(double value)
+
+**Returns**: The absolute value of `value`.
+
+
+ Returns the absolute value of `value`.
+ 
+
 ### fc.Clamp(double value, double a, double b)
 
 * `value`: The value to clamp.
@@ -1586,6 +1624,25 @@
 
  Recover the vessel if it is recoverable.  Has no effect if the craft can not be
  recovered.
+ 
+
+### fc.ScrollingMarquee(string inputString, double maxChars, double scrollRate)
+
+* `inputString`: The string to use for the marquee.
+* `maxChars`: The maximum number of characters in the string to display.
+* `scrollRate`: The frequency, in seconds, that the marquee advances.
+
+**Returns**: A substring of no more than `maxChars` length.
+
+
+ The ScrollingMarquee function takes a string, `input`, and it returns a substring
+ of maximum length `maxChars`.  The substring that is returned changes every
+ `scrollRate` seconds if the string length is greater than `maxChars`, allowing
+ for a scrolling marquee effect.  Using this method with the Repetition Scrolling
+ font can simulate an LED / LCD display.
+
+ Note that characters advance one character width at a time - it is not a smooth
+ sliding movement.
  
 
 ### fc.VesselRecoverable()
@@ -2586,6 +2643,21 @@
  ElectricCharge.
  
 
+### fc.PowerThreshold(double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if the power percentage is between the listed bounds.
+
+
+ Reports whether the vessel's power percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no power onboard, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
 ### fc.PropellantCurrent()
 
 **Returns**: The current mass of the active propellants in the vessel, in kg.
@@ -2643,6 +2715,36 @@
  Reports the percentage of propellant remaining on the current stage for the active engines.
  
 
+### fc.PropellantStageThreshold(double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if current stage propellant is between the listed bounds.
+
+
+ Reports whether the current stage propellant percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no propellant on the current stage, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
+### fc.PropellantThreshold(double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if propellant is between the listed bounds.
+
+
+ Reports whether the vessel's propellant percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no propellant or active engines, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
 ### fc.RcsCurrent()
 
 **Returns**: Total RCS propellant mass in kg.
@@ -2697,6 +2799,36 @@
 
 
  Reports the percentage of RCS propellant mass available to the current stage.
+ 
+
+### fc.RcsStageThreshold(double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if current stage RCS propellant is between the listed bounds.
+
+
+ Reports whether the current stage RCS propellant percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no RCS propellant on the current stage, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
+### fc.RcsThreshold(double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if RCS propellant is between the listed bounds.
+
+
+ Reports whether the vessel's RCS propellant percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no RCS propellant, returns 0.  Doing so makes this
+ function useful for alerts, for example.
  
 
 ### fc.ResourceCount()
@@ -2862,6 +2994,36 @@
 
 
  Returns the maximum amount of the resource in the current stage.
+ 
+
+### fc.ResourceStageThreshold(string resourceName, double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if current stage resource percentage is between the listed bounds.
+
+
+ Reports whether the named resource's current stage percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no such resource on the current stage, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
+### fc.ResourceThreshold(string resourceName, double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if the resource percentage is between the listed bounds.
+
+
+ Reports whether the vessel's total resource percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no resource capacity onboard, returns 0.  Doing so makes this
+ function useful for alerts, for example.
  
 
 ### fc.VesselPowered()
@@ -3373,6 +3535,23 @@
  is no target.
  
 
+### fc.TargetNextMoon()
+
+**Returns**: Returns 1 if a moon was targeted.  0 otherwise.
+
+
+ Sets the target to the next moon of the body that vessel currently orbits.  If there
+ are no moons orbiting the current body, nothing happens.
+
+ If the vessel is currently targeting anything other than a moon of the current body,
+ that target is cleared and the first moon is selected, instead.
+
+ Moon order is based on the order that the moons appear in the CelestialBody's list of
+ worlds.
+
+ If the vessel is currently orbiting the Sun, this method will target planets.
+ 
+
 ### fc.TargetPeriapsis()
 
 **Returns**: Target's Pe in meters, or 0 if there is no target.
@@ -3398,6 +3577,14 @@
  Returns 1 if there is a target, and it is in the same SoI as the
  vessel (for example: both orbiting Kerbin, or both orbiting the Mun, but not
  one orbiting Kerbin, and the other orbiting the Mun).
+ 
+
+### fc.TargetSMA()
+
+**Returns**: SMA in meters, or 0 if there is no target.
+
+
+ Returns the semi-major axis of the target's orbit.
  
 
 ### fc.TargetTimeToAp()
@@ -3853,5 +4040,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 11:52 UTC on 9/Jun/2017.*
+*This documentation was automatically generated from source code at 17:14 UTC on 11/Jun/2017.*
 
