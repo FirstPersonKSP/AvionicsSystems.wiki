@@ -8,7 +8,7 @@
 * [Maneuver Planner and Node Executor](#maneuver-planner-and-node-executor-category)
 * [Performance](#performance-category)
 * [Rendezvous Autopilot](#rendezvous-autopilot-category)
-* [SmartASS](#smartass-category)
+* [SASS](#sass-category)
 
 MASIMechJeb provides the interface for controlling and querying
  MechJeb from Avionics Systems.
@@ -300,10 +300,10 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-## SmartASS Category
+## SASS Category
 
 
- MechJeb's SmartASS attitude control system can be queried and controlled using
+ MechJeb's SASS attitude control system can be queried and controlled using
  methods from this category.
  
 
@@ -371,13 +371,13 @@ MASIMechJeb provides the interface for controlling and querying
 ### mechjeb.SASSOff()
 
 
- Returns true if SmartASS is off
+ Returns true if SASS is off
  
 
 ### mechjeb.SetSASSMode(double mode)
 
 
- Set the SmartASS pilot to the specified mode.  Some modes may not
+ Set the SASS pilot to the specified mode.  Some modes may not
  be 'settable', such as `AUTO` or `ADVANCED`.
 
  * OFF = 0,
@@ -406,5 +406,5 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-*This documentation was automatically generated from source code at 13:35 UTC on 9/Jun/2017.*
+*This documentation was automatically generated from source code at 16:02 UTC on 12/Jun/2017.*
 
