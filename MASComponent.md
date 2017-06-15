@@ -291,8 +291,8 @@ animation should require to cycle from startRotation to endRotation.  This capab
 mechanical limitations of instruments, for instance.
 
 In addition, if 'longPath' is set to true, the rotation will take the longer of the two direct routes between
-'startRotation' and 'endRotation'.  This allows for instruments where a needle rotates more than 180 degrees
-from its start position to its end position.  This applies only in Blended Mode.
+'startRotation' and 'endRotation'.  This option allows for instruments where a needle rotates more than 180 degrees
+from its start position to its end position.  'longPath' applies only in Blended Mode.
 
 One last feature of Blend Mode rotations is the option to specify a 'modulo'.  When defined, the variable is
 modulated by the 'modulo' value, which allows rotating needles (such as altimeters or clocks) to rotate around
@@ -302,6 +302,8 @@ if an altimeter is configured with a range of 0 to 100000 meters, the "hundreds"
 zero outside the atmosphere, the "hundreds" hand would circle dozens of times to reach the zero position.
 
 TODO: better explanation - that's still murky.
+
+Note that if `endRotation` indicates a rotation greater than 360 degrees, the rotation very likely will not display correctly.  A large rotation (where the object being rotated can go around in a circle repeatedly, like an altimeter or clock) should be represented by using and `endRotation` of 360, `longPath = true`, `modulo`, `blend`, and `range`.
 
 ```
 ROTATION
