@@ -101,6 +101,8 @@ AUDIO_PLAYER
 {
 	name = Clicker
 	sound = ASET/ASET_Props/Sounds/tumbleClick01
+	//variableSound = fc.GetPersistent("VaryingAudioSelector")
+	//variableSound = "ASET/ASET_Props/Sounds/tumbleClick01"
 	//volume = 1.0
 	trigger = BOTH
 	variable = fc.GetPersistent("Backlight")
@@ -111,7 +113,8 @@ AUDIO_PLAYER
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
-* **sound**: Required.  The URI to the audio clip to play.
+* **sound**: Optional.  Required if `variableSound` is not used.  The URI to the audio clip to play.
+* **variableSound**: Optional.  Ignored if `sound` is present.  A variable to select the audio clip to play.  The variable must return a string containing a URI.  String literals used for `variableSound` must be encased in quotation marks, as the second example above shows.  Allows the same audio player to switch between multiple different audio clips.
 * **volume**: Optional.  Default 1.0.  The volume at which the audio should be played (a range between 0 and 1).  May use either a variable or a constant number.
 * **trigger**: Required.  The conditions under which the audio is played, as explained
 in the text above.
