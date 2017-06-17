@@ -44,7 +44,7 @@ In this example, the ANIMATION_PLAYER node is named "Button press animation".  M
     variable = fc.GetActionGroup(1)
   }
 ```
-The variable that controls the animation is `fc.GetActionGroup(1)`.  Referring to the [[MASFlightComputerProxy]] documentation, we see that this method returns the 1 if the selection action group is "on", and 0 if it is "off".  Since there is no `range` field in this node, the variable operates in Boolean Mode, as opposed to Threshold Mode.  Boolean mode is the preferred configuration for variables, since the only thing that a node does when it receives an update is determine if the variable is greater than 0 or not.  Any positive value is treated as "true", while any negative value is treated as "false".
+The variable that controls the animation is `fc.GetActionGroup(1)`.  Referring to the [[MASFlightComputerProxy]] documentation, we see that this method returns the 1 if the selected action group is "on", and 0 if it is "off".  Since there is no `range` field in this node, the variable operates in Boolean Mode, as opposed to Threshold Mode.  Boolean mode is the preferred configuration for variables, since the only thing that a node does when it receives an update is determine if the variable is greater than 0 or not.  Any positive value is treated as "true", while any negative value (or zero) is treated as "false".
 
 Threshold Mode works in a similar way, but it tests to see if a variable falls between the two ends of a specified range.  Threshold Mode is useful when there's a range of valid values to worry about.
 
