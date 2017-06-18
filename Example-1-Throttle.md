@@ -1,0 +1,48 @@
+This example will walk through the MAS_ThrottleCtrl prop, which provides a throttle lever that responds to the main throttle position on the vessel.  It also includes some emissive components that provide help locating the control in the dark.  The configuration file is found at [MOARdV/MAS_ASET/ThrottleCtrl/MAS_ThrottleCtrl.cfg](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/MAS_ASET/ThrottleCtrl/MAS_ThrottleCtrl.cfg).  The reader should already be familiar with prop configuration files, so this example focuses on the MAS-specific MODULE.
+
+```
+MODULE
+{
+  name = MASComponent
+```
+The prop module for any MAS prop that is not a monitor is [[MASComponent]].  There should only be one MASComponent per prop.  A MASComponent contains one or more nodes that do various things, such as moving part of the prop, or changing its color, or adding text.
+
+```
+  ROTATION
+  {
+    name = throttleLever_001
+    transform = throttleLever_001
+```
+The first node in this MASComponent is a ROTATION node.  Per the [documentation](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#rotation) for a ROTATION node, this node will rotate a part of the prop around the specified transform.  This rotation is most commonly used for simulating mechanical components of a prop, such as the hands of an altimeter, or, in this case, the position of a throttle lever.
+
+This node is named `throttleLever_001`.  The `name` field is an optional field, but it should always be included.  Its purpose is to provide feedback on where in a prop configuration an error was found.
+
+As a general rule, MAS will display 
+
+> [AvionicsSystems]: INITIALIZATION ERROR, CHECK MESSAGE LOG
+
+when loading a vessel with an error with prop configuration.  Searching in the KSP.log file for "INITIALIZATION ERROR" will report the failure.
+
+The `transform` entry tells MAS what transform in the prop's model will be rotated by this node.  In this case, the transform is `throttleLever_001`, which happens to be why this node was named the way it was.
+
+```
+    variable = fc.GetThrottle()
+    range = 0.0, 1.0
+    blend = true
+```
+These entries tell MAS what variable will control the rotation, and how to interpret the values.
+
+`variable` identifies the controlling variable.  In this case, `fc.GetThrottle()`.  The `fc.` identifies `GetThrottle()` as part of the [[MASFlightComputerProxy]] module.  The majority if MAS functionality comes from the flight computer module, although there are other modules built in to MAS to interact with natively-supported mods, such as `mechjeb.`, `far.`, and `realchute.`.  If we look at the documentation for [fc.GetThrottle()](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetthrottle), we see that it returns the current throttle position, between 0 (engines off) and 1 (full power).
+
+`range` tells MAS how the variable will be used.  Many MASComponent nodes can be configured in one of several different [modes](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#modes).  The simplest mode is called "Boolean mode".  In Boolean mode, the only thing that matters is whether the variable is greater than zero or not.  This mode is useful when the exact value of the variable is not important.  The next mode is "Threshold mode".  In threshold mode, we add the `range` variable to stipulate what range of values will trigger the action.  For instance, we could have a warning lamp that switches on when a vessel's fuel is between 0% and 10% by using `range = 0, 0.1` (with the appropriate variable, of course).
+
+In this case, neither of those modes are what we want.  We want the throttle to slide from full-off to full-on proportionally to the throttle setting.  To accomplish that, we add `blend = true`.  This setting puts the ROTATION node in "Blend mode".
+
+```
+    speed = 1.0
+    startRotation = 0,0,0
+    endRotation = 75,0,0
+  }
+```
+
+(still working on this)
