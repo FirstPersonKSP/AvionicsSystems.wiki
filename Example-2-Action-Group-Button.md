@@ -1,4 +1,4 @@
-This example will walk through the config file for MAS_pb_AG1, a push-button style toggle for action group 1.  The full config file is in MOARdV/MAS_ASET/Push_Button_Module/MAS_pb_AG1.cfg.  The reader should already be familiar with prop config files, so this example focuses on the MAS configuration.
+This example will walk through the config file for MAS_pb_AG1, a push-button style toggle for action group 1.  The full config file is in [MOARdV/MAS_ASET/Push_Button_Module/MAS_pb_AG1.cfg](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/MAS_ASET/Push_Button_Modular/MAS_pb_AG1.cfg).  The reader should already be familiar with prop config files, so this example focuses on the MAS configuration.
 
 ```
 MODULE
