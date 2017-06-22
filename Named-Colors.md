@@ -24,3 +24,5 @@ Each color must contain a `name` and `color` field, and each name should be uniq
 To use a named color, it must be prefixed with `COLOR_` (for example, `COLOR_MOARdV_IndicatorLampOff`).
 
 These global colors that are defined in config files may be overridden in each command pod by adding an `RPM_COLOROVERRIDE` node, as explained in the [[MASFlightComputer]] documentation.
+
+Why would you use named colors?  There are two benefits to named colors.  First, using a name means that there is only one place where you need to change that color.  Instead of editing dozens or hundreds of files, you can edit one entry in one table.  Second, for people making customized IVAs, MAS allows each IVA to override named colors.  If you're using an existing prop pack, but you want to make changes to some of the colors, you don't have to make copies of all of the props just to change a color.  Instead, you use an override in the IVA's config file to change those named colors.
