@@ -48,4 +48,29 @@ The `startRotation` and `endRotation` specified the rotation (in degrees) around
 
 The `speed` field tells MAS that the prop should not instantly snap between positions when the variable changes.  Instead, it will take 1 second to go from full-off to full-on.  Setting this value to a larger value will make it move faster, while a smaller value will make it slow down (for instance, a speed of 3 means the rotation needs 1/3 of a second to move between the two extremes).  If the `speed` field is omitted, or set to 0, the rotation will instantly snap to the specified location.
 
+```
+  COLOR_SHIFT
+  {
+    name = HandleLightsObj Backlight
+    transform = HandleLightsObj
+```
+
+Here, we see a [COLOR_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#color_shift) node.  Color shifts allow part of the prop to change color.  Most commonly, this color change corresponds to a part of the prop that simulates illumination (instrument panel backlights, warning lamps, etc).  The node's name is slightly more helpful - it suggests that the color shift represents backlight illumination.  The transform identifies which transform the color shift will affect.
+
+```
+    passiveColor = 0,0,0,255
+    activeColor = COLOR_ASET_SWITCHER_MARK_POSITIVECOLOR
+    range = 0,1
+    blend = true
+```
+The `passiveColor` indicates the color that applies when the controlling variable is out of range, or at the first value in the `range` field (as in this case).  It lists and RGBA sequence using 8-bit color values (0 through 255).  In this case, the color is opaque black (0, 0, 0, alpha = 255).  Since this node does not indicate otherwise, this color is applied to the emissive color of the prop.  A black color means "no emissive" - so this part of the prop is not illuminated.
+
+
+
+```
+    variable = fc.Conditioned(fc.GetPersistentAsNumber("Backlight"))
+  }
+```
+
+
 (still working on this)
