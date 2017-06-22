@@ -60,17 +60,20 @@ Here, we see a [COLOR_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASC
 ```
     passiveColor = 0,0,0,255
     activeColor = COLOR_ASET_SWITCHER_MARK_POSITIVECOLOR
-    range = 0,1
+    range = 0, 1
     blend = true
 ```
 The `passiveColor` indicates the color that applies when the controlling variable is out of range, or at the first value in the `range` field (as in this case).  It lists and RGBA sequence using 8-bit color values (0 through 255).  In this case, the color is opaque black (0, 0, 0, alpha = 255).  Since this node does not indicate otherwise, this color is applied to the emissive color of the prop.  A black color means "no emissive" - so this part of the prop is not illuminated.
 
+The `activeColor` indicates the value to apply when the variable is at the last value of the range (1, in this example).  This value is an example of the [[Named Colors]].  Named Colors have two important benefits: they allow a group of props to use a common color scheme, and they allow IVA creators to override those colors without having to create copies of the props.
 
+The `range` and `blend` fields indicate that this node is using a blended (interpolated) mode, like the previous node.
 
 ```
     variable = fc.Conditioned(fc.GetPersistentAsNumber("Backlight"))
   }
 ```
+This variable is more complex than the previous variable, but it illustrates two important features in MAS: persistent variables and functional behavior.
 
 
 (still working on this)
