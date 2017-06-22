@@ -39,10 +39,13 @@ These entries tell MAS what variable will control the rotation, and how to inter
 In this case, neither of those modes are what we want.  We want the throttle to slide from full-off to full-on proportionally to the throttle setting.  To accomplish that, we add `blend = true`.  This setting puts the ROTATION node in "Blend mode".
 
 ```
-    speed = 1.0
     startRotation = 0,0,0
     endRotation = 75,0,0
+    speed = 1.0
   }
 ```
+The `startRotation` and `endRotation` specified the rotation (in degrees) around the transform's X, Y, and Z axes, respectively.  The `startRotation` represents the rotation that applies when the variable is at or below the first value of its range (0 in this case), while the `endRotation` represents the rotation that applies when the variable exceeds the second value of its range.  Since this prop uses Blend Mode, and value between the two ranges will be interpolated here.
+
+The `speed` field tells MAS that the prop should not instantly snap between positions when the variable changes.  Instead, it will take 1 second to go from full-off to full-on.  Setting this value to a larger value will make it move faster, while a smaller value will make it slow down (for instance, a speed of 3 means the rotation needs 1/3 of a second to move between the two extremes).  If the `speed` field is omitted, or set to 0, the rotation will instantly snap to the specified location.
 
 (still working on this)
