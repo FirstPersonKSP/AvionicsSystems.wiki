@@ -73,7 +73,9 @@ The `range` and `blend` fields indicate that this node is using a blended (inter
     variable = fc.Conditioned(fc.GetPersistentAsNumber("Backlight"))
   }
 ```
-This variable is more complex than the previous variable, but it illustrates two important features in MAS: persistent variables and functional behavior.
+This `variable` is more complex than the previous variable, but it illustrates two important features in MAS: [[Persistent Variables]] and functional behavior.  We'll parse this field from the inside out.
+
+`fc.GetPersistentAsNumber("Backlight")` tells MAS to find the prop-creator-defined variable named "Backlight", and interpret its value as a number.  Persistent variables can have practically any name, and they provide a way to store variables (numbers or strings) that can be accessed later, and that can be accessed by multiple props.  By calling [fc.GetPersistentAsNumber](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpersistentasnumberstring-persistentname), the prop creator can guarantee that a number will be returned - a zero is returned if the variable has not previously been defined, or if the variable can not be converted into a number for some reason.  Prop creators will always want to use `fc.GetPersistentAsNumber` anywhere that a number is needed, such as in a `variable`.
 
 
 (still working on this)
