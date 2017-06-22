@@ -77,5 +77,12 @@ This `variable` is more complex than the previous variable, but it illustrates t
 
 `fc.GetPersistentAsNumber("Backlight")` tells MAS to find the prop-creator-defined variable named "Backlight", and interpret its value as a number.  Persistent variables can have practically any name, and they provide a way to store variables (numbers or strings) that can be accessed later, and that can be accessed by multiple props.  By calling [fc.GetPersistentAsNumber](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpersistentasnumberstring-persistentname), the prop creator can guarantee that a number will be returned - a zero is returned if the variable has not previously been defined, or if the variable can not be converted into a number for some reason.  Prop creators will always want to use `fc.GetPersistentAsNumber` anywhere that a number is needed, such as in a `variable`.
 
+In this case, the name of the variable is "Backlight".  This variable is used to control the brightness level of instrument panel backlights.
 
-(still working on this)
+`fc.Conditioned` is an immersion method.  MAS uses [fc.Conditioned](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcconditionedobject-value) to simulate the effects of loss of power or electrical disruption due to high g-forces on the vessel.  A prop installed in a pod that is configured to support [power disruption](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer#power-disruption) may use `fc.Conditioned` to cause variables to randomly go to zero during high g-loads, or when the vessel's power is disrupted.
+
+Clearly, this effect should not be applied to every variable: having the throttle lever move around when the power is out, for instance, would look weird.  However, having the illuminated bands on the throttle flicker does not.
+
+The second COLOR_SHIFT node is identical to this one, other than controlling a different transform.
+
+Hopefully, this introduction to MAS prop configuration helps to make sense of other MAS prop config files.
