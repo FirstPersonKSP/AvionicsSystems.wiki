@@ -195,8 +195,8 @@ If a '0' follows the LAT or LON keyword, degrees are zero padded.  If the value
 is illegal (>90 or <-90 for Lat, >180 or <-180 for Lon), it is clamped to the
 nearest limit.
 
-For Latitude, the format is DD+ MM+ SS+ @.  For Longitude, the format is
-DDD+ MM+ SS+ @.
+For Latitude, the format is `DD+ MM+ SS+ @`.  For Longitude, the format is
+`DDD+ MM+ SS+ @`.
 
 * D = degrees.  If LAT0 or LON0 is used, the degrees are zero padded.  Otherwise,
 they are padded with blanks.
@@ -204,3 +204,35 @@ they are padded with blanks.
 * S = seconds of arc.  Seconds are always zero padded.
 * + = symbol.  The appropriate symbol °, ', or ".
 * @ = The letter N or S for latitude, or E or W for longitude.
+
+### Text Bar Graphs (BAR)
+
+This format is similar to the RPM format specifier in that it generates a bar graph using text characters, such as
+```
+[======    ] 60%
+```
+
+It differs in usage, with fewer configuration options in order to simplify the format.  The biggest difference is that the input number must range between 0 and 1.  Variables that do not fall in that range are clamped.  Since MAS allows mathematical operations on variables, and `fc.Remap()` can likewise convert variables to the range [0, 1], this restriction should not be excessive.
+
+The format is specified as
+
+```
+BAR,cc,#
+```
+
+Where `cc` are the two characters used for filled and empty blocks, respectively, and `#` is an integer that tells BAR how long the total bar graph should be.  Some examples:
+
+```
+[{0:BAR,= ,10}] {1:##0}% $&$ fc.GetThrottle(); fc.GetThrottle() * 100
+```
+
+will generate a 10 character bar graph like the one displayed at the top of this section.  To make it easier to read, we could replace the whitespace with another character, such as
+```
+[{0:BAR,=-,10}] {1:##0}% $&$ fc.GetThrottle(); fc.GetThrottle() * 100
+```
+which would result in
+```
+[======----] 60%
+```
+
+Note that, in this case, we have to use `fc.GetThrottle()` in two variables, since it returns a value between 0 and 1, but we also want to display the throttle setting as a numeric value between 0 and 100.
