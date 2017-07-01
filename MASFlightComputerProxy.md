@@ -720,20 +720,29 @@
 
 ### fc.StickTranslationX()
 
+**Returns**: A value between -1 (full left) and +1 (full right).
 
- Returns the current X translation state.
+
+ Returns the current X translation state.  Note that this value is the direction
+ the thrust is firing, not the direction the vessel will move.
  
 
 ### fc.StickTranslationY()
 
+**Returns**: A value between -1 (full top) and +1 (full bottom).
 
- Returns the current Y translation state.
+
+ Returns the current Y translation state.  Note that this value is the direction
+ the thrust is firing, not the direction the vessel will move.
  
 
 ### fc.StickTranslationZ()
 
+**Returns**: A value between -1 (full aft) and +1 (full forward).
 
- Returns the current Z translation state.
+
+ Returns the current Z translation state.  Note that this value is the direction
+ the thrust is firing, not the direction the vessel will move.
  
 
 ### fc.StickTrimPitch()
@@ -1466,6 +1475,14 @@
  Returns the absolute value of `value`.
  
 
+### fc.Ceiling(double value)
+
+* `value`: The value to round
+
+
+ Rounds a number up to the next integer.
+ 
+
 ### fc.Clamp(double value, double a, double b)
 
 * `value`: The value to clamp.
@@ -1477,6 +1494,14 @@
 
  Clamps `value` to stay within the range `a` to `b`, inclusive.  `a` does not
  have to be less than `b`.
+ 
+
+### fc.Floor(double value)
+
+* `value`: The value to round
+
+
+ Rounds a number down to the next integer.
  
 
 ### fc.Max(double a, double b)
@@ -1972,7 +1997,17 @@
  frequency.
  
 
-### fc.Period(double period)
+### fc.PeriodSine(double period)
+
+* `period`: The period of the change, in cycles/second (Hertz).
+
+**Returns**: A number between -1 and +1.
+
+
+ Returns a periodic variable that follows a sine-wave curve.
+ 
+
+### fc.PeriodStep(double period)
 
 * `period`: The period of the change, in cycles/second (Hertz).
 
@@ -2072,6 +2107,8 @@
 
  If the variable cannot converted to a number, the variable's name is
  returned, instead.
+
+ If minValue and maxValue are the same, `amount` is treated as zero (nothing is added).
  
 
 ### fc.AppendPersistent(string persistentName, string addon, double maxLength)
@@ -2088,31 +2125,6 @@
  only up to the specified maximum length.  If the persistent does not exist,
  it is created and initialized to `addon`.  If the persistent is a numeric value,
  it is converted to a string, and then `addon` is added.
- 
-
-### fc.GetPersistent(string persistentName)
-
-* `persistentName`: The name of the persistent variable to query.
-
-**Returns**: The value of the persistent, or its name if it does not exist.
-
-
- Return value of the persistent.  Strings are returned as strings,
- numbers are returned as numbers.  If the persistent does not exist
- yet, the name is returned.
- 
-
-### fc.GetPersistentAsNumber(string persistentName)
-
-* `persistentName`: The name of the persistent variable to query.
-
-**Returns**: The numeric value of the persistent, or 0 if it either does not
- exist, or it cannot be converted to a number.
-
-
- Return the value of the persistent as a number.  If the persistent
- does not exist yet, or it is a string that can not be converted to
- a number, return 0.
  
 
 ### fc.SetPersistent(string persistentName, object value)
@@ -2423,6 +2435,20 @@
  Returns 1 if any RCS ports are disabled on the vessel.
  
 
+### fc.CurrentRCSThrust()
+
+**Returns**: A value between 0.0 and 1.0.
+
+
+ Returns the current thrust percentage of all enabled RCS thrusters.  This number counts only active
+ RCS ports.  Even so, it is possible for the result to be less than 1.0. For instance, if some thrusters
+ are firing at less than full power to maintain orientation while translating, the net thrust will be
+ less than 1.0.
+
+ The result does not account for thrust reductions in the atmosphere due to lower ISP, so sea level thrust
+ will be a fraction of full thrust.
+ 
+
 ### fc.EnableAllRCS()
 
 
@@ -2434,7 +2460,8 @@
 **Returns**: 1 if any actions are assigned to the RCS group.
 
 
- Returns 1 if the RCS action group has any actions attached to it.
+ Returns 1 if the RCS action group has any actions attached to it.  Note that
+ RCS thrusters don't neccessarily appear here.
  
 
 ### fc.GetRCS()
@@ -2445,6 +2472,12 @@
  Returns 1 if RCS is on, 0 otherwise.
  
 
+### fc.GetRCSActive()
+
+
+ Returns 1 if any RCS thrusters are firing, 0 otherwise.
+ 
+
 ### fc.GetRCSThrustLimit()
 
 **Returns**: A weighted average between 0 (no thrust) and 1 (full rated thrust).
@@ -2452,6 +2485,12 @@
 
  Returns the thrust-weighted average of the RCS thrust limit for
  all enabled RCS thrusters.
+ 
+
+### fc.HasRCS()
+
+
+ Returns 1 if there is at least once RCS module on the vessel.
  
 
 ### fc.SetRCS(bool active)
@@ -2523,7 +2562,7 @@
  Returns the current amount of torque being applied for roll.
 
  When `absoluteTorque` is true, the value that is returns is a signed
- value that ranges from the -PitchRoll to + PitchRoll.
+ value that ranges from the -PitchTorque to + PitchTorque.
 
  When `absoluteTorque` is false, the value is a percentage of maximum,
  ranging from -1 to +1, where -1 indicates maximum torque in the negative
@@ -2573,7 +2612,7 @@
  Returns the current amount of torque being applied for yaw.
 
  When `absoluteTorque` is true, the value that is returns is a signed
- value that ranges from the -YawRoll to +YawRoll.
+ value that ranges from the -YawTorque to +YawTorque.
 
  When `absoluteTorque` is false, the value is a percentage of maximum,
  ranging from -1 to +1, where -1 indicates maximum torque in the negative
@@ -4040,5 +4079,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:14 UTC on 11/Jun/2017.*
+*This documentation was automatically generated from source code at 21:13 UTC on 28/Jun/2017.*
 
