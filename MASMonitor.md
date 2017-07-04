@@ -22,6 +22,7 @@ MODULE
   textColor = 255, 255, 255, 255
   backgroundColor = 0, 0, 32, 255
   monitorID = %AUTOID%
+  //startupScript = MAS_InitializeMe()
 
   //++ TODO
   //variable = blah
@@ -54,6 +55,7 @@ default page that is visible when first entering IVA.
 * **monitorID**: Optional.  Defaults to '%AUTOID%'.  Specifies the name of the persistent variable used
 to contain the current page selection.  Defaulting to %AUTOID% allows on-prop buttons to likewise
 use %AUTOID%, but a unique name might be better for a monitor controlled by props located elsewhere.
+* **startupScript**: Optional.  Allows the prop designer to specify a script that is executed while MAS configures the prop.
 
 CAUTION: Only use one MASMonitor per prop.  Multiple MASMonitor modules will lead to incorrect behavior.
 
