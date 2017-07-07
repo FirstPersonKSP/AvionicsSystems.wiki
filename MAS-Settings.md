@@ -1,4 +1,4 @@
-![MAS Settings dialog](http://imageshack.com/a/img923/6104/5oIFFv.jpg)
+![MAS Settings dialog](http://imageshack.com/a/img922/8176/Teuw2A.jpg)
 
 Settings are stored in a KSP Scenario block in the persistent save file, so settings are per-save game, not per-installation.
 
@@ -11,6 +11,10 @@ This setting controls the amount of information MAS will write to the KSP logs. 
 ### Lua Update Priority
 
 Because Lua script execution can have a large impact on performance and garbage collection, this slider may be adjusted to reduce the number of Lua scripts executed during each FixedUpdate.  A priority of 1 means all scripts are executed each update, while a 2 means 1/2 of the scripts are executed, and so on.  Setting this to a larger number will help lower-spec computers when playing in an IVA, but it may cause some instruments to appear slightly laggy.
+
+### Camera Texture Size
+
+Controls the size of the render texture used to draw the camera views.  For lower-spec computers with less video memory, this may help avoid oversubscribing video memory, which will affect performance.  Note that smaller sizes do not significantly impact actual render times.
 
 ### Radio Navigation
 
