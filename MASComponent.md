@@ -511,8 +511,9 @@ times per update.
 ```
 TRIGGER_EVENT
 {
-    name = My Cool Action
+	name = My Cool Action
 	event = MyCoolAction()
+	//exitEvent = MyCoolExitAction()
 	variable = fc.GetPersistent("Interior Lights")
 	//range = 0.5, 1.5
 	//autoRepeat = true
@@ -521,6 +522,7 @@ TRIGGER_EVENT
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
 * **event**: Required.  The event that is triggered when the trigger event is active.
+* **exitEvent**: Optional.  An event that is triggered when the trigger event is no longer active.  This event will only be triggered after `event` has fired.
 * **variable**: Required.  The name of the variable script to evaluate.
 * **range**: Optional.  When present, the Trigger Event operates in threshold mode.  When absent, it operates
 in boolean mode.
