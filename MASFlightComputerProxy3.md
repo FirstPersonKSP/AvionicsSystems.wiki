@@ -1,0 +1,1585 @@
+# MASFlightComputerProxy3.cs
+
+## Contents
+
+* [Resources](#resources-category)
+* [SAS](#sas-category)
+* [Speed, Velocity, and Acceleration](#speed-velocity-and-acceleration-category)
+* [Staging](#staging-category)
+* [Survival](#survival-category)
+* [Target and Rendezvous](#target-and-rendezvous-category)
+* [Thermal](#thermal-category)
+* [Time](#time-category)
+* [Unassigned Region](#unassigned-region-category)
+* [Vessel Info](#vessel-info-category)
+
+
+ The `fc` group contains the core interface between KSP, Avionics
+ Systems, and props in an IVA.  It consists of many 'variable' functions
+ that can be used to get information as well as numerous 'action' functions
+ that are used to do things.
+
+ Due to the number of methods in the `fc` group, this document has been split
+ across three pages:
+
+ * [[MASFlightComputerProxy]] (Abort - Lights),
+ * [[MASFlightComputerProxy2]] (Maneuver Node - Reaction Wheel), and
+ * [[MASFlightComputerProxy3]] (Resources - Vessel Info).
+
+ *NOTE:* If a variable listed below includes an entry for 'Required Mod(s)',
+ then the mod listed (or any of the mods, if more than one) must be installed
+ for that particular feature to work.
+ 
+
+***
+## Resources Category
+
+
+ The resource methods report the availability of various resources aboard the
+ vessel.  They are grouped into three types.
+
+ 'Power' methods `PowerCurrent()`, etc,
+ report the state of the resource identified in the MAS config file.  By default,
+ this is `ElectricCharge`, but mods may use a different resource for power, instead.
+ By using the 'Power' methods, IVA makers do not have to worry about adapting their
+ IVA configurations for use with modded configurations, as long as the player has
+ correctly configured MAS to use the alternative power name.
+
+ 'Propellant' methods track all of the active fuel types being used by ModuleEngines
+ and ModuleEnginesFX.  Instead of reporting the current and maximum amounts in units,
+ like the 'Resource' methods do, these methods report amounts in kilograms.  Using
+ the propellant mass allows these methods to track alternate fuel types (such as mods
+ using LHyd + Oxidizer), with the downside being mixed engine configurations, such as
+ solid rockets + liquid-fueled engines) may be less helpful
+
+ 'Rcs' methods work similarly to the 'Propellant' methods, but they track resource types
+ consumed by ModuleRCS and ModuleRCSFX.
+
+ 'Resource' methods that take a numeric parameter are ordinal resource listers.  The
+ numeric parameter is a number from 0 to fc.ResourceCount() - 1.  This allows the
+ IVA maker to display an alphabetized list of resources (on an MFD, for instance).
+
+ 'Resource' methods that take a string parameter return the named resource.  The name
+ must match the `name` field of a `RESOURCE_DEFINITION` config node, or 0 will be returned.
+ 
+
+### fc.PowerCurrent()
+
+**Returns**: Current units of power.
+
+
+ Returns the current level of available power for the designated
+ "Power" resource; by default, this is ElectricCharge.
+ 
+
+### fc.PowerDelta()
+
+
+ Returns the rate of change in available power (units/sec) for the
+ designated "Power" resource; by default, this is ElectricCharge.
+ 
+
+### fc.PowerMax()
+
+
+ Returns the maximum capacity of the resource defined as "power" in
+ the config.  By default, this is ElectricCharge.
+ 
+
+### fc.PowerPercent()
+
+
+ Returns the current percentage of maximum capacity of the resource
+ designated as "power" - in a stock installation, this would be
+ ElectricCharge.
+ 
+
+### fc.PowerThreshold(double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if the power percentage is between the listed bounds.
+
+
+ Reports whether the vessel's power percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no power onboard, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
+### fc.PropellantCurrent()
+
+**Returns**: The current mass of the active propellants in the vessel, in kg.
+
+
+ Reports the total mass, in kg, of resources consumed by all currently-active engines on the vessel.
+ 
+
+### fc.PropellantDelta()
+
+**Returns**: The current propellant consumption rate, in kg/s.
+
+
+ Reports the propellant consumption rate in kg/s for all active engines on the vessel.
+ 
+
+### fc.PropellantMax()
+
+**Returns**: The maximum propellant capacity, in kg.
+
+
+ Reports the maximum amount of propellant, in kg, that may be carried aboard the vessel.
+ 
+
+### fc.PropellantPercent()
+
+**Returns**: The percentage of maximum propellant capacity that contains propellant, between 0 and 1.
+
+
+ Reports the current percentage of propellant aboard the vessel.
+ 
+
+### fc.PropellantStageCurrent()
+
+**Returns**: The current mass of propellant accessible by the current stage, in kg.
+
+
+ Reports the current amount of propellant available, in kg, to active engines on the current stage.
+ 
+
+### fc.PropellantStageMax()
+
+**Returns**: The maximum mass of propellant accessibly by the current stage, in kg.
+
+
+ Reports the maximum amount of propellant available, in kg, to the active engiens on the
+ current stage.
+ 
+
+### fc.PropellantStagePercent()
+
+**Returns**: The percentage of maximum stage propellant capacity that contains propellant, between 0 and 1.
+
+
+ Reports the percentage of propellant remaining on the current stage for the active engines.
+ 
+
+### fc.PropellantStageThreshold(double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if current stage propellant is between the listed bounds.
+
+
+ Reports whether the current stage propellant percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no propellant on the current stage, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
+### fc.PropellantThreshold(double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if propellant is between the listed bounds.
+
+
+ Reports whether the vessel's propellant percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no propellant or active engines, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
+### fc.RcsCurrent()
+
+**Returns**: Total RCS propellant mass in kg.
+
+
+ Tracks the current total mass of all resources consumed by installed RCS thrusters.
+ 
+
+### fc.RcsDelta()
+
+**Returns**: RCS propellant consumption rate in kg/s.
+
+
+ Tracks the current resource consumption rate by installed RCS thrusters.
+ 
+
+### fc.RcsMax()
+
+**Returns**: Maximum propellant capacity in kg.
+
+
+ Tracks the total mass that can be carried in all RCS propellant tanks.
+ 
+
+### fc.RcsPercent()
+
+**Returns**: Current RCS propellant supply, between 0 and 1.
+
+
+ Tracks the percentage of total RCS propellant mass currently onboard.
+ 
+
+### fc.RcsStageCurrent()
+
+**Returns**: Available RCS propellant, in kg.
+
+
+ Reports the current amount of RCS propellant available to the active stage.
+ 
+
+### fc.RcsStageMax()
+
+**Returns**: Maximum stage RCS propellant mass, in kg.
+
+
+ Reports the maximum amount of RCS propellant storage accessible by the current stage.
+ 
+
+### fc.RcsStagePercent()
+
+**Returns**: Current stage percentage, between 0 and 1.
+
+
+ Reports the percentage of RCS propellant mass available to the current stage.
+ 
+
+### fc.RcsStageThreshold(double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if current stage RCS propellant is between the listed bounds.
+
+
+ Reports whether the current stage RCS propellant percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no RCS propellant on the current stage, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
+### fc.RcsThreshold(double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if RCS propellant is between the listed bounds.
+
+
+ Reports whether the vessel's RCS propellant percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no RCS propellant, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
+### fc.ResourceCount()
+
+
+ Returns the total number of resources found on this vessel.
+ 
+
+### fc.ResourceCurrent(double resourceId)
+
+
+ Returns the current amount of the Nth resource from a name-sorted
+ list of resources.
+ 
+
+### fc.ResourceCurrent(string resourceName)
+
+
+ Return the current amount of the named resource, or zero if the
+ resource does not exist.
+ 
+
+### fc.ResourceDelta(double resourceId)
+
+
+ Returns the instantaneous change-per-second of the Nth resource,
+ or zero if the Nth resource is invalid.
+
+ A positive number means the resource is being consumed (burning fuel,
+ for instance).
+ 
+
+### fc.ResourceDelta(string resourceName)
+
+
+ Returns the instantaneous change-per-second of the resource, or
+ zero if the resource wasn't found.
+
+ A positive number means the resource is being consumed (burning fuel,
+ for instance).
+ 
+
+### fc.ResourceDensity(double resourceId)
+
+**Returns**: Density in kg / unit
+
+
+ Returns the density of the Nth resource, or zero if it is invalid.
+ 
+
+### fc.ResourceDensity(string resourceName)
+
+**Returns**: Density in kg / unit
+
+
+ Returns the density of the named resource, or zero if it wasn't found.
+ 
+
+### fc.ResourceExists(double resourceId)
+
+
+ Returns 1 if resourceId is valid (there is a resource with that
+ index on the craft).
+ 
+
+### fc.ResourceExists(string resourceName)
+
+
+ Returns 1 if the named resource is valid (the vessel has storage for
+ that resource).
+ 
+
+### fc.ResourceMass(double resourceId)
+
+
+ Returns the current mass of the Nth resource in kg.
+ 
+
+### fc.ResourceMass(string resourceName)
+
+
+ Returns the mass of the current resource supply
+ in kg.
+ 
+
+### fc.ResourceMassMax(double resourceId)
+
+
+ Returns the maximum mass of the Nth resource.
+ 
+
+### fc.ResourceMassMax(string resourceName)
+
+
+ Returns the maximum mass of the resource in (units).
+ 
+
+### fc.ResourceMax(double resourceId)
+
+
+ Returns the maximum quantity of the Nth resource.
+ 
+
+### fc.ResourceMax(string resourceName)
+
+
+ Return the maximum capacity of the resource, or zero if the resource
+ doesn't exist.
+ 
+
+### fc.ResourceName(double resourceId)
+
+
+ Returns the name of the Nth resource, or an empty string if it doesn't
+ exist.
+ 
+
+### fc.ResourcePercent(double resourceId)
+
+
+ Returns the amount of the Nth resource remaining as a percentage in
+ the range [0, 1].
+ 
+
+### fc.ResourcePercent(string resourceName)
+
+
+ Returns the amount of the resource remaining as a percentage in the
+ range [0, 1].
+ 
+
+### fc.ResourceStageCurrent(double resourceId)
+
+
+ Returns the current amount of the Nth resource in the current stage.
+ 
+
+### fc.ResourceStageCurrent(string resourceName)
+
+
+ Returns the amount of the resource remaining in the current stage.
+ 
+
+### fc.ResourceStageMax(double resourceId)
+
+
+ Returns the max amount of the Nth resource in the current stage.
+ 
+
+### fc.ResourceStageMax(string resourceName)
+
+
+ Returns the maximum amount of the resource in the current stage.
+ 
+
+### fc.ResourceStagePercent(double resourceId)
+
+
+ Returns the max amount of the Nth resource in the current stage.
+ 
+
+### fc.ResourceStagePercent(string resourceName)
+
+
+ Returns the maximum amount of the resource in the current stage.
+ 
+
+### fc.ResourceStageThreshold(string resourceName, double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if current stage resource percentage is between the listed bounds.
+
+
+ Reports whether the named resource's current stage percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no such resource on the current stage, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
+### fc.ResourceThreshold(string resourceName, double firstBound, double secondBound)
+
+* `firstBound`: The first boundary percentage, between 0 and 1.
+* `secondBound`: The second boundary percentage, between 0 and 1.
+
+**Returns**: 1 if the resource percentage is between the listed bounds.
+
+
+ Reports whether the vessel's total resource percentage falls between the two listed bounds.
+ The bounds do not need to be in numerical order.
+
+ If there is no resource capacity onboard, returns 0.  Doing so makes this
+ function useful for alerts, for example.
+ 
+
+### fc.VesselPowered()
+
+**Returns**: 1 if there is ElectricCharge, 0 otherwise.
+
+
+ Returns 1 when there is at least 0.0001 units of power available
+ to the craft.  By default, 'power' is the ElectricCharge resource,
+ but users may change that in the MAS config file.
+ 
+
+***
+## SAS Category
+
+
+ The SAS section provides methods to control and query the state of
+ a vessel's SAS stability system.
+ 
+
+### fc.GetPrecisionMode()
+
+**Returns**: 1 if the controls are in precision mode, 0 if they are not.
+
+
+ Returns whether the controls are configured for precision mode.
+ 
+
+### fc.GetSAS()
+
+
+ Returns 1 if SAS is on, 0 otherwise.
+ 
+
+### fc.GetSASMode()
+
+**Returns**: A number between 0 and 9, inclusive.
+
+
+ Returns a number representing the SAS mode:
+
+ * 0 = StabilityAssist
+ * 1 = Prograde
+ * 2 = Retrograde
+ * 3 = Normal
+ * 4 = Anti-Normal
+ * 5 = Radial In
+ * 6 = Radial Out
+ * 7 = Target
+ * 8 = Anti-Target
+ * 9 = Maneuver Node
+ 
+
+### fc.GetSASSpeedMode()
+
+
+ Return the current speed display mode: 1 for orbit, 0 for surface,
+ and -1 for target.
+ 
+
+### fc.SASHasActions()
+
+
+ Returns 1 if the SAS action group has actions assigned to it.
+ 
+
+### fc.SetSAS(bool active)
+
+
+ Set the SAS state to on or off per the parameter.
+ 
+
+### fc.SetSASMode(double mode)
+
+* `mode`: One of the modes listed above.  If an invalid value is provided, Stability Assist is set.
+
+**Returns**: 1 if the mode was set, 0 if an invalid mode was specified
+
+
+ Set the SAS mode.  Note that while you can set this mode when SAS is off, KSP
+ sets it back to Stability Assist when SAS is switched on.  Valid modes are:
+
+ * 0 = StabilityAssist
+ * 1 = Prograde
+ * 2 = Retrograde
+ * 3 = Normal
+ * 4 = Anti-Normal
+ * 5 = Radial In
+ * 6 = Radial Out
+ * 7 = Target
+ * 8 = Anti-Target
+ * 9 = Maneuver Node
+ 
+
+### fc.TogglePrecisionMode()
+
+**Returns**: 1 if precision mode is now on, 0 if it is now off.
+
+
+ Toggle precision control mode
+ 
+
+### fc.ToggleSAS()
+
+**Returns**: 1 if SAS is now on, 0 if it is now off.
+
+
+ Toggles SAS on-to-off or vice-versa
+ 
+
+### fc.ToggleSASSpeedMode()
+
+**Returns**: The new speed mode (see `fc.GetSASSpeedMode()`).
+
+
+ Toggles the SAS speed mode.
+ 
+
+### fc.TrySetSASMode(VesselAutopilot.AutopilotMode mode)
+
+* `mode`: Mode to set
+
+
+ Internal method to set SAS mode and update the UI.
+ TODO: Radial Out / Radial In may be backwards (either in the display,
+ or in the enums).
+ 
+
+***
+## Speed, Velocity, and Acceleration Category
+
+
+ Variables related to the vessels speed, velocity, and accelerations are grouped
+ in this category.
+ 
+
+### fc.Acceleration()
+
+**Returns**: Acceleration in m/s^2.
+
+
+ Returns the current acceleration of the vessel from engines, in m/s^2.
+ 
+
+### fc.AltitudeTerrainRate()
+
+**Returns**: Rate of change of terrain altitude in m/s.
+
+
+ Returns the rate at which the vessel's distance to the ground
+ is changing.  This is the vertical speed as measured from vessel
+ to surface, as opposed to measuring from a fixed altitude.  When
+ over an ocean, sea level is used as the ground height (in other
+ words, `fc.AltitudeTerrain(false)`).
+
+ Because terrain may be rough, this value may be noisy.  It is
+ smoothed using exponential smoothing, so the rate is not
+ instantaneously precise.
+ 
+
+### fc.ApproachSpeed()
+
+**Returns**: Approach speed in m/s.  Returns 0 if there is no target.
+
+
+ Returns the approach speed (the rate of closure directly towards
+ the target).  Returns 0 if there's no target or all relative
+ movement is perpendicular to the approach direction.
+ 
+
+### fc.CurrentSpeedModeSpeed()
+
+**Returns**: Current speed in m/s.
+
+
+ Returns the speed selected by the speed mode (surface, orbit, or target)
+ in m/s.
+ This value is equivalent to the speed displayed over the NavBall in the UI.
+ 
+
+### fc.EquivalentAirspeed()
+
+**Returns**: EAS in m/s.
+
+
+ Compute equivalent airspeed based on current surface speed and atmospheric density.
+
+ https://en.wikipedia.org/wiki/Equivalent_airspeed
+ 
+
+### fc.GForce()
+
+**Returns**: Current instantaneous force in Gs.
+
+
+ Returns the magnitude g-forces currently affecting the craft, in gees.
+ 
+
+### fc.HorizontalSpeed()
+
+**Returns**: Horizontal surface speed in m/s.
+
+
+ Measure of the surface speed of the vessel after removing the
+ vertical component, in m/s.
+ 
+
+### fc.IndicatedAirspeed()
+
+**Returns**: IAS in m/s.
+
+
+ Returns the indicated airspeed in m/s, based on current surface speed, atmospheric density, and Mach number.
+ 
+
+### fc.MachNumber()
+
+**Returns**: Vessel speed as a factor of the speed of sound.
+
+
+ Returns the vessel's current Mach number (multiple of the speed of sound).
+ This number only makes sense in an atmosphere.
+ 
+
+### fc.OrbitSpeed()
+
+**Returns**: Orbital speed in m/s.
+
+
+ Return the orbital speed of the vessel in m/s
+ 
+
+### fc.SpeedDisplayMode()
+
+**Returns**: 1 for "Orbit" mode, 0 for "Surface" mode, and -1 for "Target" mode.
+
+
+ Returns +1 if the KSP automatic speed display is set to "Orbit",
+ +0 if it's "Surface", and -1 if it's "Target".  This mode affects
+ SAS behaviors, so it's useful to know.
+ 
+
+### fc.SurfaceForwardSpeed()
+
+**Returns**: The vessel's velocity fore/aft velocity in m/s.
+
+
+ Returns the component of surface velocity relative to the nose of
+ the craft, in m/s.  If the vessel is near vertical, the 'forward'
+ vector is treated as the vector that faces 'down' in a horizontal
+ cockpit configuration.
+ 
+
+### fc.SurfaceLateralSpeed()
+
+**Returns**: The vessel's left/right velocity in m/s.  Right is positive; left is negative.
+
+
+ Returns the lateral (right/left) component of surface velocity in
+ m/s.  This value could become zero at extreme roll orientations.
+ Positive values are to the right, negative to the left.
+ 
+
+### fc.SurfaceSpeed()
+
+**Returns**: Surface speed in m/s.
+
+
+ Return the surface-relative speed of the vessel in m/s.
+ 
+
+### fc.TargetSpeed()
+
+**Returns**: Speed relative to the target in m/s.  0 if there is no target.
+
+
+ Target-relative speed in m/s.  0 if no target.
+ 
+
+### fc.VerticalSpeed()
+
+**Returns**: Surface-relative vertical speed in m/s.
+
+
+ Returns the vertical speed of the vessel in m/s.
+ 
+
+***
+## Staging Category
+
+
+ Controls for staging a vessel, and controlling the stage lock, and information
+ related to both staging and stage locks are all in the Staging category.
+ 
+
+### fc.CurrentStage()
+
+**Returns**: A whole number 0 or larger.
+
+
+ Returns the current stage.
+ 
+
+### fc.GetStageLocked()
+
+**Returns**: 1 if staging is locked, 0 if staging is unlocked.
+
+
+ Returns 1 if staging is locked, 0 otherwise.
+ 
+
+### fc.SetStageLocked(bool locked)
+
+* `locked`: `true` to lock staging, `false` to unlock staging.
+
+
+ Sets stage locking to the specified setting (true or false).
+ 
+
+### fc.Stage()
+
+**Returns**: 1 if the vessel staged; 0 otherwise.
+
+
+ Activate the next stage.
+ 
+
+### fc.StageReady()
+
+**Returns**: 1 if the vessel can stage, and staging is unlocked; 0 otherwise.
+
+
+ Can the vessel stage?
+ 
+
+### fc.ToggleStageLocked()
+
+**Returns**: 1 if staging is now locked; 0 if staging is now unlocked.
+
+
+ Toggle the stage lock on or off.  Returns the new state.
+ 
+
+***
+## Survival Category
+
+
+ Information related to the survivability of the current pod are grouped in the Survival
+ category.
+ 
+
+### fc.MaxImpactSpeed()
+
+**Returns**: Max impact speed of the command pod, in m/s.
+
+
+ Reports the maximum impact speed of the current part, in meters per second.
+ 
+
+***
+## Target and Rendezvous Category
+
+
+ The Target and Rendezvous section provides functions and methods related to
+ targets and rendezvous operations with a target.  These methods include raw
+ distance and velocities as well as target name and classifiers (is it a vessel,
+ a celestial body, etc).
+ 
+
+### fc.ClearTarget()
+
+**Returns**: 1 if the target was cleared, 0 otherwise.
+
+
+ Clears any targets being tracked.
+ 
+
+### fc.TargetAltitude()
+
+**Returns**: Target altitude in meters.
+
+
+ Returns the altitude of the target, or 0 if there is no target.
+ 
+
+### fc.TargetAngle()
+
+**Returns**: Returns 0 if the target is directly in front of the vessel, or
+ if there is no target; returns a number up to 180 in all other cases.  Value is in degrees.
+
+
+ Returns the raw angle between the target and the nose of the vessel,
+ or 0 if there is no target.
+ 
+
+### fc.TargetApoapsis()
+
+**Returns**: Target's Ap in meters, or 0 if there is no target.
+
+
+ Returns the target's apoapsis.
+ 
+
+### fc.TargetBodyName()
+
+
+ Returns the name of the body that the target orbits, or an empty string if
+ there is no target.
+ 
+
+### fc.TargetClosestApproachDistance()
+
+**Returns**: Closest approach distance in meters, or 0 if there is no target.
+
+
+ Returns the distance of the closest approach to the target during the
+ next orbit.  If the target is a celestial body, the closest approach
+ distance reports the predicted periapsis, with a value of 0 indicating
+ lithobraking (impact).
+ 
+
+### fc.TargetClosestApproachTime()
+
+**Returns**: Time to closest approach in seconds, or 0 if there is no target.
+
+
+ Returns the time until the closest approach to the target.
+ 
+
+### fc.TargetDistance()
+
+**Returns**: Target distance in meters, or 0 if there is no target.
+
+
+ Returns the distance to the current target in meters, or 0 if there is no target.
+ 
+
+### fc.TargetDistanceX()
+
+**Returns**: Distance in meters.  Positive means the target is to the right,
+ negative means to the left.
+
+
+ Returns the displacement between the target vessel and the reference
+ transform on the horizontal (reference-transform relative) plane in
+ meters, with target to the right = +X and left = -X.
+ 
+
+### fc.TargetDistanceY()
+
+**Returns**: Distance in meters.  Positive means the target is above the
+ craft, negative means below.
+
+
+ Returns the displacement between the target vessel and the reference
+ transform on the vertical (rt-relative) plane in meters, with target
+ up = +Y and down = -Y.
+ 
+
+### fc.TargetDistanceZ()
+
+**Returns**: Distance in meters.  Positive indicates a target in front
+ of the craft, negative indicates behind.
+
+
+ Returns the displacement between the target vessel and the reference
+ transform on the Z (fore/aft) axis in meters, with target ahead = +Z
+ and behind = -Z
+ 
+
+### fc.TargetEccentricity()
+
+**Returns**: Returns the target orbit's eccentricity.
+
+
+ Returns the eccentricity of the target's orbit, or 0 if there is no
+ target.
+ 
+
+### fc.TargetInclination()
+
+**Returns**: Target orbital inclination in degrees, or 0 if there is no target.
+
+
+ Returns the orbital inclination of the target, or 0 if there is no target.
+ 
+
+### fc.TargetIsVessel()
+
+**Returns**: 1 for vessel or docking port targets, 0 otherwise.
+
+
+ Returns 1 if the target is a vessel (vessel or Docking Port); 0 otherwise.
+ 
+
+### fc.TargetLatLonValid()
+
+**Returns**: 1 for vessel, docking port, or waypoint targets, 0 otherwise.
+
+
+ Returns whether the latitude / longitude of the target are
+ currently valid.  Only vessels, docking ports, and position
+ targets will have valid lat/lon.
+ 
+
+### fc.TargetLatitude()
+
+**Returns**: Latitude in degrees.  Positive values are north of the
+ equator, and negative values are south.
+
+
+ Returns the target latitude for targets that have valid latitudes
+ (vessel, docking port, position targets).
+ 
+
+### fc.TargetLongitude()
+
+**Returns**: Longitude in degrees.  Negative values are west of the prime
+ meridian, and positive values are east of it.
+
+
+ Returns the target longitude for targets that have valid longitudes
+ (vessel, docking port, position targets).
+ 
+
+### fc.TargetName()
+
+**Returns**: The name of the current target, or "" if there is no target.
+
+
+ Get the name of the current target, or an empty string if there
+ is no target.
+ 
+
+### fc.TargetNextMoon()
+
+**Returns**: Returns 1 if a moon was targeted.  0 otherwise.
+
+
+ Sets the target to the next moon of the body that vessel currently orbits.  If there
+ are no moons orbiting the current body, nothing happens.
+
+ If the vessel is currently targeting anything other than a moon of the current body,
+ that target is cleared and the first moon is selected, instead.
+
+ Moon order is based on the order that the moons appear in the CelestialBody's list of
+ worlds.
+
+ If the vessel is currently orbiting the Sun, this method will target planets.
+ 
+
+### fc.TargetNextVessel()
+
+**Returns**: 1 if a vessel was targeted, 0 otherwise.
+
+
+ Sets the target to the nearest vessel in same SoI as the current vessel.
+
+ If the vessel is alreadying targeting a vessel in the same SoI, the next closest one will
+ be targeted, instead.  If the current target is the closest vessel, the most distant one
+ is selected.
+ 
+
+### fc.TargetPeriapsis()
+
+**Returns**: Target's Pe in meters, or 0 if there is no target.
+
+
+ Returns the target's periapsis.
+ 
+
+### fc.TargetRelativeInclination()
+
+**Returns**: Inclination in degrees.  Returns 0 if there is no target, or the
+ target orbits a different celestial body.
+
+
+ Returns the relative inclination between the vessel and the target.
+ 
+
+### fc.TargetSameSoI()
+
+**Returns**: 1 if the target is in the same SoI; 0 if not, or if there is no target.
+
+
+ Returns 1 if there is a target, and it is in the same SoI as the
+ vessel (for example: both orbiting Kerbin, or both orbiting the Mun, but not
+ one orbiting Kerbin, and the other orbiting the Mun).
+ 
+
+### fc.TargetSMA()
+
+**Returns**: SMA in meters, or 0 if there is no target.
+
+
+ Returns the semi-major axis of the target's orbit.
+ 
+
+### fc.TargetTimeToAp()
+
+**Returns**: Time to Ap in seconds, or 0 if there's no target.
+
+
+ Returns the time until the target's next apoapsis.
+ 
+
+### fc.TargetTimeToPe()
+
+**Returns**: Time to Pe in seconds, or 0 if there's no target.
+
+
+ Returns the time until the target's next periapsis.
+ 
+
+### fc.TargetType()
+
+**Returns**: A number between 0 and 5 (inclusive)
+
+
+ Returns a number identifying the target type.  Valid results are:
+
+ * 0: No target
+ * 1: Target is a Vessel
+ * 2: Target is a Docking Port
+ * 3: Target is a Celestial Body
+ * 4: Target is a Waypoint
+ * 5: Target is an asteroid *(not yet implemented)*
+ 
+
+### fc.TargetVelocityX()
+
+**Returns**: Velocity in m/s.  Positive means the vessel is moving 'right' relative
+ to the target, and negative means 'left'.
+
+
+ **UNTESTED:** signs may be incorrect.  Please report results testing this
+ method.
+
+ Returns the target's velocity relative to the left-right axis of the vessel.
+ 
+
+### fc.TargetVelocityY()
+
+**Returns**: Velocity in m/s.  Positive means the vessel is moving 'up'
+ relative to the target, negative means relative 'down'.
+
+
+ **UNTESTED:** signs may be incorrect.  Please report results testing this
+ method.
+
+ Returns the target's velocity relative to the top-bottom axis of the
+ vessel (the top / bottom of the vessel from the typical inline IVA's
+ perspective).
+ 
+
+### fc.TargetVelocityZ()
+
+**Returns**: Velocity in m/s.  Positive means approaching, negative means departing.
+
+
+ **UNTESTED:** signs may be incorrect.  Please report results testing this
+ method.
+
+ Returns the target's velocity relative to the forward-aft axis of
+ the vessel (the nose of an aircraft, the 'top' of a vertically-launched
+ craft).
+ 
+
+### fc.TargetVesselCount()
+
+**Returns**: The number of other non-debris vessels, or 0 if there are none.
+
+
+ Returns the number of other non-debris vessels in the current SoI.  This count
+ includes landed vessels as well as vessels in flight, but it does not count the
+ current vessel.
+ 
+
+***
+## Thermal Category
+
+
+ The Thermal section contains temperature monitoring values.
+ 
+
+### fc.AmbientTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Ambient temperature in Kelvin or Celsius.
+
+
+ Returns the current atmosphere / ambient temperature outside the
+ craft.
+ 
+
+### fc.CabinTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Cabin temperature in Kelvin or Celsius.
+
+
+ Returns the temperature of the current IVA's cabin atmosphere, if the
+ pod has the appropriate PartModule (MASClimateControl).  Otherwise,
+ the part's internal temperature is provided.
+ 
+
+### fc.ExternalTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: External temperature in Kelvin or Celsius.
+
+
+ Returns the current temperature outside the vessel.
+ 
+
+### fc.HottestEngineTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Current temperature of the hottest engine in Kelvin or Celsius.
+
+
+ Returns the current temperature of the hottest engine, where hottest engine
+ is defined as "closest to its maximum temperature".
+ 
+
+### fc.HottestEngineTemperatureMax(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Current temperature of the hottest engine in Kelvin or Celsius.
+
+
+ Returns the maximum temperature of the hottest engine, where hottest engine
+ is defined as "closest to its maximum temperature".
+ 
+
+### fc.InternalTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Current temperature of the interior of the current IVA pod in Kelvin or Celsius.
+
+
+ Returns the interior temperature of the current IVA pod.  This is the part's interior
+ temperature.  For cabin temperature (with the appropriate mods), use
+ `fc.CabinTemperature()`.
+ 
+
+### fc.RadiatorActive()
+
+**Returns**: 1 if any radiators are active, or 0 if no radiators are active or no radiators
+ are installed.
+
+
+ Returns 1 if there is at least one radiator active on the vessel.
+ 
+
+### fc.RadiatorCount()
+
+
+ Returns the number of radiators installed on the craft, regardless of their status
+ (enabled / disabled / damaged).
+ 
+
+### fc.RadiatorDamaged()
+
+
+ Returns 1 if the deployable radiators are damaged.
+ 
+
+### fc.RadiatorDeployable()
+
+**Returns**: 1 if any radiators may be deployed, or 0 if no radiators may be deployed
+ or no radiators are installed.
+
+
+ Returns 1 if at least one radiator may be deployed.
+ 
+
+### fc.RadiatorInactive()
+
+**Returns**: 1 if any radiators are inactive, or 0 if no radiators are inactive or no radiators
+ are installed.
+
+
+ Returns 1 if there is at least one radiator inactive on the vessel.
+ 
+
+### fc.RadiatorMoving()
+
+**Returns**: 1 if a deployable radiator is moving, or 0 if none are moving.
+
+
+ Returns 1 if at least one radiator on the vessel is deploying or
+ retracting.
+ 
+
+### fc.RadiatorPosition()
+
+**Returns**: Radiator Position (a number between 0 and 4); 1 if no radiators are installed.
+
+
+ Returns a number representing deployable radiator position:
+
+ * 0 = Broken
+ * 1 = Retracted
+ * 2 = Retracting
+ * 3 = Extending
+ * 4 = Extended
+
+ If there are multiple radiators, the first non-broken radiator's state
+ is reported; if all radiators are broken, the state will be 0.
+ 
+
+### fc.RadiatorRetractable()
+
+**Returns**: 1 if a deployable radiator may be retracted, or 0 if none may be
+ retracted or no deployable radiators are installed.
+
+
+ Returns 1 if at least one radiator on the vessel may be retracted or
+ undeployed.
+ 
+
+### fc.RadiatorUtilization()
+
+**Returns**: Current utilization, in the range of 0 to 1.  If no active radiators are installed,
+ or none are active, returns 0.
+
+
+ Returns current radiator utilization as a percentage of maximum of active
+ radiators.
+ 
+
+### fc.SkinTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Current temperature of the interior of the current IVA pod in Kelvin or Celsius.
+
+
+ Returns the skin temperature of the current IVA pod.
+ 
+
+### fc.ToggleRadiator()
+
+
+ Deploys deployable radiators, or retracts retractable radiators.
+ 
+
+***
+## Time Category
+
+
+ The Time section provides access to the various timers in MAS (and KSP).
+ 
+
+### fc.HourOfDay(double time)
+
+* `time`: Time in seconds (eg, `fc.UT()`).
+
+**Returns**: The hour of the day, accounting for Kerbin time vs. Earth time.
+
+
+ Returns the hour of the day (0-5.999... using the Kerbin clock, 0-23.999... using the
+ Earth clock).  Fraction of the hour is retained.
+ 
+
+### fc.MET()
+
+**Returns**: Mission time, in seconds.
+
+
+ Fetch the current MET (Mission Elapsed Time) for the vessel in
+ seconds.
+ 
+
+### fc.MinutesOfHour(double time)
+
+* `time`: Time in seconds (eg, `fc.MET()`).
+
+**Returns**: A number representing the minutes in the hour in the range [0, 60).
+
+
+ Given a standard time in seconds, return the minutes of the hour (a
+ number from 0 to 60).  Fractions of a minute are retained and negative
+ values are converted to positive.
+ 
+
+### fc.SecondsOfMinute(double time)
+
+* `time`: Time in seconds (eg, `fc.MET()`).
+
+**Returns**: A number representing the seconds in the minute in the range [0, 60).
+
+
+ Given a standard time in seconds, return the seconds of the minute (the
+ number from 0 to 60).  Fractions of a second are retained and negative
+ values are converted to positive.
+ 
+
+### fc.TimeOfDay(double time)
+
+**Returns**: Number of seconds since the latest day began.
+
+
+ Similar to `fc.HourOfDay()`, but returning the answer in seconds instead
+ of hours.
+
+ When used with `fc.UT()`, for instance, it returns the number of seconds since midnight UT.
+ 
+
+### fc.TimeToAltitude(double altitude)
+
+* `altitude`: Altitude above the datum, in meters.
+
+**Returns**: Time in seconds until the altitude is crossed, or 0 if the orbit does not cross that altitude.
+
+
+ Given an altitude in meters, return the number of seconds until the vessel
+ next crosses that altitude.  If the vessel is on a hyperbolic orbit, or
+ if the orbit never crosses the given altitude, return 0.0.
+ 
+
+### fc.TimeToANEq()
+
+**Returns**: Time to AN, seconds, or 0 if the orbit is hyperbolic.
+
+
+ For non-hyperbolic orbits, returns time to the next equatorial
+ Ascending Node.
+ 
+
+### fc.TimeToANTarget()
+
+**Returns**: Time in seconds to the next ascending node, in seconds, or 0.
+
+
+ Returns the time until the next ascending node with the current target,
+ provided the target is orbiting the same body as the vessel (and the target
+ exists).
+ 
+
+### fc.TimeToAp()
+
+**Returns**: Time until Ap in seconds, or 0 if the time would be invalid.
+
+
+ Fetch the time to the next apoapsis.  If the orbit is hyperbolic,
+ or the vessel is not flying, return 0.
+ 
+
+### fc.TimeToAtmosphere()
+
+**Returns**: Time until the atmosphere boundary is crossed, in seconds; 0 for invalid times.
+
+
+ Fetch the time until the vessel's orbit next enters or exits the
+ body's atmosphere.  If there is no atmosphere, or the orbit does not
+ cross that threshold, return 0.
+ 
+
+### fc.TimeToDNEq()
+
+**Returns**: Time in seconds to the next descending node, or 0 if the orbit is hyperbolic.
+
+
+ Returns the time to the equatorial descending node, in seconds.
+ 
+
+### fc.TimeToDNTarget()
+
+**Returns**: Time in seconds to the next descending node, in seconds, or 0.
+
+
+ Returns the time until the next descending node with the current target,
+ provided the target is orbiting the same body as the vessel (and the target
+ exists).
+ 
+
+### fc.TimeToLanding()
+
+**Returns**: Time in seconds until landing; 0 for invalid times.
+
+**Required Mod(s)**: MechJeb
+
+
+ Returns the time until the vessel lands.  If MechJeb is available and the
+ landing prediction module is enabled, MechJeb's results are used.
+
+ If the orbit does not intercept the
+ surface, 0 is returned.
+ 
+
+### fc.TimeToPe()
+
+**Returns**: Time until the next Pe in seconds, or 0 if the time would
+ be invalid.  May return a negative number in hyperbolic orbits.
+
+
+ Fetch the time to the next periapsis.  If the vessel is not
+ flying, the value will be zero.  If the vessel is on a hyperbolic
+ orbit, and it has passed the periapsis already, the value will
+ be negative.
+ 
+
+### fc.TimeToSoI()
+
+**Returns**: Time until transition in seconds; 0 if the orbit does not cross a
+ Sphere of Influence.
+
+
+ Returns the number of seconds until the vessel's orbit transitions to
+ another sphere of influence (leaving the current one and entering another).
+ 
+
+### fc.UT()
+
+**Returns**: Universal Time, in seconds.
+
+
+ Fetch the current UT (universal time) in seconds.
+ 
+
+### fc.WarpRate()
+
+**Returns**: 1 for normal speed, larger values for various warps.
+
+
+ Returns the current time warp multiplier.
+ 
+
+***
+## Unassigned Region Category
+
+
+ Variables that have not been assigned to a different category are
+ dumped in this region until I figured out where to put them.
+ 
+
+### fc.Between(double value, double lowerBound, double upperBound)
+
+* `value`: The value to test.
+* `lowerBound`: The lower bound of the range to test.
+* `upperBound`: The upper bound of the range to test.
+
+**Returns**: 1 if `value` is between `lowerBound` and `upperBound`, 0 otherwise.
+
+
+ Returns 1 if `value` is at least equal to `lowerBound` and not greater
+ than `upperBound`.  Returns 0 otherwise.
+ 
+
+### fc.Remap(double value, double bound1, double bound2, double map1, double map2)
+
+* `value`: An input number
+* `bound1`: One of the two bounds of the source range.
+* `bound2`: The other bound of the source range.
+* `map1`: The first value of the destination range.
+* `map2`: The second value of the destination range.
+
+
+ Remaps `value` from the range [`bound1`, `bound2`] to the range
+ [`map1`, `map2`].
+
+ The order of the bound and map parameters will be interpreted
+ correctly.  For instance, `fc.Remap(var, 1, 0, 0, 1)` will
+ have the same effect as `1 - var`.
+ 
+
+### fc.Vector2(double x, double y)
+
+* `x`: The X parameter of the vector
+* `y`: The Y parameter of the vector
+
+**Returns**: An object that represents a two-element vector.
+
+
+ Returns a Vector2 proxy object initialized to the specified parameters.
+ 
+
+***
+## Vessel Info Category
+
+
+ The Vessel Info group contains non-flight information about the vessel (such
+ as vessel name, type, etc.).
+ 
+
+### fc.VesselName()
+
+
+ Returns the name of the vessel.
+ 
+
+### fc.VesselType()
+
+
+ Returns a string naming the type of vessel.
+ 
+
+***
+*This documentation was automatically generated from source code at 19:01 UTC on 14/Jul/2017.*
+
