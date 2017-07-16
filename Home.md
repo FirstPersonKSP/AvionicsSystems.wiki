@@ -4,9 +4,9 @@ An updated replacement for RasterPropMonitor, for Kerbal Space Program.
 
 ## Development Builds
 
-**ATTENTION:** I am releasing dev builds here for IVA creators and anyone else who is interested in previewing MAS. There is one incomplete IVA included in this build, and a second one that is more fully-featured. The IVAs are intended to demonstrate MAS capabilities.  They may not be ideally suited for general play.
+**ATTENTION:** I am releasing dev builds here for IVA creators and anyone else who is interested in previewing MAS. There are two incomplete IVA included in this package, and a third one that is mostly complete. The IVAs are intended to demonstrate MAS capabilities.  They may not be ideally suited for general play.
 
-**REQUIREMENTS:** Most prop config files in the ASET_Props directory require a recent development build of alexustas' ASET Props.  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVAs require Near Future Spacecraft or Bluedog Design Bureau.  KSP 1.3.0 is required; x64 version very strongly recommended.
+**REQUIREMENTS:** Most prop config files in the ASET_Props directory require a recent development build of alexustas' ASET Props.  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVAs require the command pods from the appropriate mods (see the readme).  KSP 1.3.0 is required; x64 version very strongly recommended.
 
 ## Installation Quick Start
 
@@ -20,9 +20,9 @@ The [[FAQ]] will (hopefully) answer common questions.
 
 For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Example 1 Throttle]].  For an interactive prop, look at [[Example 2 Action Group Button]].
 
-Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you concrete examples.  [[Tips and Tricks]] provides some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.  Familiarity with [[Persistent Variables]] is a must for immersive IVA development.  The [[Formatted Rich Text]] used in MAS is very similar to the format used in RasterPropMonitor.
+Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you concrete examples.  [[Tips and Tricks]] provides some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.  Familiarity with [[Persistent Variables]] is a must for immersive IVA development.  The [[Formatted Rich Text]] used in MAS is very similar to that used in RasterPropMonitor.
 
-[[Named Colors]] allow for a consistent look-and-feel in a set of props, and they allow the IVA creator to make change those colors by editing only one file, instead of hundreds of prop configurations.
+[[Named Colors]] allow for a consistent look-and-feel in a set of props, and they allow the IVA creator to change those colors by editing only one file, instead of hundreds of prop configurations.
 
 [[Lua Scripting]] is a key enhancement for Avionics Systems.
 
@@ -38,24 +38,24 @@ The following modules may be added to parts to enhance the IVA experience, or, i
 
 ### Avionics Systems Prop Modules
 
-MAS uses two prop modules to provide functionality in IVA, and one to extend stock behavior.  Each module can contain multiple components.  The two modules are:
+MAS uses two prop modules to provide functionality in IVA, and one to extend stock behavior.  Each module can contain multiple components.  The modules are:
 
 * [[MASComponent]] - The general-purpose prop module.  It can be used for handling colliders, animating props, providing labels, and so forth.
 * [[MASMonitor]] - The prop module for MFDs and other "monitor" style displays.
-* [[MASNavBall]] - A drop-in replacement for the stock InternalNavBall module that allows the navball to be switched off, and provides an option to limit the max navball spin rate to simulate mechanical limitations.
+* [[MASNavBall]] - A drop-in enhancement for the stock InternalNavBall module that allows the navball to be switched off, and provides an option to limit the max navball spin rate to simulate mechanical limitations.
 
 ### Avionics Systems Variable Documentation
 
-This documentation is work-in-progress, and it may change drastically.  The methods listed on the pages below are implemented and functional *(for some definition of functional)*.  Generally, I update the wiki documentation at about the same time that I update the release, so if you are building MAS locally, some methods may have changed.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
+This documentation is work-in-progress, and it may change drastically.  Most methods listed on the pages below are implemented, but some may be marked as untested or unimplemented.  Generally, I update the wiki documentation at about the same time that I update the release, so if you are building MAS locally, some methods may have changed.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
 
-* [[MASFlightComputerProxy]], [[MASFlightComputerProxy2]], and [[MASFlightComputerProxy3]] - `fc` - The interface with the core Flight Computer module.  Modules are split across three pages, grouped by category.
+* [[MASFlightComputerProxy]], [[MASFlightComputerProxy2]], and [[MASFlightComputerProxy3]] - `fc` - The interface with the core Flight Computer module.  The module is split across three pages, grouped by category.
 * [[MASIChatterer]] - `chatterer` - The interface with the Chatterer mod.
 * [[MASIFAR]] - `far` - The interface with the Ferram Aerospace Research mod.
 * [[MASIKAC]] - `kac` - The interface with the Kerbal Alarm Clock mod.
 * [[MASIMechJeb]] - `mechjeb` - The interface with the MechJeb mod.
-* [[MASINavigation]] - `nav` - Interfaces to specialized planetary navigation functions, including radio navigation emulation.
+* [[MASINavigation]] - `nav` - Interfaces to specialized planetary navigation functions, including radio navigation emulation.  *In Progress*
 * [[MASIRealChute]] - `realchute` - The interface with the RealChute mod (and methods to control stock parachutes).
-* [[MASITransfer]] - `transfer` - The interface to interplanetary transfer calculations such as those found in the Protractor mod.  **NOTE:** The computations may be removed during development.
+* [[MASITransfer]] - `transfer` - The interface to interplanetary transfer calculations such as those found in the Protractor mod.
 
 ### Fonts
 
