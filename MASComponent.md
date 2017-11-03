@@ -128,18 +128,20 @@ out of range.  Not valid with trigger = LOOP.
 
 ## COLLIDER_EVENT
 
-A Collider Event action is used to respond to button presses and releases.
+A Collider Event action is used to respond to button presses and releases.  The Collider may use a variable to disable the collider when the controlling variable is out of range.  The variable is optional, and it operates either in Boolean Mode or Range Mode.
 
 ```
 COLLIDER_EVENT
 {
-    name = Toggle switch
-    collider = SwitchColider
-    onClick = fc.ToggleRCS()
-    //onRelease = fc.ToggleRCS()
+	name = Toggle switch
+	collider = SwitchColider
+	onClick = fc.ToggleRCS()
+	//onRelease = fc.ToggleRCS()
 	//autoRepeat = 0.1
 	//sound = 
 	//volume = 
+	//variable = 
+	//range = 
 }
 ```
 
@@ -153,6 +155,8 @@ in the same Collider Event.
 * **sound**: Optional.  Required if 'volume' is present.  When present, plays the specified audio when the click event
 fires.
 * **volume**: Optional.  Required if 'sound' is present.  Adjusts the volume of the click sound.
+* **variable**: Optional.  When a 'variable' is used, the collider is only processed when the variable is in range (either Boolean Mode, or Threshold Mode).  If no 'variable' is defined, the collider always works.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, causes 'variable' to operate in Range Mode.
 
 
 ## COLOR_SHIFT
