@@ -306,6 +306,7 @@ IMAGE
 	//size = 256,256
 	//variable = fc.GetPersistentAsNumber("ShowImage")
 	//range = 0.5, 1.1
+//rotation = fc.Roll()
 }
 ```
 
@@ -320,6 +321,7 @@ is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
 'variable' operates in Threshold Mode; when absent, the 'variable' operates in
 Boolean Mode.
+* **rotation**: Optional.  Applies a rotation to the image in degrees as provided by the variable.  Rotation is anchored around the center of the image, with a clockwise winding.
 
 
 ## LINE_GRAPH
