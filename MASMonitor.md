@@ -455,12 +455,12 @@ The 'textfile' is usually the better choice for multi-line text.
 this text.  If this parameter is omitted, the font listed in the MASMonitor config section is used.
 * **style**: Optional.  Default 'Normal'.  The style of font to use, if available.  Valid options are `Normal` (the default), `Bold`, `Italic`, and `BoldAndItalic`.  Note that the use of [[Formatted Rich Text]] tags that change the style will override the `style` field.
 * **fontSize**: Optional.  The width and height of this text as rendered on the
-screen, in pixels.  If it is omitted, the default fromn MASMonitor is used.
+screen, in pixels.  If it is omitted, the default from MASMonitor is used.
 * **textColor**: Optional.  The default text color for this text.  If the entry is
 omitted, the default found in MASMonitor is used.
 * **position**: Optional.  Default (0, 0).  An offset from the upper-left corner for
 the text being rendered.  The offset is in units of character columns and rows,
-not pixels.
+not pixels.  The row and column size is based on the 'fontSize' of the MASMonitor, not the optional 'fontSize' specified in the TEXT node.
 * **variable**: Optional.  When present, the variable will control whether this text
 is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
