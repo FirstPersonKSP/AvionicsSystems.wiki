@@ -373,6 +373,14 @@
  recovered.
  
 
+### fc.RunMonitorStartupScript()
+
+**Returns**: The number of scripts executed.
+
+
+ Run the `startupScript` on every monitor in the pod that has a defined `startupScript`.
+ 
+
 ### fc.ScrollingMarquee(string inputString, double maxChars, double scrollRate)
 
 * `inputString`: The string to use for the marquee.
@@ -1360,5 +1368,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:01 UTC on 14/Jul/2017.*
+*This documentation was automatically generated from source code at 14:10 UTC on 5/Nov/2017.*
 
