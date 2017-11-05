@@ -306,7 +306,8 @@ IMAGE
 	//size = 256,256
 	//variable = fc.GetPersistentAsNumber("ShowImage")
 	//range = 0.5, 1.1
-//rotation = fc.Roll()
+	//rotation = fc.Roll()
+	//rotationOffset = 64, 0
 }
 ```
 
@@ -321,7 +322,8 @@ is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
 'variable' operates in Threshold Mode; when absent, the 'variable' operates in
 Boolean Mode.
-* **rotation**: Optional.  Applies a rotation to the image in degrees as provided by the variable.  Rotation is anchored around the center of the image, with a clockwise winding.
+* **rotation**: Optional.  Applies a rotation to the image in degrees as provided by the variable.  Rotation is anchored around the center of the image (unless moved with 'rotationOffset'), with a clockwise winding.
+* **rotationOffset**: Optional.  Default (0, 0).  Ignored when 'rotation' is not present.  Moves the center of rotation from the middle of the image by the specified distance in pixels (+X is to the right, +Y is down, like other monitor coordinates).
 
 
 ## LINE_GRAPH
