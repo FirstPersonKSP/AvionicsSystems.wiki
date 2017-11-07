@@ -376,6 +376,49 @@ is rendered or not.
 'variable' operates in Threshold Mode; when absent, the 'variable' operates in
 Boolean Mode.
 
+## LINE_STRING
+
+A Line String nodes draws an arbitrary sequence of connected lines.  It can be used to draw simple line segments using two vertices, or more complex shapes using multiple vertices.  The line string is extremely configurable, allowing variables to alter the start color and line width, end color and line width, and any vertex positions along the string.
+
+Because this node generates a line string, it can be used to generate closed polygons (triangles, rectangles, etc.) by duplicating the first vertex as the last vertex.
+
+There is no arbitrary limit to the number of vertices that can be included in a line string.
+
+```
+LINE_STRING
+{
+	name = Line String renderer
+		
+	position = 256, 256
+
+	startColor = 0, 255, 0, 255
+	endColor = fc.GetThrottle() * 255, 255, 0, 255
+		
+	startWidth = 2.5
+	endWidth = 2.5 + fc.GetThrottle()*5
+		
+	vertex = 0, 0
+	vertex = 64 + fc.GetThrottle() * 64, 32 * fc.StickPitch()
+	vertex = 0, -64
+	...
+		
+	//variable = 1
+	//range = 0.5, 1.5
+}
+```
+
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **position**: Required.  The pixel offset from the upper-left corner of the page for the origin of the line string.
+* **startColor**: Required.  The color of the line string at the first vertex.  The line will smoothly blend from this color to 'endColor'.
+* **endColor**: Optional.  Defaults to 'startColor'.  The color of the line string at the last vertex.
+* **startWidth**: Required.  The width of the line string (in pixels) at the first vertex.  The line will smoothly blend from this width to 'endWidth'.
+* **endWidth**: Optional.  Defaults to 'startWidth'.  The width of the line string (in pixels) at the last vertex.
+* **vertex**: Minimum of two required.  More than two, optional.  Provides the (x, y) offset from 'position' for each vertex in the line string.
+* **variable**: Optional.  When present, the variable will control whether this line string
+is rendered or not.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
+'variable' operates in Threshold Mode; when absent, the 'variable' operates in
+Boolean Mode.
 
 ## NAVBALL
 
