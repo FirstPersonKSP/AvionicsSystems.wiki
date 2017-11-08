@@ -387,23 +387,24 @@ There is no arbitrary limit to the number of vertices that can be included in a 
 ```
 LINE_STRING
 {
-	name = Line String renderer
-		
+	name = Srf Prograde pitch line
+
 	position = 256, 256
 
-	startColor = 0, 255, 0, 255
-	endColor = fc.GetThrottle() * 255, 255, 0, 255
+	startColor = 155, 255, 155, 255
+	endColor = fc.GetThrottle() * 155, 255, 0, 255
 		
-	startWidth = 2.5
-	endWidth = 2.5 + fc.GetThrottle()*5
+	startWidth = 3.5
+	//endWidth = 4.5
 		
-	vertex = 0, 0
-	vertex = 64 + fc.GetThrottle() * 64, 32 * fc.StickPitch()
-	vertex = 0, -64
+	vertex = -62, fc.Remap(fc.PitchSurfacePrograde(), -8, 8, -62, 62)
+	vertex = 62, fc.Remap(fc.PitchSurfacePrograde(), -8, 8, -62, 62)
 	...
 		
 	//variable = 1
 	//range = 0.5, 1.5
+
+	//rotation = fc.GetRoll()
 }
 ```
 
@@ -419,6 +420,7 @@ is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
 'variable' operates in Threshold Mode; when absent, the 'variable' operates in
 Boolean Mode.
+* **rotation**: Optional.  When present, the 'rotation' variable will rotate all of the line strings around 'position'.
 
 ## NAVBALL
 
