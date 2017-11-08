@@ -378,11 +378,15 @@ Boolean Mode.
 
 ## LINE_STRING
 
-A Line String nodes draws an arbitrary sequence of connected lines.  It can be used to draw simple line segments using two vertices, or more complex shapes using multiple vertices.  The line string is extremely configurable, allowing variables to alter the start color and line width, end color and line width, and any vertex positions along the string.
+A Line String nodes draws an arbitrary sequence of connected lines.  It can be used to draw simple line segments using two vertices, or more complex shapes using multiple vertices.  The line string is extremely configurable, allowing variables to alter the start color and line width, end color and line width, and vertex positions along the string.
 
 Because this node generates a line string, it can be used to generate closed polygons (triangles, rectangles, etc.) by duplicating the first vertex as the last vertex.
 
+Line strings may also use a texture to apply effects, such as a dotted line.  The texture is applied with the U coordinate increasing between vertices, while the V coordinate increases across the width of the line.  MAS adjusts the texture scale to attempt to keep the displayed texture at a 1:1 scale along the U direction (that is, if the texture is 32 pixels long, MAS will try to adjust the texture's scaling so it repeats every 32 pixels of line length).
+
 There is no arbitrary limit to the number of vertices that can be included in a line string.
+
+**NOTE:** KSP 1.3 uses Unity 5.4. The Unity 5.4 LineRenderer object that Line String uses has two bugs that affect the line quality.  First, some segments of the line string have coordinates crossed so the line segment looks like a bowtie (it gets narrow in the middle).  Second, the UV scaling is not perfect if the line segments have different lengths.  It appears that the LineRenderer object divides the texture scaling across the segments of the line string, so the texture repeats the same amount in each segment.
 
 ```
 LINE_STRING
@@ -390,6 +394,7 @@ LINE_STRING
 	name = Srf Prograde pitch line
 
 	position = 256, 256
+	//texture = path/to/texture
 
 	startColor = 155, 255, 155, 255
 	endColor = fc.GetThrottle() * 155, 255, 0, 255
@@ -410,6 +415,7 @@ LINE_STRING
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
 * **position**: Required.  The pixel offset from the upper-left corner of the page for the origin of the line string.
+* **texture**: Optional.  A URI to a texture that will be applied to the line string.
 * **startColor**: Required.  The color of the line string at the first vertex.  The line will smoothly blend from this color to 'endColor'.
 * **endColor**: Optional.  Defaults to 'startColor'.  The color of the line string at the last vertex.
 * **startWidth**: Required.  The width of the line string (in pixels) at the first vertex.  The line will smoothly blend from this width to 'endWidth'.
