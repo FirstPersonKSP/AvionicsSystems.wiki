@@ -506,6 +506,12 @@
  Return heading relative to the surface in degrees [0, 360)
  
 
+### fc.HeadingPrograde()
+
+
+ Return the heading of the surface velocity vector relative to the surface in degrees [0, 360)
+ 
+
 ### fc.Pitch()
 
 
@@ -1368,5 +1374,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:10 UTC on 5/Nov/2017.*
+*This documentation was automatically generated from source code at 20:25 UTC on 8/Nov/2017.*
 
