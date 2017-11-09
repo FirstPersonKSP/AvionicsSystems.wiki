@@ -16,9 +16,13 @@ MODULE
 	currentPan = 0
 	tiltRange = 0, 0
 	currentTilt = 0
+
 	cameraTransformName = ""
+	cameraResolution = 512
+
 	translation = 0, 0, 0
 	rotation = 0, 0, 0
+
 	cameraName = ""
 	showFov = false
 }
@@ -31,6 +35,7 @@ MODULE
 * **tiltRange** - Defines the maximum up and down rotation of the camera, in degrees.
 * **currentTilt** - This value will change in flight if the user tilts a camera.
 * **cameraTransformName** - Required.  Specifies the transform in the prop where the camera is attached.  The following two fields allow the camera to be moved and rotated from that location.
+* **cameraResolution** - Optional.  Defaults to 512.  Determines the size of the render texture that the camera uses.  Valid values range from 64 to 2048.  Values outside of that range will be clamped to that range.  Values that are not a power-of-2 will be rounded down to the next lower power-of-2.  Note that larger render textures may not be beneficial for most players, since their hardware may not support the large sizes, and it could slow down game performance.
 * **translation** - Specifies the offset from `cameraTransformName` where the camera should be created.
 * **rotation** - Specifies the rotation (in degrees) that the camera should be rotated from `cameraTransformName`'s forward (blue) axis.
 * **cameraName** - A user-configurable field naming the camera.  An initial default name may be provided in the config.
