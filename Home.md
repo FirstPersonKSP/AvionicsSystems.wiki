@@ -6,6 +6,14 @@ An updated replacement for RasterPropMonitor, for Kerbal Space Program.
 
 Most prop config files in the ASET_Props directory require a recent development build of alexustas' ASET Props.  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVAs require the command pods from the appropriate mods (see the readme).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
 
+Some features in MAS require other mods in order to function.  If the prerequisite mod is not installed, then MAS will still operate, but that feature will be unavailable.
+
+* **Chatterer**: Required for the `chatterer.` features.  Visit [Chatterer](https://forum.kerbalspaceprogram.com/index.php?/topic/83290-13x-chatterer-v0993-whos-talked-about-words-27-may-2017/) on the KSP forum.
+* **Ferram Aerospace Research**: Required for the `far.` features.  Visit [FAR](https://forum.kerbalspaceprogram.com/index.php?/topic/19321-130-ferram-aerospace-research-v0159-liebe-82117/) on the KSP forum.
+* **Kerbal Alarm Clock**: Required for the `kac.` features.  Visit [KAC](https://forum.kerbalspaceprogram.com/index.php?/topic/22809-13x-kerbal-alarm-clock-v3850-may-30/) on the KSP forum.
+* **MechJeb**: Required for delta-V computations, time-to-landing computations, as well as all of the `mechjeb.` functionality.  Visit [MechJeb](https://forum.kerbalspaceprogram.com/index.php?/topic/154834-130-anatid-robotics-mumech-mechjeb-autopilot-261-27-may-2017/) on the KSP forum.
+* **RealChute**: Required for the `realchute.` features.  Visit [RealChute](https://forum.kerbalspaceprogram.com/index.php?/topic/52931-13-realchute-parachute-systems-v144-010617/) on the KSP forum.
+
 ## Development Builds
 
 Dev builds are available occasionally on DropBox.  If you are interested in the bleeding edge features being developed, PM MOARdV on the KSP Forum to receive notifications.  Or browse the list of [issues](https://github.com/MOARdV/AvionicsSystems/issues) - if I publish an unofficial dev build to test a new feature, there will be a notification there.
