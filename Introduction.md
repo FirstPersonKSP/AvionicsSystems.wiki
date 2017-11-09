@@ -159,7 +159,7 @@ if variable > lower_variable and variable < upper_variable then
     Do In-range Action
 else
     Do Out-of-range Action
-endif
+end
 ```
 
 What would be better (and what MAS does) is allow simple variables to test
