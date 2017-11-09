@@ -1,4 +1,4 @@
-##Under the Hood
+## Under the Hood
 
 Or, theory of operation.  Or, lots of words.
 
@@ -40,7 +40,7 @@ unique identifier so that the right values are dispatched to the right flight
 computers at load time.
 
 From a scripting point of view, there is only the MASFlightComputer, accessed
-using 'fc.'.  It automatically routes vessel-specific queries to the
+using `fc.`.  It automatically routes vessel-specific queries to the
 MASVesselComputer.
 
 The data sources are partitioned between MASFlightComputer and MASVesselComputer
