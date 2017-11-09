@@ -6,6 +6,8 @@ An updated replacement for RasterPropMonitor, for Kerbal Space Program.
 
 Most prop config files in the ASET_Props directory require a recent development build of alexustas' ASET Props.  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVAs require the command pods from the appropriate mods (see the readme).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
 
+Many / most IVAs using MAS require **Module Manager**, which is not included in the MAS distribution.  Visit [Module Manager](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-130-module-manager-281-june-29th-2017-with-n-cats-physics/) on the KSP forum to get your copy.
+
 Some features in MAS require other mods in order to function.  If the prerequisite mod is not installed, then MAS will still operate, but that feature will be unavailable.
 
 * **Chatterer**: Required for the `chatterer.` features.  Visit [Chatterer](https://forum.kerbalspaceprogram.com/index.php?/topic/83290-13x-chatterer-v0993-whos-talked-about-words-27-may-2017/) on the KSP forum.
