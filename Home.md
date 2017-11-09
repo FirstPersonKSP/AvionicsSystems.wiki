@@ -18,7 +18,7 @@ Some features in MAS require other mods in order to function.  If the prerequisi
 
 ## Development Builds
 
-Dev builds are available occasionally on DropBox.  If you are interested in the bleeding edge features being developed, PM MOARdV on the KSP Forum to receive notifications.  Or browse the list of [issues](https://github.com/MOARdV/AvionicsSystems/issues) - if I publish an unofficial dev build to test a new feature, there will be a notification there.
+Dev builds are available occasionally on DropBox.  If you are interested in the bleeding edge features being developed, PM MOARdV on the KSP Forum to receive notifications.  Or browse the list of [issues](https://github.com/MOARdV/AvionicsSystems/issues) - if I publish an unofficial dev build to test a new feature, there will be a notification there.  Keep in mind that these features are for IVA creation, and the sample IVAs included in MAS may or may not take advantage of those features.  The dev builds are geared more towards IVA developers.
 
 ## Installation Quick Start
 
