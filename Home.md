@@ -2,11 +2,13 @@
 
 An updated replacement for RasterPropMonitor, for Kerbal Space Program.
 
+## Requirements
+
+Most prop config files in the ASET_Props directory require a recent development build of alexustas' ASET Props.  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVAs require the command pods from the appropriate mods (see the readme).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
+
 ## Development Builds
 
-**ATTENTION:** I am releasing dev builds here for IVA creators and anyone else who is interested in previewing MAS. There are two incomplete IVA included in this package, and a third one that is mostly complete. The IVAs are intended to demonstrate MAS capabilities.  They may not be ideally suited for general play.
-
-**REQUIREMENTS:** Most prop config files in the ASET_Props directory require a recent development build of alexustas' ASET Props.  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVAs require the command pods from the appropriate mods (see the readme).  KSP 1.3.0 is required; x64 version very strongly recommended.
+Dev builds are available occasionally on DropBox.  If you are interested in the bleeding edge features being developed, PM MOARdV on the KSP Forum to receive notifications.  Or browse the list of [issues](https://github.com/MOARdV/AvionicsSystems/issues) - if I publish an unofficial dev build to test a new feature, there will be a notification there.
 
 ## Installation Quick Start
 
@@ -15,6 +17,10 @@ The quick start guide for [[Installation]] should help you through the manual in
 ## Frequently Asked Questions
 
 The [[FAQ]] will (hopefully) answer common questions.
+
+Want to request a feature?  Want to report a bug?  Please visit the [Issues](https://github.com/MOARdV/AvionicsSystems/issues) page and create a new issue.
+
+Review the [[Changelog]] for updates and a list of known issues.  Releases are on the [Releases](https://github.com/MOARdV/AvionicsSystems/releases) page.
 
 ## Getting Started for Prop Makers
 
