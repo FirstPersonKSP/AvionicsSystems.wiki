@@ -1,0 +1,39 @@
+## Current Release
+
+### MAS v0.10.0
+For KSP 1.3.0 - KSP 1.3.1, released 5 Nov 2017.
+
+#### Known Issues
+* CAMERA nodes display artifacts when the Scatterer mod is installed.
+* CAMERA nodes do not update correctly when a part containing a camera is removed during flight (either staging or undocking).
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+
+#### New Features
+* [IMAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#image) nodes in a MASMonitor page may now be rotated by a variable.  The rotation defaults around the center of the image, but the rotation anchor point may be offset.
+* [MASContextMenu](https://github.com/MOARdV/AvionicsSystems/wiki/MASContextMenu) has been added.  This is a part module that can allow MAS actions to be triggered from the context menu (right-click menu) of a part as well as from an action group.
+
+#### Fixes
+* The font rendering system for TEXT nodes in a MASMonitor page has been substantially improved.
+
+## Under Development
+
+### MAS v0.11.0
+For KSP 1.3.0 - KSP 1.3.1, unreleased.
+
+#### Known Issues
+* CAMERA nodes display artifacts when the Scatterer mod is installed.
+* CAMERA nodes do not update correctly when a part containing a camera is removed during flight (either staging or undocking).
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* LINE_STRING segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
+
+#### New Features
+* The [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) MASMonitor node displays a line string of two or more points with fully-configurable vertex positions, beginning and end colors, and beginning and end line widths.  A texture may be applied to create dotted-line effects.  In addition, a `rotation` variable can be used to rotate the entire line string as a single unit.  Issue #17.
+* `fc.HeadingPrograde()` provides the heading of the surface prograde vector, as opposed to `fc.Heading()`, which reports the heading of the front of the vessel.  Issue #70.
+
+#### Fixes
+* No major fixes.
+
+## Earlier Releases
+
+### Pre-MAS v0.10.0
+Various development builds.
