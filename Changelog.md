@@ -21,18 +21,17 @@ For KSP 1.3.0 - KSP 1.3.1, released 5 Nov 2017.
 For KSP 1.3.0 - KSP 1.3.1, unreleased.
 
 #### Known Issues
-* CAMERA nodes display artifacts when the Scatterer mod is installed.
-* CAMERA nodes do not update correctly when a part containing a camera is removed during flight (either staging or undocking).
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
-* LINE_STRING segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
+* [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
 
 #### New Features
 * The [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) MASMonitor node displays a line string of two or more points with fully-configurable vertex positions, beginning and end colors, and beginning and end line widths.  A texture may be applied to create dotted-line effects.  In addition, a `rotation` variable can be used to rotate the entire line string as a single unit.  Issue #17.
-* `missingTexture` on a CAMERA node in a monitor specifies the texture to use when a missing camera is selected, or the active camera is lost.  Issue #60.
-* `fc.HeadingPrograde()` provides the heading of the surface prograde vector, as opposed to `fc.Heading()`, which reports the heading of the front of the vessel.  Issue #70.
+* `missingTexture` on a [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) node in a monitor specifies the texture to use when a missing camera is selected, or the active camera is lost.  Issue #60.
+* `fc.HeadingPrograde()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcheadingprograde)) provides the heading of the surface prograde vector, as opposed to `fc.Heading()`, which reports the heading of the front of the vessel.  Issue #70.
 
 #### Fixes
-* CAMERA nodes detect when the active camera is lost (through staging, for instance), and they now revert to the `missingTexture`, if provided, or blank display.  Issue #60.
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes detect when the active camera is lost (through staging, for instance), and they now revert to the `missingTexture`, if provided, or blank display.  Issue #60.
 
 ## Earlier Releases
 
