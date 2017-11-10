@@ -150,7 +150,7 @@
 ### fc.TerrainHeight()
 
 
- Returns the terrain height relative to the planet's datum (sea
+ Returns the terrain height beneath the vessel relative to the planet's datum (sea
  level or equivalent).  Height in meters.
  
 
@@ -417,6 +417,33 @@
  Returns the speed of a synchronous orbit.  Provided an orbit is
  perfectly circular, an orbit that has this velocity will be
  synchronous.
+ 
+
+### fc.BodyTerrainHeight(object id, double latitude, double longitude)
+
+* `id`: The name or index of the body of interest.
+* `latitude`: Latitude of the location of interest in degrees.
+* `longitude`: Longitude of the location of interest in degrees.
+
+**Returns**: Terrain height in meters.  Will return negative values for locations below sea level.
+
+
+ Returns the terrain height at a given latitude and longitude relative to the
+ planet's datum (sea level or equivalent).  Height in meters.
+ 
+
+### fc.BodyTerrainSlope(object id, double latitude, double longitude)
+
+* `id`: The name or index of the body of interest.
+* `latitude`: Latitude of the location of interest in degrees.
+* `longitude`: Longitude of the location of interest in degrees.
+
+**Returns**: Slope in degrees.
+
+
+ Returns an estimate of the terrain slope at a given latitude and longitude.
+ If the location is beneath the ocean, it provides the slope of the ocean floor.
+ Values near the poles may be very inaccurate.
  
 
 ***
@@ -1364,5 +1391,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:01 UTC on 14/Jul/2017.*
+*This documentation was automatically generated from source code at 16:52 UTC on 10/Nov/2017.*
 
