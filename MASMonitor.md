@@ -475,6 +475,109 @@ is rendered or not.
 'variable' operates in Threshold Mode; when absent, the 'variable' operates in
 Boolean Mode.
 
+## RPM_MODULE
+
+The RPM Module node provides a way to interact with legacy RasterPropMonitor mod bridge components.  In RPM, a mod can provide a number of methods in a module, and RPM would call those methods to render images or text on one of its own monitors.
+
+MAS is able to reproduce that behavior, although the prop config maker will need to take some additional steps, since MAS does not include RPM's 'magic' module instantiation code.
+
+**IN PROGRESS:** Document how to make this work.
+
+### Prop Configuration
+
+The first important difference is that the config maker *must* include the internal modules that the monitor uses in the *prop's* configuration.  MAS will not magically add those modules at run time.  If the module is not already present in the prop, that module will be treated as non-functional.
+
+To add the module configuration, simply copy the `BACKGROUNDHANDLER` OR `PAGEHANDLER` from an RPM config, change the node name to `MODULE`, and add it to the prop.  Note that some mods, such as DPAI, have both `BACKGROUNDHANDLER` and `PAGEHANDLER` nodes.  Include only the one that has most of the data.
+
+One way to add the modules is to use a Module Manager config, such as:
+```
+@PROP[MAS_ALCOR_MFD1]:NEEDS[SCANsat]
+{
+	MODULE
+	{
+		name = JSISCANsatRPM
+		buttonUp = 0
+		buttonDown = 1
+		buttonEnter = 2
+		buttonEsc = 3
+		buttonHome = 4
+		buttonRight = 5
+		buttonLeft = 6
+		buttonR9 = 7
+		buttonR10 = 8
+		mapDivider = 2
+		resourceInterpolation = 4
+		zoomModifier = 2.0
+		iconPixelSize = 16
+		iconShadowShift = 2,2
+		scaleBarPosition = 16,144
+		scaleBar = JSI/RasterPropMonitor/Library/Textures/scalebar
+		scaleLabels = JSI/RasterPropMonitor/Library/Textures/scaleLabels
+	}
+}
+```
+
+Note that you do not need to include any of the 'method' fields in this node.  Those are used in RPM_MODULE.
+
+### RPM_MODULE Configuration
+
+Add an RPM_MODULE node to your page, as seen below.  If there was a 'pageActiveMethod' or 'buttonClickMethod' in the RPM handler node, copy those to the RPM_MODULE.
+
+If the source node was a `BACKGROUNDHANDLER`, copy the 'method' field to 'renderMethod' in RPM_MODULE.  If the source node was a `PAGEHANDLER`, copy the 'method' field to 'pageTextMethod'.  If the mod includes both a background and a page text method, you will need to include both the 'renderMethod' and 'pageTextMethod'.
+
+The 'renderSize' field applies only if there is a 'renderMethod'.  If the mod does not have a 'renderMethod', the following information does not apply.
+
+The 'renderSize' field is used because some mods assumed MFDs were always 640x640, since the RPM example MFDs used those dimensions.  If those mods render to a texture with different dimensions, the result will be incomplete.
+
+If 'renderSize' is omitted, or it is set to a different size than the 'size' field, MAS will create a render texture for the mod to render to, and it will create a second render texture to display the results.  The rendered image will be resized appropriately to fit on the display.
+
+For mods that do pay attention to the render texture dimensions and adjust themselves correctly, set 'renderSize' equal to 'size'.  When these two sizes are the same, MAS creates only one render texture, and the mod draws directly into it.  Doing so saves video memory, and it makes performance a little bit better.
+
+Mods that have been tested and found to work correctly with 'renderSize' = 'size' are:
+* (I need to test the mods)
+
+### Module Fields
+```
+RPM_MODULE
+{
+	name = Legacy SCANsat display
+
+	moduleName = JSISCANsatRPM
+
+	renderMethod = MapRenderer
+	buttonClickMethod = ButtonProcessor
+	pageActiveMethod = PageActive
+	//pageTextMethod =
+
+	renderSize = 512, 512
+
+	texture = ASET/ASET_Props/MFDs/ScreenPlates/noscansat
+
+	//buttonMapping =
+	//...
+
+	position = 0, 0
+	size = 512, 512
+}
+```
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **moduleName**: Required.  The name of the RPM bridge module.  In an RPM config, this would be the 'name' for the `BACKGROUNDHANDLER` node or `PAGEHANDLER` node.
+* **renderMethod**:
+* **buttonClickMethod**:
+* **pageActiveMethod**:
+* **pageTextMethod**:
+* **renderSize**: Optional.  Default (640, 640).  This is the size of the render texture that the 'renderMethod' will use.  Please read the notes above to understand when and why you would use this field.
+* **texture**: Optional.  A URI to the texture that will be displayed if the module listed in 'moduleName' is not found.  If 'texture' is not provided and the module is not found, the rendered area will be black.
+* **buttonMapping**:
+* **position**: Optional.  Default (0,0).  The pixel offset from the upper-left
+corner of the page.
+* **size**: Optional.  Defaults to the configured size of the monitor.  Specifies the
+desired pixel width and height of the displayed image or text.
+* **variable**: Optional.  When present, the variable will control whether this text
+is rendered or not.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
+'variable' operates in Threshold Mode; when absent, the 'variable' operates in
+Boolean Mode.
 
 ## TEXT
 
