@@ -529,12 +529,7 @@ The 'renderSize' field applies only if there is a 'renderMethod'.  If the mod do
 
 The 'renderSize' field is used because some mods assumed MFDs were always 640x640, since the RPM example MFDs used those dimensions.  If those mods render to a texture with different dimensions, the result will be incomplete.
 
-If 'renderSize' is omitted, or it is set to a different size than the 'size' field, MAS will create a render texture for the mod to render to, and it will create a second render texture to display the results.  The rendered image will be resized appropriately to fit on the display.
-
-For mods that do pay attention to the render texture dimensions and adjust themselves correctly, set 'renderSize' equal to 'size'.  When these two sizes are the same, MAS creates only one render texture, and the mod draws directly into it.  Doing so saves video memory, and it makes performance a little bit better.
-
-Mods that have been tested and found to work correctly with 'renderSize' = 'size' are:
-* (I need to test the mods)
+If 'renderSize' is omitted, and the RPM module does not appear to render correctly, add 'renderSize = 640, 640' to the `RPM_MODULE` configuration and see if the module renders correctly.
 
 ### Module Fields
 ```
@@ -549,7 +544,7 @@ RPM_MODULE
 	pageActiveMethod = PageActive
 	//pageTextMethod =
 
-	renderSize = 512, 512
+	//renderSize = 640, 640
 
 	texture = ASET/ASET_Props/MFDs/ScreenPlates/noscansat
 
@@ -562,17 +557,17 @@ RPM_MODULE
 ```
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
 * **moduleName**: Required.  The name of the RPM bridge module.  In an RPM config, this would be the 'name' for the `BACKGROUNDHANDLER` node or `PAGEHANDLER` node.
-* **renderMethod**:
-* **buttonClickMethod**:
-* **pageActiveMethod**:
-* **pageTextMethod**:
-* **renderSize**: Optional.  Default (640, 640).  This is the size of the render texture that the 'renderMethod' will use.  Please read the notes above to understand when and why you would use this field.
+* **renderMethod**: Optional.  Most RPM bridge modules use a `BACKGROUNDHANDLER` to draw graphics for display on the MFD.  The 'renderMethod' is the 'method' field from the corresponding `BACKGROUNDHANDLER` node.
+* **buttonClickMethod**: Optional.  The 'buttonClickMethod' is used to notify the bridge mod of relevant button clicks.  This field should be copied directly from the `BACKGROUNDHANDLER` node or `PAGEHANDLER` node.
+* **pageActiveMethod**: Optional.  The 'pageActiveMethod' is used to notify the bridge mod when it is being displayed and needs to update itself, or when it is no longer being displayed.  This field should be copied directly from the `BACKGROUNDHANDLER` node or `PAGEHANDLER` node.
+* **pageTextMethod**: Optional.  This field is the 'method' field from the corresponding `PAGEHANDLER` node.
 * **texture**: Optional.  A URI to the texture that will be displayed if the module listed in 'moduleName' is not found.  If 'texture' is not provided and the module is not found, the rendered area will be black.
 * **buttonMapping**:
 * **position**: Optional.  Default (0,0).  The pixel offset from the upper-left
 corner of the page.
 * **size**: Optional.  Defaults to the configured size of the monitor.  Specifies the
 desired pixel width and height of the displayed image or text.
+* **renderSize**: Optional.  Defaults to 'size'.  This is the size of the render texture that the 'renderMethod' will use.  Please read the notes above to understand when and why you would use this field.
 * **variable**: Optional.  When present, the variable will control whether this text
 is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
