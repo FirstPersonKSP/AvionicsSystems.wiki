@@ -30,6 +30,8 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `missingTexture` on a [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) node in a monitor specifies the texture to use when a missing camera is selected, or the active camera is lost.  Issue #60.
 * `fc.HeadingPrograde()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcheadingprograde)) provides the heading of the surface prograde vector, as opposed to `fc.Heading()`, which reports the heading of the front of the vessel.  Issue #70.
 * `fc.BodyTerrainHeight(id, latitude, longitude)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyterrainheightobject-id-double-latitude-double-longitude)) and `fc.BodyTerrainSlope(id, latitude, longitude)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyterrainslopeobject-id-double-latitude-double-longitude)) report the terrain altitude and terrain slope, respectively, at a given location on the selected body.  Issue #73.
+* The [RPM_MODULE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rpm_module) node in MASMonitor allows MAS to interact with modules written for RasterPropMonitor.  Issue #69.
+* `fc.SlopeAngle()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcslopeangle)) reports the slope of the ground beneath the vessel.
 * Retired the modified BDB Kane and Mk3-9 command pods, since they are woefully out of date.
 
 #### Fixes
