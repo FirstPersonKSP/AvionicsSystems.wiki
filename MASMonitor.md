@@ -137,6 +137,60 @@ Boolean Mode.
 * **missingTexture**: Optional.  The 'missingTexture' provides the URI to a texture that should be displayed if MAS is unable to find the selected camera.  This "missing camera" texture is also displayed when the active camera is no longer available (for instance, if it is lost due to staging or undocking).
 
 
+## ELLIPSE
+
+An Ellipse node draws a closed line string around a center location, appearing as a circle (when both the X and Y radius are the same) or an ellipse (when the radii differ).  The ellipse is extremely configurable, allowing variables to alter the start color and line width, as well as end color and line width.
+
+Ellipses may also use a texture to apply effects, such as a dotted line.  The texture is applied with the U coordinate increasing between vertices, while the V coordinate increases across the width of the line.  MAS adjusts the texture scale to attempt to keep the displayed texture at a 1:1 scale along the U direction (that is, if the texture is 32 pixels long, MAS will try to adjust the texture's scaling so it repeats every 32 pixels of line length).
+
+There is no arbitrary limit to the number of vertices that can be used in an ellipse.
+
+**NOTE:** KSP 1.3 uses Unity 5.4. The Unity 5.4 LineRenderer object that Ellipse uses has a bug that may affect the line quality.  Some segments of the line string have coordinates crossed so the line segment looks like a bowtie (it gets narrow in the middle).
+
+```
+ELLIPSE
+{
+	name = Some round lines
+
+	position = 256, 256
+	//texture = path/to/texture
+
+	startColor = 155, 255, 155, 255
+	endColor = fc.GetThrottle() * 155, 255, 0, 255
+		
+	startWidth = 3.5
+	//endWidth = 4.5
+		
+	vertexCount = 32
+
+	radiusX = 5.0
+	//radiusY = 5.0
+		
+	//variable = 1
+	//range = 0.5, 1.5
+
+	//rotation = fc.GetRoll()
+}
+```
+
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **position**: Required.  The pixel offset from the upper-left corner of the page for the origin of the ellipse.
+* **texture**: Optional.  A URI to a texture that will be applied to the lines of the ellipse.
+* **startColor**: Required.  The color of the ellipse at the first vertex (directly to the right when not rotated).  The line will smoothly blend from this color to 'endColor'.
+* **endColor**: Optional.  Defaults to 'startColor'.  The color of the ellipse at the last vertex, once it has wrapped around the origin.
+* **startWidth**: Required.  The width of the line string (in pixels) at the first vertex.  The line will smoothly blend from this width to 'endWidth'.
+* **endWidth**: Optional.  Defaults to 'startWidth'.  The width of the line string (in pixels) at the last vertex.
+* **vertexCount**: Required.  Must be at least 3.  Determines the number of vertices used to create the ellipse (more vertices results in a higher quality curve, but it also increases the overhead of creating the ellipse).
+* **radiusX**: Required.  Describes the radius of the ellipse along the horizontal (X) axis.
+* **radiusY**: Optional.  Describes the radius of the ellipse along the vertical (Y) axis.  When omitted, radiusY = radiusX, creating a circle.
+* **variable**: Optional.  When present, the variable will control whether this line string
+is rendered or not.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
+'variable' operates in Threshold Mode; when absent, the 'variable' operates in
+Boolean Mode.
+* **rotation**: Optional.  When present, the 'rotation' variable will rotate all of the line strings around 'position'.
+
+
 ## HORIZON
 
 The Horizon node renders an artificial horizon, such as would be found on aircraft.  It is
