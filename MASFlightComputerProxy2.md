@@ -650,6 +650,15 @@
  it will use FAR's computation of sideslip.
  
 
+### fc.SlopeAngle()
+
+**Returns**: Slope of the terrain below the vessel, or 0 if the slope cannot be read.
+
+
+ Returns the slope of the terrain directly below the vessel.  If the vessel's altitude
+ is too high to read the slope, returns 0.
+ 
+
 ### fc.YawAntiNormal()
 
 
@@ -1374,5 +1383,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:25 UTC on 8/Nov/2017.*
+*This documentation was automatically generated from source code at 17:30 UTC on 13/Nov/2017.*
 
