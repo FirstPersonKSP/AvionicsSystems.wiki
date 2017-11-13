@@ -481,13 +481,11 @@ The RPM Module node provides a way to interact with legacy RasterPropMonitor mod
 
 MAS is able to reproduce that behavior, although the prop config maker will need to take some additional steps, since MAS does not include RPM's 'magic' module instantiation code.
 
-**IN PROGRESS:** Document how to make this work.
-
 ### Prop Configuration
 
 The first important difference is that the config maker *must* include the internal modules that the monitor uses in the *prop's* configuration.  MAS will not magically add those modules at run time.  If the module is not already present in the prop, that module will be treated as non-functional.
 
-To add the module configuration, simply copy the `BACKGROUNDHANDLER` OR `PAGEHANDLER` from an RPM config, change the node name to `MODULE`, and add it to the prop.  Note that some mods, such as DPAI, have both `BACKGROUNDHANDLER` and `PAGEHANDLER` nodes.  Include only the one that has most of the data.
+To add the module configuration, simply copy the `BACKGROUNDHANDLER` OR `PAGEHANDLER` from an RPM config, change the node name to `MODULE`, and add it to the prop.  Note that some mods, such as DPAI, have both `BACKGROUNDHANDLER` and `PAGEHANDLER` nodes.  Include only the one that has most of the data.  You do not need to include two MODULEs.
 
 One way to add the modules is to use a Module Manager config, such as:
 ```
@@ -517,13 +515,13 @@ One way to add the modules is to use a Module Manager config, such as:
 }
 ```
 
-Note that you do not need to include any of the 'method' fields in this node.  Those are used in RPM_MODULE.
+Note that you do not need to include any of the 'method' fields in this node.  Those are added to `RPM_MODULE`.
 
 ### RPM_MODULE Configuration
 
-Add an RPM_MODULE node to your page, as seen below.  If there was a 'pageActiveMethod' or 'buttonClickMethod' in the RPM handler node, copy those to the RPM_MODULE.
+Add an `RPM_MODULE` node to your page, as seen below.  If there was a 'pageActiveMethod' or 'buttonClickMethod' in the RPM handler node, copy those to the `RPM_MODULE`.
 
-If the source node was a `BACKGROUNDHANDLER`, copy the 'method' field to 'renderMethod' in RPM_MODULE.  If the source node was a `PAGEHANDLER`, copy the 'method' field to 'pageTextMethod'.  If the mod includes both a background and a page text method, you will need to include both the 'renderMethod' and 'pageTextMethod'.
+If the source node was a `BACKGROUNDHANDLER`, copy the 'method' field to 'renderMethod' in RPM_MODULE.  If the source node was a `PAGEHANDLER`, you will need to use its 'method' field in a TEXT node (see TEXT).
 
 The 'renderSize' field applies only if there is a 'renderMethod'.  If the mod does not have a 'renderMethod', the following information does not apply.
 
@@ -542,13 +540,13 @@ RPM_MODULE
 	renderMethod = MapRenderer
 	buttonClickMethod = ButtonProcessor
 	pageActiveMethod = PageActive
-	//pageTextMethod =
 
 	//renderSize = 640, 640
 
 	texture = ASET/ASET_Props/MFDs/ScreenPlates/noscansat
 
-	//buttonMapping =
+	//buttonMapping = 0, fc.GetPersistentAsNumber("%AUTOID%-RpmCode") == 0
+	//buttonMapping = 1, fc.GetPersistentAsNumber("%AUTOID%-RpmCode") == 1
 	//...
 
 	position = 0, 0
@@ -560,7 +558,6 @@ RPM_MODULE
 * **renderMethod**: Optional.  Most RPM bridge modules use a `BACKGROUNDHANDLER` to draw graphics for display on the MFD.  The 'renderMethod' is the 'method' field from the corresponding `BACKGROUNDHANDLER` node.
 * **buttonClickMethod**: Optional.  The 'buttonClickMethod' is used to notify the bridge mod of relevant button clicks.  This field should be copied directly from the `BACKGROUNDHANDLER` node or `PAGEHANDLER` node.
 * **pageActiveMethod**: Optional.  The 'pageActiveMethod' is used to notify the bridge mod when it is being displayed and needs to update itself, or when it is no longer being displayed.  This field should be copied directly from the `BACKGROUNDHANDLER` node or `PAGEHANDLER` node.
-* **pageTextMethod**: Optional.  This field is the 'method' field from the corresponding `PAGEHANDLER` node.
 * **texture**: Optional.  A URI to the texture that will be displayed if the module listed in 'moduleName' is not found.  If 'texture' is not provided and the module is not found, the rendered area will be black.
 * **buttonMapping**:
 * **position**: Optional.  Default (0,0).  The pixel offset from the upper-left
@@ -581,6 +578,8 @@ Simple text can be defined in the Text node using a 'text' field, while complex 
 text residing in a separate file may referenced with a 'textfile' field.  All text supports
 Formatted Rich Text.
 
+The Text node may also render text from a RasterPropModule bridge mod, such as the text overlay seen in the DPAI mode.  For this configuration, the bridge mod needs to be configured as described in RPM_MODULE, and the 'method' field needs to be included in a 'textmethod' entry in the Text node.
+
 These text nodes are not as complex as a Text Label - there are no controls for alignment,
 font size, anchors, etc.  However, they still support Formatted Rich Text.
 
@@ -590,6 +589,7 @@ TEXT
   name = Important Text Node
   text = Hello, world!
   //textfile = MOARdV/AvionicsSystems/Sample/helloworld.txt
+  //textmethod = DPAI_RPM:getPageText
   //font = InconsolataGo
   //style = Bold
   //fontSize = 16, 32
@@ -601,10 +601,11 @@ TEXT
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
-* **text**: Required if there is not a 'textfile' entry.  Text that is displayed for
+* **text**: Required if there is not a 'textfile' or a 'textmethod' entry.  Text that is displayed for
 this node, similar to a Text Label action in MASComponent.
-* **textfile**: Required if there is not a 'text' entry; ignored if there is a
+* **textfile**: Required if there is not a 'text' entry or a 'textmethod' entry; ignored if there is a
 'text' field.  Refers to a text file that contains the text that will be rendered.
+* **textmethod**: Required if there is not a 'text' entry or a 'textfile' entry; ignored if either of those entries are present.  Refers to an RPM bridge plugin that can display text on the monitor.  The 'textmethod' is formatted by applying the 'name' field from the RPM `PAGEHANDLER` node, followed be a ':', followed by the 'method' from the `PAGEHANDLER`, such as `textmethod = DPAI_RPM:getPageText`.
 The 'textfile' is usually the better choice for multi-line text.
 * **font**: Optional. The name of the font to use for rendering
 this text.  If this parameter is omitted, the font listed in the MASMonitor config section is used.
