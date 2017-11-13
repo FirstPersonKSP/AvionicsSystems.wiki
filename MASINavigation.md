@@ -52,8 +52,6 @@
 **Returns**: Latitude in degrees.
 
 
- **UNTESTED**
-
  Returns the latitude found at the given range along the given bearing.
 
  **TODO:** Replace `fc.DestinationLatitude` and `fc.DestinationLongitude` with
@@ -69,8 +67,6 @@
 **Returns**: Latitude in degrees.
 
 
- **UNTESTED**
-
  Returns the latitude found at the given range along the given bearing from the current vessel.
  
 
@@ -84,8 +80,6 @@
 **Returns**: Longitude in degrees.
 
 
- **UNTESTED**
-
  Returns the longitude found at the given range along the given bearing from the point of origin.
  
 
@@ -96,8 +90,6 @@
 
 **Returns**: Longitude in degrees.
 
-
- **UNTESTED**
 
  Returns the longitude found at the given range along the given bearing from the current vessel.
  
@@ -148,5 +140,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:09 UTC on 10/May/2017.*
+*This documentation was automatically generated from source code at 14:56 UTC on 13/Nov/2017.*
 
