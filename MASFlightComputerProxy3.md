@@ -1549,17 +1549,6 @@
  have the same effect as `1 - var`.
  
 
-### fc.Vector2(double x, double y)
-
-* `x`: The X parameter of the vector
-* `y`: The Y parameter of the vector
-
-**Returns**: An object that represents a two-element vector.
-
-
- Returns a Vector2 proxy object initialized to the specified parameters.
- 
-
 ***
 ## Vessel Info Category
 
@@ -1581,5 +1570,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:01 UTC on 14/Jul/2017.*
+*This documentation was automatically generated from source code at 22:08 UTC on 14/Nov/2017.*
 
