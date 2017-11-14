@@ -34,7 +34,7 @@ Review the [[Changelog]] for updates and a list of known issues.  Releases are o
 
 ## Getting Started for Prop Makers
 
-For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Example 1 Throttle]].  For an interactive prop, look at [[Example 2 Action Group Button]].  A more involved example is [[Example 3 RPM Modules]], which shows suggested values for using external modules designed to interact with RasterPropMonitor.  [[Example 4 JSIActionGroupSwitch]] shows how to use MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.
+For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Example 1 Throttle]].  For an interactive prop, look at [[Example 2 Action Group Button]].  A more involved example is [[Example 3 RPM Modules]], which shows suggested values for using external modules designed to interact with RasterPropMonitor.  [[Example 4 JSIActionGroupSwitch]] shows how to use MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.  [[Example 5 RasterPropMonitor]] shows a rudimentary start to configuring an MFD, although you're better off looking at MOARdV/MAS_ASET/ALCORMFD40x20 and MOARdV/MFD in the installation.
 
 
 Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you concrete examples.  [[Tips and Tricks]] provides some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.  Familiarity with [[Persistent Variables]] is a must for immersive IVA development.  The [[Formatted Rich Text]] used in MAS is very similar to that used in RasterPropMonitor.
@@ -88,10 +88,3 @@ The [[MASMonitor]] CAMERA node may optionally apply a post-processing shader to 
 ![MAS Settings Button](http://imageshack.com/a/img922/2494/6U07SR.png)
 
 Avionics Systems may be configured using the Application Launcher button from the Space Center scene.  Take a look at [[MAS Settings]] for more detail.
-
-## Examples
-
-Your best source for examples will be found in the ASET_Props and Props folders in the distribution.  The pages below are fairly old.
-
-
-[[RasterPropMonitor Example]] - using MASMonitor (work in progress).
