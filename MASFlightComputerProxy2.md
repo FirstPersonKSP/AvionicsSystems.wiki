@@ -900,6 +900,30 @@
  a number.  The existing value of the persistent is replaced.
  
 
+### fc.SetPersistentBlended(string persistentName, double value, double maxChangePerSecond)
+
+* `persistentName`: The name of the persistent variable to change.
+* `value`: The new value for this variable.
+* `maxChangePerSecond`: The maximum amount the existing variable may change per second.
+
+**Returns**: The resulting value.
+
+
+ Set a persistent to `value`, but allow the persistent to change by at most `maxChangePerSecond`
+ from its initial value.
+
+ If the persistent did not already exist, or if it was a string that could not be converted to
+ a number, it is set to value immediately.
+
+ For other cases, the persistent's value is updated by adding or subtracting the minimum of
+ (maxChangePerSecond * timestep) or Abs(old value - value).
+
+ While this method is a "setter" method, it is best applied where its results are displayed,
+ such as a number on an MFD, or controlling the animation of a prop.  This will ensure that
+ the number continually updates, whereas using this method in a collider action will cause it
+ to only update the value when the collider is hit.
+ 
+
 ### fc.TogglePersistent(string persistentName)
 
 * `persistentName`: The name of the persistent variable to change.
@@ -1383,5 +1407,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:30 UTC on 13/Nov/2017.*
+*This documentation was automatically generated from source code at 15:27 UTC on 14/Nov/2017.*
 
