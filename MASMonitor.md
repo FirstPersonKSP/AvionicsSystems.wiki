@@ -777,3 +777,32 @@ is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
 'variable' operates in Threshold Mode; when absent, the 'variable' operates in
 Boolean Mode.
+
+## VIEWPORT
+
+A Viewport node allows the IVA designer to mask out parts of the data displayed below it.  Primary uses are for masking complex lines or graphics that are supposed to be constrained within a certain portion of the screen.
+
+The viewport is a rectangle defined by of two corners, the upper-left and lower-right.  Anything that is listed earlier than the viewport in the page definition will be obstructed by the viewport, unless it falls inside the bounds of the viewport's rectangle.
+
+```
+VIEWPORT
+{
+	name = Test Viewport
+		
+	upperLeftCorner = 128, 128
+	lowerRightCorner = 384, 256 + 256 * fc.GetThrottle()
+		
+	color = 128, 128, 0, 255
+		
+	//variable =
+	//range =
+}
+```
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **upperLeftCorner**: Required.  Describes the upper-left corner of the viewport.  Note that either or both parameter may be a variable.
+* **lowerRightCorner**: Required.  Describes the lower-right corner of the viewport.  Note that either or both parameter may be a variable.
+* **color**: Optional.  Defaults to (0, 0, 0, 255).  The color of the viewport mask.  Any channel may be a variable.
+* **variable**: Optional.  When present, the variable will control whether or not the viewport is enabled.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
+'variable' operates in Threshold Mode; when absent, the 'variable' operates in
+Boolean Mode.
