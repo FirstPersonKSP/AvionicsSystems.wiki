@@ -26,13 +26,14 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
 
 #### New Features
+* `fc.SetPersistentBlended(persistentName, value, maxChangePerSecond)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetpersistentblendedstring-persistentname-double-value-double-maxchangepersecond)) can be used to blend a numeric persistent value from one value to the next over a period of time.  Issue #10.
 * The [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) MASMonitor node displays a line string of two or more points with fully-configurable vertex positions, beginning and end colors, and beginning and end line widths.  A texture may be applied to create dotted-line effects.  In addition, a `rotation` variable can be used to rotate the entire line string as a single unit.  Issue #17.
 * The [ELLIPSE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#ellipse) MASMonitor nodes displays a line string ellipse or circle around an origin.  Line the LINE_STRING, above, the colors and widths may be changed at run-time, a texture may be applied to apply effects, and a `rotation` variable may be used to rotate it.  Issue #17.
 * `missingTexture` on a [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) node in a monitor specifies the texture to use when a missing camera is selected, or the active camera is lost.  Issue #60.
 * `fc.HeadingPrograde()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcheadingprograde)) provides the heading of the surface prograde vector, as opposed to `fc.Heading()`, which reports the heading of the front of the vessel.  Issue #70.
 * `fc.BodyTerrainHeight(id, latitude, longitude)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyterrainheightobject-id-double-latitude-double-longitude)) and `fc.BodyTerrainSlope(id, latitude, longitude)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyterrainslopeobject-id-double-latitude-double-longitude)) report the terrain altitude and terrain slope, respectively, at a given location on the selected body.  Issue #73.
-* The [RPM_MODULE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rpm_module) node in MASMonitor allows MAS to interact with modules written for RasterPropMonitor.  Issue #69.
 * `fc.SlopeAngle()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcslopeangle)) reports the slope of the ground beneath the vessel.
+* The [RPM_MODULE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rpm_module) node in MASMonitor allows MAS to interact with modules written for RasterPropMonitor.  Issue #69.
 * Retired the modified BDB Kane and Mk3-9 command pods, since they are woefully out of date.
 
 #### Fixes
