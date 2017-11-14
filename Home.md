@@ -34,7 +34,8 @@ Review the [[Changelog]] for updates and a list of known issues.  Releases are o
 
 ## Getting Started for Prop Makers
 
-For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Example 1 Throttle]].  For an interactive prop, look at [[Example 2 Action Group Button]].
+For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Example 1 Throttle]].  For an interactive prop, look at [[Example 2 Action Group Button]].  A more involved example is [[Example 3 RPM Modules]], which shows suggested values for using external modules designed to interact with RasterPropMonitor.  [[Example 4 JSIActionGroupSwitch]] shows how to use MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.
+
 
 Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you concrete examples.  [[Tips and Tricks]] provides some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.  Familiarity with [[Persistent Variables]] is a must for immersive IVA development.  The [[Formatted Rich Text]] used in MAS is very similar to that used in RasterPropMonitor.
 
@@ -92,6 +93,5 @@ Avionics Systems may be configured using the Application Launcher button from th
 
 Your best source for examples will be found in the ASET_Props and Props folders in the distribution.  The pages below are fairly old.
 
-[[JSIActionGroupSwitch Example]] - using MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.
 
 [[RasterPropMonitor Example]] - using MASMonitor (work in progress).
