@@ -1201,11 +1201,17 @@
 
 * `useThrottleLimits`: Apply throttle limits?
 
+**Returns**: Maximum thrust in kN
+
 
  Returns the maximum thrust in kN for the current altitude.
  
 
-### fc.MaxTWR()
+### fc.MaxTWR(bool useThrottleLimits)
+
+* `useThrottleLimits`: Apply throttle limits?
+
+**Returns**: Thrust-to-weight ratio, between 0 and 1.
 
 
  Returns the maximum thrust-to-weight ratio.
@@ -1391,5 +1397,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:46 UTC on 13/Nov/2017.*
+*This documentation was automatically generated from source code at 13:42 UTC on 16/Nov/2017.*
 
