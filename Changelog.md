@@ -34,6 +34,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `fc.BodyTerrainHeight(id, latitude, longitude)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyterrainheightobject-id-double-latitude-double-longitude)) and `fc.BodyTerrainSlope(id, latitude, longitude)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyterrainslopeobject-id-double-latitude-double-longitude)) report the terrain altitude and terrain slope, respectively, at a given location on the selected body.  Issue #73.
 * `fc.SlopeAngle()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcslopeangle)) reports the slope of the ground beneath the vessel.
 * The [RPM_MODULE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rpm_module) node in MASMonitor allows MAS to interact with modules written for RasterPropMonitor.  Issue #69.
+* `fc.MaxTWR(useThrottleLimits)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcmaxtwrbool-usethrottlelimits)) now requires a `useThrottleLimits` parameter.  Issue #79.
 * Retired the modified BDB Kane and Mk3-9 command pods, since they are woefully out of date.
 * The `DYNAMIC_TEXTURE_SHIFT` MASComponent node has been removed.  A future release will incorporate its capabilities into `TEXTURE_SHIFT`.
 
