@@ -39,7 +39,8 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 
 #### Fixes
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes detect when the active camera is lost (through staging, for instance), and they now revert to the `missingTexture`, if provided, or blank display.  Issue #60.
-* HORIZONTAL_BAR and VERTICAL_BAR no longer fail to function if their optional border lines are not used.  Issue #78.
+* [HORIZONTAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#horizontal_bar) and [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) no longer fail to function if their optional border lines are not used.  Issue #78.
+* `fc.GetRCSActive()`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcsactive)) returns 1 only if an RCS thruster is actively firing, not just armed.  Issue #80.
 
 ## Earlier Releases
 
