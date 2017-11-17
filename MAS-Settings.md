@@ -18,6 +18,6 @@ Controls the size of the render texture used to draw the camera views.  For lowe
 
 ### Radio Navigation
 
-These settings are tied to the MASINavigation module.  They are used to control the propagation of radio navigation signals by modifying the computed distance from a radio beacon to the horizon.
+These settings are tied to the [[MASINavigation]] module and [[Radio Navigation]].  They are used to control the propagation of radio navigation signals by modifying the computed distance from a radio beacon to the horizon.
 
 **Radio Propagation** is a global multiplier that affects all nav beacon types.  The other three options affect only the specified beacon type.
