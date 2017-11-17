@@ -88,3 +88,5 @@ The [[MASMonitor]] CAMERA node may optionally apply a post-processing shader to 
 ![MAS Settings Button](http://imageshack.com/a/img922/2494/6U07SR.png)
 
 Avionics Systems may be configured using the Application Launcher button from the Space Center scene.  Take a look at [[MAS Settings]] for more detail.
+
+Additionally, custom radio navigation beacons may be added using `MAS_NAVAID` config files, as described under [[Radio Navigation]].
