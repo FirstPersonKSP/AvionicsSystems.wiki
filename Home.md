@@ -71,7 +71,7 @@ This documentation is work-in-progress, and it may change drastically.  Most met
 * [[MASIFAR]] - `far` - The interface with the Ferram Aerospace Research mod.
 * [[MASIKAC]] - `kac` - The interface with the Kerbal Alarm Clock mod.
 * [[MASIMechJeb]] - `mechjeb` - The interface with the MechJeb mod.
-* [[MASINavigation]] - `nav` - Interfaces to specialized planetary navigation functions, including radio navigation emulation.  *In Progress*
+* [[MASINavigation]] - `nav` - Interfaces to specialized planetary navigation functions, including [[Radio Navigation]] emulation.  *In Progress*
 * [[MASIRealChute]] - `realchute` - The interface with the RealChute mod (and methods to control stock parachutes).
 * [[MASITransfer]] - `transfer` - The interface to interplanetary transfer calculations such as those found in the Protractor mod.
 
