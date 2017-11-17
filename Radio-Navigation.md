@@ -40,6 +40,7 @@ MAS_NAVAID
 * **altitude**: The ASL (or Altitude above Datum for oceanless worlds) of the transmitter.
 * **type**: The type of the transmitter.  The type must be exactly one of the following: 
 
+#### Supported Beacon Types
 * `NDB` - Non-directional beacon.
 * `NDB DME` - Non-directional beacon with co-located Distance Measuring Equipment.
 * `VOR` - VHF Omni-directional Range beacon.
