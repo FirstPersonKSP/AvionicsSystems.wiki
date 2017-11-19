@@ -1,5 +1,10 @@
 # MASINavigation.cs
 
+## Contents
+
+* [General Navigation](#general-navigation-category)
+* [Radio Navigation](#radio-navigation-category)
+
 **CAUTION:** These methods are subject to change as this code matures.
 
  MASINavigation encapsulates navigation functionality, including
@@ -13,6 +18,14 @@
  Equations adapted from http://www.movable-type.co.uk/scripts/latlong.html.
  
 
+***
+## General Navigation Category
+
+
+ The General Navigation section contains general-purpose navigational formulae that can be used
+ for navigation near a planet's surface.
+ 
+
 ### nav.Bearing(double latitude1, double longitude1, double latitude2, double longitude2)
 
 * `latitude1`: Latitude of position 1 in degrees.  Negative values indicate south, positive is north.
@@ -22,8 +35,6 @@
 
 **Returns**: Bearing (heading) in degrees.
 
-
- **UNTESTED**
 
  Returns the great-circle route bearing from (lat1, lon1) to (lat2, lon2).
  
@@ -35,8 +46,6 @@
 
 **Returns**: Hearing in degrees from the vessel to the destination.
 
-
- **UNTESTED**
 
  Returns the great-circle bearing from the vessel to the specified
  lat/lon coordinates.
@@ -140,5 +149,85 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:56 UTC on 13/Nov/2017.*
+## Radio Navigation Category
+
+
+ The Radio Navigation section provides methods for emulating navigational radio
+ on board aircraft (or ships, or whatever).
+
+ Most methods are centered around a selected radio (the `radioId` parameter, and
+ they assume all computations in relation to the current active vessel.  Because
+ these methods emulate navigational radios, they account for limitations caused
+ by the curvature of the planet as well as limited radio broadcasting distances.
+
+ Because of this, methods may return values indicating "no signal" even if the
+ radio is tuned to a correct value.
+
+ The `radioId` parameter may be any integer (non-integer numbers are converted to
+ integers).  MAS does not place any restrictions on how many radios are used
+ on a vessel, not does it place restrictions on what radio ids may be used.  If
+ the IVA creator wishes to use ids 2, 17, and 21, then MAS allows it.
+
+ Frequency is assumed to be in MHz, and MAS assumes radios have about a 10kHz
+ minimum frequency separation (real-world VOR uses 50kHz), so setting a radio
+ to 105.544 will select any navaids on a frequency between 105.494 and 105.594.
+ 
+
+### nav.GetNavAidDME(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: As described in the summary.
+
+
+ Queries the radio beacon selected by radioId to determine if it includes
+ DME equipment.  Returns one of three values:
+
+ * -1: No navaid beacons are in range on the current frequency.
+ * 0: A navaid beacon is in range, but it does not support DME.
+ * 1: A navaid beacon is in range, and it supports DME.
+ 
+
+### nav.GetNavAidType(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: As described in the summary.
+
+
+ Returns the type of radio beacon the radio currently is detecting.  Returns
+ one of three values:
+
+ * 0: No navaid beacons are in range on the current frequency.
+ * 1: Beacon is NDB.
+ * 2: Beacon is VOR.
+ * 3: Beacon is ILS.
+ 
+
+### nav.GetRadioFrequency(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: 0 if the radio does not have a frequency set, otherwise, the frequency.
+
+
+ Returns the radio frequency setting for the specified radio.
+ 
+
+### nav.SetRadioFrequency(double radioId, double frequency)
+
+* `radioId`: The id of the radio, any integer value.
+* `frequency`: The frequency of the radio, assumed in MHz.
+
+**Returns**: 1 if the radio was switched off, or if any radios have a frequency within 10kHz of the requested frequency (regardless of range).
+
+
+ Sets the specified navigational radio to the frequency.
+
+ If frequency is less than or equal to 0.0, the radio is
+ switched off.
+ 
+
+***
+*This documentation was automatically generated from source code at 15:23 UTC on 19/Nov/2017.*
 
