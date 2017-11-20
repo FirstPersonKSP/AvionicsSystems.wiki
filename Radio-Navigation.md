@@ -14,7 +14,7 @@ MAS includes a number of radio navigation beacons in GameData/MOARdV/AvionicsSys
 
 ### Configuring Beacons
 
-All beacons must be placed in a config file, under a top-level node of `MAS_NAVAID`.  Each beacon is in its own `NAVAID` config node, as shown below.  Note that all nodes are required.
+All beacons must be placed in a config file, under a top-level node of `MAS_NAVAID`.  Each beacon is in its own `NAVAID` config node, as shown below.  Unless otherwise noted, all nodes are required.
 ```
 MAS_NAVAID
 {
@@ -28,6 +28,10 @@ MAS_NAVAID
     longitude = -74.5175
     altitude = 160
     type = VOR DME
+    //maximumRangeILS = 30000
+    //approachHeadingILS = 90
+    //horizontalSectorILS = 17.5
+    //verticalSectorILS = 1.5
   }
 }
 ```
@@ -38,7 +42,11 @@ MAS_NAVAID
 * **frequency**: The frequency of the station.  Nav beacons are selected by setting a nav radio to a specified frequency.
 * **latitude**, **longitude**: The latitude and longitude of the beacon, in decimal degrees (eg, 10* 30'N is 10.5).
 * **altitude**: The ASL (or Altitude above Datum for oceanless worlds) of the transmitter.
-* **type**: The type of the transmitter.  The type must be exactly one of the following: 
+* **type**: The type of the transmitter.  The type must be exactly one of the entries under 'Supported Beacon Types'.
+* **maximumRangeILS**: Required only for ILS and ILS DME sites, otherwise ignored.  The maximum range of the ILS transmitter, in meters.
+* **approachHeadingILS**: Required only for ILS and ILS DME sites, otherwise ignored.  The heading for which the ILS system provides guidance.
+* **horizontalSectorILS**: Required only for ILS and ILS DME sites, otherwise ignored.  The maximum horizontal deflection from the approach heading where the ILS signal is detected.
+* **verticalSectorILS**: Required only for ILS and ILS DME sites, otherwise ignored.  The maximum vertical deflection from the glide slope where the ILS signal is detected.
 
 #### Supported Beacon Types
 * `NDB` - Non-directional beacon.
