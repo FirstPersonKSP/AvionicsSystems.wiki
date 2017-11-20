@@ -161,16 +161,16 @@
  by the curvature of the planet as well as limited radio broadcasting distances.
 
  Because of this, methods may return values indicating "no signal" even if the
- radio is tuned to a correct value.
+ radio is tuned to a valid beacon.
 
- The `radioId` parameter may be any integer (non-integer numbers are converted to
+ The `radioId` parameter should be an integer (non-integer numbers are converted to
  integers).  MAS does not place any restrictions on how many radios are used
  on a vessel, not does it place restrictions on what radio ids may be used.  If
  the IVA creator wishes to use ids 2, 17, and 21, then MAS allows it.
 
  Frequency is assumed to be in MHz, and MAS assumes radios have about a 10kHz
  minimum frequency separation (real-world VOR uses 50kHz), so setting a radio
- to 105.544 will select any navaids on a frequency between 105.494 and 105.594.
+ to 105.544 will select any navaids on a frequency between 105.499 and 105.599.
  
 
 ### nav.GetNavAidDME(double radioId)
@@ -186,6 +186,29 @@
  * -1: No navaid beacons are in range on the current frequency.
  * 0: A navaid beacon is in range, but it does not support DME.
  * 1: A navaid beacon is in range, and it supports DME.
+ 
+
+### nav.GetNavAidIdentifier(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: Beacon identifier, or an empty string if no beacon is in range on the current frequency.
+
+
+ Get the identifier for the beacon on the selected radio.  The identifier is typically a
+ three letter code, such as 'CST'.  If no beacon is selected, or no beacon is in range,
+ returns an empty string.
+ 
+
+### nav.GetNavAidName(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: Beacon name, or an empty string if no beacon is in range on the current frequency.
+
+
+ Get the name for the beacon on the selected radio.  If no beacon is selected, or no beacon is in range,
+ returns an empty string.
  
 
 ### nav.GetNavAidType(double radioId)
@@ -204,6 +227,17 @@
  * 3: Beacon is ILS.
  
 
+### nav.GetNDBBearing(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: Vessel-relative bearing to the NDB beacon, in the range [0, 360).  If the radio is not tuned to an NDB, or the NDB is out of range, returns -1.
+
+
+ Returns the NDB bearing for the given radio.  This is bearing relative to the vessel's heading, not
+ absolute heading to the NDB beacon.
+ 
+
 ### nav.GetRadioFrequency(double radioId)
 
 * `radioId`: The id of the radio, any integer value.
@@ -212,6 +246,32 @@
 
 
  Returns the radio frequency setting for the specified radio.
+ 
+
+### nav.GetVORApproach(double radioId, double bearing)
+
+* `radioId`: The id of the radio, any integer value.
+* `bearing`: VOR bearing
+
+**Returns**: -1, 0, or 1 as described in the summary.
+
+
+ Returns a number representing TO/FROM on the given VOR / bearing.
+
+ * -1: FROM
+ * 0: No VOR info
+ * 1: TO
+ 
+
+### nav.GetVORDeviation(double radioId, double bearing)
+
+* `radioId`: The id of the radio, any integer value.
+* `bearing`: VOR bearing
+
+**Returns**: Deviation in degrees, 0 if no in-range VOR.
+
+
+ Returns the deviation from the desired bearing line on the VOR in degrees.
  
 
 ### nav.SetRadioFrequency(double radioId, double frequency)
@@ -229,5 +289,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:23 UTC on 19/Nov/2017.*
+*This documentation was automatically generated from source code at 14:09 UTC on 20/Nov/2017.*
 
