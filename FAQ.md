@@ -5,15 +5,17 @@ questions):
 
 ## Where are the IVAs?
 
-There are three IVAs currently included in the MAS package: The Mk3-9 command
+MAS previously (version v0.10.0 and earlier) included IVAs for two command pods: The Mk3-9 command
 pod from Nertea's [Near Future Spacecraft](http://forum.kerbalspaceprogram.com/index.php?/topic/155465-130-near-future-technologies-new-pack-nf-launch-vehicles/), and the Kane command pod from
 [Bluedog Design Bureau](http://forum.kerbalspaceprogram.com/index.php?/topic/122020-13-bluedog-design-bureau-stockalike-saturn-apollo-and-more-v12-текстура-3jun2017/).  The Mk3-9 was used for early 2017 testing, and the
-Kane was used for additional MAS development.  The current active development IVA is the
+Kane was used for additional MAS development.  Since I was not updating them continuously, and they were very incomplete, I removed them from the distribution.
+
+The current active development IVA is the
 Yarbrough08 [Mk. 1-1 A2](http://forum.kerbalspaceprogram.com/index.php?/topic/88604-wip-105-2-kerbal-command-pod-mk-1-1-a2-alpha-04-spacedock/).
 
 Since MAS is a toolkit, like alexustas's [ASET Props](http://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v14-for-the-modders-who-create-iva/) and 
 [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/)
-packs, this mod is geared towards modders who want to create advanced
+packs, this mod's packaging is geared towards modders who want to create advanced
 functional IVAs.  Any IVAs I develop beyond those listed above that are intended to be play-ready
 will be released separately under the Flight Systems Redux mod.
 
@@ -44,14 +46,14 @@ manually, check on the KSP forum for further instructions.
 the forum's [troubleshooting tips](http://forum.kerbalspaceprogram.com/index.php?/topic/83212-how-to-get-support-read-first/).
 
 4) If you followed these tips, you should have seen information about
-The Logs.  Provide those logs, and contact me either on the forum or on
+The Logs.  Provide those logs, and contact me either on the KSP forum or on
 GitHub.  No logs = no support.
 
 ## What about CKAN?
 
-At this time, I do not plan on maintaining CKAN metadata.  Any CKAN metadata
-for this mod was submitted by a third party, so I do not
-guarantee the correctness or completeness in that data.  Any problems
+I do not plan on maintaining CKAN metadata.  Any CKAN metadata
+for this mod was submitted by a third party. I do not
+guarantee the correctness or completeness of that data.  Any problems
 with a CKAN installation must go to the CKAN forum thread.
 
 ## What about RasterPropMonitor?
@@ -85,6 +87,9 @@ not been finalized, and it may not happen.
 
 Lua is a well-known scripting language, particularly in game environments.  It
 provides a great deal of flexibility and extensibility for IVA creators.
+
 MoonSharp was selected because it was still active while I was researching C#
 Lua interpreters, and it includes pre-made
 DLLs for use with Unity, with an easy-to-locate repository on GitHub.
+
+Due to inactivity in MoonSharp development, I may need to migrate to a difference C# Lua interpreter.
