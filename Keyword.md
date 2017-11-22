@@ -2,7 +2,7 @@ MAS allows several keywords to be used in config files.  These keywords provide 
 
 ### %AUTOID%
 
-The `%AUTOID%` keyword tells MAS to generate a string comprised of the current props name and ID.  The intent of this keyword is to make a unique name for a persistent variable when a specific name isn't required, such as for a dummy switch (irrelevant fields omitted for clarity):
+The `%AUTOID%` keyword tells MAS to generate a string comprised of the current prop's name and ID.  The intent of this keyword is to make a unique name for a persistent variable when a specific name isn't required, such as for a dummy switch (irrelevant fields omitted for clarity):
 
 ```
 MODULE
@@ -45,7 +45,7 @@ MODULE
 
 The keyword can be part of a string, eg `fc.TogglePersistent("%AUTOID%-value1")`, if multiple variables need to be tracked on the same prop.  The `%AUTOID%` keyword is a simple string substitution, so it should only be used within quotation marks.
 
-Be aware that if the order of props in an IVA is changed, or props are added or removed, the automatic ID for the props may change.
+Be aware that if the order of props in an IVA is changed, or props are added or removed, the automatic ID for the props may change.  This won't make much difference once an IVA has been released, but you likely will notice it when you're still working on the IVA prior to release.
 
 ### %FLAG%
 
