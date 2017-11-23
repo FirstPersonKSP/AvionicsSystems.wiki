@@ -1532,6 +1532,19 @@
  than `upperBound`.  Returns 0 otherwise.
  
 
+### fc.SendSoftkey(string monitorName, double softkeyNumber)
+
+* `monitorName`: The name of the monitor.
+* `softkeyNumber`: The softkey code to send.
+
+**Returns**: 1 if the code was processed, 0 otherwise.
+
+
+ Send a softkey event to the named monitor.  A softkey is a numeric integer code that
+ may be interpreted by the active page on that monitor, or it may be forwarded to
+ the components of that page (such as an `RPM_MODULE` node).
+ 
+
 ### fc.Remap(double value, double bound1, double bound2, double map1, double map2)
 
 * `value`: An input number
@@ -1570,5 +1583,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:08 UTC on 14/Nov/2017.*
+*This documentation was automatically generated from source code at 22:07 UTC on 22/Nov/2017.*
 
