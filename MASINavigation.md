@@ -4,6 +4,7 @@
 
 * [General Navigation](#general-navigation-category)
 * [Radio Navigation](#radio-navigation-category)
+* [Waypoint Navigation](#waypoint-navigation-category)
 
 **CAUTION:** These methods are subject to change as this code matures.
 
@@ -173,6 +174,80 @@
  to 105.544 will select any navaids on a frequency between 105.499 and 105.599.
  
 
+### nav.GetDMESlantDistance(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: Distance to DME in meters, or -1 if no DME equipment is in range on the given radio frequency.
+
+
+ Returns the slant distance in meters to a DME beacon selected on the given radio.  If there is
+ no DME equipment in range, returns -1.
+ 
+
+### nav.GetILSLocalizerError(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: Localizer error, or 0.
+
+
+ Returns the horizontal error from the ILS localizer beam, up to the
+ limit set by the ILS beacon's `localizerSectorILS` parameter.  If there
+ is no ILS localizer, or the vessel is outside the localizer's
+ sector, returns 0.
+
+ A negative value indicates that the vessel is to the left of the localizer
+ beam, while a positive value indicates that the vessel is to the right of the beam.
+ 
+
+### nav.GetILSLocalizerValid(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: 1 if a valid ILS localizer is detected; 0 otherwise.
+
+
+ Returns 1 if the localizer signal is valid, 0 if it is not (or the beacon is not an ILS).
+ 
+
+### nav.GetILSGlideSlopeError(double radioId, double glideSlope)
+
+* `radioId`: The id of the radio, any integer value.
+* `glideSlope`: The desired glide slope.
+
+**Returns**: The deflection from the desired glide slope, or 0.
+
+
+ Returns the vertical deviation from the ILS glide path beam, up to the
+ limit set by the ILS beacon's `glidePathSectorILS`.  If there is no ILS
+ beacon, or the vessel is outside the glide path's sector, returns 0.
+ 
+
+### nav.GetILSGlideSlopeValid(double radioId, double glideSlope)
+
+* `radioId`: The id of the radio, any integer value.
+* `glideSlope`: The desired glide slope.
+
+**Returns**: 1 if the vessel is within the glide slope limits of a valid ILS glide path, 0 otherwise
+
+
+ Returns whether the glide slope error is valid.
+ 
+
+### nav.GetNavAidBearing(double radioId, bool relativeBearing)
+
+* `radioId`: The id of the radio, any integer value.
+* `relativeBearing`: If true, returns the bearing to the beacon relative to the vessel's front.
+ If false, returns the absolute bearing to the beacon (relative to north).
+
+**Returns**: Absolute or relative bearing to the navaid beacon, or 0.
+
+
+ Returns the bearing to the navaid selected by radioId.  If no radio is in range,
+ returns 0.
+ 
+
 ### nav.GetNavAidDME(double radioId)
 
 * `radioId`: The id of the radio, any integer value.
@@ -198,6 +273,28 @@
  Get the identifier for the beacon on the selected radio.  The identifier is typically a
  three letter code, such as 'CST'.  If no beacon is selected, or no beacon is in range,
  returns an empty string.
+ 
+
+### nav.GetNavAidLatitude(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: Latitude, or 0
+
+
+ Returns the latitude of the active beacon.  If no beacon is selected, or no beacon is
+ in range, returns 0.
+ 
+
+### nav.GetNavAidLongitude(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: Longitude, or 0
+
+
+ Returns the longitude of the active beacon.  If no beacon is selected, or no beacon is
+ in range, returns 0.
  
 
 ### nav.GetNavAidName(double radioId)
@@ -289,5 +386,50 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:09 UTC on 20/Nov/2017.*
+## Waypoint Navigation Category
+
+
+ The Waypoint Navigation section provides methods used to interact with stock and custom waypoints.
+
+ These methods differ from the Radio Nagivation section in that they do not include any gameplay
+ simulation of radio navigation - these methods are more suited for Global Navigation Satellite Systems.
+ 
+
+### nav.GetWaypointCount()
+
+**Returns**: The number of waypoints.
+
+
+ Returns the number of waypoints in the custom waypoints table.
+ 
+
+### nav.GetWaypointName(double waypointIndex)
+
+* `waypointIndex`: The waypoint to name, or -1 to select the current active waypoint.
+
+**Returns**: The name of the waypoint, or an empty string.
+
+
+ Returns the name of waypoint identified by waypointIndex.
+
+ If waypointIndex is -1, returns the name of the active waypoint.
+ If waypointIndex is between 0 and `nav.GetWaypointCount()`, returns that
+ waypoint's name.  Otherwise, returns an empty string.
+ 
+
+### nav.SetWaypoint(double waypointIndex)
+
+* `waypointIndex`: The waypoint to select.
+
+**Returns**: 1 if a waypoint was selected, 0 otherwise.
+
+
+ Set the stock waypoint system to the waypoint number selected.
+
+ A negative value, or a value equal to or greater than `nav.GetWaypointCount()`
+ will clear the current waypoint.
+ 
+
+***
+*This documentation was automatically generated from source code at 13:42 UTC on 23/Nov/2017.*
 
