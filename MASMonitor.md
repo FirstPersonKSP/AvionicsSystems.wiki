@@ -57,12 +57,23 @@ to contain the current page selection.  Defaulting to %AUTOID% allows on-prop bu
 use %AUTOID%, but a unique name might be better for a monitor controlled by props located elsewhere.
 * **startupScript**: Optional.  Allows the prop designer to specify a script that is executed while MAS configures the prop.
 
-CAUTION: Only use one MASMonitor per prop.  Multiple MASMonitor modules will lead to incorrect behavior.
+**CAUTION:** Only use one MASMonitor per prop.  Multiple MASMonitor modules will lead to incorrect behavior.
+
+### Softkeys
+
+Many MFDs contain softkeys that have different effects depending on the active page.  To support this capability in MAS, there is an action `fc.SendSoftkey(monitorName, softkeyNumber)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsendsoftkeystring-monitorname-double-softkeynumber)).  This action sends a number to the monitor whose `monitorID` is set to `monitorName`.
+
+If the currently-active page on the given monitor includes a `softkey` field corresponding to the `softkeyNumber` (see the next section), then the page will trigger the listed action.  If there is no `softkey` field for the given number, then the key event is passed to each of the components of that page.  At present, only `RPM_MODULE` components will consume a softkey event, although future modules may do so, as well.
+
+### Pages
 
 ```
 MAS_PAGE
 {
   name = Standby_Page
+
+  //softkey = 0, fc.SetPersistent("%AUTOID%", "MAS_ALCOR_MFD_A_Land")
+  //softkey = 1, fc.SetPersistent("%AUTOID%", "MAS_ALCOR_MFD_A_Launch")
   
   ...
 }
@@ -77,6 +88,8 @@ page.
 Individual nodes may be optionally disabled and enabled by querying a variable, in much the way
 that MASComponent actions use variables.  Page nodes only support the Boolean and Threshold Modes.
 
+In addition to the component nodes, a page may have a number of `softkey = ` entries.  Each of these entries map a softkey number to an action, allowing each page on the MFD to have customizable behavior attached to soft keys.
+
 Because fonts are treated as fixed-width, there is the possibility that scaling problems will
 cause unusually-wide characters to be compressed horizontally, which may hinder readability.
 This problem may be worse if the [hw] tag is used with those fonts.
@@ -84,7 +97,6 @@ This problem may be worse if the [hw] tag is used with those fonts.
 Pages are selected by setting the persistent identified by `monitorID` to the name (string) of
 the desired page.  In the example config above, for instance, a button on the same prop could use
 `fc.SetPersistent("%AUTOID%", "Orbit_Page")` to select the second page in the list.
-
 
 ## CAMERA
 
@@ -569,6 +581,8 @@ One way to add the modules is to use a Module Manager config, such as:
 }
 ```
 
+The numbers used for the button events, such as `buttonUp`, `buttonDown`, etc, in the above example, correspond to softkey events passed to the monitor.
+
 Note that you do not need to include any of the 'method' fields in this node.  Those are added to `RPM_MODULE`.
 
 ### RPM_MODULE Configuration
@@ -599,10 +613,6 @@ RPM_MODULE
 
 	texture = ASET/ASET_Props/MFDs/ScreenPlates/noscansat
 
-	//buttonMapping = 0, fc.GetPersistentAsNumber("%AUTOID%-RpmCode") == 0
-	//buttonMapping = 1, fc.GetPersistentAsNumber("%AUTOID%-RpmCode") == 1
-	//...
-
 	position = 0, 0
 	size = 512, 512
 }
@@ -613,7 +623,6 @@ RPM_MODULE
 * **buttonClickMethod**: Optional.  The 'buttonClickMethod' is used to notify the bridge mod of relevant button clicks.  This field should be copied directly from the `BACKGROUNDHANDLER` node or `PAGEHANDLER` node.
 * **pageActiveMethod**: Optional.  The 'pageActiveMethod' is used to notify the bridge mod when it is being displayed and needs to update itself, or when it is no longer being displayed.  This field should be copied directly from the `BACKGROUNDHANDLER` node or `PAGEHANDLER` node.
 * **texture**: Optional.  A URI to the texture that will be displayed if the module listed in 'moduleName' is not found.  If 'texture' is not provided and the module is not found, the rendered area will be black.
-* **buttonMapping**:
 * **position**: Optional.  Default (0,0).  The pixel offset from the upper-left
 corner of the page.
 * **size**: Optional.  Defaults to the configured size of the monitor.  Specifies the
