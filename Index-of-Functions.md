@@ -1,5 +1,3 @@
-#Index of Functions
-
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
 Master Index, 541 functions:
