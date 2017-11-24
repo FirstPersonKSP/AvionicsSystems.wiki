@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 541 functions:
+Master Index, 550 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -205,8 +205,7 @@ Master Index, 541 functions:
 * **GetTilt(double index):** `fc.GetTilt(double index)` Retrieve the tilt setting on the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgettiltdouble-index))
 * **GetVORApproach(double radioId, double bearing):** `nav.GetVORApproach(double radioId, double bearing)` Returns a number representing TO... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetvorapproachdouble-radioid-double-bearing))
 * **GetVORDeviation(double radioId, double bearing):** `nav.GetVORDeviation(double radioId, double bearing)` Returns the deviation from the d... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetvordeviationdouble-radioid-double-bearing))
-* **GetWaypointCount():** `nav.GetWaypointCount()` Returns the number of waypoints ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetwaypointcount))
-* **GetWaypointName(double waypointIndex):** `nav.GetWaypointName(double waypointIndex)` Returns the name of waypoint ide... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetwaypointnamedouble-waypointindex))
+* **GetWaypointIndex():** `nav.GetWaypointIndex()` Get the custom waypoint index of... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetwaypointindex))
 * **GForce():** `fc.GForce()` Returns the magnitude g-forces c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgforce))
 * **GroundDistance(double latitude1, double longitude1, double latitude2, double longitude2):** `nav.GroundDistance(double latitude1, double longitude1, double latitude2, double longitude2)` Return the ground distance betwe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgrounddistancedouble-latitude1-double-longitude1-double-latitude2-double-longitude2))
 * **GroundDistanceFromVessel(double latitude, double longitude):** `nav.GroundDistanceFromVessel(double latitude, double longitude)` Return the ground distance betwe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgrounddistancefromvesseldouble-latitude-double-longitude))
@@ -409,6 +408,8 @@ Master Index, 541 functions:
 * **Sideslip():** `far.Sideslip()` Returns the sideslip of the vess... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farsideslip))
 * **Sideslip():** `fc.Sideslip()` Returns the vessel's current sid... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsideslip))
 * **SkinTemperature(bool useKelvin):** `fc.SkinTemperature(bool useKelvin)` Returns the skin temperature of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcskintemperaturebool-usekelvin))
+* **SlantDistance(double latitude1, double longitude1, double altitude1, double latitude2, double longitude2, double altitude2):** `nav.SlantDistance(double latitude1, double longitude1, double altitude1, double latitude2, double longitude2, double altitude2)` Returns the slant distance (dire... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navslantdistancedouble-latitude1-double-longitude1-double-altitude1-double-latitude2-double-longitude2-double-altitude2))
+* **SlantDistanceFromVessel(double latitude, double longitude, double altitude):** `nav.SlantDistanceFromVessel(double latitude, double longitude, double altitude)` Returns the slant distance (dire... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navslantdistancefromvesseldouble-latitude-double-longitude-double-altitude))
 * **SlopeAngle():** `fc.SlopeAngle()` Returns the slope of the terrain... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcslopeangle))
 * **SolarPanelCount():** `fc.SolarPanelCount()` Returns the number of solar pane... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpanelcount))
 * **SolarPanelDamaged():** `fc.SolarPanelDamaged()` Returns 1 if all solar panels ar... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpaneldamaged))
@@ -528,6 +529,14 @@ Master Index, 541 functions:
 * **VesselSituation():** `fc.VesselSituation()` Returns the vessel's situation, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselsituation))
 * **VesselType():** `fc.VesselType()` Returns a string naming the type... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesseltype))
 * **WarpRate():** `fc.WarpRate()` Returns the current time warp mu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcwarprate))
+* **WaypointActive():** `nav.WaypointActive()` Returns 1 if there is a waypoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointactive))
+* **WaypointAltitude(double waypointIndex):** `nav.WaypointAltitude(double waypointIndex)` Get the altitude of the waypoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointaltitudedouble-waypointindex))
+* **WaypointBearing(double waypointIndex):** `nav.WaypointBearing(double waypointIndex)` Get the absolute bearing to the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointbearingdouble-waypointindex))
+* **WaypointCount():** `nav.WaypointCount()` Returns the number of waypoints ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointcount))
+* **WaypointDistance(double waypointIndex):** `nav.WaypointDistance(double waypointIndex)` Get the slant distance to the se... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointdistancedouble-waypointindex))
+* **WaypointLatitude(double waypointIndex):** `nav.WaypointLatitude(double waypointIndex)` Get the latitude of the waypoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointlatitudedouble-waypointindex))
+* **WaypointLongitude(double waypointIndex):** `nav.WaypointLongitude(double waypointIndex)` Get the longitude of the waypoin... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointlongitudedouble-waypointindex))
+* **WaypointName(double waypointIndex):** `nav.WaypointName(double waypointIndex)` Returns the name of waypoint ide... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointnamedouble-waypointindex))
 * **YawAntiNormal():** `fc.YawAntiNormal()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawantinormal))
 * **YawAntiTarget():** `fc.YawAntiTarget()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawantitarget))
 * **YawDockingAlignment():** `fc.YawDockingAlignment()` Returns the yaw angle between th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawdockingalignment))
@@ -545,4 +554,4 @@ Master Index, 541 functions:
 * **YawTargetRetrograde():** `fc.YawTargetRetrograde()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawtargetretrograde))
 
 ***
-*This documentation was automatically generated from source code at 13:47 UTC on 24/Nov/2017.*
+*This documentation was automatically generated from source code at 18:19 UTC on 24/Nov/2017.*
