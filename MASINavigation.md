@@ -149,6 +149,32 @@
  within line-of-sight.
  
 
+### nav.SlantDistance(double latitude1, double longitude1, double altitude1, double latitude2, double longitude2, double altitude2)
+
+* `latitude1`: Latitude of the origin.
+* `longitude1`: Longitude of the origin.
+* `altitude1`: Altitude of the origin.
+* `latitude2`: Latitude of the destination.
+* `longitude2`: Longitude of the destination.
+* `altitude2`: Altitude of the destination.
+
+
+ Returns the slant distance (direct distance) between two locations on the current world.
+ 
+
+### nav.SlantDistanceFromVessel(double latitude, double longitude, double altitude)
+
+* `latitude`: Latitude of the destination.
+* `longitude`: Longitude of the destination.
+* `altitude`: Altitude of the destination.
+
+**Returns**: Distance in meters from the vessel to the selected location.
+
+
+ Returns the slant distance (direct distance) between the vessel and a given location and altitude on the current
+ planet.
+ 
+
 ***
 ## Radio Navigation Category
 
@@ -393,28 +419,19 @@
 
  These methods differ from the Radio Nagivation section in that they do not include any gameplay
  simulation of radio navigation - these methods are more suited for Global Navigation Satellite Systems.
+
+ Most waypoint queries take a `waypointIndex` parameter.  This parameter must be in the range
+ of [0, nav.GetWaypointCount()-1] to select a custom waypoint, or -1 to select the current active
+ waypoint.
  
 
-### nav.GetWaypointCount()
+### nav.GetWaypointIndex()
 
-**Returns**: The number of waypoints.
-
-
- Returns the number of waypoints in the custom waypoints table.
- 
-
-### nav.GetWaypointName(double waypointIndex)
-
-* `waypointIndex`: The waypoint to name, or -1 to select the current active waypoint.
-
-**Returns**: The name of the waypoint, or an empty string.
+**Returns**: Index of the active waypoint, or -1 if no waypoint is active or the waypoint is not a custom waypoint.
 
 
- Returns the name of waypoint identified by waypointIndex.
-
- If waypointIndex is -1, returns the name of the active waypoint.
- If waypointIndex is between 0 and `nav.GetWaypointCount()`, returns that
- waypoint's name.  Otherwise, returns an empty string.
+ Get the custom waypoint index of the current waypoint.  If there is no active
+ waypoint, or the current waypoint is not a custom waypoint, return -1.
  
 
 ### nav.SetWaypoint(double waypointIndex)
@@ -430,6 +447,89 @@
  will clear the current waypoint.
  
 
+### nav.WaypointActive()
+
+**Returns**: 1 if a waypoint is active, 0 otherwise.
+
+
+ Returns 1 if there is a waypoint active.
+ 
+
+### nav.WaypointAltitude(double waypointIndex)
+
+* `waypointIndex`: The waypoint to name, or -1 to select the current active waypoint.
+
+**Returns**: Altitude of the selected waypoint, or 0.
+
+
+ Get the altitude of the waypoint selected by waypointIndex, or the current active
+ waypoint if waypointIndex is -1.
+ 
+
+### nav.WaypointBearing(double waypointIndex)
+
+* `waypointIndex`: The waypoint index, or -1 to select the current active waypoint.
+
+**Returns**: The bearing to the waypoint, or -1 if there is no selected waypoint.
+
+
+ Get the absolute bearing to the selected waypoint (bearing relative to North).
+ 
+
+### nav.WaypointCount()
+
+**Returns**: The number of waypoints.
+
+
+ Returns the number of waypoints in the custom waypoints table.
+ 
+
+### nav.WaypointDistance(double waypointIndex)
+
+* `waypointIndex`: The waypoint index, or -1 to select the current active waypoint.
+
+**Returns**: The distance to the waypoint in meters, or -1 if there is no selected waypoint.
+
+
+ Get the slant distance to the selected waypoint in meters.
+ 
+
+### nav.WaypointLatitude(double waypointIndex)
+
+* `waypointIndex`: The waypoint index, or -1 to select the current active waypoint.
+
+**Returns**: Latitude of the selected waypoint, or 0.
+
+
+ Get the latitude of the waypoint selected by waypointIndex, or the current active
+ waypoint if waypointIndex is -1.
+ 
+
+### nav.WaypointLongitude(double waypointIndex)
+
+* `waypointIndex`: The waypoint index, or -1 to select the current active waypoint.
+
+**Returns**: Longitude of the selected waypoint, or 0.
+
+
+ Get the longitude of the waypoint selected by waypointIndex, or the current active
+ waypoint if waypointIndex is -1.
+ 
+
+### nav.WaypointName(double waypointIndex)
+
+* `waypointIndex`: The waypoint to name, or -1 to select the current active waypoint.
+
+**Returns**: The name of the waypoint, or an empty string.
+
+
+ Returns the name of waypoint identified by waypointIndex.
+
+ If waypointIndex is -1, returns the name of the active waypoint.
+ If waypointIndex is between 0 and `nav.GetWaypointCount()`, returns that
+ waypoint's name.  Otherwise, returns an empty string.
+ 
+
 ***
-*This documentation was automatically generated from source code at 13:42 UTC on 23/Nov/2017.*
+*This documentation was automatically generated from source code at 18:19 UTC on 24/Nov/2017.*
 
