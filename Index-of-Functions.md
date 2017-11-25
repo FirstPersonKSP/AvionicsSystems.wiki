@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 550 functions:
+Master Index, 554 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -167,6 +167,7 @@ Master Index, 550 functions:
 * **GetGimbalLimit():** `fc.GetGimbalLimit()` Returns the currently-configured... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetgimballimit))
 * **GetGimbalsActive():** `fc.GetGimbalsActive()` Returns 1 if any gimbals are cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetgimbalsactive))
 * **GetGimbalsLocked():** `fc.GetGimbalsLocked()` Returns 1 if at least one active... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetgimbalslocked))
+* **GetILSGlideSlopeDefault(double radioId):** `nav.GetILSGlideSlopeDefault(double radioId)` Return the default glide slope f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilsglideslopedefaultdouble-radioid))
 * **GetILSGlideSlopeError(double radioId, double glideSlope):** `nav.GetILSGlideSlopeError(double radioId, double glideSlope)` Returns the vertical deviation f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilsglideslopeerrordouble-radioid-double-glideslope))
 * **GetILSGlideSlopeValid(double radioId, double glideSlope):** `nav.GetILSGlideSlopeValid(double radioId, double glideSlope)` Returns whether the glide slope ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilsglideslopevaliddouble-radioid-double-glideslope))
 * **GetILSLocalizerError(double radioId):** `nav.GetILSLocalizerError(double radioId)` Returns the horizontal error fro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilslocalizererrordouble-radioid))
@@ -265,6 +266,9 @@ Master Index, 550 functions:
 * **MinutesOfHour(double time):** `fc.MinutesOfHour(double time)` Given a standard time in seconds... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcminutesofhourdouble-time))
 * **NextBodyName():** `fc.NextBodyName()` Returns the name of the body tha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnextbodyname))
 * **NextSoI():** `fc.NextSoI()` Returns 1 if the next SoI change... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnextsoi))
+* **NormalizeAngle(double angle):** `fc.NormalizeAngle(double angle)` Normalizes an angle to the range... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnormalizeangledouble-angle))
+* **NormalizeLongitude(double angle):** `fc.NormalizeLongitude(double angle)` Normalizes an angle to the range... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnormalizelongitudedouble-angle))
+* **NormalizePitch(double angle):** `fc.NormalizePitch(double angle)` Converts an angle to a pitch val... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnormalizepitchdouble-angle))
 * **NumberSeats(bool localSeat):** `fc.NumberSeats(bool localSeat)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcnumberseatsbool-localseat))
 * **OrbitPeriod():** `fc.OrbitPeriod()` Returns the orbital period, in s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcorbitperiod))
 * **OrbitSpeed():** `fc.OrbitSpeed()` Return the orbital speed of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcorbitspeed))
@@ -554,4 +558,4 @@ Master Index, 550 functions:
 * **YawTargetRetrograde():** `fc.YawTargetRetrograde()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawtargetretrograde))
 
 ***
-*This documentation was automatically generated from source code at 18:19 UTC on 24/Nov/2017.*
+*This documentation was automatically generated from source code at 22:14 UTC on 25/Nov/2017.*
