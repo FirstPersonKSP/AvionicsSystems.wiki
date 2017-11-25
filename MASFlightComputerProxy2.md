@@ -236,6 +236,36 @@
  Return the smaller value
  
 
+### fc.NormalizeAngle(double angle)
+
+* `angle`: The de-normalized angle to correct.
+
+**Returns**: A value between 0 (inclusive) and 360 (exclusive).
+
+
+ Normalizes an angle to the range [0, 360).
+ 
+
+### fc.NormalizeLongitude(double angle)
+
+* `angle`: The de-normalized angle to correct.
+
+**Returns**: A value between -180 (inclusive) and +180 (exclusive).
+
+
+ Normalizes an angle to the range [-180, 180).
+ 
+
+### fc.NormalizePitch(double angle)
+
+* `angle`: The angle to convert
+
+**Returns**: A value between -90 and +90, inclusive.
+
+
+ Converts an angle to a pitch value in the range of [-90, +90].
+ 
+
 ### fc.PseudoLog10(double sourceValue)
 
 * `sourceValue`: An input number
@@ -1407,5 +1437,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:27 UTC on 14/Nov/2017.*
+*This documentation was automatically generated from source code at 15:16 UTC on 25/Nov/2017.*
 
