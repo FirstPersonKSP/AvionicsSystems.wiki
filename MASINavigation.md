@@ -6,10 +6,10 @@
 * [Radio Navigation](#radio-navigation-category)
 * [Waypoint Navigation](#waypoint-navigation-category)
 
-**CAUTION:** These methods are subject to change as this code matures.
 
  MASINavigation encapsulates navigation functionality, including
- emulating radio navigation.  It provides methods to determine the distance
+ emulating radio navigation and GNSS navigation (by using stock waypoints).
+ It provides methods to determine the distance
  from the vessel to a particular lat/lon location on the planet, and the
  distance between two arbitrary points on a planet.
 
@@ -235,6 +235,17 @@
 
 
  Returns 1 if the localizer signal is valid, 0 if it is not (or the beacon is not an ILS).
+ 
+
+### nav.GetILSGlideSlopeDefault(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: Default glide slope, or 0.
+
+
+ Return the default glide slope for the given ILS beacon.  Returns 0
+ if ILS out of glide slope range, or radio is not tuned to an ILS beacon.
  
 
 ### nav.GetILSGlideSlopeError(double radioId, double glideSlope)
@@ -531,5 +542,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:19 UTC on 24/Nov/2017.*
+*This documentation was automatically generated from source code at 22:14 UTC on 25/Nov/2017.*
 
