@@ -155,6 +155,10 @@ An Ellipse node draws a closed line string around a center location, appearing a
 
 Ellipses may also use a texture to apply effects, such as a dotted line.  The texture is applied with the U coordinate increasing between vertices, while the V coordinate increases across the width of the line.  MAS adjusts the texture scale to attempt to keep the displayed texture at a 1:1 scale along the U direction (that is, if the texture is 32 pixels long, MAS will try to adjust the texture's scaling so it repeats every 32 pixels of line length).
 
+A start angle and end angle may be optionally supplied.  Either or both may be variables.  These values describe the portion of the ellipse that should be rendered, allowing for circular gauges to be simulated, for instance.  An angle of 0 points directly at the right side of the screen (+X), and an angle of 90 points at the top of the screen (-Y).  *Yes, this is a right-handed coordinate system being used on the screen's left-handed coordinate system.*
+
+In the example below, if `startAngle` and `endAngle` were uncommented, the ellipse would grow clockwise in response to increasing throttle, until it covered a 270 degree angle.  Note that angle increases anti-clockwise.
+
 There is no arbitrary limit to the number of vertices that can be used in an ellipse.
 
 **NOTE:** KSP 1.3 uses Unity 5.4. The Unity 5.4 LineRenderer object that Ellipse uses has a bug that may affect the line quality.  Some segments of the line string have coordinates crossed so the line segment looks like a bowtie (it gets narrow in the middle).
@@ -178,6 +182,9 @@ ELLIPSE
 	radiusX = 5.0
 	//radiusY = 5.0
 		
+	//startAngle = 180
+	//endAngle = 180 - 270*fc.GetThrottle()
+
 	//variable = 1
 	//range = 0.5, 1.5
 
@@ -195,6 +202,8 @@ ELLIPSE
 * **vertexCount**: Required.  Must be at least 3.  Determines the number of vertices used to create the ellipse (more vertices results in a higher quality curve, but it also increases the overhead of creating the ellipse).
 * **radiusX**: Required.  Describes the radius of the ellipse along the horizontal (X) axis.
 * **radiusY**: Optional.  Describes the radius of the ellipse along the vertical (Y) axis.  When omitted, radiusY = radiusX, creating a circle.
+* **startAngle**: Optional.  Required if `endAngle` is included.  Defaults to 0.  The starting angle, in degrees, of the arc to draw, assuming `rotation` is 0.  An angle of 0 points directly at +X (the right side of the screen), and an angle of +90 points towards the top of the screen (-Y).
+* **endAngle**: Optional.  Required if `startAngle` is included.  Defaults to 360.  The ending angle, in degrees, of the arc to draw, assuming `rotation` is 0.  An angle of 0 points directly at +X (the right side of the screen).
 * **variable**: Optional.  When present, the variable will control whether this line string
 is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
