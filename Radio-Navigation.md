@@ -28,10 +28,12 @@ MAS_NAVAID
     longitude = -74.5175
     altitude = 160
     type = VOR DME
-    //maximumRangeILS = 30000
+    //maximumRangeLocalizer = 30000
+    //maximumRangeGlidePath = 8000
     //approachHeadingILS = 90
-    //horizontalSectorILS = 17.5
-    //verticalSectorILS = 1.5
+    //localizerSectorILS= 17.5
+    //glidePathSectorILS= 1.5
+    //glidePathDefault = 3.0
   }
 }
 ```
@@ -43,10 +45,12 @@ MAS_NAVAID
 * **latitude**, **longitude**: The latitude and longitude of the beacon, in decimal degrees (eg, 10* 30'N is 10.5).
 * **altitude**: The ASL (or Altitude above Datum for oceanless worlds) of the transmitter.
 * **type**: The type of the transmitter.  The type must be exactly one of the entries under 'Supported Beacon Types'.
-* **maximumRangeILS**: Required only for ILS and ILS DME sites, otherwise ignored.  The maximum range of the ILS transmitter, in meters.
+* **maximumRangeLocalizer**: Required only for ILS and ILS DME sites, otherwise ignored.  The maximum range of the ILS localizer signal, in meters.
+* **maximumRangeGlidePath**: Required only for ILS and ILS DME sites, otherwise ignored.  The maximum range of the ILS glide path signal, in meters.
 * **approachHeadingILS**: Required only for ILS and ILS DME sites, otherwise ignored.  The heading for which the ILS system provides guidance.
-* **horizontalSectorILS**: Required only for ILS and ILS DME sites, otherwise ignored.  The maximum horizontal deflection from the approach heading where the ILS signal is detected.
-* **verticalSectorILS**: Required only for ILS and ILS DME sites, otherwise ignored.  The maximum vertical deflection from the glide slope where the ILS signal is detected.
+* **localizerSectorILS**: Required only for ILS and ILS DME sites, otherwise ignored.  The maximum horizontal deflection from the approach heading where the ILS signal is detected.
+* **glidePathSectorILS**: Required only for ILS and ILS DME sites, otherwise ignored.  The maximum vertical deflection from the glide slope where the ILS signal is detected.
+* **glidePathDefault**: Required only for ILS and ILS DME sites, otherwise ignored.  The default recommended glide path for the ILS beacon.  Since KSP allows a very wide variety of space planes, not all craft may be able to fly the recommended glide path.
 
 #### Supported Beacon Types
 * `NDB` - Non-directional beacon.
