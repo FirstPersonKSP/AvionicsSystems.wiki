@@ -395,6 +395,7 @@ IMAGE
 	//colorVariable = fc.GetThrottle()
 	//colorRange = 0, 1
 	//colorBlend = true
+	//tiling = 1, 1
 }
 ```
 
@@ -416,6 +417,7 @@ Boolean Mode.
 * **colorVariable**: Optional.  Names a variable that is used to blend between 'activeColor' and 'passiveColor'.
 * **colorRange**: Optional.  Ignored if 'colorVariable' is not present.  When present, 'colorVariable' operates in Threshold Mode, or Blend Mode if 'colorBlend' is true.
 * **colorBlend**: Optional.  Ignored if 'colorRange' is not present.  When present, 'colorVariable' operates in Blend Mode.
+* **tiling**: Optional.  Defaults to (1, 1).  Controls the UV scaling of the image.  A value of 2, for instance, indicates that the texture will repeat 2x along that axis.  May be constant or variable.
 
 
 ## LINE_GRAPH
