@@ -36,9 +36,10 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `fc.SlopeAngle()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcslopeangle)) reports the slope of the ground beneath the vessel.
 * The [RPM_MODULE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rpm_module) node in MASMonitor allows MAS to interact with modules written for RasterPropMonitor.  Issue #69.
 * `fc.MaxTWR(useThrottleLimits)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcmaxtwrbool-usethrottlelimits)) now requires a `useThrottleLimits` parameter.  Issue #79.
+* [IMAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#image) nodes in MASMonitor have more variable-controlled options (dynamic position, scale, UV tiling, and colors).  Issue #82.
+* Documentation now includes a [Index of Functions](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions) that lists all functions in MAS, with partial summaries and links to their full entries.  Issue #86.
 * Retired the modified BDB Kane and Mk3-9 command pods, since they are woefully out of date.
 * The `DYNAMIC_TEXTURE_SHIFT` MASComponent node has been removed.  A future release will incorporate its capabilities into `TEXTURE_SHIFT`.
-* Documentation now includes a [Index of Functions](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions) that lists all functions in MAS, with partial summaries and links to their full entries.  Issue #86.
 * `fc.NormalizeAngle(double)`, `fc.NormalizeLongitutde(double)`, and `fc.NormalizePitch(double)` all may be used to normalize various angle measurements.
 
 #### Fixes
