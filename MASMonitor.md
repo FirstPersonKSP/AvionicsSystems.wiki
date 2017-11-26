@@ -374,6 +374,11 @@ Boolean Mode.
 An Image node renders an image.  The image's position and size may be specified, including resizing
 the image from its original.
 
+The color options perform a component-by-component multiplication of the color in the texture with the color specified in the config.  Using a white texture (RGB = 255, A varies for transparency) allows the reuse of a single texture for many different applications by applying color shifts.  There are multiple ways of using the color shift options:
+
+* Use only `passiveColor`: Using a non-variable value for `passiveColor` allows tinting the texture.  Each channel of `passiveColor` may also be a variable, allowing blended color shifts.
+* Use `colorVariable`: Allows many different ways to change colors.  `activeColor` and `passiveColor` both may use variables for each channel, and `colorVariable` may be used in Boolean Mode, Threshold Mode, or Blend Mode.
+
 ```
 IMAGE
 {
@@ -385,6 +390,11 @@ IMAGE
 	//range = 0.5, 1.1
 	//rotation = fc.Roll()
 	//rotationOffset = 64, 0
+	//passiveColor = 255, 255, 255, 255
+	//activeColor = COLOR_ASET_ACTIVE_COLOR
+	//colorVariable = fc.GetThrottle()
+	//colorRange = 0, 1
+	//colorBlend = true
 }
 ```
 
@@ -401,6 +411,11 @@ is rendered or not.
 Boolean Mode.
 * **rotation**: Optional.  Applies a rotation to the image in degrees as provided by the variable.  Rotation is anchored around the center of the image (unless moved with 'rotationOffset'), with a clockwise winding.
 * **rotationOffset**: Optional.  Default (0, 0).  Ignored when 'rotation' is not present.  Moves the center of rotation from the middle of the image by the specified distance in pixels (+X is to the right, +Y is down, like other monitor coordinates).
+* **passiveColor**: Optional.  Required if 'colorVariable' is present.  Applies tinting to the image.  Can be used without 'colorVariable' either to apply a constant color, or a variable color, as described above.  May be a named color, constant values, or per-channel variables.
+* **activeColor**: Required if 'colorVariable' is present, ignored otherwise.  Provides the active color when using 'colorVariable'.  May be a named color, constant values, or per-channel variables.
+* **colorVariable**: Optional.  Names a variable that is used to blend between 'activeColor' and 'passiveColor'.
+* **colorRange**: Optional.  Ignored if 'colorVariable' is not present.  When present, 'colorVariable' operates in Threshold Mode, or Blend Mode if 'colorBlend' is true.
+* **colorBlend**: Optional.  Ignored if 'colorRange' is not present.  When present, 'colorVariable' operates in Blend Mode.
 
 
 ## LINE_GRAPH
