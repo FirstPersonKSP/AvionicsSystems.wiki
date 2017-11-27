@@ -52,6 +52,19 @@
  lat/lon coordinates.
  
 
+### nav.CrossTrackDistance(double latitude, double longitude)
+
+* `latitude`: Latitude of the location of interest.
+* `longitude`: Longitude of the location of interest.
+
+**Returns**: Distance in meters from the current route to the location.
+
+
+ **UNTESTED**
+
+ Returns the cross-track distance, in meters, of the specified location relative to the vessel's current heading.
+ 
+
 ### nav.DestinationLatitude(double latitude, double longitude, double range, double bearing)
 
 * `latitude`: Latitude of the point of origin.  Negative values indicate south, positive is north.
@@ -63,10 +76,6 @@
 
 
  Returns the latitude found at the given range along the given bearing.
-
- **TODO:** Replace `fc.DestinationLatitude` and `fc.DestinationLongitude` with
- `fc.DestinationCoordinates` which returns latitude and longitude at the same time
- so computations do not need to be made twice.
  
 
 ### nav.DestinationLatitudeFromVessel(double range, double bearing)
@@ -132,6 +141,38 @@
  of the planet.
 
  Uses the sea-level altitude.
+ 
+
+### nav.IntersectionOfTwoPathsLatitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2)
+
+* `latitude1`: Latitude of the start of path 1.
+* `longitude1`: Longitude of the start of path 1.
+* `bearing1`: Initial bearing of path 1.
+* `latitude2`: Latitude of the start of path 2.
+* `longitude2`: Longitude of the start of path 2.
+* `bearing2`: Initial bearing of path 2.
+
+**Returns**: The latitude where the two paths intersect.
+
+
+ ** UNIMPLEMENTED **
+ Return the latitude where two great-circle paths intersect.
+ 
+
+### nav.IntersectionOfTwoPathsLongitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2)
+
+* `latitude1`: Latitude of the start of path 1.
+* `longitude1`: Longitude of the start of path 1.
+* `bearing1`: Initial bearing of path 1.
+* `latitude2`: Latitude of the start of path 2.
+* `longitude2`: Longitude of the start of path 2.
+* `bearing2`: Initial bearing of path 2.
+
+**Returns**: The latitude where the two paths intersect.
+
+
+ ** UNIMPLEMENTED **
+ Return the latitude where two great-circle paths intersect.
  
 
 ### nav.LineOfSight(double altitude)
@@ -283,6 +324,17 @@
 
  Returns the bearing to the navaid selected by radioId.  If no radio is in range,
  returns 0.
+ 
+
+### nav.GetNavAidCrossTrackDistance(double radioId)
+
+* `radioId`: The id of the radio, any integer value.
+
+**Returns**: Cross-track distance in meters.
+
+
+ Returns the cross-track distance in meters, to the navaid specified by radioId.  If no radio
+ is in range, returns 0.
  
 
 ### nav.GetNavAidDME(double radioId)
@@ -495,6 +547,16 @@
  Returns the number of waypoints in the custom waypoints table.
  
 
+### nav.WaypointCrossTrackDistance(double waypointIndex)
+
+* `waypointIndex`: The waypoint index, or -1 to select the current active waypoint.
+
+**Returns**: Returns the cross-track distance in meters, or 0 if the selected waypoint is invalid.
+
+
+ Get the cross-track distance to the selected waypoint in meters.
+ 
+
 ### nav.WaypointDistance(double waypointIndex)
 
 * `waypointIndex`: The waypoint index, or -1 to select the current active waypoint.
@@ -542,5 +604,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:14 UTC on 25/Nov/2017.*
+*This documentation was automatically generated from source code at 13:23 UTC on 27/Nov/2017.*
 
