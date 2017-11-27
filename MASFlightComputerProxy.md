@@ -383,6 +383,16 @@
  Returns the radius of the body's Sphere of Influence.
  
 
+### fc.BodySunLongitude(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: Longitude of local noon, or 0 if it could not be determined.
+
+
+ Returns the longitude on the body that is directly below the sun (longitude of local noon).
+ 
+
 ### fc.BodySurfaceTemp(object id, bool useKelvin)
 
 * `id`: The name or index of the body of interest.
@@ -1397,5 +1407,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:42 UTC on 16/Nov/2017.*
+*This documentation was automatically generated from source code at 22:03 UTC on 27/Nov/2017.*
 
