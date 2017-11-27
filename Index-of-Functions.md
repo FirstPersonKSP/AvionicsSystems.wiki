@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 554 functions:
+Master Index, 560 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -63,6 +63,7 @@ Master Index, 554 functions:
 * **BodyRadius(object id):** `fc.BodyRadius(object id)` Returns the radius of the select... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyradiusobject-id))
 * **BodyRotationPeriod(object id):** `fc.BodyRotationPeriod(object id)` Returns the rotation period of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyrotationperiodobject-id))
 * **BodySoI(object id):** `fc.BodySoI(object id)` Returns the radius of the body's... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodysoiobject-id))
+* **BodySunLongitude(object id):** `fc.BodySunLongitude(object id)` Returns the longitude on the bod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodysunlongitudeobject-id))
 * **BodySurfaceTemp(object id, bool useKelvin):** `fc.BodySurfaceTemp(object id, bool useKelvin)` Returns the temperature of the b... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodysurfacetempobject-id-bool-usekelvin))
 * **BodySyncOrbitSMA(object id):** `fc.BodySyncOrbitSMA(object id)` Returns the semi-major axis of a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodysyncorbitsmaobject-id))
 * **BodySyncOrbitVelocity(object id):** `fc.BodySyncOrbitVelocity(object id)` Returns the speed of a synchrono... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodysyncorbitvelocityobject-id))
@@ -102,6 +103,7 @@ Master Index, 554 functions:
 * **CrewStupidity(bool localSeat, double seatNumber):** `fc.CrewStupidity(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewstupiditybool-localseat-double-seatnumber))
 * **CrewTitle(bool localSeat, double seatNumber):** `fc.CrewTitle(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewtitlebool-localseat-double-seatnumber))
 * **CrewWhee(bool localSeat, double seatNumber):** `fc.CrewWhee(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewwheebool-localseat-double-seatnumber))
+* **CrossTrackDistance(double latitude, double longitude):** `nav.CrossTrackDistance(double latitude, double longitude)` **UNTESTED**   Returns the cross... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navcrosstrackdistancedouble-latitude-double-longitude))
 * **CurrentEjectionAngle():** `transfer.CurrentEjectionAngle()` Reports the vessel's current eje... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfercurrentejectionangle))
 * **CurrentFuelFlow():** `fc.CurrentFuelFlow()` Returns the current fuel flow in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrentfuelflow))
 * **CurrentGimbalDeflection():** `fc.CurrentGimbalDeflection()` Returns the average deflection o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrentgimbaldeflection))
@@ -174,6 +176,7 @@ Master Index, 554 functions:
 * **GetILSLocalizerValid(double radioId):** `nav.GetILSLocalizerValid(double radioId)` Returns 1 if the localizer signa... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilslocalizervaliddouble-radioid))
 * **GetLights():** `fc.GetLights()` Returns 1 if the Lights action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetlights))
 * **GetNavAidBearing(double radioId, bool relativeBearing):** `nav.GetNavAidBearing(double radioId, bool relativeBearing)` Returns the bearing to the navai... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaidbearingdouble-radioid-bool-relativebearing))
+* **GetNavAidCrossTrackDistance(double radioId):** `nav.GetNavAidCrossTrackDistance(double radioId)` Returns the cross-track distance... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaidcrosstrackdistancedouble-radioid))
 * **GetNavAidDME(double radioId):** `nav.GetNavAidDME(double radioId)` Queries the radio beacon selecte... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaiddmedouble-radioid))
 * **GetNavAidIdentifier(double radioId):** `nav.GetNavAidIdentifier(double radioId)` Get the identifier for the beaco... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaididentifierdouble-radioid))
 * **GetNavAidLatitude(double radioId):** `nav.GetNavAidLatitude(double radioId)` Returns the latitude of the acti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaidlatitudedouble-radioid))
@@ -223,6 +226,8 @@ Master Index, 554 functions:
 * **IncreaseFlapSetting():** `far.IncreaseFlapSetting()` Increase flap setting one step, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farincreaseflapsetting))
 * **IndicatedAirspeed():** `fc.IndicatedAirspeed()` Returns the indicated airspeed i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcindicatedairspeed))
 * **InternalTemperature(bool useKelvin):** `fc.InternalTemperature(bool useKelvin)` Returns the interior temperature... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcinternaltemperaturebool-usekelvin))
+* **IntersectionOfTwoPathsLatitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2):** `nav.IntersectionOfTwoPathsLatitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2)` ** UNIMPLEMENTED **  Return the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navintersectionoftwopathslatitudedouble-latitude1-double-longitude1-double-bearing1-double-latitude2-double-longitude2-double-bearing2))
+* **IntersectionOfTwoPathsLongitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2):** `nav.IntersectionOfTwoPathsLongitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2)` ** UNIMPLEMENTED **  Return the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navintersectionoftwopathslongitudedouble-latitude1-double-longitude1-double-bearing1-double-latitude2-double-longitude2-double-bearing2))
 * **KerbinTime():** `fc.KerbinTime()` Returns 1 if KSP is configured f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fckerbintime))
 * **LandingAltitude():** `fc.LandingAltitude()` Returns the predicted altitude o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclandingaltitude))
 * **LandingAltitude():** `mechjeb.LandingAltitude()` When the landing prediction comp... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingaltitude))
@@ -537,6 +542,7 @@ Master Index, 554 functions:
 * **WaypointAltitude(double waypointIndex):** `nav.WaypointAltitude(double waypointIndex)` Get the altitude of the waypoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointaltitudedouble-waypointindex))
 * **WaypointBearing(double waypointIndex):** `nav.WaypointBearing(double waypointIndex)` Get the absolute bearing to the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointbearingdouble-waypointindex))
 * **WaypointCount():** `nav.WaypointCount()` Returns the number of waypoints ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointcount))
+* **WaypointCrossTrackDistance(double waypointIndex):** `nav.WaypointCrossTrackDistance(double waypointIndex)` Get the cross-track distance to ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointcrosstrackdistancedouble-waypointindex))
 * **WaypointDistance(double waypointIndex):** `nav.WaypointDistance(double waypointIndex)` Get the slant distance to the se... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointdistancedouble-waypointindex))
 * **WaypointLatitude(double waypointIndex):** `nav.WaypointLatitude(double waypointIndex)` Get the latitude of the waypoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointlatitudedouble-waypointindex))
 * **WaypointLongitude(double waypointIndex):** `nav.WaypointLongitude(double waypointIndex)` Get the longitude of the waypoin... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointlongitudedouble-waypointindex))
@@ -558,4 +564,4 @@ Master Index, 554 functions:
 * **YawTargetRetrograde():** `fc.YawTargetRetrograde()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawtargetretrograde))
 
 ***
-*This documentation was automatically generated from source code at 22:14 UTC on 25/Nov/2017.*
+*This documentation was automatically generated from source code at 22:03 UTC on 27/Nov/2017.*
