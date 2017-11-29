@@ -38,6 +38,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `fc.MaxTWR(useThrottleLimits)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcmaxtwrbool-usethrottlelimits)) now requires a `useThrottleLimits` parameter.  Issue #79.
 * [IMAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#image) nodes in MASMonitor have more variable-controlled options (dynamic position, scale, UV tiling, and colors).  Issue #82.
 * Documentation now includes a [Index of Functions](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions) that lists all functions in MAS, with partial summaries and links to their full entries.  Issue #86.
+* [MAS_PAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#pages) supports custom actions bound to soft keys.  These custom actions are defined per-page.  In addition, each page may define an `onEntry` and `onExit` script which executes when the page is selected or de-selected, respectively.  Issue #89.
 * Retired the modified BDB Kane and Mk3-9 command pods, since they are woefully out of date.
 * The `DYNAMIC_TEXTURE_SHIFT` MASComponent node has been removed.  A future release will incorporate its capabilities into `TEXTURE_SHIFT`.
 * `fc.NormalizeAngle(double)`, `fc.NormalizeLongitutde(double)`, and `fc.NormalizePitch(double)` all may be used to normalize various angle measurements.
