@@ -74,8 +74,10 @@ MAS_PAGE
 
   //softkey = 0, fc.SetPersistent("%AUTOID%", "MAS_ALCOR_MFD_A_Land")
   //softkey = 1, fc.SetPersistent("%AUTOID%", "MAS_ALCOR_MFD_A_Launch")
-  
   ...
+
+  //onEntry = CustomPageEntry("%AUTOID%")
+  //onExit = CustomPageExit("%AUTOID%")
 }
 ```
 
@@ -89,6 +91,8 @@ Individual nodes may be optionally disabled and enabled by querying a variable, 
 that MASComponent actions use variables.  Page nodes only support the Boolean and Threshold Modes.
 
 In addition to the component nodes, a page may have a number of `softkey = ` entries.  Each of these entries map a softkey number to an action, allowing each page on the MFD to have customizable behavior attached to soft keys.
+
+Each page may include one or both of the optional `onEntry` and `onExit` entries.  Each of these entries references an action (either a MAS function or a custom script) that is executed when the page becomes active (for `onEntry`) or becomes no longer active (`onExit`).  The `onEntry` action is called for the default page when the craft is first loaded, and for every active page when the craft is reloaded.  The `onExit` action is called when switching to a new page, prior to the new page's `onEntry` call.  This feature could be used, for instance, to allow the new page to know which page was previously active, allowing a "back" feature.
 
 Because fonts are treated as fixed-width, there is the possibility that scaling problems will
 cause unusually-wide characters to be compressed horizontally, which may hinder readability.
