@@ -52,7 +52,24 @@
  lat/lon coordinates.
  
 
-### nav.CrossTrackDistance(double latitude, double longitude)
+### nav.CrossTrackDistance(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2)
+
+* `latitude1`: Latitude of a point on the route to test.
+* `longitude1`: Longitude of a point on the route to test.
+* `bearing1`: Bearing from the lat/lon for the route to test.
+* `latitude2`: Latitude of the location of interest.
+* `longitude2`: Longitude of the location of interest.
+
+**Returns**: Distance in meters from the current route to the location.
+
+
+ **UNTESTED**
+
+ Returns the cross-track distance, in meters, of the specified location relative to the path specified by
+ `latitude1`, `longitude`, and `bearing1`.
+ 
+
+### nav.CrossTrackDistanceFromVessel(double latitude, double longitude)
 
 * `latitude`: Latitude of the location of interest.
 * `longitude`: Longitude of the location of interest.
@@ -155,7 +172,7 @@
 **Returns**: The latitude where the two paths intersect.
 
 
- ** UNIMPLEMENTED **
+ **UNTESTED**
  Return the latitude where two great-circle paths intersect.
  
 
@@ -171,8 +188,8 @@
 **Returns**: The latitude where the two paths intersect.
 
 
- ** UNIMPLEMENTED **
- Return the latitude where two great-circle paths intersect.
+ **UNTESTED**
+ Return the longitude where two great-circle paths intersect.
  
 
 ### nav.LineOfSight(double altitude)
@@ -604,5 +621,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:23 UTC on 27/Nov/2017.*
+*This documentation was automatically generated from source code at 19:16 UTC on 3/Dec/2017.*
 
