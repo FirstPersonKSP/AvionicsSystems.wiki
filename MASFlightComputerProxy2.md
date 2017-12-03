@@ -788,6 +788,19 @@
  frequency.
  
 
+### fc.PeriodCount(double period, double countTo)
+
+* `period`: The period required to increase the counter, in cycles/second (Hertz).
+* `countTo`: The exclusive upper limit of the count.
+
+**Returns**: An integer between [0 and countTo).
+
+
+ Returns a periodic variable that counts upwards from 0 to 'countTo'-1 before repeating,
+ with each change based on the 'period'.  Note that the counter is not guaranteed to start
+ at zero, since it is based on universal time.
+ 
+
 ### fc.PeriodSine(double period)
 
 * `period`: The period of the change, in cycles/second (Hertz).
@@ -1437,5 +1450,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:16 UTC on 25/Nov/2017.*
+*This documentation was automatically generated from source code at 22:38 UTC on 3/Dec/2017.*
 
