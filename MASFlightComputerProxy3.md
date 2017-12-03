@@ -976,8 +976,7 @@
 
 
  Returns whether the latitude / longitude of the target are
- currently valid.  Only vessels, docking ports, and position
- targets will have valid lat/lon.
+ currently valid.
  
 
 ### fc.TargetLatitude()
@@ -986,8 +985,7 @@
  equator, and negative values are south.
 
 
- Returns the target latitude for targets that have valid latitudes
- (vessel, docking port, position targets).
+ Returns the target latitude for targets that have valid latitudes.
  
 
 ### fc.TargetLongitude()
@@ -996,8 +994,7 @@
  meridian, and positive values are east of it.
 
 
- Returns the target longitude for targets that have valid longitudes
- (vessel, docking port, position targets).
+ Returns the target longitude for targets that have valid longitudes.
  
 
 ### fc.TargetName()
@@ -1044,6 +1041,16 @@
 
 
  Returns the target's periapsis.
+ 
+
+### fc.TargetHeadingPrograde()
+
+**Returns**: Heading, or 0.
+
+
+ Returns the heading of the target's prograde surface speed, or 0 if there is no target, or the target does not have a meaningful surface heading.
+
+ **NOTE:** At present, only vessel targets return valid headings.  All others return 0.
  
 
 ### fc.TargetRelativeInclination()
@@ -1583,5 +1590,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:07 UTC on 22/Nov/2017.*
+*This documentation was automatically generated from source code at 22:33 UTC on 29/Nov/2017.*
 
