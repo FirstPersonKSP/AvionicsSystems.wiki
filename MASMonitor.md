@@ -401,6 +401,7 @@ IMAGE
 	//colorBlend = true
 	//tiling = 1, 1
 	//uvShift = 0, 0
+//wrap = false
 }
 ```
 
@@ -424,6 +425,7 @@ Boolean Mode.
 * **colorBlend**: Optional.  Ignored if 'colorRange' is not present.  When present, 'colorVariable' operates in Blend Mode.
 * **tiling**: Optional.  Defaults to (1, 1).  Controls the UV scaling of the image.  A value of 2, for instance, indicates that the texture will repeat 2x along that axis.  May be constant or variable.
 * **uvShift**: Optional.  Default to (0, 0).  Allows a UV shift to be applied to the texture.  Shifts may be done along both axes, and either or both values may be a constant or a variable.
+* **wrap**: Optional.  When present, overrides the UV wrap mode for the selected texture.  By default, textures default to 'wrap' equal to 'true'.  *Caution:* Because of the way textures are accessed, setting this value affects all places where the named texture is used.  It is not possible to apply 'wrap = true' and 'wrap = false' to the same texture in different parts of the config files.
 
 
 ## LINE_GRAPH
