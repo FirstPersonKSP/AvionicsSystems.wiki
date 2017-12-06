@@ -46,6 +46,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `fc.BodySunLongitude(object id)` returns the longitude of the selected body that is directly below the sun (local noon).
 * `fc.PeriodCount(double period, double countTo)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiodcountdouble-period-double-countto)) provides an integer counter from 0 to (countTo - 1) that advances by 1 every 1/period seconds.
 * [Named Colors](https://github.com/MOARdV/AvionicsSystems/wiki/Named-Colors) now include the XKCD color table, as well as some KSP-specific named colors.
+* `fc.BodyMoonCount(id)` returns the number of moons orbiting the selected body.
 
 #### Fixes
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes detect when the active camera is lost (through staging, for instance), and they now revert to the `missingTexture`, if provided, or blank display.  Issue #60.
