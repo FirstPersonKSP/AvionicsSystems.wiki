@@ -47,12 +47,16 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `fc.PeriodCount(double period, double countTo)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiodcountdouble-period-double-countto)) provides an integer counter from 0 to (countTo - 1) that advances by 1 every 1/period seconds.
 * [Named Colors](https://github.com/MOARdV/AvionicsSystems/wiki/Named-Colors) now include the XKCD color table, as well as some KSP-specific named colors.
 * `fc.BodyMoonCount(id)` returns the number of moons orbiting the selected body.
+* `fc.SetTargetVessel(id)` sets target to the vessel indexed by 'id'.
+* `fc.TargetVesselDistance(id)` and `fc.TargetVesselName(id)` report the distance and name of the vessel indexed by 'id'.
+* `fc.PitchActivePrograde()` and `fc.YawActivePrograde()` return the vessel's yaw and pitch relative to the current SAS mode prograde (orbit, surface, or target).
 
 #### Fixes
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes detect when the active camera is lost (through staging, for instance), and they now revert to the `missingTexture`, if provided, or blank display.  Issue #60.
 * [NAVBALL](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#navball) nodes render once again.  Issue #77.
 * [HORIZONTAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#horizontal_bar) and [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) no longer fail to function if their optional border lines are not used.  Issue #78.
 * `fc.GetRCSActive()`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcsactive)) returns 1 only if an RCS thruster is actively firing, not just armed.  Issue #80.
+* Radial In and Radial Out have been swapped so that the reported mode matches the mode KSP shows.
 
 ## Earlier Releases
 
