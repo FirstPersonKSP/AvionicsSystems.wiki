@@ -51,6 +51,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `fc.SetTargetVessel(id)` sets target to the vessel indexed by 'id'.
 * `fc.TargetVesselDistance(id)` and `fc.TargetVesselName(id)` report the distance and name of the vessel indexed by 'id'.
 * `fc.PitchActivePrograde()` and `fc.YawActivePrograde()` return the vessel's yaw and pitch relative to the current SAS mode prograde (orbit, surface, or target).
+* `fc.PitchSAS()` and `fc.YawSAS()` return the pitch and yaw from the current selected SAS mode.  If SAS is disabled, or set to Stability Assist, returns 0.
 
 #### Fixes
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes detect when the active camera is lost (through staging, for instance), and they now revert to the `missingTexture`, if provided, or blank display.  Issue #60.
