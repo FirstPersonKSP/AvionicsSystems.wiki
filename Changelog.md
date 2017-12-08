@@ -36,6 +36,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `fc.SlopeAngle()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcslopeangle)) reports the slope of the ground beneath the vessel.
 * The [RPM_MODULE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rpm_module) node in MASMonitor allows MAS to interact with modules written for RasterPropMonitor.  Issue #69.
 * `fc.MaxTWR(useThrottleLimits)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcmaxtwrbool-usethrottlelimits)) now requires a `useThrottleLimits` parameter.  Issue #79.
+* [GROUND_TRACK](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#ground_track) nodes in MASMonitor render the ground track of the vessel's orbit, as well as the current target's orbit and the orbit resulting from a maneuver.  Issue #81.
 * [IMAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#image) nodes in MASMonitor have more variable-controlled options (dynamic position, scale, UV tiling, and colors).  Issue #82.
 * Documentation now includes a [Index of Functions](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions) that lists all functions in MAS, with partial summaries and links to their full entries.  Issue #86.
 * [MAS_PAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#pages) supports custom actions bound to soft keys.  These custom actions are defined per-page.  In addition, each page may define an `onEntry` and `onExit` script which executes when the page is selected or de-selected, respectively.  Issue #89.
