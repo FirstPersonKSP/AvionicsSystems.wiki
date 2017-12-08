@@ -215,6 +215,38 @@ is rendered or not.
 Boolean Mode.
 * **rotation**: Optional.  When present, the 'rotation' variable will rotate all of the line strings around 'position'.
 
+## GROUND_TRACK
+
+The Ground Track node provides orbital ground tracks suitable for display over a map.  The Ground Track will render up to three different orbital tracks: the active vessel's current track, a target's track, and a post-maneuver node orbital track.
+
+```
+GROUND_TRACK
+{
+	name = Ground track
+	position = 0, 432
+	size = 1024
+	lineWidth = 5
+	vertexCount = 32
+	vesselColor = 71, 154, 151, 255
+	targetColor = 192, 0, 192, 255
+	maneuverColor = COLOR_XKCD_KSPNOTSOGOODORANGE
+
+	startLongitude = fc.Longitude() - 180
+	//variable = ShowGroundTrack()
+}
+```
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **position**: Required.  The pixel offset from the upper-left corner of the page for the origin of the ellipse.
+* **size**: Required.  The width in pixels of the ground track's drawing area.  The height of the ground track is always 1/2 of the width (2:1 aspect ratio).
+* **lineWidth**: Required.  The width in pixels of the ground track's line.
+* **vertexCount**: Required.  The number of vertices in the line.  More vertices will result in smoother lines, but more processing work.  For orbits with lower inclinations, 32 vertices is usually plenty.
+* **vesselColor**: Optional.  The color to use to draw the current vessel's ground track.  If this field is not present, the current vessel's ground track is not rendered.
+* **targetColor**: Optional.  The color to use to draw the current target's ground track.  If this field is not present, or there is no current target, or the current target is in a different sphere of influence, the target orbit is not drawn.
+* **maneuverColor**: Optional.  The color to use to draw the resulting ground track after a scheduled maneuver.  If this field is not present or there is no maneuver, the target orbit is not drawn.
+* **startLongitude**: Optional.  Defaults to -180.  The longitude that represents the left-most edge of the ground track.  Using a variable (such as `fc.Longitude() - 180` for this number allows for scrolling maps.
+* **variable**: Optional.  When present, the variable will control whether the ground track is rendered.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
+
 
 ## HORIZON
 
