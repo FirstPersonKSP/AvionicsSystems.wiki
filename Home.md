@@ -1,10 +1,10 @@
 # MOARdV's Avionics Systems (MAS)
 
-An updated replacement for RasterPropMonitor, for Kerbal Space Program.
+An updated replacement for [RasterPropMonitor](https://forum.kerbalspaceprogram.com/index.php?/topic/105821-131-rasterpropmonitor-still-putting-the-a-in-iva-v0292-18-october-2017/), for Kerbal Space Program.
 
 ## Requirements
 
-Most prop config files in the ASET_Props directory require a recent development build of alexustas' ASET Props.  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVAs require the command pods from the appropriate mods (see the readme).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
+Most prop config files in the ASET_Props directory require alexustas' [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/).  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVA requires installation of the command pod from the appropriate mod (see the readme).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
 
 Many / most IVAs using MAS require **Module Manager**, which is not included in the MAS distribution.  Visit [Module Manager](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-130-module-manager-281-june-29th-2017-with-n-cats-physics/) on the KSP forum to get your copy.
 
@@ -18,7 +18,7 @@ Some features in MAS require other mods in order to function.  If the prerequisi
 
 ## Development Builds
 
-Dev builds are available occasionally on DropBox.  If you are interested in the bleeding edge features being developed, PM MOARdV on the KSP Forum to receive notifications.  Or browse the list of [issues](https://github.com/MOARdV/AvionicsSystems/issues) - if I publish an unofficial dev build to test a new feature, there will be a notification there.  Keep in mind that these features are for IVA creation, and the sample IVAs included in MAS may or may not take advantage of those features.  The dev builds are geared more towards IVA developers.
+Dev builds are available occasionally on DropBox.  Development builds are released haphazardly in various issues when fixes or features are implemented.  In addition, [Issue #95](https://github.com/MOARdV/AvionicsSystems/issues/95) will contain semi-formal announcements when I remember to do them.  Be aware that older dev builds will disappear without warning, and I will overwrite dev builds with updates using the same version names.  These are not formal releases, and they do not follow any formal release process.  Dev builds are geared more towards IVA developers and testers than players.
 
 ## Installation Quick Start
 
