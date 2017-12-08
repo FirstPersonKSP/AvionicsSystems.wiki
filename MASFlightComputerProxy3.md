@@ -852,6 +852,19 @@
  Clears any targets being tracked.
  
 
+### fc.SetTargetVessel(double id)
+
+* `id`: The id of the vessel to target.
+
+**Returns**: 1 if the target was successfully set, 0 otherwise.
+
+
+ Set the active target to the vessel selected by id.  If the id
+ is invalid, the current target is cleared.  The id parameter
+ must be greater than or equal to 0, and less than fc.TargetVesselCount()
+ to be valid.
+ 
+
 ### fc.TargetAltitude()
 
 **Returns**: Target altitude in meters.
@@ -954,6 +967,16 @@
  target.
  
 
+### fc.TargetHeadingPrograde()
+
+**Returns**: Heading, or 0.
+
+
+ Returns the heading of the target's prograde surface speed, or 0 if there is no target, or the target does not have a meaningful surface heading.
+
+ **NOTE:** At present, only vessel targets return valid headings.  All others return 0.
+ 
+
 ### fc.TargetInclination()
 
 **Returns**: Target orbital inclination in degrees, or 0 if there is no target.
@@ -1041,16 +1064,6 @@
 
 
  Returns the target's periapsis.
- 
-
-### fc.TargetHeadingPrograde()
-
-**Returns**: Heading, or 0.
-
-
- Returns the heading of the target's prograde surface speed, or 0 if there is no target, or the target does not have a meaningful surface heading.
-
- **NOTE:** At present, only vessel targets return valid headings.  All others return 0.
  
 
 ### fc.TargetRelativeInclination()
@@ -1158,6 +1171,28 @@
  Returns the number of other non-debris vessels in the current SoI.  This count
  includes landed vessels as well as vessels in flight, but it does not count the
  current vessel.
+ 
+
+### fc.TargetVesselDistance(double id)
+
+* `id`: The id number of the desired vessel.
+
+**Returns**: Distance to the target in meters, or 0.
+
+
+ Returns the distance to the non-debris target selected by id.  Distance
+ is in meters.  The id parameter must be between 0 and fc.TargetVesselCount() - 1.
+ 
+
+### fc.TargetVesselName(double id)
+
+* `id`: The id number of the desired vessel.
+
+**Returns**: The name of the selected vessel, or an empty string if no valid vessel was selected.
+
+
+ Returns the name of the non-debris vessel selected by id.  The id parameter
+ must be between 0 and fc.TargetVesselCount() - 1.
  
 
 ***
@@ -1590,5 +1625,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:33 UTC on 29/Nov/2017.*
+*This documentation was automatically generated from source code at 22:07 UTC on 6/Dec/2017.*
 
