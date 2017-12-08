@@ -51,8 +51,6 @@
 * `timeUT`: UT to schedule the maneuver, in seconds.
 
 
- **UNTESTED**
-
  Replace any scheduled maneuver nodes with this maneuver node.
  
 
@@ -548,6 +546,12 @@
  Return pitch relative to the surface [-90, 90]
  
 
+### fc.PitchActivePrograde()
+
+
+ Pitch of the vessel relative to the current SAS prograde mode (orbit, surface, or target).
+ 
+
 ### fc.PitchAntiNormal()
 
 
@@ -611,6 +615,15 @@
  Pitch of the vessel relative to the orbital retrograde vector.
  
 
+### fc.PitchSAS()
+
+**Returns**: Pitch in the range [+90, -90]
+
+
+ Pitch of the vessel relative to the current active SAS mode.  If SAS
+ is not enabled, or the current mode is Stability Assist, returns 0.
+ 
+
 ### fc.PitchSurfacePrograde()
 
 
@@ -639,6 +652,12 @@
 
 
  Pitch of the vessel relative to the target relative retrograde vector.
+ 
+
+### fc.PitchWaypoint()
+
+
+ Pitch of the vessel relative to the active waypoint.  0 if no active waypoint.
  
 
 ### fc.ReferenceTransformType()
@@ -687,6 +706,12 @@
 
  Returns the slope of the terrain directly below the vessel.  If the vessel's altitude
  is too high to read the slope, returns 0.
+ 
+
+### fc.YawActivePrograde()
+
+
+ Yaw of the vessel relative to the current SAS prograde mode (orbit, surface, or target).
  
 
 ### fc.YawAntiNormal()
@@ -750,6 +775,15 @@
  Yaw of the vessel relative to the orbital retrograde vector.
  
 
+### fc.YawSAS()
+
+**Returns**: Yaw in the range [+180, -180]
+
+
+ Yaw of the vessel relative to the current active SAS mode.  If SAS
+ is not enabled, or the current mode is Stability Assist, returns 0.
+ 
+
 ### fc.YawSurfacePrograde()
 
 
@@ -778,6 +812,12 @@
 
 
  Yaw of the vessel relative to the target relative retrograde vector.
+ 
+
+### fc.YawWaypoint()
+
+
+ Yaw of the vessel relative to the active waypoint.  0 if no active waypoint.
  
 
 ***
@@ -1450,5 +1490,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:38 UTC on 3/Dec/2017.*
+*This documentation was automatically generated from source code at 22:05 UTC on 8/Dec/2017.*
 
