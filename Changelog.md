@@ -60,6 +60,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * [HORIZONTAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#horizontal_bar) and [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) no longer fail to function if their optional border lines are not used.  Issue #78.
 * `fc.GetRCSActive()`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcsactive)) returns 1 only if an RCS thruster is actively firing, not just armed.  Issue #80.
 * Radial In and Radial Out have been swapped so that the reported mode matches the mode KSP shows.
+* [HORIZONTAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#horizontal_bar) and [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) borders have been fixed (previously, only the bottom line of the border was displayed).
 
 ## Earlier Releases
 
