@@ -584,6 +584,17 @@
  Get the slant distance to the selected waypoint in meters.
  
 
+### nav.WaypointGroundDistance(double waypointIndex)
+
+* `waypointIndex`: The waypoint index, or -1 to select the current active waypoint.
+
+**Returns**: The distance to the waypoint in meters, or -1 if there is no selected waypoint.
+
+
+ Returns the ground distance from the vessel to the selected waypoint in meters, assuming
+ both are at sea level.
+ 
+
 ### nav.WaypointLatitude(double waypointIndex)
 
 * `waypointIndex`: The waypoint index, or -1 to select the current active waypoint.
@@ -621,5 +632,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:16 UTC on 3/Dec/2017.*
+*This documentation was automatically generated from source code at 19:42 UTC on 8/Dec/2017.*
 
