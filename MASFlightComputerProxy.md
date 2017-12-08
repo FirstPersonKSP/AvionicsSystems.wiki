@@ -329,6 +329,16 @@
  Returns the mass of the requested body.
  
 
+### fc.BodyMoonCount(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: The number of moons, or 0.
+
+
+ Returns the number of natural satellites (moons) orbiting the selected body.
+ 
+
 ### fc.BodyName(object id)
 
 * `id`: The name or index of the body of interest.
@@ -1407,5 +1417,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:03 UTC on 27/Nov/2017.*
+*This documentation was automatically generated from source code at 13:32 UTC on 8/Dec/2017.*
 
