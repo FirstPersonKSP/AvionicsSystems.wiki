@@ -41,6 +41,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * Documentation now includes a [Index of Functions](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions) that lists all functions in MAS, with partial summaries and links to their full entries.  Issue #86.
 * [MAS_PAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#pages) supports custom actions bound to soft keys.  These custom actions are defined per-page.  In addition, each page may define an `onEntry` and `onExit` script which executes when the page is selected or de-selected, respectively.  Issue #89.
 * Apply a numerically stable computation for maneuver node delta-V decomposition.  Issue #92.
+* Multiple methods in the [Maneuver Node](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#maneuver-node-category) section to support post-maneuver SoI changes, burn times, and closest approach computations.  Issue #92.
 * Retired the modified BDB Kane and Mk3-9 command pods, since they are woefully out of date.
 * The `DYNAMIC_TEXTURE_SHIFT` MASComponent node has been removed.  A future release will incorporate its capabilities into `TEXTURE_SHIFT`.
 * `fc.NormalizeAngle(double)`, `fc.NormalizeLongitutde(double)`, and `fc.NormalizePitch(double)` all may be used to normalize various angle measurements.
