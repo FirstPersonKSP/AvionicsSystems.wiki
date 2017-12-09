@@ -39,9 +39,9 @@ For a first look at a MAS config file, with an explanation of the what's and why
 
 Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you concrete examples.  [[Tips and Tricks]] provides some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.  Familiarity with [[Persistent Variables]] is a must for immersive IVA development.  The [[Formatted Rich Text]] used in MAS is very similar to that used in RasterPropMonitor.
 
-[[Named Colors]] allow for a consistent look-and-feel in a set of props, and they allow the IVA creator to change those colors by editing only one file, instead of hundreds of prop configurations.
+[[Named Colors]] allow for a consistent look-and-feel in a set of props, and they allow the IVA creator to change those colors by editing only one file, instead of hundreds of prop configurations.  In addition, all of the colors from the [XKCD color table](https://xkcd.com/color/rgb/), as well as some KSP custom colors are available through the Named COlors system.
 
-[[Lua Scripting]] is a key enhancement for Avionics Systems.
+[[Lua Scripting]] is a key enhancement for Avionics Systems.  No, seriously - basic MAS has a lot of capability, but you can do much, much more with a little bit of scripting effort.
 
 If you're suffering from insomnia, you can always peruse the [[Introduction]] for some background information and rationale for this mod.  If that doesn't put you to sleep, there's also a lengthy look [[Under the Hood]].
 
