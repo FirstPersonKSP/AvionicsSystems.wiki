@@ -256,6 +256,18 @@
  an invalid body is selected, 0 is returned.
  
 
+### fc.BodyBiome(object id, double latitude, double longitude)
+
+* `id`: The name or index of the body of interest.
+* `latitude`: Latitude of the location of interest.
+* `longitude`: Longitude of the location of interest.
+
+**Returns**: The name of the biome at the specified location, or an empty string.
+
+
+ Returns the name of the biome at the given location on the selected body.
+ 
+
 ### fc.BodyEscapeVelocity(object id)
 
 * `id`: The name or index of the body of interest.
@@ -1417,5 +1429,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:32 UTC on 8/Dec/2017.*
+*This documentation was automatically generated from source code at 17:36 UTC on 11/Dec/2017.*
 
