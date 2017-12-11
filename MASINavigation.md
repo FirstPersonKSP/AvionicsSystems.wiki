@@ -233,6 +233,24 @@
  planet.
  
 
+### nav.TargetBearing(bool relative)
+
+* `relative`: If true, bearing is relative to the vessel's current bearing; if false, it is absolute hearing.
+
+**Returns**: Returns the bearing to the target, or 0.
+
+
+ Returns the bearing to the current active target.  If no target is active, returns 0.
+ 
+
+### nav.TargetGroundDistance()
+
+**Returns**: Distance in meters to the target, or 0.
+
+
+ Returns the ground distance in meters to the target, or 0 if there is no target.
+ 
+
 ***
 ## Radio Navigation Category
 
@@ -632,5 +650,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:42 UTC on 8/Dec/2017.*
+*This documentation was automatically generated from source code at 19:42 UTC on 10/Dec/2017.*
 
