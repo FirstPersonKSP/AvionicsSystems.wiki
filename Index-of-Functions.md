@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 574 functions:
+Master Index, 586 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -51,6 +51,7 @@ Master Index, 574 functions:
 * **Between(double value, double lowerBound, double upperBound):** `fc.Between(double value, double lowerBound, double upperBound)` Returns 1 if  value  is at least... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcbetweendouble-value-double-lowerbound-double-upperbound))
 * **BodyArea(object id):** `fc.BodyArea(object id)` Returns the surface area of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyareaobject-id))
 * **BodyAtmosphereTop(object id):** `fc.BodyAtmosphereTop(object id)` Returns the altitude of the top ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyatmospheretopobject-id))
+* **BodyBiome(object id, double latitude, double longitude):** `fc.BodyBiome(object id, double latitude, double longitude)` Returns the name of the biome at... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodybiomeobject-id-double-latitude-double-longitude))
 * **BodyEscapeVelocity(object id):** `fc.BodyEscapeVelocity(object id)` Returns the escape velocity of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyescapevelocityobject-id))
 * **BodyGeeASL(object id):** `fc.BodyGeeASL(object id)` Returns the acceleration from gr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodygeeaslobject-id))
 * **BodyGM(object id):** `fc.BodyGM(object id)` Returns the standard gravitation... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodygmobject-id))
@@ -248,6 +249,7 @@ Master Index, 574 functions:
 * **Longitude():** `fc.Longitude()` Return the vessel's longitude. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclongitude))
 * **MachNumber():** `fc.MachNumber()` Returns the vessel's current Mac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcmachnumber))
 * **ManeuverNodeAp():** `fc.ManeuverNodeAp()` Returns the apoapsis of the orbi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodeap))
+* **ManeuverNodeBurnTime():** `fc.ManeuverNodeBurnTime()` Returns an estimate of the maneu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodeburntime))
 * **ManeuverNodeDV():** `fc.ManeuverNodeDV()` Delta-V of the next scheduled no... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodedv))
 * **ManeuverNodeDVNormal():** `fc.ManeuverNodeDVNormal()` The normal component of the next... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodedvnormal))
 * **ManeuverNodeDVPrograde():** `fc.ManeuverNodeDVPrograde()` The prograde component of the ne... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodedvprograde))
@@ -256,10 +258,15 @@ Master Index, 574 functions:
 * **ManeuverNodeExecutorActive():** `mechjeb.ManeuverNodeExecutorActive()` Returns 1 if the maneuver node e... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebmaneuvernodeexecutoractive))
 * **ManeuverNodeExists():** `fc.ManeuverNodeExists()` Returns 1 if there is a valid ma... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodeexists))
 * **ManeuverNodeInc():** `fc.ManeuverNodeInc()` Returns the inclination of the o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodeinc))
+* **ManeuverNodeNextBody():** `fc.ManeuverNodeNextBody()` Returns the index to the body th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodenextbody))
+* **ManeuverNodeNextSoI():** `fc.ManeuverNodeNextSoI()` Returns 1 if the SoI change afte... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodenextsoi))
 * **ManeuverNodePe():** `fc.ManeuverNodePe()` Returns the periapsis of the orb... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodepe))
 * **ManeuverNodeRelativeInclination():** `fc.ManeuverNodeRelativeInclination()` Returns the relative inclination... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernoderelativeinclination))
+* **ManeuverNodeTargetClosestApproachDistance():** `fc.ManeuverNodeTargetClosestApproachDistance()` Closest approach to the target a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetargetclosestapproachdistance))
+* **ManeuverNodeTargetClosestApproachTime():** `fc.ManeuverNodeTargetClosestApproachTime()` Time when the closest approach w... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetargetclosestapproachtime))
 * **ManeuverNodeTime():** `fc.ManeuverNodeTime()` Returns time in seconds until th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetime))
-* **Mass(bool wetMass):** `fc.Mass(bool wetMass)` Returns the mass of the vessel ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmassbool-wetmass))
+* **ManeuverNodeTimeToNextSoI():** `fc.ManeuverNodeTimeToNextSoI()` Returns the time to the next SoI... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetimetonextsoi))
+* **Mass(bool wetMass):** `fc.Mass(bool wetMass)` Returns the mass of the vessel. ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmassbool-wetmass))
 * **MASVersion():** `fc.MASVersion()` Returns the version number of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmasversion))
 * **MatchVelocities():** `mechjeb.MatchVelocities()` Instructs MechJeb to match veloc... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebmatchvelocities))
 * **Max(double a, double b):** `fc.Max(double a, double b)` Return the larger value ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaxdouble-a-double-b))
@@ -458,6 +465,8 @@ Master Index, 574 functions:
 * **TargetAltitude():** `fc.TargetAltitude()` Returns the altitude of the targ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetaltitude))
 * **TargetAngle():** `fc.TargetAngle()` Returns the raw angle between th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetangle))
 * **TargetApoapsis():** `fc.TargetApoapsis()` Returns the target's apoapsis. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetapoapsis))
+* **TargetAvailableDockingPorts():** `fc.TargetAvailableDockingPorts()` Returns the number of available ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetavailabledockingports))
+* **TargetBearing(bool relative):** `nav.TargetBearing(bool relative)` Returns the bearing to the curre... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navtargetbearingbool-relative))
 * **TargetBodyName():** `fc.TargetBodyName()` Returns the name of the body tha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetbodyname))
 * **TargetClosestApproachDistance():** `fc.TargetClosestApproachDistance()` Returns the distance of the clos... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachdistance))
 * **TargetClosestApproachTime():** `fc.TargetClosestApproachTime()` Returns the time until the close... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachtime))
@@ -466,6 +475,7 @@ Master Index, 574 functions:
 * **TargetDistanceY():** `fc.TargetDistanceY()` Returns the displacement between... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetdistancey))
 * **TargetDistanceZ():** `fc.TargetDistanceZ()` Returns the displacement between... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetdistancez))
 * **TargetEccentricity():** `fc.TargetEccentricity()` Returns the eccentricity of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargeteccentricity))
+* **TargetGroundDistance():** `nav.TargetGroundDistance()` Returns the ground distance in m... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navtargetgrounddistance))
 * **TargetHeadingPrograde():** `fc.TargetHeadingPrograde()` Returns the heading of the targe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetheadingprograde))
 * **TargetInclination():** `fc.TargetInclination()` Returns the orbital inclination ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetinclination))
 * **TargetIsVessel():** `fc.TargetIsVessel()` Returns 1 if the target is a ves... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetisvessel))
@@ -475,9 +485,11 @@ Master Index, 574 functions:
 * **TargetName():** `fc.TargetName()` Get the name of the current targ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetname))
 * **TargetNextMoon():** `fc.TargetNextMoon()` Sets the target to the next moon... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetnextmoon))
 * **TargetNextVessel():** `fc.TargetNextVessel()` Sets the target to the nearest v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetnextvessel))
+* **TargetOrbitSpeed():** `fc.TargetOrbitSpeed()` Returns the orbital speed of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetorbitspeed))
 * **TargetPeriapsis():** `fc.TargetPeriapsis()` Returns the target's periapsis. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetperiapsis))
 * **TargetRelativeInclination():** `fc.TargetRelativeInclination()` Returns the relative inclination... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetrelativeinclination))
 * **TargetSameSoI():** `fc.TargetSameSoI()` Returns 1 if there is a target, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetsamesoi))
+* **TargetSituation():** `fc.TargetSituation()` Returns the target's situation, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetsituation))
 * **TargetSMA():** `fc.TargetSMA()` Returns the semi-major axis of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetsma))
 * **TargetSpeed():** `fc.TargetSpeed()` Target-relative speed in m/s.  0... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetspeed))
 * **TargetTimeToAp():** `fc.TargetTimeToAp()` Returns the time until the targe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargettimetoap))
@@ -578,4 +590,4 @@ Master Index, 574 functions:
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 22:05 UTC on 8/Dec/2017.*
+*This documentation was automatically generated from source code at 17:36 UTC on 11/Dec/2017.*
