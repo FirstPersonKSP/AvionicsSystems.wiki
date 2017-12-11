@@ -49,13 +49,15 @@ ANIMATION
 {
 	name = ALT/RANGE tape animation
 	animation = AltRangeScaleAnim
+	//externalAnimation = MyPartAnimation
 	variable = fc.Conditioned(ARRT_Range())
 	range = 0, 5000
 	speed = 1
 }
 ```
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
-* **animation**: Required.  The name of the animation that is controlled by the variable.
+* **animation**: Optional.  Required if 'externalAnimation' is not present.  The name of the animation on the prop that is controlled by the variable.
+* **externalAnimation**: Optional.  Ignored if 'animation' is present.  The name of an animation on the part the prop is in that is controlled by the variable.
 * **speed**: Optional.  Default 0.0.  Indicates the maximum amount the animation can change per second.  0.0 indicates instantaneous change.  1.0 means the animation requires one second to play back, 2.0 means 1/2 second, etc.
 * **variable**: Required.  The name of the variable script to evaluate.
 * **range**: Required.  Specifies the beginning and ending range of values that will trigger animation.  The animation playback is interpolated based on the variable's position within the range.
@@ -70,6 +72,7 @@ ANIMATION_PLAYER
 {
     name = swToggle
     animation = SwitchTumbleAnim
+    //externalAnimation = MyPartAnimation
     //speed = 1.0
     variable = fc.GetRCS()
     //range = 0.5,1.5
@@ -77,7 +80,8 @@ ANIMATION_PLAYER
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
-* **animation**: Required.  The name of the animation that is triggered by the variable changing.
+* **animation**: Optional.  Required if 'externalAnimation' is not present.  The name of the animation on the prop that is controlled by the variable.
+* **externalAnimation**: Optional.  Ignored if 'animation' is present.  The name of an animation on the part the prop is in that is controlled by the variable.
 * **speed**: Optional.  Default 1.0.  Used to adjust animation playback rate.
 * **variable**: Required.  The name of the variable script to evaluate.
 * **range**: Optional.  When present, the Animation Player operates in Threshold Mode.  When absent, the player operates
