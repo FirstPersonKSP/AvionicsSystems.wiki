@@ -891,6 +891,26 @@
  Returns the target's apoapsis.
  
 
+### fc.TargetAvailableDockingPorts()
+
+**Returns**: Number of available compatible docking ports, or total available docking ports, or 0.
+
+
+ Returns the number of available docking ports found on the target vessel when the following
+ conditions are met:
+
+ 1) There are docking ports on the target vessel compatible with the designated
+ docking port on the current vessel.  The designated docking port is either the
+ only docking port on the current vessel, or it is one of the docking ports selected
+ arbitrarily.
+
+ 2) There are no docking ports on the current vessel.  In this case, all docking
+ ports on the target vessel are counted.
+
+ Note that if the target is unloaded, this method will return 0.  If the target is
+ not a vessel, it also returns 0.
+ 
+
 ### fc.TargetBodyName()
 
 
@@ -1058,6 +1078,14 @@
  is selected.
  
 
+### fc.TargetOrbitSpeed()
+
+**Returns**: Current orbital speed of the target, or 0.
+
+
+ Returns the orbital speed of the current target, in m/s.  If there is no target, returns 0.
+ 
+
 ### fc.TargetPeriapsis()
 
 **Returns**: Target's Pe in meters, or 0 if there is no target.
@@ -1083,6 +1111,27 @@
  Returns 1 if there is a target, and it is in the same SoI as the
  vessel (for example: both orbiting Kerbin, or both orbiting the Mun, but not
  one orbiting Kerbin, and the other orbiting the Mun).
+ 
+
+### fc.TargetSituation()
+
+**Returns**: A number between -1 and 7 (inclusive).
+
+
+ Returns the target's situation, based on the KSP variable:
+
+ * -1 - INVALID (no target)
+ * 0 - LANDED
+ * 1 - SPLASHED
+ * 2 - PRELAUNCH
+ * 3 - FLYING
+ * 4 - SUB_ORBITAL
+ * 5 - ORBITING
+ * 6 - ESCAPING
+ * 7 - DOCKED
+
+ For some Celestial Body target types, the situation is always
+ 5 (ORBITING).
  
 
 ### fc.TargetSMA()
@@ -1511,6 +1560,10 @@
  Returns the time until the vessel lands.  If MechJeb is available and the
  landing prediction module is enabled, MechJeb's results are used.
 
+ If the MechJeb is not available, the fallback estimator assumes the surface
+ is at sea level and there is no atmosphere, so this result will be inaccurate
+ when the point of impact is at a higher altitude, or there is an atmosphere.
+
  If the orbit does not intercept the
  surface, 0 is returned.
  
@@ -1625,5 +1678,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:07 UTC on 6/Dec/2017.*
+*This documentation was automatically generated from source code at 20:20 UTC on 10/Dec/2017.*
 
