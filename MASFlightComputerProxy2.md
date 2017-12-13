@@ -424,6 +424,84 @@
  [MASFlightComputerProxy].
  
 
+### fc.MapIconU(double iconId)
+
+* `iconId`: The Icon Id - either `fc.TargetTypeId()` or one of the numbers listed in the description.
+
+**Returns**: The U shift to select the icon from the '%MAP_ICON%' texture.
+
+
+ Returns the U texture shift required to display the map icon listed below.
+ This function is intended to be used in conjunction with the '%MAP_ICON%' texture in
+ MASMonitor IMAGE nodes.
+
+ * 0 - Invalid (not one of the below types)
+ * 1 - Ship target
+ * 2 - Plane target
+ * 3 - Probe target
+ * 4 - Lander target
+ * 5 - Station target
+ * 6 - Relay target
+ * 7 - Rover target
+ * 8 - Base target
+ * 9 - EVA target
+ * 10 - Flag target
+ * 11 - Debris target
+ * 12 - Space Object target
+ * 13 - Unknown target
+ * 14 - Celestial Body (planet)
+ * 15 - Ap Icon
+ * 16 - Pe Icon
+ * 17 - AN Icon
+ * 18 - DN Icon
+ * 19 - Maneuver Node Icon
+ * 20 - Ship location at intercept
+ * 21 - Target location at intercept
+ * 22 - Enter an SoI
+ * 23 - Exit an SoI
+
+ Note that entries 0 - 14 correspond to the results of `fc.TargetTypeId()`.
+ 
+
+### fc.MapIconV(double iconId)
+
+* `iconId`: The Icon Id - either `fc.TargetTypeId()` or one of the numbers listed in the description.
+
+**Returns**: The U shift to select the icon from the '%MAP_ICON%' texture.
+
+
+ Returns the U texture shift required to display the map icon listed below.
+ This function is intended to be used in conjunction with the '%MAP_ICON%' texture in
+ MASMonitor IMAGE nodes.
+
+ * 0 - Invalid (not one of the below types)
+ * 1 - Ship target
+ * 2 - Plane target
+ * 3 - Probe target
+ * 4 - Lander target
+ * 5 - Station target
+ * 6 - Relay target
+ * 7 - Rover target
+ * 8 - Base target
+ * 9 - EVA target
+ * 10 - Flag target
+ * 11 - Debris target
+ * 12 - Space Object target
+ * 13 - Unknown target
+ * 14 - Celestial Body (planet)
+ * 15 - Ap Icon
+ * 16 - Pe Icon
+ * 17 - AN Icon
+ * 18 - DN Icon
+ * 19 - Maneuver Node Icon
+ * 20 - Ship location at intercept
+ * 21 - Target location at intercept
+ * 22 - Enter an SoI
+ * 23 - Exit an SoI
+
+ Note that entries 0 - 14 correspond to the results of `fc.TargetTypeId()`.
+ 
+
 ### fc.MASVersion()
 
 **Returns**: MAS Version in string format.
@@ -1569,5 +1647,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:32 UTC on 11/Dec/2017.*
+*This documentation was automatically generated from source code at 15:23 UTC on 13/Dec/2017.*
 
