@@ -51,6 +51,10 @@ Be aware that if the order of props in an IVA is changed, or props are added or 
 
 The `%FLAG%` keyword tells MAS to use the current part's flagURL for the texture.  Most of the time, the flagURL is the flag that was set for the part when the craft was launched.  You can use this keyword to display the flag texture on a [[MASMonitor]] using the IMAGE page node, or you can use it on other props with the [[MASComponent]] IMAGE node.
 
+### %MAP_ICON%
+
+The `%MAP_ICON%` keyword may be used in an IMAGE node of a [[MASMonitor]] page to select KSP's map icons texture atlas.  This atlas can then be used to display various icons seen in from the Map View of KSP, such as vessel types, node markers, and so forth.  To display specific icons from the atlas, the `tiling` field for the IMAGE node needs to be set to `0.2, 0.2`, and the `uvShift` field should be set to `fc.MapIconU(iconId), fc.MapIconV(iconId)`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmapiconudouble-iconid)).
+
 ### %PROPID%
 
 The `%PROPID%` keyword only provides the prop ID, which is a number that tells you the index of the prop in the IVA's config.  It provides a shorter unique identifier for a given prop.  Be aware that if the order of props in an IVA is changed, or props are added or removed, the prop ID for props may change.
