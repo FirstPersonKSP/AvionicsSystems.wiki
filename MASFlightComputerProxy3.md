@@ -1709,6 +1709,30 @@
  Returns a string naming the type of vessel.
  
 
+### fc.VesselTypeId()
+
+**Returns**: A value between 1 and 13 inclusive for a vessel, or 14 for a Celestial Body, or 0 another target type.
+
+
+ Returns a number representing the vessel type (eg, 1 = Ship, etc).
+
+ * 0 - Invalid (not one of the below types)
+ * 1 - Ship
+ * 2 - Plane
+ * 3 - Probe
+ * 4 - Lander
+ * 5 - Station
+ * 6 - Relay
+ * 7 - Rover
+ * 8 - Base
+ * 9 - EVA
+ * 10 - Flag
+ * 11 - Debris
+ * 12 - Space Object
+ * 13 - Unknown
+ * 14 - Celestial Body
+ 
+
 ***
-*This documentation was automatically generated from source code at 15:23 UTC on 13/Dec/2017.*
+*This documentation was automatically generated from source code at 22:24 UTC on 13/Dec/2017.*
 
