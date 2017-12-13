@@ -415,6 +415,13 @@ The color options perform a component-by-component multiplication of the color i
 * Use only `passiveColor`: Using a non-variable value for `passiveColor` allows tinting the texture.  Each channel of `passiveColor` may also be a variable, allowing blended color shifts.
 * Use `colorVariable`: Allows many different ways to change colors.  `activeColor` and `passiveColor` both may use variables for each channel, and `colorVariable` may be used in Boolean Mode, Threshold Mode, or Blend Mode.
 
+When selecting the `%MAP_ICON%` special texture name to display stock map view icons, there are a few things to know:
+
+* `tiling` must be set to `0.2, 0.2` to display a single icon.
+* Icons may be selected using the `fc.MapIconU(iconId)` and `fc.MapIconV(iconId)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmapiconudouble-iconid)) fields for the `uvShift` setting.  The `iconId` parameter of both of those functions can be automatically set by using `fc.TargetTypeId()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargettypeid)) for targets, or `fc.VesselTypeId()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesseltypeid)) for the current vessel.
+* With the exception of the "EVA Kerbal" icon, all icons are uncolored, so `passiveColor` will need to be used to re-tint the icons.
+* The "Plane" icon and "Relay" icon are not part of the %MAP_ICON% atlas, so the "Ship" icon and "Probe" icon are used, instead.
+
 ```
 IMAGE
 {
@@ -438,7 +445,7 @@ IMAGE
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
-* **texture**: Required.  A URI to the texture that will be displayed.  May also be the `%FLAG%` [[Keyword]].
+* **texture**: Required.  A URI to the texture that will be displayed.  May also be the `%FLAG%` or `%MAP_ICON%` [[Keyword]].
 * **position**: Optional.  Default (0,0).  The pixel offset from the upper-left
 corner of the page.
 * **size**: Optional.  Defaults to the native size of the texture.  Specifies the
