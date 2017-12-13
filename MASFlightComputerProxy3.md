@@ -1173,6 +1173,30 @@
  * 5: Target is an asteroid *(not yet implemented)*
  
 
+### fc.TargetTypeId()
+
+**Returns**: A value between 1 and 13 inclusive for a vessel-type target, or 14 for a Celestial Body, or 0 for no target, or another target type.
+
+
+ Returns a number representing the target vessel type (eg, 1 = Ship, etc).
+
+ * 0 - Invalid (not one of the below types)
+ * 1 - Ship
+ * 2 - Plane
+ * 3 - Probe
+ * 4 - Lander
+ * 5 - Station
+ * 6 - Relay
+ * 7 - Rover
+ * 8 - Base
+ * 9 - EVA
+ * 10 - Flag
+ * 11 - Debris
+ * 12 - Space Object
+ * 13 - Unknown
+ * 14 - Celestial Body
+ 
+
 ### fc.TargetVelocityX()
 
 **Returns**: Velocity in m/s.  Positive means the vessel is moving 'right' relative
@@ -1242,6 +1266,14 @@
 
  Returns the name of the non-debris vessel selected by id.  The id parameter
  must be between 0 and fc.TargetVesselCount() - 1.
+ 
+
+### fc.TargetVesselType()
+
+**Returns**: Name of the target vessel type, or an empty string if there is no target, or the target is not a vessel.
+
+
+ Returns the name of the target vessel type (eg, "Ship", "Plane", "Station", etc).
  
 
 ***
@@ -1678,5 +1710,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:20 UTC on 10/Dec/2017.*
+*This documentation was automatically generated from source code at 15:23 UTC on 13/Dec/2017.*
 
