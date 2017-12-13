@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 590 functions:
+Master Index, 591 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -563,6 +563,7 @@ Master Index, 590 functions:
 * **VesselRecoverable():** `fc.VesselRecoverable()` Returns 1 if the vessel is recov... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcvesselrecoverable))
 * **VesselSituation():** `fc.VesselSituation()` Returns the vessel's situation, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselsituation))
 * **VesselType():** `fc.VesselType()` Returns a string naming the type... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesseltype))
+* **VesselTypeId():** `fc.VesselTypeId()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesseltypeid))
 * **WarpRate():** `fc.WarpRate()` Returns the current time warp mu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcwarprate))
 * **WaypointActive():** `nav.WaypointActive()` Returns 1 if there is a waypoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointactive))
 * **WaypointAltitude(double waypointIndex):** `nav.WaypointAltitude(double waypointIndex)` Get the altitude of the waypoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointaltitudedouble-waypointindex))
@@ -594,4 +595,4 @@ Master Index, 590 functions:
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 15:23 UTC on 13/Dec/2017.*
+*This documentation was automatically generated from source code at 22:24 UTC on 13/Dec/2017.*
