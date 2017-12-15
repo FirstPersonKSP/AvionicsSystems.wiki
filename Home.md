@@ -2,6 +2,8 @@
 
 An updated replacement for [RasterPropMonitor](https://forum.kerbalspaceprogram.com/index.php?/topic/105821-131-rasterpropmonitor-still-putting-the-a-in-iva-v0292-18-october-2017/), for Kerbal Space Program.
 
+Take a look at the first parts of the [[Introduction]] to get a quick sketch of what this mod is about and why it's here.
+
 ## Requirements
 
 Most prop config files in the ASET_Props directory require alexustas' [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/).  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVA requires installation of the command pod from the appropriate mod (see the readme).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
