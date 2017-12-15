@@ -1,4 +1,18 @@
-# Background
+## For Players
+
+MOARdV's Avionics Systems (MAS) is a plugin for KSP that greatly enhances the IVA experience in-game.  It makes it possible (and hopefully fun) to fly entire missions from the perspective of Kerbals inside the spacecraft.  MAS is a intended to replace RasterPropMonitor (RPM), which has been the go-to mod for IVA activity for years.
+
+From a player's perspective, MAS brings a couple of advantages over RPM:
+
+First, it will feel much, much more responsive.  Many of the props in RPM, including the MFDs, are configured so they do not update every FixedUpdate.  This was done in an attempt to reduce the CPU overhead of RPM, since every prop is polled on every FixedUpdate (and possibly every Update).  The downside of not updating frequently is that the displays and props feel laggy.  MAS props respond immediately to changes.
+
+Second, it will allow much more immersive (and complex) IVA designs.  MFDs, in particular, will benefit greatly from the capabilities MAS brings.
+
+## For Prop Creators
+
+For the prop creator (including people who like to modify existing props), MAS is a vastly different environment.  The ability to create much more capable MFDs and customize their behaviors using scripting means that features that were impossible in RPM will be possible.  There may be a challenge getting used to MAS, but that should become easier as more props are converted - there are already enough configured props in the MAS distribution to populate an IVA fully.
+
+## Background
 
 RasterPropMonitor has been around since the fall of
 2013.  I joined the project during the winter of 2013-2014, and I contributed
@@ -68,7 +82,7 @@ some infrastructure from scratch, while the rest of the design is fresh
 code.
 
 A new, configuration-incompatible mod will be a nuisance for IVA prop
-creators, but a clean break allows RPM to move to maintenance mode while
+creators (sorry, alexustas), but a clean break allows RPM to move to maintenance mode while
 MAS is developed and extended.
 
 The key change from RasterPropMonitor to Avionics Systems is the introduction
@@ -112,10 +126,10 @@ whatever way makes sense, such as
 ```Lua
 function PodBacklightOn()
     if fc.GetPower() > 0.0001 and fc.GetPersistentAsNumber("PodBacklight") > 0 then
-            return 1
-        else
-            return 0
-        end
+        return 1
+    else
+        return 0
+    end
 end
 ```
 
@@ -179,9 +193,6 @@ Even better, MAS has a "backwards compatibility" mode where it can interact with
 mods that can draw RPM background handlers, and it can display those images arbitrarily
 on-screen (such as a SCANsat display in one quadrant of the screen, with other data
 rendered in the other three quadrants).
-
-**DISCLAIMER:** MASMonitor is not fully implemented.  Some of these features haven't been written.
-
 
 Lua comes with a downside, however.  It's an interpreted language running in C#,
 and it is **S-L-O-W**, and the MoonSharp interpreter generates a lot of temporary
