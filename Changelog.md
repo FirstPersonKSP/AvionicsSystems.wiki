@@ -58,6 +58,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `fc.PitchWaypoint()` and `fc.YawWaypoint()` return the pitch and yaw to the current waypoint.  If there is no active waypoint, returns 0.
 * `fc.BodyBiome(id, lat, long)` returns the biome name at the specified location of the selected body.
 * [ANIMATION](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#animation) and [ANIMATION_PLAYER](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#animation_player) MASComponent nodes support playing animations on the part the IVA is in, in addition to the prop that MASComponent is installed on.
+* [%MAP_ICON%](https://github.com/MOARdV/AvionicsSystems/wiki/Keyword#map_icon) can be used to select the Map View texture atlas, which contains the icons for ships and orbital nodes that are displayed in map view.  Icons may be selected using `fc.MapIconU(iconId)` and `fc.MapIconV(iconId)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmapiconudouble-iconid)) in the texture's `shiftUV` configuration.  Issue #97.
 
 #### Fixes
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes detect when the active camera is lost (through staging, for instance), and they now revert to the `missingTexture`, if provided, or blank display.  Issue #60.
