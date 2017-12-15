@@ -267,7 +267,7 @@ Master Index, 591 functions:
 * **ManeuverNodeTime():** `fc.ManeuverNodeTime()` Returns time in seconds until th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetime))
 * **ManeuverNodeTimeToNextSoI():** `fc.ManeuverNodeTimeToNextSoI()` Returns the time to the next SoI... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetimetonextsoi))
 * **MapIconU(double iconId):** `fc.MapIconU(double iconId)` Returns the U texture shift requ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmapiconudouble-iconid))
-* **MapIconV(double iconId):** `fc.MapIconV(double iconId)` Returns the U texture shift requ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmapiconvdouble-iconid))
+* **MapIconV(double iconId):** `fc.MapIconV(double iconId)` Returns the V texture shift requ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmapiconvdouble-iconid))
 * **Mass(bool wetMass):** `fc.Mass(bool wetMass)` Returns the mass of the vessel. ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmassbool-wetmass))
 * **MASVersion():** `fc.MASVersion()` Returns the version number of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmasversion))
 * **MatchVelocities():** `mechjeb.MatchVelocities()` Instructs MechJeb to match veloc... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebmatchvelocities))
@@ -595,4 +595,4 @@ Master Index, 591 functions:
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 22:24 UTC on 13/Dec/2017.*
+*This documentation was automatically generated from source code at 13:37 UTC on 15/Dec/2017.*
