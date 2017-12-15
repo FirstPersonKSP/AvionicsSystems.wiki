@@ -459,6 +459,7 @@
  * 21 - Target location at intercept
  * 22 - Enter an SoI
  * 23 - Exit an SoI
+ * 24 - Point of Impact (?)
 
  Note that entries 0 - 14 correspond to the results of `fc.TargetTypeId()`.
  
@@ -467,10 +468,10 @@
 
 * `iconId`: The Icon Id - either `fc.TargetTypeId()` or one of the numbers listed in the description.
 
-**Returns**: The U shift to select the icon from the '%MAP_ICON%' texture.
+**Returns**: The V shift to select the icon from the '%MAP_ICON%' texture.
 
 
- Returns the U texture shift required to display the map icon listed below.
+ Returns the V texture shift required to display the map icon listed below.
  This function is intended to be used in conjunction with the '%MAP_ICON%' texture in
  MASMonitor IMAGE nodes.
 
@@ -498,6 +499,7 @@
  * 21 - Target location at intercept
  * 22 - Enter an SoI
  * 23 - Exit an SoI
+ * 24 - Point of Impact (?)
 
  Note that entries 0 - 14 correspond to the results of `fc.TargetTypeId()`.
  
@@ -1647,5 +1649,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:23 UTC on 13/Dec/2017.*
+*This documentation was automatically generated from source code at 13:37 UTC on 15/Dec/2017.*
 
