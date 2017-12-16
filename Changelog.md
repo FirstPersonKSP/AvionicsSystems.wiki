@@ -28,6 +28,7 @@ For KSP 1.3.0 - KSP 1.3.1, released 16 Dec 2017.
 * Apply a numerically stable computation for maneuver node delta-V decomposition.  Issue #92.
 * Multiple methods in the [Maneuver Node](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#maneuver-node-category) section to support post-maneuver SoI changes, burn times, and closest approach computations.  Issue #92.
 * Retired the modified BDB Kane and Mk3-9 command pods, since they are woefully out of date.
+* Updated the Yarbrough08 command pod with modernized MFDs.
 * The `DYNAMIC_TEXTURE_SHIFT` MASComponent node has been removed.  A future release will incorporate its capabilities into `TEXTURE_SHIFT`.
 * `fc.NormalizeAngle(double)`, `fc.NormalizeLongitutde(double)`, and `fc.NormalizePitch(double)` all may be used to normalize various angle measurements.
 * `fc.BodySunLongitude(object id)` returns the longitude of the selected body that is directly below the sun (local noon).
