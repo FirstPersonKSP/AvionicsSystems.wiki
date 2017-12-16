@@ -1,4 +1,4 @@
-FAQ - Frequently Asked Questions
+## Frequently Asked Questions
 
 The following are frequently asked questions (and frequently anticipated
 questions):
@@ -15,9 +15,8 @@ Yarbrough08 [Mk. 1-1 A2](http://forum.kerbalspaceprogram.com/index.php?/topic/88
 
 Since MAS is a toolkit, like alexustas's [ASET Props](http://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v14-for-the-modders-who-create-iva/) and 
 [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/)
-packs, this mod's packaging is geared towards modders who want to create advanced
-functional IVAs.  Any IVAs I develop beyond those listed above that are intended to be play-ready
-will be released separately under the Flight Systems Redux mod.
+packs, this mod is geared primarily towards modders who want to create advanced
+functional IVAs.  I include IVAs to illustrate the mods capabilities.
 
 ## Localization support?
 
@@ -36,11 +35,11 @@ versions of Avionics Systems.
 
 2) Did you use CKAN to install?  Due to past problems with CKAN, I do not
 support installation via CKAN.  Any CKAN metadata for this mod was created
-by a third party without prior consultation with me, and it may be incomplete
+by a third party, and it may be incomplete
 or incorrect.  Please uninstall MAS through CKAN and install the mod
 manually.  The [[Installation]] page contains the short list of instructions
 for installing this mod.  If you do not know how to install a mod
-manually, check on the KSP forum for further instructions.
+manually, check on the KSP forum for additional help.
 
 3) If the problem persists with a correct manual installation, please follow
 the forum's [troubleshooting tips](http://forum.kerbalspaceprogram.com/index.php?/topic/83212-how-to-get-support-read-first/).
@@ -65,8 +64,7 @@ Instead of outright breaking RPM for everyone, I started a new mod.
 
 At present, I consider RasterPropMonitor in maintenance mode, with no new
 features being added and only critical bugs being fixed.  I plan to make sure
-RPM remains functional with KSP updates until its market share has dropped
-to too small a number to keep it running.
+RPM remains functional with KSP updates for the foreseeable future.
 
 RPM is GPL, so another author could fork the repo and keep adding features
 to it if desired.  I am willing to accept pull requests for additional RPM
