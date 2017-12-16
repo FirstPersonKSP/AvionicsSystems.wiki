@@ -1,24 +1,7 @@
 ## Current Release
 
-### MAS v0.10.0
-For KSP 1.3.0 - KSP 1.3.1, released 5 Nov 2017.
-
-#### Known Issues
-* CAMERA nodes display artifacts when the Scatterer mod is installed.
-* CAMERA nodes do not update correctly when a part containing a camera is removed during flight (either staging or undocking).
-* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
-
-#### New Features
-* [IMAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#image) nodes in a MASMonitor page may now be rotated by a variable.  The rotation defaults around the center of the image, but the rotation anchor point may be offset.
-* [MASContextMenu](https://github.com/MOARdV/AvionicsSystems/wiki/MASContextMenu) has been added.  This is a part module that can allow MAS actions to be triggered from the context menu (right-click menu) of a part as well as from an action group.
-
-#### Fixes
-* The font rendering system for TEXT nodes in a MASMonitor page has been substantially improved.
-
-## Under Development
-
 ### MAS v0.11.0
-For KSP 1.3.0 - KSP 1.3.1, unreleased.
+For KSP 1.3.0 - KSP 1.3.1, released 16 Dec 2017.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
@@ -68,7 +51,38 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * Radial In and Radial Out have been swapped so that the reported mode matches the mode KSP shows.
 * [HORIZONTAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#horizontal_bar) and [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) borders have been fixed (previously, only the bottom line of the border was displayed).
 
+## Under Development
+
+### MAS v0.12.0
+For KSP 1.3.0 - KSP 1.3.1, unreleased.
+
+#### Known Issues
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
+
+#### New Features
+
+#### Fixes
+
 ## Earlier Releases
+
+
+### MAS v0.10.0
+For KSP 1.3.0 - KSP 1.3.1, released 5 Nov 2017.
+
+#### Known Issues
+* CAMERA nodes display artifacts when the Scatterer mod is installed.
+* CAMERA nodes do not update correctly when a part containing a camera is removed during flight (either staging or undocking).
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+
+#### New Features
+* [IMAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#image) nodes in a MASMonitor page may now be rotated by a variable.  The rotation defaults around the center of the image, but the rotation anchor point may be offset.
+* [MASContextMenu](https://github.com/MOARdV/AvionicsSystems/wiki/MASContextMenu) has been added.  This is a part module that can allow MAS actions to be triggered from the context menu (right-click menu) of a part as well as from an action group.
+
+#### Fixes
+* The font rendering system for TEXT nodes in a MASMonitor page has been substantially improved.
+
 
 ### Pre-MAS v0.10.0
 Various development builds.
