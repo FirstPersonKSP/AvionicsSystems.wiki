@@ -54,6 +54,8 @@ If you are tracking a target, its orbit will display on the map, allowing you to
 
 Once you're happy with the launch parameters, pressing LAUNCH will move you to the LAUNCH page.
 
+## Launch
+
 *launch/orbit pages*
 
 The LAUNCH page, as you probably guessed, provides critical information during the ascent phase.  The NavBall's error needles (on the bottom and right sides of the ball) are locked to indicate prograde for whichever mode the SAS Speed Mode is set for - in this view, the "SRF" at the bottom indicates the ship is in surface mode.  The "MODE" button below it allows you to change modes as needed.  For the sake of this launch, the center MFD is set to ORBIT.
@@ -68,6 +70,8 @@ As the launch progresses, you'll see the displays continuously update.  The ORBI
 
 If MechJeb is configured to circularize the orbit after launch, you will see the post-maneuver orbit track display on the ORBIT page.  Also note that the MET display in the lower left corner now switches between MET and MNVR, indicating the time until the scheduled maneuver node.  If Kerbal Alarm Clock is installed, the display will also switch to KAC to indicate the next alarm that affects the vessel.
 
+## Orbit
+
 *SAS, power*
 
 Once MechJeb has run its course, the SAS / ATT CTRL panel to the right of the FDAI GUID MODE panel can be used to switch on SAS and set it to a desired mode.  Next to the SAS panel is the POWER panel, which can be used to activate fuel cells and deploy solar panels.
@@ -78,6 +82,8 @@ The "RSRC" button (reachable from STANDBY or ORBIT) displays available resources
 
 When you're ready to return to Kerbin, select the "PLAN" softkey from the ORBIT page.  This will bring up the MechJeb Maneuver Planning page.  Currently, this page allows you to change apoapsis or periapsis, or to circularize at a given altitude.  It also allows you to schedule a Hohmann transfer to a target, or to match velocities with the target at closest approach.  The "MODE" button selects which mode the planner is in.  "CREATE" creates the node, "CANCEL" clear the node.  "AUTO" toggles the autopilot, and the Up/Down arrows adjust altitude.
 
+## Landing
+
 *landing*
 
 Once the reentry maneuver is scheduled, select the LANDING page by pressing "LAND" from the ORBIT page.  This page provides information useful for landing on Kerbin.  Parachutes may be controlled using the bottom row - "ARM" to arm RealChute parachutes, "DEPLOY" to deploy parachutes manually.  When the "DEPLOY" border is red, it is dangerous to deploy parachutes.  "GEAR" deploys landing gear.
@@ -87,6 +93,8 @@ Note that, unlike other map displays, this display centers itself on the prime m
 *arrt*
 
 During the final stages of landing, the AR/RT instrument displays radar altimeter data and descent rate.  Just remember to switch it on!
+
+## Recovery
 
 *recover*
 
