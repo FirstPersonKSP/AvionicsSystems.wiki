@@ -24,7 +24,7 @@ Dev builds are available occasionally on DropBox.  Development builds are releas
 
 ## Installation Quick Start
 
-The quick start guide for [[Installation]] should help you through the manual installation process.
+The quick start guide for [[Installation]] should help you through the manual installation process.  Once you're ready to fly, the [[Yarbrough Quickstart]] will guide you through the basics of going to space.
 
 ## Frequently Asked Questions
 
