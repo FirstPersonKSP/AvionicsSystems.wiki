@@ -65,6 +65,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 #### New Features
 
 #### Fixes
+* MFD1 (older style) camera select controls (Prev/Next) work.
 
 ## Earlier Releases
 
