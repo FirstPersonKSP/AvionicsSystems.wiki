@@ -63,6 +63,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
 
 #### New Features
+* `fc.CancelTimeWarp()` cancels time warp / auto warp.  Issue #103.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
