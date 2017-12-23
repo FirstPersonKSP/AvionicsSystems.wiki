@@ -217,15 +217,15 @@ This action is used to control interior lights.
 ```
 INT_LIGHT
 {
-    name = Mk1 Cockpit
-	transform = Point light
-	variable = fc.GetPersistent("Interior Lights")
-	//range = 0.5, 1.5
+  name = Mk1 Cockpit
+  lightName = Point light
+  variable = fc.GetPersistent("Interior Lights")
+  //range = 0.5, 1.5
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
-* **transform**: Required.  The name of the transforms that contain lights.
+* **lightName**: Required.  The name of the lights to control.
 * **variable**: Required.  The name of the variable script to evaluate.
 * **range**: Optional.  When present, the Int Light operates in threshold mode.  When absent, it operates
 in boolean mode.
