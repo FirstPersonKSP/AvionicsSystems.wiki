@@ -1637,19 +1637,6 @@
  dumped in this region until I figured out where to put them.
  
 
-### fc.Between(double value, double lowerBound, double upperBound)
-
-* `value`: The value to test.
-* `lowerBound`: The lower bound of the range to test.
-* `upperBound`: The upper bound of the range to test.
-
-**Returns**: 1 if `value` is between `lowerBound` and `upperBound`, 0 otherwise.
-
-
- Returns 1 if `value` is at least equal to `lowerBound` and not greater
- than `upperBound`.  Returns 0 otherwise.
- 
-
 ### fc.SendSoftkey(string monitorName, double softkeyNumber)
 
 * `monitorName`: The name of the monitor.
@@ -1725,5 +1712,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:47 UTC on 15/Dec/2017.*
+*This documentation was automatically generated from source code at 16:04 UTC on 24/Dec/2017.*
 
