@@ -64,6 +64,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 
 #### New Features
 * `fc.CancelTimeWarp()` cancels time warp / auto warp.  Issue #103.
+* Preliminary MAS-enabled MRK IVA is now included with MAS.  The MRK is a recent addition to [Commonwealth Rockets](https://forum.kerbalspaceprogram.com/index.php?/topic/164365-13-commonwealth-rockets-tea-powered-spaceflight-in-development/).
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
