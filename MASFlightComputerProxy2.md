@@ -227,6 +227,8 @@
  Provides MAS-native methods for common math primitives.  These methods generally
  duplicate the functions in the Lua math table, but by placing them in MAS, MAS
  can use native delegates instead of having to call into Lua (which is slower).
+
+ This region also contains other useful mathematical methods.
  
 
 ### fc.Abs(double value)
@@ -235,6 +237,23 @@
 
 
  Returns the absolute value of `value`.
+ 
+
+### fc.Between(double value, double lowerBound, double upperBound)
+
+* `value`: The value to test.
+* `lowerBound`: The lower bound (inclusive) of the range to test.
+* `upperBound`: The upper bound (inclusive) of the range to test.
+
+**Returns**: 1 if `value` is between `lowerBound` and `upperBound`, 0 otherwise.
+
+
+ Returns 1 if `value` is at least equal to `lowerBound` and not greater
+ than `upperBound`.  Returns 0 otherwise.
+
+ In other words,
+ * If `value` >= `lowerBound` and `value` <= `upperBound`, return 1.
+ * Otherwise, reutrn 0.
  
 
 ### fc.Ceiling(double value)
@@ -371,12 +390,43 @@
  Avionics Systems.
  
 
-### fc.CancelTimeWarp()
+### fc.CancelTimeWarp(bool instantCancel)
+
+* `instantCancel`: If true, time warp is immediately set to x1.  If false, time warp counts downward like in normal gameplay.
 
 **Returns**: 1 if time warp was successfully adjusted, 0 if it could not be adjusted.
 
 
  Cancel time warp.
+ 
+
+### fc.ColorTag(double red, double green, double blue)
+
+* `red`: Red channel value, [0, 255]
+* `green`: Green channel value, [0, 255]
+* `blue`: Blue channel value, [0, 255]
+
+
+ Converts the supplied RGB value into a MAS text color tag
+ (eg, `fc.HexColor(255, 255, 0)` returns "[#ffff00]").
+ This value is slightly more efficient if you do not need to
+ change the alpha channel.
+
+ All values are clamped to the range 0 to 255.
+ 
+
+### fc.ColorTag(double red, double green, double blue, double alpha)
+
+* `red`: Red channel value, [0, 255]
+* `green`: Green channel value, [0, 255]
+* `blue`: Blue channel value, [0, 255]
+* `alpha`: Alpha channel value, [0, 255]
+
+
+ Converts the supplied RGBA value into a MAS text color tag
+ (eg, `fc.HexColor(255, 255, 0, 255)` returns "[#ffff00ff]").
+
+ All values are clamped to the range 0 to 255.
  
 
 ### fc.Conditioned(object value)
@@ -1657,5 +1707,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:23 UTC on 18/Dec/2017.*
+*This documentation was automatically generated from source code at 17:43 UTC on 24/Dec/2017.*
 
