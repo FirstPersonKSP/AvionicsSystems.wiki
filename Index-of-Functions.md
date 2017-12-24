@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 592 functions:
+Master Index, 595 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -48,7 +48,7 @@ Master Index, 592 functions:
 * **Available():** `realchute.Available()` Returns 1 if RealChute is instal... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#realchuteavailable))
 * **Bearing(double latitude1, double longitude1, double latitude2, double longitude2):** `nav.Bearing(double latitude1, double longitude1, double latitude2, double longitude2)` Returns the great-circle route b... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navbearingdouble-latitude1-double-longitude1-double-latitude2-double-longitude2))
 * **BearingFromVessel(double latitude, double longitude):** `nav.BearingFromVessel(double latitude, double longitude)` Returns the great-circle bearing... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navbearingfromvesseldouble-latitude-double-longitude))
-* **Between(double value, double lowerBound, double upperBound):** `fc.Between(double value, double lowerBound, double upperBound)` Returns 1 if  value  is at least... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcbetweendouble-value-double-lowerbound-double-upperbound))
+* **Between(double value, double lowerBound, double upperBound):** `fc.Between(double value, double lowerBound, double upperBound)` Returns 1 if  value  is at least... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcbetweendouble-value-double-lowerbound-double-upperbound))
 * **BodyArea(object id):** `fc.BodyArea(object id)` Returns the surface area of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyareaobject-id))
 * **BodyAtmosphereTop(object id):** `fc.BodyAtmosphereTop(object id)` Returns the altitude of the top ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyatmospheretopobject-id))
 * **BodyBiome(object id, double latitude, double longitude):** `fc.BodyBiome(object id, double latitude, double longitude)` Returns the name of the biome at... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodybiomeobject-id-double-latitude-double-longitude))
@@ -74,7 +74,7 @@ Master Index, 592 functions:
 * **BrakesHasActions():** `fc.BrakesHasActions()` Returns 1 if the brakes action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbrakeshasactions))
 * **CabinTemperature(bool useKelvin):** `fc.CabinTemperature(bool useKelvin)` Returns the temperature of the c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccabintemperaturebool-usekelvin))
 * **CameraCount():** `fc.CameraCount()` Returns a count of the valid MAS... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccameracount))
-* **CancelTimeWarp():** `fc.CancelTimeWarp()` Cancel time warp. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarp))
+* **CancelTimeWarp(bool instantCancel):** `fc.CancelTimeWarp(bool instantCancel)` Cancel time warp. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarpbool-instantcancel))
 * **Ceiling(double value):** `fc.Ceiling(double value)` Rounds a number up to the next i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcceilingdouble-value))
 * **ChangeApoapsis(double newAp):** `mechjeb.ChangeApoapsis(double newAp)` Change apoapsis to the specified... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebchangeapoapsisdouble-newap))
 * **ChangePeriapsis(double newPe):** `mechjeb.ChangePeriapsis(double newPe)` Change Periapsis to the new alti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebchangeperiapsisdouble-newpe))
@@ -86,6 +86,8 @@ Master Index, 592 functions:
 * **CoeffBallistic():** `far.CoeffBallistic()` Return the ballistic coefficient... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoeffballistic))
 * **CoeffDrag():** `far.CoeffDrag()` Return the coefficient of drag f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoeffdrag))
 * **CoeffLift():** `far.CoeffLift()` Return the coefficient of lift f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoefflift))
+* **ColorTag(double red, double green, double blue):** `fc.ColorTag(double red, double green, double blue)` Converts the supplied RGB value ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolortagdouble-red-double-green-double-blue))
+* **ColorTag(double red, double green, double blue, double alpha):** `fc.ColorTag(double red, double green, double blue, double alpha)` Converts the supplied RGBA value... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolortagdouble-red-double-green-double-blue-double-alpha))
 * **CommNetCanCommunicate():** `fc.CommNetCanCommunicate()` Reports if the vessel can commun... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetcancommunicate))
 * **CommNetCanScience():** `fc.CommNetCanScience()` Reports if the vessel can transm... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetcanscience))
 * **CommNetConnected():** `fc.CommNetConnected()` Reports if the vessel is connect... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetconnected))
@@ -93,6 +95,7 @@ Master Index, 592 functions:
 * **CommNetControlState():** `fc.CommNetControlState()` Returns the current control stat... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetcontrolstate))
 * **CommNetEndpoint():** `fc.CommNetEndpoint()` Returns the name of the endpoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetendpoint))
 * **CommNetSignalDelay():** `fc.CommNetSignalDelay()` Returns the signal delay between... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetsignaldelay))
+* **CommNetSignalQuality():** `fc.CommNetSignalQuality()` Returns a quality value for the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetsignalquality))
 * **CommNetSignalStrength():** `fc.CommNetSignalStrength()` Returns the signal strength of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetsignalstrength))
 * **ComputerActive():** `mechjeb.ComputerActive()` Returns 1 if any managed autopil... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebcomputeractive))
 * **Conditioned(object value):** `fc.Conditioned(object value)` Applies some "realism" condition... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcconditionedobject-value))
@@ -596,4 +599,4 @@ Master Index, 592 functions:
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 19:23 UTC on 18/Dec/2017.*
+*This documentation was automatically generated from source code at 17:43 UTC on 24/Dec/2017.*
