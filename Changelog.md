@@ -63,7 +63,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
 
 #### New Features
-* `fc.CancelTimeWarp()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarp)) cancels time warp / auto warp.  Issue #103.
+* `fc.CancelTimeWarp(instantCancel)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarp)) cancels time warp / auto warp.  Issue #103.
 * Preliminary MAS-enabled MRK IVA is now included with MAS.  The MRK is a recent addition to [Commonwealth Rockets](https://forum.kerbalspaceprogram.com/index.php?/topic/164365-13-commonwealth-rockets-tea-powered-spaceflight-in-development/).
 * `fc.CommNetSignalQuality()` returns a value between 0 and 4 representing the CommNet signal quality (none, red, orange, yellow, green).
 * `fc.ColorTag(r, g, b)` and `fc.ColorTag(r, g, b, a)` compose a Formatted Rich Text [Color Tag](https://github.com/MOARdV/AvionicsSystems/wiki/Formatted-Rich-Text#color-tags-rrggbbaa) from the supplied variables.
