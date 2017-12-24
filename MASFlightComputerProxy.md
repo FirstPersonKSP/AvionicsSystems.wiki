@@ -734,6 +734,21 @@
  Returns the signal delay between the vessel and its CommNet endpoint.
  
 
+### fc.CommNetSignalQuality()
+
+**Returns**: A value from 0 to 4 as described in the summary.
+
+
+ Returns a quality value for the CommNet signal.  The quality value correlates to
+ the "signal bars" display on the KSP UI.
+
+ * 0 - No signal
+ * 1 - Red
+ * 2 - Orange
+ * 3 - Yellow
+ * 4 - Green
+ 
+
 ### fc.CommNetSignalStrength()
 
 **Returns**: A value between 0 (no signal) and 1 (maximum signal strength).
@@ -1429,5 +1444,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:21 UTC on 14/Dec/2017.*
+*This documentation was automatically generated from source code at 17:34 UTC on 24/Dec/2017.*
 
