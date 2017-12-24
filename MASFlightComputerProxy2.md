@@ -371,6 +371,14 @@
  Avionics Systems.
  
 
+### fc.CancelTimeWarp()
+
+**Returns**: 1 if time warp was successfully adjusted, 0 if it could not be adjusted.
+
+
+ Cancel time warp.
+ 
+
 ### fc.Conditioned(object value)
 
 * `value`: A numeric value or a boolean
@@ -1649,5 +1657,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:37 UTC on 15/Dec/2017.*
+*This documentation was automatically generated from source code at 19:23 UTC on 18/Dec/2017.*
 
