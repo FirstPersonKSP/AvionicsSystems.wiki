@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 591 functions:
+Master Index, 592 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -74,6 +74,7 @@ Master Index, 591 functions:
 * **BrakesHasActions():** `fc.BrakesHasActions()` Returns 1 if the brakes action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbrakeshasactions))
 * **CabinTemperature(bool useKelvin):** `fc.CabinTemperature(bool useKelvin)` Returns the temperature of the c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccabintemperaturebool-usekelvin))
 * **CameraCount():** `fc.CameraCount()` Returns a count of the valid MAS... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccameracount))
+* **CancelTimeWarp():** `fc.CancelTimeWarp()` Cancel time warp. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarp))
 * **Ceiling(double value):** `fc.Ceiling(double value)` Rounds a number up to the next i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcceilingdouble-value))
 * **ChangeApoapsis(double newAp):** `mechjeb.ChangeApoapsis(double newAp)` Change apoapsis to the specified... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebchangeapoapsisdouble-newap))
 * **ChangePeriapsis(double newPe):** `mechjeb.ChangePeriapsis(double newPe)` Change Periapsis to the new alti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebchangeperiapsisdouble-newpe))
@@ -498,9 +499,9 @@ Master Index, 591 functions:
 * **TargetTimeToPe():** `fc.TargetTimeToPe()` Returns the time until the targe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargettimetope))
 * **TargetType():** `fc.TargetType()` Returns a number identifying the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargettype))
 * **TargetTypeId():** `fc.TargetTypeId()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargettypeid))
-* **TargetVelocityX():** `fc.TargetVelocityX()` **UNTESTED:** signs may be incor... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvelocityx))
-* **TargetVelocityY():** `fc.TargetVelocityY()` **UNTESTED:** signs may be incor... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvelocityy))
-* **TargetVelocityZ():** `fc.TargetVelocityZ()` **UNTESTED:** signs may be incor... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvelocityz))
+* **TargetVelocityX():** `fc.TargetVelocityX()` Returns the target's velocity re... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvelocityx))
+* **TargetVelocityY():** `fc.TargetVelocityY()` Returns the target's velocity re... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvelocityy))
+* **TargetVelocityZ():** `fc.TargetVelocityZ()` Returns the target's velocity re... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvelocityz))
 * **TargetVesselCount():** `fc.TargetVesselCount()` Returns the number of other non-... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvesselcount))
 * **TargetVesselDistance(double id):** `fc.TargetVesselDistance(double id)` Returns the distance to the non-... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvesseldistancedouble-id))
 * **TargetVesselName(double id):** `fc.TargetVesselName(double id)` Returns the name of the non-debr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvesselnamedouble-id))
@@ -595,4 +596,4 @@ Master Index, 591 functions:
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 13:37 UTC on 15/Dec/2017.*
+*This documentation was automatically generated from source code at 19:23 UTC on 18/Dec/2017.*
