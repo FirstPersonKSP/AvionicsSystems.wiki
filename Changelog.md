@@ -65,6 +65,8 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 #### New Features
 * `fc.CancelTimeWarp()` cancels time warp / auto warp.  Issue #103.
 * Preliminary MAS-enabled MRK IVA is now included with MAS.  The MRK is a recent addition to [Commonwealth Rockets](https://forum.kerbalspaceprogram.com/index.php?/topic/164365-13-commonwealth-rockets-tea-powered-spaceflight-in-development/).
+* `fc.CommNetSignalQuality()` returns a value between 0 and 4 representing the CommNet signal quality (none, red, orange, yellow, green).
+* `fc.ColorTag(r, g, b)` and `fc.ColorTag(r, g, b, a)` compose a Formatted Rich Text [Color Tag](https://github.com/MOARdV/AvionicsSystems/wiki/Formatted-Rich-Text#color-tags-rrggbbaa) from the supplied variables.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
