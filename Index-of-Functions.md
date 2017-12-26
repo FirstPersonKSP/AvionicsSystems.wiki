@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 595 functions:
+Master Index, 597 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -433,6 +433,7 @@ Master Index, 595 functions:
 * **SetThrottle(double throttlePercentage):** `fc.SetThrottle(double throttlePercentage)` Set the throttle.  May be set to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetthrottledouble-throttlepercentage))
 * **SetThrottleLimit(double newLimit):** `fc.SetThrottleLimit(double newLimit)` Set the throttle limit.  May be ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetthrottlelimitdouble-newlimit))
 * **SetTilt(double index, double setTilt):** `fc.SetTilt(double index, double setTilt)` Adjusts the tilt setting on the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsettiltdouble-index-double-settilt))
+* **SetWarp(double warpRate, bool instantChange):** `fc.SetWarp(double warpRate, bool instantChange)` Attempt to set time warp rate to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetwarpdouble-warprate-bool-instantchange))
 * **SetWaypoint(double waypointIndex):** `nav.SetWaypoint(double waypointIndex)` Set the stock waypoint system to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navsetwaypointdouble-waypointindex))
 * **Sideslip():** `far.Sideslip()` Returns the sideslip of the vess... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farsideslip))
 * **Sideslip():** `fc.Sideslip()` Returns the vessel's current sid... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsideslip))
@@ -569,6 +570,7 @@ Master Index, 595 functions:
 * **VesselType():** `fc.VesselType()` Returns a string naming the type... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesseltype))
 * **VesselTypeId():** `fc.VesselTypeId()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesseltypeid))
 * **WarpRate():** `fc.WarpRate()` Returns the current time warp mu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcwarprate))
+* **WarpTo(double UT):** `fc.WarpTo(double UT)` Warp to the specified universal ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcwarptodouble-ut))
 * **WaypointActive():** `nav.WaypointActive()` Returns 1 if there is a waypoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointactive))
 * **WaypointAltitude(double waypointIndex):** `nav.WaypointAltitude(double waypointIndex)` Get the altitude of the waypoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointaltitudedouble-waypointindex))
 * **WaypointBearing(double waypointIndex):** `nav.WaypointBearing(double waypointIndex)` Get the absolute bearing to the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navwaypointbearingdouble-waypointindex))
@@ -599,4 +601,4 @@ Master Index, 595 functions:
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 17:43 UTC on 24/Dec/2017.*
+*This documentation was automatically generated from source code at 14:34 UTC on 26/Dec/2017.*
