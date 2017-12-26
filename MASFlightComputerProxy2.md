@@ -620,12 +620,35 @@
  sliding movement.
  
 
+### fc.SetWarp(double warpRate, bool instantChange)
+
+* `warpRate`: The desired warp rate, such as '50'.
+* `instantChange`: Should the rate be changed instantly?
+
+**Returns**: The warp rate selected.  This may not be the exact value requested.
+
+
+ Attempt to set time warp rate to warpRate.  Because KSP has specific
+ supported rates, the rate selected may not match the rate
+ requested.  Warp rates are not changed when physics warp is enabled
+ (such as while flying in the atmosphere).
+ 
+
 ### fc.VesselRecoverable()
 
 **Returns**: 1 if the craft can be recovered, 0 otherwise.
 
 
  Returns 1 if the vessel is recoverable, 0 otherwise.
+ 
+
+### fc.WarpTo(double UT)
+
+**Returns**: 1 if the warp to time is successfully set, 0 if it was not.
+
+
+ Warp to the specified universal time.  If the time is in the past, or
+ the warp is otherwise not possible, nothing happens.
  
 
 ***
@@ -1707,5 +1730,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:43 UTC on 24/Dec/2017.*
+*This documentation was automatically generated from source code at 14:34 UTC on 26/Dec/2017.*
 
