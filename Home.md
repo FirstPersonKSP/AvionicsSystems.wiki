@@ -70,6 +70,7 @@ This documentation is automatically generated from the source code.  In addition
 
 * [[MASFlightComputerProxy]], [[MASFlightComputerProxy2]], and [[MASFlightComputerProxy3]] - `fc` - The interface with the core Flight Computer module.  The module is split across three pages, grouped by category.
 * [[MASIChatterer]] - `chatterer` - The interface with the Chatterer mod.
+* [[MASIEngine]] - `engine` - The interface with aircraft-oriented engine features (thrust reverser) and the Advanced Jet Engine mod.
 * [[MASIFAR]] - `far` - The interface with the Ferram Aerospace Research mod.
 * [[MASIKAC]] - `kac` - The interface with the Kerbal Alarm Clock mod.
 * [[MASIMechJeb]] - `mechjeb` - The interface with the MechJeb mod.
