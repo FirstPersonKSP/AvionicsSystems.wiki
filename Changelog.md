@@ -67,6 +67,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * Preliminary MAS-enabled MRK IVA is now included with MAS.  The MRK is a recent addition to [Commonwealth Rockets](https://forum.kerbalspaceprogram.com/index.php?/topic/164365-13-commonwealth-rockets-tea-powered-spaceflight-in-development/).
 * `fc.CommNetSignalQuality()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetsignalquality)) returns a value between 0 and 4 representing the CommNet signal quality (none, red, orange, yellow, green).
 * `fc.ColorTag(r, g, b)` and `fc.ColorTag(r, g, b, a)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolortagdouble-red-double-green-double-blue)) compose a Formatted Rich Text [Color Tag](https://github.com/MOARdV/AvionicsSystems/wiki/Formatted-Rich-Text#color-tags-rrggbbaa) from the supplied variables.
+* [MASThrustReverser](https://github.com/MOARdV/AvionicsSystems/wiki/MASThrustReverser) provides a way to identify engines that contain thrust reversers, allowing MAS to control the thrust reversers and report on their status.  Issue #104.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
