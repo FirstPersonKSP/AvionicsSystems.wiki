@@ -69,6 +69,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `fc.ColorTag(r, g, b)` and `fc.ColorTag(r, g, b, a)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolortagdouble-red-double-green-double-blue)) compose a Formatted Rich Text [Color Tag](https://github.com/MOARdV/AvionicsSystems/wiki/Formatted-Rich-Text#color-tags-rrggbbaa) from the supplied variables.
 * [MASThrustReverser](https://github.com/MOARdV/AvionicsSystems/wiki/MASThrustReverser) provides a way to identify engines that contain thrust reversers, allowing MAS to control the thrust reversers and report on their status.  The [MASIEngine](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine) module provides methods to control the thrust reversers.  Issue #104.
 * The [Crew Category](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#crew-category) functions have been substantially changed, which will require changes to prop configurations.  Issue #100.
+* `fc.PlayAudio()` is now functional.  Issue #100.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
