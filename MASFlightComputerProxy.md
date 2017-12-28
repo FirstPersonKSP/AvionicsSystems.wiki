@@ -854,190 +854,241 @@
 
  The Crew category provides information about the crew aboard the vessel.
 
- Most functions in this category require two parameters: `localSeat` and
- `seatNumber`.
-
- `localSeat` is a boolean.  When it is true, the only seats
- that are considered for the function are the seats local to the current
- pod.  When it is false, all seats on the vessel are considered.
-
- `seatNumber` is a 0-based index to select which seat is being queried.
- For local seats, this
+ `seatNumber` is a 0-based index to select which seat is being queried.  This
  means that a 3-seat pod has valid seat numbers 0, 1, and 2.  A single-seat
- pod as a valid seat number 0.  When `localSeat` is false, this means that
- any number between 0 and fc.NumberSeats(false) - 1 may be used.
+ pod has a valid seat number 0.
+
+ One difference to be aware of between RPM and MAS: The full-vessel crew info
+ (those methods starting 'VesselCrew') provide info on crew members without
+ regards to seating arrangements.  For instance, if the command pod has 2 of 3
+ seats occupied, and a passenger pod as 1 of 4 seats occupied, VesselCrewCount
+ will return 3, and the crew info (eg, VesselCrewName) will provide values for
+ indices 0, 1, and 2.
  
 
-### fc.CrewBadS(bool localSeat, double seatNumber)
+### fc.CrewBadS(double seatNumber)
 
-* `localSeat`: When `true`, only seats in the current IVA pod are considered;
- when `false`, all seats in the current vessel are considered.
 * `seatNumber`: The index of the seat to check.  Indices start at 0.
 
 **Returns**: 1 or 0 (see summary)
 
-
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
 
  Returns 1 if the crew in `seatNumber` has the 'BadS' trait.  Returns 0 if
  `seatNumber` is invalid or there is no crew in that seat, or the crew does
  not possess the 'BadS' trait.
  
 
-### fc.CrewExperience(bool localSeat, double seatNumber)
+### fc.CrewExperience(double seatNumber)
 
-* `localSeat`: When `true`, only seats in the current IVA pod are considered;
- when `false`, all seats in the current vessel are considered.
 * `seatNumber`: The index of the seat to check.  Indices start at 0.
 
 **Returns**: A number 0 or higher; 0 if the requested seat is invalid or empty.
 
 
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
-
  Returns the number of experience points for the selected crew member.
  
 
-### fc.CrewLevel(bool localSeat, double seatNumber)
+### fc.CrewGender(double seatNumber)
 
-* `localSeat`: When `true`, only seats in the current IVA pod are considered;
- when `false`, all seats in the current vessel are considered.
+* `seatNumber`: The index of the seat to check.  Indices start at 0.
+
+**Returns**: 1 if the crew is male, 2 if the crew is female, 0 if the seat is empty.
+
+
+ Returns a number representing the gender of the selected crew member.
+ 
+
+### fc.CrewLevel(double seatNumber)
+
 * `seatNumber`: The index of the seat to check.  Indices start at 0.
 
 **Returns**: A number 0-5; 0 if the requested seat is invalid or empty.
 
 
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
-
  Returns the experience level of the selected crew member.
  
 
-### fc.CrewName(bool localSeat, double seatNumber)
+### fc.CrewName(double seatNumber)
 
-* `localSeat`: When `true`, only seats in the current IVA pod are considered;
- when `false`, all seats in the current vessel are considered.
 * `seatNumber`: The index of the seat to check.  Indices start at 0.
 
 **Returns**: The crew name, or an empty string if there is no crew in the
  given seat.
 
 
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
-
  Returns the name of the crew member seated in `seatNumber`.  If
  the number is invalid, or no Kerbal is in the seat, returns an
  empty string.
  
 
-### fc.CrewPanic(bool localSeat, double seatNumber)
+### fc.CrewPanic(double seatNumber)
 
-* `localSeat`: When `true`, only seats in the current IVA pod are considered;
- when `false`, all seats in the current vessel are considered.
 * `seatNumber`: The index of the seat to check.  Indices start at 0.
 
 **Returns**: A number between 0 and 1; 0 if the requested seat is invalid or empty.
 
-
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
 
  Returns the 'PANIC' level of the selected crew member.
  
 
-### fc.CrewStupidity(bool localSeat, double seatNumber)
+### fc.CrewStupidity(double seatNumber)
 
-* `localSeat`: When `true`, only seats in the current IVA pod are considered;
- when `false`, all seats in the current vessel are considered.
 * `seatNumber`: The index of the seat to check.  Indices start at 0.
 
 **Returns**: A number between 0 and 1; 0 if the requested seat is invalid or empty.
 
 
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
-
  Returns the stupidity rating of the selected crew member.
  
 
-### fc.CrewTitle(bool localSeat, double seatNumber)
+### fc.CrewTitle(double seatNumber)
 
-* `localSeat`: When `true`, only seats in the current IVA pod are considered;
- when `false`, all seats in the current vessel are considered.
 * `seatNumber`: The index of the seat to check.  Indices start at 0.
 
 **Returns**: The name of the job title, or an empty string if `seatNumber` is invalid or
  unoccupied.
 
 
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
-
  Returns the job title of the selected crew member.
  
 
-### fc.CrewWhee(bool localSeat, double seatNumber)
+### fc.CrewWhee(double seatNumber)
 
-* `localSeat`: When `true`, only seats in the current IVA pod are considered;
- when `false`, all seats in the current vessel are considered.
 * `seatNumber`: The index of the seat to check.  Indices start at 0.
 
 **Returns**: A number between 0 and 1; 0 if the requested seat is invalid or empty.
 
 
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
-
  Returns the 'WHEE' level of the selected crew member.
  
 
-### fc.NumberSeats(bool localSeat)
-
-* `localSeat`: When `true`, the number of seats in the current IVA pod is returned;
- when `false`, the total number of seats in the current vessel is returned.
+### fc.NumberSeats()
 
 **Returns**: The selected number of seats (1 or more).
 
 
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
-
- Returns the number of seats in the current IVA pod or the overall
- vessel, depending on whether `localSeat` is true or false.
+ Returns the number of seats in the current IVA pod.
  
 
-### fc.SeatExists(bool localSeat, double seatNumber)
+### fc.SeatOccupied(double seatNumber)
 
-* `localSeat`: When `true`, only seats in the current IVA pod are considered;
- when `false`, all seats in the current vessel are considered.
 * `seatNumber`: The index of the seat to check.  Indices start at 0.
 
 **Returns**: 1 if `seatNumber` is a valid seat; 0 otherwise.
 
-
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
-
- Returns 1 if the `seatNumber` refers to a valid seat index.  0 otherwise.
- 
-
-### fc.SeatOccupied(bool localSeat, double seatNumber)
-
-* `localSeat`: When `true`, only seats in the current IVA pod are considered;
- when `false`, all seats in the current vessel are considered.
-* `seatNumber`: The index of the seat to check.  Indices start at 0.
-
-**Returns**: 1 if `seatNumber` is a valid seat; 0 otherwise.
-
-
- **INCOMPLETE:** Full-vessel crew information (`localSeat` = false)
- is not yet implemented.
 
  Indicates whether a given seat is occupied by a Kerbal.  Returns 1 when `seatNumber` is
  valid and there is a Kerbal in the given seat, and returns 0 in all other instances.
+ 
+
+### fc.VesselCrewBadS(double crewIndex)
+
+* `crewIndex`: The index of the crewmember to check.  Indices start at 0.
+
+**Returns**: 1 or 0 (see summary)
+
+
+ Returns 1 if the selected crew has the 'BadS' trait.  Returns 0 if
+ `crewIndex` is invalid or the crew does
+ not possess the 'BadS' trait.
+ 
+
+### fc.VesselCrewCapacity()
+
+**Returns**: 0 or higher.
+
+
+ Capacity of all crewed locations on the vessel.
+ 
+
+### fc.VesselCrewCount()
+
+**Returns**: 0 or higher.
+
+
+ Total count of crew aboard the vessel.
+ 
+
+### fc.VesselCrewExperience(double crewIndex)
+
+* `crewIndex`: The index of the crewmember to check.  Indices start at 0.
+
+**Returns**: A number 0 or higher; 0 if the requested seat is invalid.
+
+
+ Returns the number of experience points for the selected crew member.
+ 
+
+### fc.VesselCrewGender(double crewIndex)
+
+* `crewIndex`: The index of the crewmember to check.  Indices start at 0.
+
+**Returns**: 1 if the crew is male, 2 if the crew is female, 0 if the index is invalid.
+
+
+ Returns a number representing the gender of the selected crew member.
+ 
+
+### fc.VesselCrewLevel(double crewIndex)
+
+* `crewIndex`: The index of the crewmember to check.  Indices start at 0.
+
+**Returns**: A number 0-5; 0 if the requested index is invalid.
+
+
+ Returns the experience level of the selected crew member.
+ 
+
+### fc.VesselCrewName(double crewIndex)
+
+* `crewIndex`: The index of the crewmember to check.  Indices start at 0.
+
+**Returns**: The crew name, or an empty string if index is invalid.
+
+
+ Returns the name of the crew member seated in `seatNumber`.  If
+ the number is invalid, or no Kerbal is in the seat, returns an
+ empty string.
+ 
+
+### fc.VesselCrewPanic(double crewIndex)
+
+* `crewIndex`: The index of the crewmember to check.  Indices start at 0.
+
+**Returns**: A number between 0 and 1; 0 if the requested index is invalid.
+
+
+ Returns the 'PANIC' level of the selected crew member.
+ 
+
+### fc.VesselCrewStupidity(double crewIndex)
+
+* `crewIndex`: The index of the crewmember to check.  Indices start at 0.
+
+**Returns**: A number between 0 and 1; 0 if the requested index is invalid.
+
+
+ Returns the stupidity rating of the selected crew member.
+ 
+
+### fc.VesselCrewTitle(double crewIndex)
+
+* `crewIndex`: The index of the crewmember to check.  Indices start at 0.
+
+**Returns**: The name of the job title, or an empty string if `crewIndex` is invalid.
+
+
+ Returns the job title of the selected crew member.
+ 
+
+### fc.VesselCrewWhee(double crewIndex)
+
+* `crewIndex`: The index of the crewmember to check.  Indices start at 0.
+
+**Returns**: A number between 0 and 1; 0 if the requested index is invalid.
+
+
+ Returns the 'WHEE' level of the selected crew member.
  
 
 ***
@@ -1444,5 +1495,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:34 UTC on 24/Dec/2017.*
+*This documentation was automatically generated from source code at 14:52 UTC on 28/Dec/2017.*
 
