@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 611 functions:
+Master Index, 612 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -316,7 +316,7 @@ Master Index, 611 functions:
 * **PitchTargetPrograde():** `fc.PitchTargetPrograde()` Pitch of the vessel relative to ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcpitchtargetprograde))
 * **PitchTargetRetrograde():** `fc.PitchTargetRetrograde()` Pitch of the vessel relative to ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcpitchtargetretrograde))
 * **PitchWaypoint():** `fc.PitchWaypoint()` Pitch of the vessel relative to ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcpitchwaypoint))
-* **PlayAudio(string sound, double volume):** `fc.PlayAudio(string sound, double volume)` Play the audio file specified in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcplayaudiostring-sound-double-volume))
+* **PlayAudio(string sound, double volume, bool stopCurrent):** `fc.PlayAudio(string sound, double volume, bool stopCurrent)` Play the audio file specified in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcplayaudiostring-sound-double-volume-bool-stopcurrent))
 * **PlotTransfer():** `mechjeb.PlotTransfer()` When a target is selected and th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebplottransfer))
 * **PowerCurrent():** `fc.PowerCurrent()` Returns the current level of ava... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpowercurrent))
 * **PowerDelta():** `fc.PowerDelta()` Returns the rate of change in av... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpowerdelta))
@@ -437,6 +437,7 @@ Master Index, 611 functions:
 * **SetWaypoint(double waypointIndex):** `nav.SetWaypoint(double waypointIndex)` Set the stock waypoint system to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navsetwaypointdouble-waypointindex))
 * **Sideslip():** `far.Sideslip()` Returns the sideslip of the vess... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farsideslip))
 * **Sideslip():** `fc.Sideslip()` Returns the vessel's current sid... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsideslip))
+* **SIFormatValue(double value, double totalLength, double minDecimal, string delimiter, bool forceSign, bool showPrefix):** `fc.SIFormatValue(double value, double totalLength, double minDecimal, string delimiter, bool forceSign, bool showPrefix)` Provides a custom SI formatter w... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsiformatvaluedouble-value-double-totallength-double-mindecimal-string-delimiter-bool-forcesign-bool-showprefix))
 * **SkinTemperature(bool useKelvin):** `fc.SkinTemperature(bool useKelvin)` Returns the skin temperature of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcskintemperaturebool-usekelvin))
 * **SlantDistance(double latitude1, double longitude1, double altitude1, double latitude2, double longitude2, double altitude2):** `nav.SlantDistance(double latitude1, double longitude1, double altitude1, double latitude2, double longitude2, double altitude2)` Returns the slant distance (dire... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navslantdistancedouble-latitude1-double-longitude1-double-altitude1-double-latitude2-double-longitude2-double-altitude2))
 * **SlantDistanceFromVessel(double latitude, double longitude, double altitude):** `nav.SlantDistanceFromVessel(double latitude, double longitude, double altitude)` Returns the slant distance (dire... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navslantdistancefromvesseldouble-latitude-double-longitude-double-altitude))
@@ -615,4 +616,4 @@ Master Index, 611 functions:
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 14:52 UTC on 28/Dec/2017.*
+*This documentation was automatically generated from source code at 21:53 UTC on 28/Dec/2017.*
