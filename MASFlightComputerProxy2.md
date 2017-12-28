@@ -216,8 +216,6 @@
 
 
  Returns the mass of the vessel.
-
- **NOT IMPLEMENTED**: Dry mass.
  
 
 ***
@@ -457,6 +455,23 @@
  as 0.
  
 
+### fc.SIFormatValue(double value, double totalLength, double minDecimal, string delimiter, bool forceSign, bool showPrefix)
+
+* `value`: The number to format.
+* `totalLength`: The total length of the string.
+* `minDecimal`: The minimum decimal precision of the string.
+* `delimiter`: A custom delimiter, or an empty string "" to indicate no delimiter
+* `forceSign`: Require a space for the sign, even if the value is positive
+* `showPrefix`: Whether the SI prefix should be appended to the string.
+
+**Returns**: The formatted string.
+
+
+ Provides a custom SI formatter with more control than the basic SIP format.
+
+ **NOT IMPLEMENTED:** Custom delimiter.
+ 
+
 ### fc.HoursPerDay()
 
 **Returns**: 6 for Kerbin time, 24 for Earth time
@@ -571,17 +586,18 @@
  such as `1.0.1.12331`.
  
 
-### fc.PlayAudio(string sound, double volume)
+### fc.PlayAudio(string sound, double volume, bool stopCurrent)
 
-* `sound`: The name of the sound to play.
-* `volume`: The volume to use for playback, with 1.0 equal to default volume.
+* `sound`: The name (URI) of the sound to play.
+* `volume`: The volume to use for playback, between 0 and 1 (inclusive).
+* `stopCurrent`: If 'true', stops any current audio clip being played.
 
 **Returns**: Returns 1 if the audio was played, 0 if it was not found or otherwise not played.
 
 
  Play the audio file specified in `sound`, at the volume specified in `volume`.
-
- **NOT IMPLEMENTED YET.**
+ If `stopCurrent` is true, any current sound clip is canceled first.  If `stopCurrent`
+ is false, and an audio clip is currently playing, this call to PlayAudio does nothing.
  
 
 ### fc.RecoverVessel()
@@ -1593,6 +1609,8 @@
 
 ### fc.EnableAllRCS()
 
+**Returns**: 1 if any disabled RCS ports were enabled, 0 if there were no disabled ports.
+
 
  Enables any RCS ports that have been disabled.
  
@@ -1730,5 +1748,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:34 UTC on 26/Dec/2017.*
+*This documentation was automatically generated from source code at 21:53 UTC on 28/Dec/2017.*
 
