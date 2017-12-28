@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 600 functions:
+Master Index, 611 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -101,14 +101,15 @@ Master Index, 600 functions:
 * **Conditioned(object value):** `fc.Conditioned(object value)` Applies some "realism" condition... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcconditionedobject-value))
 * **ControlNeutral():** `fc.ControlNeutral()` Returns 1 when roll/translation ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccontrolneutral))
 * **CreateAlarm(string name, double UT):** `kac.CreateAlarm(string name, double UT)` Create a Raw alarm at the time s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kaccreatealarmstring-name-double-ut))
-* **CrewBadS(bool localSeat, double seatNumber):** `fc.CrewBadS(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewbadsbool-localseat-double-seatnumber))
-* **CrewExperience(bool localSeat, double seatNumber):** `fc.CrewExperience(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewexperiencebool-localseat-double-seatnumber))
-* **CrewLevel(bool localSeat, double seatNumber):** `fc.CrewLevel(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewlevelbool-localseat-double-seatnumber))
-* **CrewName(bool localSeat, double seatNumber):** `fc.CrewName(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewnamebool-localseat-double-seatnumber))
-* **CrewPanic(bool localSeat, double seatNumber):** `fc.CrewPanic(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewpanicbool-localseat-double-seatnumber))
-* **CrewStupidity(bool localSeat, double seatNumber):** `fc.CrewStupidity(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewstupiditybool-localseat-double-seatnumber))
-* **CrewTitle(bool localSeat, double seatNumber):** `fc.CrewTitle(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewtitlebool-localseat-double-seatnumber))
-* **CrewWhee(bool localSeat, double seatNumber):** `fc.CrewWhee(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewwheebool-localseat-double-seatnumber))
+* **CrewBadS(double seatNumber):** `fc.CrewBadS(double seatNumber)` Returns 1 if the crew in  seatNu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewbadsdouble-seatnumber))
+* **CrewExperience(double seatNumber):** `fc.CrewExperience(double seatNumber)` Returns the number of experience... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewexperiencedouble-seatnumber))
+* **CrewGender(double seatNumber):** `fc.CrewGender(double seatNumber)` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewgenderdouble-seatnumber))
+* **CrewLevel(double seatNumber):** `fc.CrewLevel(double seatNumber)` Returns the experience level of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewleveldouble-seatnumber))
+* **CrewName(double seatNumber):** `fc.CrewName(double seatNumber)` Returns the name of the crew mem... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewnamedouble-seatnumber))
+* **CrewPanic(double seatNumber):** `fc.CrewPanic(double seatNumber)` Returns the 'PANIC' level of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewpanicdouble-seatnumber))
+* **CrewStupidity(double seatNumber):** `fc.CrewStupidity(double seatNumber)` Returns the stupidity rating of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewstupiditydouble-seatnumber))
+* **CrewTitle(double seatNumber):** `fc.CrewTitle(double seatNumber)` Returns the job title of the sel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewtitledouble-seatnumber))
+* **CrewWhee(double seatNumber):** `fc.CrewWhee(double seatNumber)` Returns the 'WHEE' level of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewwheedouble-seatnumber))
 * **CrossTrackDistance(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2):** `nav.CrossTrackDistance(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2)` Returns the cross-track distance... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navcrosstrackdistancedouble-latitude1-double-longitude1-double-bearing1-double-latitude2-double-longitude2))
 * **CrossTrackDistanceFromVessel(double latitude, double longitude):** `nav.CrossTrackDistanceFromVessel(double latitude, double longitude)` Returns the cross-track distance... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navcrosstrackdistancefromvesseldouble-latitude-double-longitude))
 * **CurrentEjectionAngle():** `transfer.CurrentEjectionAngle()` Reports the vessel's current eje... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfercurrentejectionangle))
@@ -289,7 +290,7 @@ Master Index, 600 functions:
 * **NormalizeAngle(double angle):** `fc.NormalizeAngle(double angle)` Normalizes an angle to the range... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnormalizeangledouble-angle))
 * **NormalizeLongitude(double angle):** `fc.NormalizeLongitude(double angle)` Normalizes an angle to the range... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnormalizelongitudedouble-angle))
 * **NormalizePitch(double angle):** `fc.NormalizePitch(double angle)` Converts an angle to a pitch val... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnormalizepitchdouble-angle))
-* **NumberSeats(bool localSeat):** `fc.NumberSeats(bool localSeat)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcnumberseatsbool-localseat))
+* **NumberSeats():** `fc.NumberSeats()` Returns the number of seats in t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcnumberseats))
 * **OrbitPeriod():** `fc.OrbitPeriod()` Returns the orbital period, in s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcorbitperiod))
 * **OrbitSpeed():** `fc.OrbitSpeed()` Return the orbital speed of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcorbitspeed))
 * **Periapsis():** `fc.Periapsis()` Returns the orbits periapsis (fr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiapsis))
@@ -403,8 +404,7 @@ Master Index, 600 functions:
 * **SASHasActions():** `fc.SASHasActions()` Returns 1 if the SAS action grou... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsashasactions))
 * **SASSOff():** `mechjeb.SASSOff()` Returns true if SASS is off ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsassoff))
 * **ScrollingMarquee(string inputString, double maxChars, double scrollRate):** `fc.ScrollingMarquee(string inputString, double maxChars, double scrollRate)` The ScrollingMarquee function ta... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcscrollingmarqueestring-inputstring-double-maxchars-double-scrollrate))
-* **SeatExists(bool localSeat, double seatNumber):** `fc.SeatExists(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcseatexistsbool-localseat-double-seatnumber))
-* **SeatOccupied(bool localSeat, double seatNumber):** `fc.SeatOccupied(bool localSeat, double seatNumber)` **INCOMPLETE:** Full-vessel crew... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcseatoccupiedbool-localseat-double-seatnumber))
+* **SeatOccupied(double seatNumber):** `fc.SeatOccupied(double seatNumber)` Indicates whether a given seat i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcseatoccupieddouble-seatnumber))
 * **SecondsOfMinute(double time):** `fc.SecondsOfMinute(double time)` Given a standard time in seconds... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsecondsofminutedouble-time))
 * **SemiMajorAxis():** `fc.SemiMajorAxis()` Returns the semi-major axis of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsemimajoraxis))
 * **SendSoftkey(string monitorName, double softkeyNumber):** `fc.SendSoftkey(string monitorName, double softkeyNumber)` Send a softkey event to the name... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsendsoftkeystring-monitorname-double-softkeynumber))
@@ -564,6 +564,17 @@ Master Index, 600 functions:
 * **UpdateTransferParameters():** `transfer.UpdateTransferParameters()` Updater method - called at most ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferupdatetransferparameters))
 * **UT():** `fc.UT()` Fetch the current UT (universal ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcut))
 * **VerticalSpeed():** `fc.VerticalSpeed()` Returns the vertical speed of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcverticalspeed))
+* **VesselCrewBadS(double crewIndex):** `fc.VesselCrewBadS(double crewIndex)` Returns 1 if the selected crew h... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewbadsdouble-crewindex))
+* **VesselCrewCapacity():** `fc.VesselCrewCapacity()` Capacity of all crewed locations... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewcapacity))
+* **VesselCrewCount():** `fc.VesselCrewCount()` Total count of crew aboard the v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewcount))
+* **VesselCrewExperience(double crewIndex):** `fc.VesselCrewExperience(double crewIndex)` Returns the number of experience... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewexperiencedouble-crewindex))
+* **VesselCrewGender(double crewIndex):** `fc.VesselCrewGender(double crewIndex)` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewgenderdouble-crewindex))
+* **VesselCrewLevel(double crewIndex):** `fc.VesselCrewLevel(double crewIndex)` Returns the experience level of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewleveldouble-crewindex))
+* **VesselCrewName(double crewIndex):** `fc.VesselCrewName(double crewIndex)` Returns the name of the crew mem... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewnamedouble-crewindex))
+* **VesselCrewPanic(double crewIndex):** `fc.VesselCrewPanic(double crewIndex)` Returns the 'PANIC' level of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewpanicdouble-crewindex))
+* **VesselCrewStupidity(double crewIndex):** `fc.VesselCrewStupidity(double crewIndex)` Returns the stupidity rating of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewstupiditydouble-crewindex))
+* **VesselCrewTitle(double crewIndex):** `fc.VesselCrewTitle(double crewIndex)` Returns the job title of the sel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewtitledouble-crewindex))
+* **VesselCrewWhee(double crewIndex):** `fc.VesselCrewWhee(double crewIndex)` Returns the 'WHEE' level of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewwheedouble-crewindex))
 * **VesselFlying():** `fc.VesselFlying()` Returns 1 if the vessel is in a ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselflying))
 * **VesselLanded():** `fc.VesselLanded()` Returns 1 if the vessel is in a ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvessellanded))
 * **VesselName():** `fc.VesselName()` Returns the name of the vessel. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesselname))
@@ -604,4 +615,4 @@ Master Index, 600 functions:
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 16:38 UTC on 27/Dec/2017.*
+*This documentation was automatically generated from source code at 14:52 UTC on 28/Dec/2017.*
