@@ -87,7 +87,7 @@ The MASITransfer module does calculations to find phase angles
 ## Ejection Angle Category
 
 
- The Ejection Angle provides information on the ejection angle.  The
+ The Ejection Angle region provides information on the ejection angle.  The
  ejection angle is used on interplanetary transfers to determine when
  the vessel should start its burn to escape the world it currently orbits.
 
@@ -107,6 +107,14 @@ The MASITransfer module does calculations to find phase angles
  This angle is a measurement of the vessel from the planet's prograde direction.
  
 
+### transfer.EjectionVelocity()
+
+**Returns**: ΔV in m/s, or 0 if there is no exit velocity required.
+
+
+ The ΔV required to reach the correct exit velocity for an interplanetary transfer.
+ 
+
 ### transfer.RelativeEjectionAngle()
 
 **Returns**: Relative ejection angle in degrees, or 0 if there is no ejection angle.
@@ -115,8 +123,6 @@ The MASITransfer module does calculations to find phase angles
  Reports the difference between the vessel's current ejection angle
  and the transfer ejection angle.  When this value is 0, it is time to
  start an interplanetary burn.
-
- **NOT IMPLEMENTED**
  
 
 ### transfer.TimeUntilEjection()
@@ -125,8 +131,6 @@ The MASITransfer module does calculations to find phase angles
 
 
  Provides the time until the vessel reaches the transfer ejection angle.
-
- **NOT IMPLEMENTED**
  
 
 ### transfer.TransferEjectionAngle()
@@ -138,8 +142,6 @@ The MASITransfer module does calculations to find phase angles
  orbit should begin.  This is of use for transfers from one planet
  to another - once the transfer phase angle has been reached, the
  vessel should launch when the next transfer ejection angle is reached.
-
- **NOT IMPLEMENTED**
  
 
 ***
@@ -200,54 +202,6 @@ The MASITransfer module does calculations to find phase angles
  Returns 0 if there is no active target.
  
 
-### transfer.ProjectAngle2D(Vector3d a, Vector3d b)
-
-* `a`: First ray
-* `b`: Second ray
-
-**Returns**: Angle between the two vectors in degrees [0, 360).
-
-
- Project vectors onto a plane, measure the angle
- between them.
- 
-
-### transfer.GetSolarOrbit(Orbit orbit, out int numHops)
-
-
- For a given orbit, find the orbit of the object that orbits the sun.
-
- If the orbit provided orbits the sun, this orbit is returned.  If the
- orbit is around a body that orbits the sun, the body's orbit is returned.
- If the orbit is around a moon, return the orbit of the moon's parent.
- 
-
-### transfer.GetCommonOrbits(ref Orbit vesselOrbit, ref Orbit destinationOrbit, out int vesselOrbitSteps)
-
-
- Find the orbits we can use to determine phase angle.  These orbits
- need to share a common reference body.  We also report how many parent
- bodies we had to look at to find the returned vesselOrbit, so we can
- compute the correct ejection angle (either ejection angle, or moon ejection
- angle for Oberth transfers).
- 
-
-### transfer.UpdateTransferDeltaV(Orbit startOrbit, Orbit destinationOrbit)
-
-
- Compute the delta-V required for the injection and circularization burns for the
- given orbits.
-
- Equation from http://www.braeunig.us/space/
- 
-
-### transfer.UpdateTransferParameters()
-
-
- Updater method - called at most once per FixedUpdate when the
- transfer parameters are being queried.
- 
-
 ***
-*This documentation was automatically generated from source code at 17:39 UTC on 11/Jun/2017.*
+*This documentation was automatically generated from source code at 16:24 UTC on 30/Dec/2017.*
 
