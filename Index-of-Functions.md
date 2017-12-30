@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 612 functions:
+Master Index, 608 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -145,6 +145,7 @@ Master Index, 612 functions:
 * **DynamicPressure():** `far.DynamicPressure()` Returns the current dynamic pres... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fardynamicpressure))
 * **DynamicPressure():** `fc.DynamicPressure()` Returns the current dynamic pres... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdynamicpressure))
 * **Eccentricity():** `fc.Eccentricity()` Return the eccentricity of the o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fceccentricity))
+* **EjectionVelocity():** `transfer.EjectionVelocity()` The ΔV required to reach the cor... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferejectionvelocity))
 * **EnableAllRCS():** `fc.EnableAllRCS()` Enables any RCS ports that have ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcenableallrcs))
 * **EngineCountActive():** `fc.EngineCountActive()` Returns a count of the total num... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcenginecountactive))
 * **EngineCountTotal():** `fc.EngineCountTotal()` Returns a count of the total num... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcenginecounttotal))
@@ -164,7 +165,6 @@ Master Index, 612 functions:
 * **GetBrakes():** `fc.GetBrakes()` Returns the current state of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetbrakes))
 * **GetCameraName(double index):** `fc.GetCameraName(double index)` Returns the name of the camera s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameranamedouble-index))
 * **GetClimateControl():** `fc.GetClimateControl()` Returns 1 if the MASClimateContr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetclimatecontrol))
-* **GetCommonOrbits(ref Orbit vesselOrbit, ref Orbit destinationOrbit, out int vesselOrbitSteps):** `transfer.GetCommonOrbits(ref Orbit vesselOrbit, ref Orbit destinationOrbit, out int vesselOrbitSteps)` Find the orbits we can use to de... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfergetcommonorbitsref-orbit-vesselorbit-ref-orbit-destinationorbit-out-int-vesselorbitsteps))
 * **GetDesiredLaunchAltitude():** `mechjeb.GetDesiredLaunchAltitude()` Returns the MJ Ascent Autopilot'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetdesiredlaunchaltitude))
 * **GetDesiredLaunchInclination():** `mechjeb.GetDesiredLaunchInclination()` Returns the MJ Ascent Autopilot'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetdesiredlaunchinclination))
 * **GetDMESlantDistance(double radioId):** `nav.GetDMESlantDistance(double radioId)` Returns the slant distance in me... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetdmeslantdistancedouble-radioid))
@@ -209,7 +209,6 @@ Master Index, 612 functions:
 * **GetSASSMode():** `mechjeb.GetSASSMode()` Returns the number of the curren... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetsassmode))
 * **GetSASSModeActive(double mode):** `mechjeb.GetSASSModeActive(double mode)` Returns 1 if the current SASS mo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetsassmodeactivedouble-mode))
 * **GetSASSpeedMode():** `fc.GetSASSpeedMode()` Return the current speed display... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsasspeedmode))
-* **GetSolarOrbit(Orbit orbit, out int numHops):** `transfer.GetSolarOrbit(Orbit orbit, out int numHops)` For a given orbit, find the orbi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfergetsolarorbitorbit-orbit-out-int-numhops))
 * **GetSpoilerSetting():** `far.GetSpoilerSetting()` Returns 1 if spoilers are deploy... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fargetspoilersetting))
 * **GetStageLocked():** `fc.GetStageLocked()` Returns 1 if staging is locked, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetstagelocked))
 * **GetThrottle():** `fc.GetThrottle()` Returns the current main throttl... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetthrottle))
@@ -323,7 +322,6 @@ Master Index, 612 functions:
 * **PowerMax():** `fc.PowerMax()` Returns the maximum capacity of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpowermax))
 * **PowerPercent():** `fc.PowerPercent()` Returns the current percentage o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpowerpercent))
 * **PowerThreshold(double firstBound, double secondBound):** `fc.PowerThreshold(double firstBound, double secondBound)` Reports whether the vessel's pow... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpowerthresholddouble-firstbound-double-secondbound))
-* **ProjectAngle2D(Vector3d a, Vector3d b):** `transfer.ProjectAngle2D(Vector3d a, Vector3d b)` Project vectors onto a plane, me... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferprojectangle2dvector3d-a-vector3d-b))
 * **PropellantCurrent():** `fc.PropellantCurrent()` Reports the total mass, in kg, o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpropellantcurrent))
 * **PropellantDelta():** `fc.PropellantDelta()` Reports the propellant consumpti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpropellantdelta))
 * **PropellantMax():** `fc.PropellantMax()` Reports the maximum amount of pr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpropellantmax))
@@ -561,8 +559,6 @@ Master Index, 612 functions:
 * **Transmitting():** `chatterer.Transmitting()` Reports whether or not the vesse... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIChatterer#chatterertransmitting))
 * **TrySetSASMode(VesselAutopilot.AutopilotMode mode):** `fc.TrySetSASMode(VesselAutopilot.AutopilotMode mode)` Internal method to set SAS mode ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctrysetsasmodevesselautopilotautopilotmode-mode))
 * **Undock():** `fc.Undock()` Undock / detach (if pre-attached... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcundock))
-* **UpdateTransferDeltaV(Orbit startOrbit, Orbit destinationOrbit):** `transfer.UpdateTransferDeltaV(Orbit startOrbit, Orbit destinationOrbit)` Compute the delta-V required for... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferupdatetransferdeltavorbit-startorbit-orbit-destinationorbit))
-* **UpdateTransferParameters():** `transfer.UpdateTransferParameters()` Updater method - called at most ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferupdatetransferparameters))
 * **UT():** `fc.UT()` Fetch the current UT (universal ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcut))
 * **VerticalSpeed():** `fc.VerticalSpeed()` Returns the vertical speed of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcverticalspeed))
 * **VesselCrewBadS(double crewIndex):** `fc.VesselCrewBadS(double crewIndex)` Returns 1 if the selected crew h... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewbadsdouble-crewindex))
@@ -616,4 +612,4 @@ Master Index, 612 functions:
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 21:53 UTC on 28/Dec/2017.*
+*This documentation was automatically generated from source code at 16:24 UTC on 30/Dec/2017.*
