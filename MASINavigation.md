@@ -63,8 +63,6 @@
 **Returns**: Distance in meters from the current route to the location.
 
 
- **UNTESTED**
-
  Returns the cross-track distance, in meters, of the specified location relative to the path specified by
  `latitude1`, `longitude`, and `bearing1`.
  
@@ -76,8 +74,6 @@
 
 **Returns**: Distance in meters from the current route to the location.
 
-
- **UNTESTED**
 
  Returns the cross-track distance, in meters, of the specified location relative to the vessel's current heading.
  
@@ -172,7 +168,6 @@
 **Returns**: The latitude where the two paths intersect.
 
 
- **UNTESTED**
  Return the latitude where two great-circle paths intersect.
  
 
@@ -188,7 +183,6 @@
 **Returns**: The latitude where the two paths intersect.
 
 
- **UNTESTED**
  Return the longitude where two great-circle paths intersect.
  
 
@@ -650,5 +644,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:42 UTC on 10/Dec/2017.*
+*This documentation was automatically generated from source code at 17:53 UTC on 30/Dec/2017.*
 
