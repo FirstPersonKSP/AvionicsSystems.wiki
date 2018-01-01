@@ -4,6 +4,8 @@
 
 * [Delta-V](#delta-v-category)
 * [Ejection Angle](#ejection-angle-category)
+* [Maneuver Planning](#maneuver-planning-category)
+* [Oberth Effect](#oberth-effect-category)
 * [Phase Angle](#phase-angle-category)
 
 The MASITransfer module does calculations to find phase angles
@@ -145,6 +147,133 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
+## Maneuver Planning Category
+
+
+ The Maneuver Planning region provides functions that can be used to generate
+ maneuver nodes to accomplish basic orbital tasks.  This capability
+ does not include autopilot functionality - it is simply a set of helper functions to create
+ maneuver nodes.
+
+ The MAS Maneuver Planner is not as full-featured as MechJeb - it does not
+ work with parabolic / hyperbolic orbits, for instance.
+ 
+
+### transfer.ChangeApoapsis(double newAltitude)
+
+* `newAltitude`: The new altitude for the apoapsis, in meters.
+
+**Returns**: 1 if a valid maneuver node was created, 0 if it was not.
+
+
+ Raise or lower the altitude of the apoapsis.  The maneuver node is placed at
+ periapsis to minimize fuel requirements.  If an invalid apoapsis is supplied
+ (either by being below the periapsis, or above the SoI of the planet), this function does
+ nothing.
+ 
+
+### transfer.ChangePeriapsis(double newAltitude)
+
+* `newAltitude`: The new altitude for the periapsis, in meters.
+
+**Returns**: 1 if a valid maneuver node was created, 0 if it was not.
+
+
+ Raise or lower the altitude of the periapsis.  The maneuver node is placed at
+ apoapsis to minimize fuel requirements.  If an invalid periapsis is supplied
+ (either by being above the apoapsis, or lower than the center of the planet), this function does
+ nothing.
+ 
+
+### transfer.CircularizeAltitude(double newAltitude)
+
+* `newAltitude`: The altitude at which the orbit will be circularized, in meters.
+
+**Returns**: 1 if a node was created, 0 otherwise.
+
+
+ Circularize the vessel's orbit at the specified altitude, in meters.  This new altitude
+ must be between the current periapsis and apoapsis, and the current orbit must not be hyperbolic.
+ 
+
+***
+## Oberth Effect Category
+
+
+ The Oberth Effect region provides information specific to taking advantage
+ of the Oberth Effect when transferring from a moon to another planet.  These
+ fields assume the vessel will eject from the moon to the `OberthAltitude`
+ over the planet,
+ from which it will fire the interplanetary ejection burn.
+
+ If the vessel is not in a situtation where the Oberth Effect would be applicable,
+ these fields all return 0.
+ 
+
+### transfer.CurrentOberthEjectionAngle()
+
+**Returns**: Current ejection angle over the moon in degrees, or 0.
+
+
+ The current ejection angle for the moon in degrees.  When this value matches
+ `TransferOberthEjectionAngle()`, it is time to do the moon ejection burn.
+ 
+
+### transfer.OberthAltitude()
+
+**Returns**: Altitude in meters, or 0.
+
+
+ The preferred altitude over the parent planet for the
+ interplanetary ejection burn, in meters.
+ If the vessel's target
+ is not another world, or the vessel does not currently orbit a moon, returns 0.
+ 
+
+### transfer.OberthEjectionDeltaV()
+
+**Returns**: ΔV in m/s or 0.
+
+
+ Returns the ΔV in m/s required for the Oberth effect transfer ejection burn.
+ The vessel's altitude orbiting the moon's parent should match `OberthAltitude()`
+ after this burn.
+ If the vessel's target
+ is not another world, or the vessel does not currently orbit a moon, returns 0.
+ 
+
+### transfer.RelativeOberthEjectionAngle()
+
+**Returns**: Relative angle in degrees, or 0.
+
+
+ Returns the relative ejection angle for an Oberth effect tranfers.  When this
+ value reaches 0, it is time to burn.
+ If the vessel's target
+ is not another world, or the vessel does not currently orbit a moon, returns 0.
+ 
+
+### transfer.TimeUntilOberthEjectionAngle()
+
+**Returns**: Time in seconds until the burn, or 0.
+
+
+ Returns the time until the ejection burn must begin for an Oberth effect tranfer, in seconds.
+ If the vessel's target
+ is not another world, or the vessel does not currently orbit a moon, returns 0.
+ 
+
+### transfer.TransferOberthEjectionAngle()
+
+**Returns**: Required ejection angle in degrees, or 0.
+
+
+ Returns the ejection angle required to initiate an ejection from the moon's orbit
+ to the moon's parent world for an interplanetary transfer.  If the vessel's target
+ is not another world, or the vessel does not currently orbit a moon, returns 0.
+ 
+
+***
 ## Phase Angle Category
 
 
@@ -203,5 +332,5 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-*This documentation was automatically generated from source code at 16:24 UTC on 30/Dec/2017.*
+*This documentation was automatically generated from source code at 19:08 UTC on 1/Jan/2018.*
 
