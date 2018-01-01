@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-Master Index, 608 functions:
+**Master Index**, 617 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -76,8 +76,11 @@ Master Index, 608 functions:
 * **CameraCount():** `fc.CameraCount()` Returns a count of the valid MAS... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccameracount))
 * **CancelTimeWarp(bool instantCancel):** `fc.CancelTimeWarp(bool instantCancel)` Cancel time warp. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarpbool-instantcancel))
 * **Ceiling(double value):** `fc.Ceiling(double value)` Rounds a number up to the next i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcceilingdouble-value))
+* **ChangeApoapsis(double newAltitude):** `transfer.ChangeApoapsis(double newAltitude)` Raise or lower the altitude of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferchangeapoapsisdouble-newaltitude))
 * **ChangeApoapsis(double newAp):** `mechjeb.ChangeApoapsis(double newAp)` Change apoapsis to the specified... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebchangeapoapsisdouble-newap))
+* **ChangePeriapsis(double newAltitude):** `transfer.ChangePeriapsis(double newAltitude)` Raise or lower the altitude of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferchangeperiapsisdouble-newaltitude))
 * **ChangePeriapsis(double newPe):** `mechjeb.ChangePeriapsis(double newPe)` Change Periapsis to the new alti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebchangeperiapsisdouble-newpe))
+* **CircularizeAltitude(double newAltitude):** `transfer.CircularizeAltitude(double newAltitude)` Circularize the vessel's orbit a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfercircularizealtitudedouble-newaltitude))
 * **CircularizeAt(double newAlt):** `mechjeb.CircularizeAt(double newAlt)` Circularize at the specified alt... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebcircularizeatdouble-newalt))
 * **Clamp(double value, double a, double b):** `fc.Clamp(double value, double a, double b)` Clamps  value  to stay within th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcclampdouble-value-double-a-double-b))
 * **ClearManeuverNode():** `fc.ClearManeuverNode()` Clear all scheduled maneuver nod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcclearmaneuvernode))
@@ -116,6 +119,7 @@ Master Index, 608 functions:
 * **CurrentFuelFlow():** `fc.CurrentFuelFlow()` Returns the current fuel flow in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrentfuelflow))
 * **CurrentGimbalDeflection():** `fc.CurrentGimbalDeflection()` Returns the average deflection o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrentgimbaldeflection))
 * **CurrentIsp():** `fc.CurrentIsp()` Return the current specific impu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrentisp))
+* **CurrentOberthEjectionAngle():** `transfer.CurrentOberthEjectionAngle()` The current ejection angle for t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfercurrentoberthejectionangle))
 * **CurrentPhaseAngle():** `transfer.CurrentPhaseAngle()` Returns the current phase angle ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfercurrentphaseangle))
 * **CurrentRCSThrust():** `fc.CurrentRCSThrust()` Returns the current thrust perce... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccurrentrcsthrust))
 * **CurrentSpeedModeSpeed():** `fc.CurrentSpeedModeSpeed()` Returns the speed selected by th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccurrentspeedmodespeed))
@@ -290,6 +294,8 @@ Master Index, 608 functions:
 * **NormalizeLongitude(double angle):** `fc.NormalizeLongitude(double angle)` Normalizes an angle to the range... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnormalizelongitudedouble-angle))
 * **NormalizePitch(double angle):** `fc.NormalizePitch(double angle)` Converts an angle to a pitch val... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnormalizepitchdouble-angle))
 * **NumberSeats():** `fc.NumberSeats()` Returns the number of seats in t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcnumberseats))
+* **OberthAltitude():** `transfer.OberthAltitude()` The preferred altitude over the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferoberthaltitude))
+* **OberthEjectionDeltaV():** `transfer.OberthEjectionDeltaV()` Returns the ΔV in m/s required f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferoberthejectiondeltav))
 * **OrbitPeriod():** `fc.OrbitPeriod()` Returns the orbital period, in s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcorbitperiod))
 * **OrbitSpeed():** `fc.OrbitSpeed()` Return the orbital speed of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcorbitspeed))
 * **Periapsis():** `fc.Periapsis()` Returns the orbits periapsis (fr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiapsis))
@@ -364,6 +370,7 @@ Master Index, 608 functions:
 * **RefArea():** `far.RefArea()` Return the RefArea for this vess... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farrefarea))
 * **ReferenceTransformType():** `fc.ReferenceTransformType()` Returns a number identifying wha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcreferencetransformtype))
 * **RelativeEjectionAngle():** `transfer.RelativeEjectionAngle()` Reports the difference between t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferrelativeejectionangle))
+* **RelativeOberthEjectionAngle():** `transfer.RelativeOberthEjectionAngle()` Returns the relative ejection an... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferrelativeoberthejectionangle))
 * **RelativePhaseAngle():** `transfer.RelativePhaseAngle()` Returns the difference (in degre... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferrelativephaseangle))
 * **Remap(double value, double bound1, double bound2, double map1, double map2):** `fc.Remap(double value, double bound1, double bound2, double map1, double map2)` Remaps  value  from the range [ ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcremapdouble-value-double-bound1-double-bound2-double-map1-double-map2))
 * **RendezvousAutopilotActive():** `mechjeb.RendezvousAutopilotActive()` Returns 1 if the rendezvous auto... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebrendezvousautopilotactive))
@@ -527,6 +534,7 @@ Master Index, 608 functions:
 * **TimeToPe():** `fc.TimeToPe()` Fetch the time to the next peria... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctimetope))
 * **TimeToSoI():** `fc.TimeToSoI()` Returns the number of seconds un... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctimetosoi))
 * **TimeUntilEjection():** `transfer.TimeUntilEjection()` Provides the time until the vess... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertimeuntilejection))
+* **TimeUntilOberthEjectionAngle():** `transfer.TimeUntilOberthEjectionAngle()` Returns the time until the eject... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertimeuntiloberthejectionangle))
 * **TimeUntilPhaseAngle():** `transfer.TimeUntilPhaseAngle()` Returns the time in seconds unti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertimeuntilphaseangle))
 * **ToggleActionGroup(double groupID):** `fc.ToggleActionGroup(double groupID)` Toggle the action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleactiongroupdouble-groupid))
 * **ToggleAntenna():** `fc.ToggleAntenna()` Deploys / undeploys antennae. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleantenna))
@@ -555,6 +563,7 @@ Master Index, 608 functions:
 * **ToggleStageLocked():** `fc.ToggleStageLocked()` Toggle the stage lock on or off.... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctogglestagelocked))
 * **ToggleThrustReverser():** `engine.ToggleThrustReverser()` Toggles installed thrust reverse... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginetogglethrustreverser))
 * **TransferEjectionAngle():** `transfer.TransferEjectionAngle()` Reports the ejection angle when ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertransferejectionangle))
+* **TransferOberthEjectionAngle():** `transfer.TransferOberthEjectionAngle()` Returns the ejection angle requi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertransferoberthejectionangle))
 * **TransferPhaseAngle():** `transfer.TransferPhaseAngle()` Returns the phase angle required... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertransferphaseangle))
 * **Transmitting():** `chatterer.Transmitting()` Reports whether or not the vesse... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIChatterer#chatterertransmitting))
 * **TrySetSASMode(VesselAutopilot.AutopilotMode mode):** `fc.TrySetSASMode(VesselAutopilot.AutopilotMode mode)` Internal method to set SAS mode ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctrysetsasmodevesselautopilotautopilotmode-mode))
@@ -612,4 +621,4 @@ Master Index, 608 functions:
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 17:53 UTC on 30/Dec/2017.*
+*This documentation was automatically generated from source code at 19:08 UTC on 1/Jan/2018.*
