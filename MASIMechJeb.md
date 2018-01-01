@@ -406,5 +406,5 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-*This documentation was automatically generated from source code at 16:02 UTC on 12/Jun/2017.*
+*This documentation was automatically generated from source code at 15:25 UTC on 1/Jan/2018.*
 
