@@ -41,7 +41,7 @@ For a first look at a MAS config file, with an explanation of the what's and why
 
 Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you concrete examples.  [[Tips and Tricks]] provides some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.  Familiarity with [[Persistent Variables]] is a must for immersive IVA development.  The [[Formatted Rich Text]] used in MAS is very similar to that used in RasterPropMonitor.
 
-[[Named Colors]] allow for a consistent look-and-feel in a set of props, and they allow the IVA creator to change those colors by editing only one file, instead of hundreds of prop configurations.  In addition, all of the colors from the [XKCD color table](https://xkcd.com/color/rgb/), as well as some KSP custom colors are available through the Named COlors system.
+[[Named Colors]] allow for a consistent look-and-feel in a set of props, and they allow the IVA creator to change those colors by editing only one file, instead of hundreds of prop configurations.  In addition, all of the colors from the [XKCD color table](https://xkcd.com/color/rgb/), as well as some KSP custom colors are available through the Named Color system.
 
 [[Lua Scripting]] is a key enhancement for Avionics Systems.  No, seriously - basic MAS has a lot of capability, but you can do much, much more with a little bit of scripting effort.
 
@@ -67,7 +67,7 @@ MAS uses two prop modules to provide functionality in IVA, and one to extend sto
 
 ### Avionics Systems Variable Documentation
 
-This documentation is automatically generated from the source code.  In addition to the detailed listing below, there is the [[Index of Functions]] that lists all functions / methods / variables available in MAS in a single, alphabetized index. Most methods listed on the pages below are implemented, but some may be marked as untested or unimplemented.  Generally, I update the wiki documentation at about the same time that I update the source code.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
+This documentation is automatically generated from the source code.  In addition to the detailed listing below, there is the [[Index of Functions]] that lists all functions / methods / variables available in MAS in a single, alphabetized index (over 600 functions as of January, 2018). Generally, I update the wiki documentation at about the same time that I update the source code.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
 
 * [[MASFlightComputerProxy]], [[MASFlightComputerProxy2]], and [[MASFlightComputerProxy3]] - `fc` - The interface with the core Flight Computer module.  The module is split across three pages, grouped by category.
 * [[MASIChatterer]] - `chatterer` - The interface with the Chatterer mod.
@@ -77,7 +77,7 @@ This documentation is automatically generated from the source code.  In addition
 * [[MASIMechJeb]] - `mechjeb` - The interface with the MechJeb mod.
 * [[MASINavigation]] - `nav` - Interfaces to planetary navigation functions, including [[Radio Navigation]] emulation and Waypoint selection.
 * [[MASIRealChute]] - `realchute` - The interface with the RealChute mod (and methods to control stock parachutes).
-* [[MASITransfer]] - `transfer` - The interface to interplanetary transfer calculations such as those found in the Protractor mod.
+* [[MASITransfer]] - `transfer` - The interface to interplanetary transfer calculations such as those found in the Protractor mod and the MAS Maneuver Planner, which allows for basic orbital maneuvers.
 
 ### Fonts
 
@@ -86,6 +86,8 @@ Available fonts (for use on [[MASMonitor]] displays, and for [[MASComponent]] TE
 ### Shaders
 
 The [[MASMonitor]] CAMERA node may optionally apply a post-processing shader to the camera output it displays.  The available shaders and the tunable properties of those shaders are described on the [[Shaders]] page.
+
+**CAUTION:** The interface between cameras and shaders will change in the near future, such that shaders are attached to *cameras*, not to *monitors*.
 
 ## Configuring Avionics Systems
 
