@@ -71,6 +71,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * The [Crew Category](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#crew-category) functions have been substantially changed, which will require changes to prop configurations.  Issue #100.
 * `fc.PlayAudio()` is now functional.  Issue #100.
 * `transfer` ejection angle parameters and Oberth-effect transfer parameters are now implemented.  Issue #100, Issue #38.
+* [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) allows the FoV parameters to range between 1 and 179.  Issue #71.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
