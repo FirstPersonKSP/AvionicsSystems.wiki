@@ -72,6 +72,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `fc.PlayAudio()` is now functional.  Issue #100.
 * `transfer` ejection angle parameters and Oberth-effect transfer parameters are now implemented.  Issue #100, Issue #38.
 * [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) allows the FoV parameters to range between 1 and 179.  Issue #71.
+* The MAS [Maneuver Planner](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#maneuver-planning-category) can generate maneuver nodes for a variety of basic operations (change Ap, change Pe, circularize, Hohmann transfer, etc) without the use of an external mod.  Issue #107.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
