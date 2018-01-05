@@ -172,6 +172,19 @@ The MASITransfer module does calculations to find phase angles
  nothing.
  
 
+### transfer.ChangeInclination(double newInclination)
+
+* `newInclination`: The new inclination, in degrees.
+
+**Returns**: 1 if the maneuver was scheduled, 0 if it could not be scheduled.
+
+
+ **NOT IMPLEMENTED**
+
+ Change the inclination of the orbit.  The change will be scheduled at either the AN or DN
+ of the orbit, whichever results in a less expensive maneuver.
+ 
+
 ### transfer.ChangePeriapsis(double newAltitude)
 
 * `newAltitude`: The new altitude for the periapsis, in meters.
@@ -181,7 +194,8 @@ The MASITransfer module does calculations to find phase angles
 
  Raise or lower the altitude of the periapsis.  The maneuver node is placed at
  apoapsis to minimize fuel requirements.  If an invalid periapsis is supplied
- (either by being above the apoapsis, or lower than the center of the planet), this function does
+ (either by being above the apoapsis, or lower than the center of the planet, or
+ if the current orbit is hyperbolic), this function does
  nothing.
  
 
@@ -194,6 +208,52 @@ The MASITransfer module does calculations to find phase angles
 
  Circularize the vessel's orbit at the specified altitude, in meters.  This new altitude
  must be between the current periapsis and apoapsis, and the current orbit must not be hyperbolic.
+ 
+
+### transfer.HohmannTransfer()
+
+**Returns**: Returns 1 if a transfer was successfully plotted, 0 otherwise.
+
+
+ Generate a maneuver to conduct a Hohmann transfer to the current target.  If there is no
+ target, or the transfer is not a simple transfer to a nearly co-planar target, nothing happens.
+
+ Results are best when both the vessel and the target are in low-eccentricity orbits.
+ 
+
+### transfer.MatchPlane()
+
+**Returns**: 1 if a maneuver was plotted, 0 otherwise.
+
+
+ ** NOT IMPLEMENTED **
+
+ Match the plane of the target's orbit.  If there is no target, or the target is in a different sphere
+ of influence, this operation has no effect.
+ 
+
+### transfer.MatchVelocities()
+
+**Returns**: 1 if a maneuver was plotted, 0 otherwise.
+
+
+ Match velocities with the target at the moment of closest approach.  If there is no target,
+ or the target is in a different sphere of influence, the operation has no effect.
+ 
+
+### transfer.ReturnFromMoon(double newAltitude)
+
+* `newAltitude`: Altitude of the resulting orbit around the parent world, in meters.
+
+**Returns**: 1 if the maneuver was plotted, 0 otherwise.
+
+
+ **NOT IMPLEMENTED**
+
+ Return from a moon, with a goal post-maneuver altitude of 'newAltitude', in meters.
+ If the world the vessel is orbiting is the Sun, this command has no effect.
+
+ Yes, this maneuver may be used to eject from Kerbin to a solar orbit.
  
 
 ***
@@ -332,5 +392,5 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-*This documentation was automatically generated from source code at 19:08 UTC on 1/Jan/2018.*
+*This documentation was automatically generated from source code at 14:56 UTC on 5/Jan/2018.*
 
