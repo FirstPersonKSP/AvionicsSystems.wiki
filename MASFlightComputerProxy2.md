@@ -474,17 +474,18 @@
 
 ### fc.HoursPerDay()
 
-**Returns**: 6 for Kerbin time, 24 for Earth time
+**Returns**: 6 for Kerbin time, 24 for Earth time, or another value for modded installations.
 
 
- Returns the number of hours per day, depending on whether the game
- is configured for the Earth calendar or the Kerbin calendar.
+ Returns the number of hours per day on Kerbin.  With a stock installation, this is 6 hours or
+ 24 hours, depending on whether the Kerbin calendar or Earth calendar is selected.  Mods
+ may change this to a different value.
  
 
 ### fc.KerbinTime()
 
 
- Returns 1 if KSP is configured for the Kerbin calendar (6 hour days);
+ Returns 1 if the KSP UI is configured for the Kerbin calendar (6 hour days);
  returns 0 for Earth days (24 hour).
  
 
@@ -659,6 +660,8 @@
  
 
 ### fc.WarpTo(double UT)
+
+* `UT`: The Universal Time to warp to.  Must be in the future.
 
 **Returns**: 1 if the warp to time is successfully set, 0 if it was not.
 
@@ -1748,5 +1751,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:02 UTC on 31/Dec/2017.*
+*This documentation was automatically generated from source code at 20:01 UTC on 4/Jan/2018.*
 
