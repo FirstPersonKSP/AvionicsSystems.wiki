@@ -78,7 +78,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **Ceiling(double value):** `fc.Ceiling(double value)` Rounds a number up to the next i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcceilingdouble-value))
 * **ChangeApoapsis(double newAltitude):** `transfer.ChangeApoapsis(double newAltitude)` Raise or lower the altitude of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferchangeapoapsisdouble-newaltitude))
 * **ChangeApoapsis(double newAp):** `mechjeb.ChangeApoapsis(double newAp)` Change apoapsis to the specified... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebchangeapoapsisdouble-newap))
-* **ChangeInclination(double newInclination):** `transfer.ChangeInclination(double newInclination)` **NOT IMPLEMENTED**   Change the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferchangeinclinationdouble-newinclination))
+* **ChangeInclination(double newInclination):** `transfer.ChangeInclination(double newInclination)` Change the inclination of the or... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferchangeinclinationdouble-newinclination))
 * **ChangePeriapsis(double newAltitude):** `transfer.ChangePeriapsis(double newAltitude)` Raise or lower the altitude of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferchangeperiapsisdouble-newaltitude))
 * **ChangePeriapsis(double newPe):** `mechjeb.ChangePeriapsis(double newPe)` Change Periapsis to the new alti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebchangeperiapsisdouble-newpe))
 * **CircularizeAltitude(double newAltitude):** `transfer.CircularizeAltitude(double newAltitude)` Circularize the vessel's orbit a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfercircularizealtitudedouble-newaltitude))
@@ -626,4 +626,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 14:56 UTC on 5/Jan/2018.*
+*This documentation was automatically generated from source code at 19:27 UTC on 6/Jan/2018.*
