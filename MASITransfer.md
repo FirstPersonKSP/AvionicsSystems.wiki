@@ -17,6 +17,10 @@ The MASITransfer module does calculations to find phase angles
  Note that MASITransfer assumes the target has a small relative inclination.
  It will generate erroneous results for high inclination and retrograde relative
  orbits.
+
+ In addition to providing orbital transfer information, the MASITransfer module
+ can create maneuver nodes for basic orbital operations (changing Ap or Pe,
+ circularizing at a specific altitude, plotting Hohmann transfers, etc).
  
 
 ***
@@ -178,8 +182,6 @@ The MASITransfer module does calculations to find phase angles
 
 **Returns**: 1 if the maneuver was scheduled, 0 if it could not be scheduled.
 
-
- **NOT IMPLEMENTED**
 
  Change the inclination of the orbit.  The change will be scheduled at either the AN or DN
  of the orbit, whichever results in a less expensive maneuver.
@@ -392,5 +394,5 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-*This documentation was automatically generated from source code at 14:56 UTC on 5/Jan/2018.*
+*This documentation was automatically generated from source code at 19:27 UTC on 6/Jan/2018.*
 
