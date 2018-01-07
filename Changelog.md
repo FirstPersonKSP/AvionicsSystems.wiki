@@ -62,6 +62,9 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
 
+#### ATTENTION IVA Prop Makers
+* The `realchute` module, [MASIRealChute](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute), will be renamed to `parachute` in v0.13.0.  Starting in v0.12.0, both `realchute` and `parachute` may be used.  However, with v0.13.0, `realchute` will no longer work.  Props should be updated before v0.13.0 by finding `realchute.` and replacing it with `parachute.`.
+
 #### New Features
 * `fc.CancelTimeWarp(instantCancel)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarp)) cancels time warp / auto warp.  `fc.SetWarp(warpRate, instantChange)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetwarpdouble-warprate-bool-instantchange)) sets the time warp rate.  `fc.WarpTo(UT)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcwarptodouble-ut)) warps to the specified UT.  Issue #103.
 * Preliminary MAS-enabled MRK IVA is now included with MAS.  The MRK is a recent addition to [Commonwealth Rockets](https://forum.kerbalspaceprogram.com/index.php?/topic/164365-13-commonwealth-rockets-tea-powered-spaceflight-in-development/).
@@ -73,6 +76,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * `transfer` ejection angle parameters and Oberth-effect transfer parameters are now implemented.  Issue #100, Issue #38.
 * [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) allows the FoV parameters to range between 1 and 179.  Issue #71.
 * The MAS [Maneuver Planner](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#maneuver-planning-category) can generate maneuver nodes for a variety of basic operations (change Ap, change Pe, circularize, Hohmann transfer, etc) without the use of an external mod.  Issue #107.
+* Stock parachute support has been improved - deployed parachutes no longer cause `parachute.DeploymentSafe()` to return 0 or -1, and `parachute.ToggleParachuteArmed()` will activate stock parachutes that are configured to deploy when safe.  Issue #108.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
