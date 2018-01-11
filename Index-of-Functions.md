@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 622 functions:
+**Master Index**, 623 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -45,7 +45,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **Available():** `far.Available()` Returns 1 if FAR is installed an... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#faravailable))
 * **Available():** `kac.Available()` Returns 1 if Kerbal Alarm Clock ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kacavailable))
 * **Available():** `mechjeb.Available()` Returns 1 if MechJeb is installe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebavailable))
-* **Available():** `realchute.Available()` Returns 1 if RealChute is instal... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#realchuteavailable))
+* **Available():** `parachute.Available()` Returns 1 if RealChute is instal... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachuteavailable))
 * **Bearing(double latitude1, double longitude1, double latitude2, double longitude2):** `nav.Bearing(double latitude1, double longitude1, double latitude2, double longitude2)` Returns the great-circle route b... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navbearingdouble-latitude1-double-longitude1-double-latitude2-double-longitude2))
 * **BearingFromVessel(double latitude, double longitude):** `nav.BearingFromVessel(double latitude, double longitude)` Returns the great-circle bearing... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navbearingfromvesseldouble-latitude-double-longitude))
 * **Between(double value, double lowerBound, double upperBound):** `fc.Between(double value, double lowerBound, double upperBound)` Returns 1 if  value  is at least... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcbetweendouble-value-double-lowerbound-double-upperbound))
@@ -128,7 +128,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **CurrentThrust(bool useThrottleLimits):** `fc.CurrentThrust(bool useThrottleLimits)` Returns the current thrust outpu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrentthrustbool-usethrottlelimits))
 * **CurrentThrustkN():** `fc.CurrentThrustkN()` Returns the current thrust in ki... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrentthrustkn))
 * **CurrentTWR():** `fc.CurrentTWR()` Returns the current thrust-to-we... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrenttwr))
-* **CutParachute():** `realchute.CutParachute()` Cut all deployed parachutes (Rea... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#realchutecutparachute))
+* **CutParachute():** `parachute.CutParachute()` Cut all deployed parachutes (Rea... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutecutparachute))
 * **DecreaseFlapSetting():** `far.DecreaseFlapSetting()` Reduce flap setting one step, un... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fardecreaseflapsetting))
 * **DeleteAlarm(string alarmID):** `kac.DeleteAlarm(string alarmID)` Attempts to remove the alarm ide... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kacdeletealarmstring-alarmid))
 * **DeltaV():** `fc.DeltaV()` If MechJeb is installed, returns... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdeltav))
@@ -139,8 +139,8 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **DeltaVInitial(double destinationAltitude):** `transfer.DeltaVInitial(double destinationAltitude)` Returns and estimate of the ΔV r... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferdeltavinitialdouble-destinationaltitude))
 * **DeltaVStage():** `fc.DeltaVStage()` If MechJeb is installed, returns... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdeltavstage))
 * **DeployFairings():** `fc.DeployFairings()` Deploys all stock procedural fai... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcdeployfairings))
-* **DeploymentSafe():** `realchute.DeploymentSafe()` Returns 1 if it is safe to deplo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#realchutedeploymentsafe))
-* **DeployParachute():** `realchute.DeployParachute()` Deploy all parachutes (RealChute... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#realchutedeployparachute))
+* **DeploymentSafe():** `parachute.DeploymentSafe()` Returns 1 if it is safe to deplo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutedeploymentsafe))
+* **DeployParachute():** `parachute.DeployParachute()` Deploy all parachutes (RealChute... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutedeployparachute))
 * **DestinationLatitude(double latitude, double longitude, double range, double bearing):** `nav.DestinationLatitude(double latitude, double longitude, double range, double bearing)` Returns the latitude found at th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navdestinationlatitudedouble-latitude-double-longitude-double-range-double-bearing))
 * **DestinationLatitudeFromVessel(double range, double bearing):** `nav.DestinationLatitudeFromVessel(double range, double bearing)` Returns the latitude found at th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navdestinationlatitudefromvesseldouble-range-double-bearing))
 * **DestinationLongitude(double latitude, double longitude, double range, double bearing):** `nav.DestinationLongitude(double latitude, double longitude, double range, double bearing)` Returns the longitude found at t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navdestinationlongitudedouble-latitude-double-longitude-double-range-double-bearing))
@@ -198,9 +198,9 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **GetNavAidType(double radioId):** `nav.GetNavAidType(double radioId)` Returns the type of radio beacon... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaidtypedouble-radioid))
 * **GetNDBBearing(double radioId):** `nav.GetNDBBearing(double radioId)` Returns the NDB bearing for the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetndbbearingdouble-radioid))
 * **GetPan(double index):** `fc.GetPan(double index)` Retrieve the pan setting on the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpandouble-index))
-* **GetParachuteArmed():** `realchute.GetParachuteArmed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#realchutegetparachutearmed))
-* **GetParachuteArmedOrDeployed():** `realchute.GetParachuteArmedOrDeployed()` Returns 1 is at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#realchutegetparachutearmedordeployed))
-* **GetParachuteDeployed():** `realchute.GetParachuteDeployed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#realchutegetparachutedeployed))
+* **GetParachuteArmed():** `parachute.GetParachuteArmed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutearmed))
+* **GetParachuteArmedOrDeployed():** `parachute.GetParachuteArmedOrDeployed()` Returns 1 is at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutearmedordeployed))
+* **GetParachuteDeployed():** `parachute.GetParachuteDeployed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutedeployed))
 * **GetPodIsReference():** `fc.GetPodIsReference()` Returns 1 if the current IVA pod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpodisreference))
 * **GetPrecisionMode():** `fc.GetPrecisionMode()` Returns whether the controls are... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetprecisionmode))
 * **GetRadioFrequency(double radioId):** `nav.GetRadioFrequency(double radioId)` Returns the radio frequency sett... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetradiofrequencydouble-radioid))
@@ -455,6 +455,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **SolarPanelCount():** `fc.SolarPanelCount()` Returns the number of solar pane... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpanelcount))
 * **SolarPanelDamaged():** `fc.SolarPanelDamaged()` Returns 1 if all solar panels ar... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpaneldamaged))
 * **SolarPanelDeployable():** `fc.SolarPanelDeployable()` Returns 1 if at least one solar ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpaneldeployable))
+* **SolarPanelEfficiency():** `fc.SolarPanelEfficiency()` Returns the net efficiency of so... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpanelefficiency))
 * **SolarPanelMoving():** `fc.SolarPanelMoving()` Returns 1 if at least one solar ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpanelmoving))
 * **SolarPanelOutput():** `fc.SolarPanelOutput()` Returns the current output of in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpaneloutput))
 * **SolarPanelPosition():** `fc.SolarPanelPosition()` Returns a number representing de... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpanelposition))
@@ -554,7 +555,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **ToggleLandingComputer():** `mechjeb.ToggleLandingComputer()` Toggles the MechJeb landing pred... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtogglelandingcomputer))
 * **ToggleLights():** `fc.ToggleLights()` Toggle the lights action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglelights))
 * **ToggleManeuverNodeExecutor():** `mechjeb.ToggleManeuverNodeExecutor()` Enables / disables Maneuver Node... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtogglemaneuvernodeexecutor))
-* **ToggleParachuteArmed():** `realchute.ToggleParachuteArmed()` Toggles the armed state of any R... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#realchutetoggleparachutearmed))
+* **ToggleParachuteArmed():** `parachute.ToggleParachuteArmed()` Toggles the armed state of any R... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutetoggleparachutearmed))
 * **TogglePersistent(string persistentName):** `fc.TogglePersistent(string persistentName)` Toggle a persistent between 0 an... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglepersistentstring-persistentname))
 * **TogglePrecisionMode():** `fc.TogglePrecisionMode()` Toggle precision control mode ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctoggleprecisionmode))
 * **ToggleRadar():** `fc.ToggleRadar()` Toggle any installed radar from ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctoggleradar))
@@ -626,4 +627,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 19:27 UTC on 6/Jan/2018.*
+*This documentation was automatically generated from source code at 14:13 UTC on 11/Jan/2018.*
