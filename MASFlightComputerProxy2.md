@@ -1425,6 +1425,17 @@
  Returns 1 if at least one solar panel may be deployed.
  
 
+### fc.SolarPanelEfficiency()
+
+**Returns**: The efficiency value, 0 or larger.
+
+
+ Returns the net efficiency of solar panels.  This value can
+ provide some information about blocked solar panels, or non-rotating solar panels that
+ are not optimally positioned.  Because the amount of energy delivered depends on the
+ distance from the star, maximum efficiency can be larger than 1 (or less than 1).
+ 
+
 ### fc.SolarPanelMoving()
 
 **Returns**: 1 if any solar panels are moving (deploying or retracting).
@@ -1751,5 +1762,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:01 UTC on 4/Jan/2018.*
+*This documentation was automatically generated from source code at 14:13 UTC on 11/Jan/2018.*
 
