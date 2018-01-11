@@ -4,16 +4,19 @@
  The MASIRealChute component allows Avionics Systems to interact with the
  RealChute mod.  In addition, it allows some control with the stock
  parachute systems regardless of whether RealChute is installed.
+
+ **ATTENTION:** `realchute` will be renamed `parachute` in MAS v0.13.0.
+ For v0.12.0, both names will work equally.
  
 
-### realchute.Available()
+### parachute.Available()
 
 
  Returns 1 if RealChute is installed and available on this craft, 0 if it
  is not available.
  
 
-### realchute.CutParachute()
+### parachute.CutParachute()
 
 **Returns**: The number of parachutes receiving the instruction.
 
@@ -21,7 +24,7 @@
  Cut all deployed parachutes (RealChute as well as stock).
  
 
-### realchute.DeployParachute()
+### parachute.DeployParachute()
 
 **Returns**: The number of parachutes receiving the deploy command.
 
@@ -29,7 +32,7 @@
  Deploy all parachutes (RealChute as well as stock).
  
 
-### realchute.DeploymentSafe()
+### parachute.DeploymentSafe()
 
 
  Returns 1 if it is safe to deploy all parachutes, 0 if it is safe for
@@ -37,28 +40,28 @@
  1 if there are no parachutes.
  
 
-### realchute.GetParachuteArmed()
+### parachute.GetParachuteArmed()
 
 
  Returns 1 if at least one RealChute parachute is armed, 0
  otherwise.
  
 
-### realchute.GetParachuteArmedOrDeployed()
+### parachute.GetParachuteArmedOrDeployed()
 
 
  Returns 1 is at least one RealChute parachute is armed or deployed,
  or if any stock parachutes are deployed; 0 otherwise.
  
 
-### realchute.GetParachuteDeployed()
+### parachute.GetParachuteDeployed()
 
 
  Returns 1 if at least one RealChute or stock parachute is deployed;
  0 otherwise.
  
 
-### realchute.ToggleParachuteArmed()
+### parachute.ToggleParachuteArmed()
 
 **Returns**: 1 if parachutes are armed, 0 otherwise
 
@@ -67,5 +70,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:35 UTC on 9/Jun/2017.*
+*This documentation was automatically generated from source code at 21:25 UTC on 7/Jan/2018.*
 
