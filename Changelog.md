@@ -51,6 +51,8 @@ For KSP 1.3.0 - KSP 1.3.1, released 16 Dec 2017.
 * `fc.GetRCSActive()`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcsactive)) returns 1 only if an RCS thruster is actively firing, not just armed.  Issue #80.
 * Radial In and Radial Out have been swapped so that the reported mode matches the mode KSP shows.
 * [HORIZONTAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#horizontal_bar) and [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) borders have been fixed (previously, only the bottom line of the border was displayed).
+* `fc.BodyIsHome(id)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyishomeobject-id)) returns 1 if the selected body is "Home", as defined in the KSP Planetarium.  Using the id -1 will report if the current vessel is orbiting home.
+* `fc.CommNetLatitude()` and `fc.CommNetLongitude()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetlatitude)) return the latitude and longitude of the active CommNet relay endpoint.  If there is no connection home, both return 0.  Issue #110.
 
 ## Under Development
 
