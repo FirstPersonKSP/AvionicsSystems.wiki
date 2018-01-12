@@ -321,7 +321,7 @@
 
 ### fc.BodyIndex(object id)
 
-* `bodyName`: The name of the body, eg. `"Kerbin"` or one of the indices (including -1 and -2).
+* `id`: The name of the body, eg. `"Kerbin"` or one of the indices (including -1 and -2).
 
 **Returns**: An index from 0 to (number of Celestial Bodies - 1), or -1 if the named body was not found.
 
@@ -329,6 +329,16 @@
  Returns the numeric identifier for the named body.  If the name is invalid
  (no such body exists), returns -1.  May also use the index, which is useful
  for -1 and -2.
+ 
+
+### fc.BodyIsHome(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: 1 if the body is home, 0 otherwise.
+
+
+ Returns 1 if the selected body is "Home" (Kerbin in un-modded KSP).
  
 
 ### fc.BodyMass(object id)
@@ -724,6 +734,24 @@
 
 
  Returns the name of the endpoint of the CommNet connection.
+ 
+
+### fc.CommNetLatitude()
+
+**Returns**: Latitude of the DSN relay, or 0.
+
+
+ Returns the latitude on Kerbin of the current CommNet deep space relay.
+ If there is no link home, returns 0.
+ 
+
+### fc.CommNetLongitude()
+
+**Returns**: Longitude of the DSN relay, or 0.
+
+
+ Returns the longitude on Kerbin of the current CommNet deep space relay.
+ If there is no link home, returns 0.
  
 
 ### fc.CommNetSignalDelay()
@@ -1495,5 +1523,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:40 UTC on 6/Jan/2018.*
+*This documentation was automatically generated from source code at 15:14 UTC on 12/Jan/2018.*
 
