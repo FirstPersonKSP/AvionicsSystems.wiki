@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 623 functions:
+**Master Index**, 626 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -58,6 +58,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **BodyHasAtmosphere(object id):** `fc.BodyHasAtmosphere(object id)` Indicates if the selected body h... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyhasatmosphereobject-id))
 * **BodyHasOxygen(object id):** `fc.BodyHasOxygen(object id)` Indicates if the selected body's... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyhasoxygenobject-id))
 * **BodyIndex(object id):** `fc.BodyIndex(object id)` Returns the numeric identifier f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyindexobject-id))
+* **BodyIsHome(object id):** `fc.BodyIsHome(object id)` Returns 1 if the selected body i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyishomeobject-id))
 * **BodyMass(object id):** `fc.BodyMass(object id)` Returns the mass of the requeste... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodymassobject-id))
 * **BodyMoonCount(object id):** `fc.BodyMoonCount(object id)` Returns the number of natural sa... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodymooncountobject-id))
 * **BodyName(object id):** `fc.BodyName(object id)` Returns the name of the requeste... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodynameobject-id))
@@ -98,6 +99,8 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **CommNetConnectedHome():** `fc.CommNetConnectedHome()` Reports if the vessel has a conn... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetconnectedhome))
 * **CommNetControlState():** `fc.CommNetControlState()` Returns the current control stat... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetcontrolstate))
 * **CommNetEndpoint():** `fc.CommNetEndpoint()` Returns the name of the endpoint... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetendpoint))
+* **CommNetLatitude():** `fc.CommNetLatitude()` Returns the latitude on Kerbin o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetlatitude))
+* **CommNetLongitude():** `fc.CommNetLongitude()` Returns the longitude on Kerbin ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetlongitude))
 * **CommNetSignalDelay():** `fc.CommNetSignalDelay()` Returns the signal delay between... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetsignaldelay))
 * **CommNetSignalQuality():** `fc.CommNetSignalQuality()` Returns a quality value for the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetsignalquality))
 * **CommNetSignalStrength():** `fc.CommNetSignalStrength()` Returns the signal strength of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetsignalstrength))
@@ -627,4 +630,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 14:13 UTC on 11/Jan/2018.*
+*This documentation was automatically generated from source code at 15:14 UTC on 12/Jan/2018.*
