@@ -83,6 +83,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
 * MAS_BITMAP_FONTs work once more.  Issue #105.
+* Closest approach computations when the target is a planet or moon, and the vessel enters its SoI, are now correct.  Issue #101.
 
 ## Earlier Releases
 
