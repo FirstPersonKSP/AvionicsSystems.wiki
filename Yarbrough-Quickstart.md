@@ -1,6 +1,6 @@
 ## Introduction
 
-The [Yarbrough08 Mk.1-1A2](https://forum.kerbalspaceprogram.com/index.php?/topic/88604-wip-105-2-kerbal-command-pod-mk-1-1-a2-alpha-04-spacedock/) was the primary development command pod for Avionics Systems through most of 2017.  It is a 2 Kerbal pod suitable for a variety of missions.  AS a MAS-enabled pod, it is primarily focused on Kerbin orbital missions, although future updates will make it suitable for Mun and Minmus flights as well.
+The [Yarbrough08 Mk.1-1A2](https://forum.kerbalspaceprogram.com/index.php?/topic/88604-wip-105-2-kerbal-command-pod-mk-1-1-a2-alpha-04-spacedock/) was the primary development command pod for Avionics Systems through most of 2017.  It is a 2 Kerbal pod suitable for a variety of missions.  It is primarily focused on Kerbin orbital missions, although future updates may make it suitable for Mun and Minmus flights as well.
 
 The pod has not been updated since KSP 1.0.5, and it is marked as an alpha, but (with the application of a Module Manager patch included in MAS) it is perfectly suitable for use in KSP 1.3.1.
 
