@@ -228,8 +228,6 @@ The MASITransfer module does calculations to find phase angles
 **Returns**: 1 if a maneuver was plotted, 0 otherwise.
 
 
- ** NOT IMPLEMENTED **
-
  Match the plane of the target's orbit.  If there is no target, or the target is in a different sphere
  of influence, this operation has no effect.
  
@@ -245,17 +243,16 @@ The MASITransfer module does calculations to find phase angles
 
 ### transfer.ReturnFromMoon(double newAltitude)
 
-* `newAltitude`: Altitude of the resulting orbit around the parent world, in meters.
+* `newAltitude`: Altitude of the desired orbit around the parent world, in meters.
 
 **Returns**: 1 if the maneuver was plotted, 0 otherwise.
 
 
- **NOT IMPLEMENTED**
+ Return from a moon with a resulting altitude over the planet of 'newAltitude', in meters.
+ If the vessel is orbiting the Sun, this command has no effect.
 
- Return from a moon, with a goal post-maneuver altitude of 'newAltitude', in meters.
- If the world the vessel is orbiting is the Sun, this command has no effect.
-
- Yes, this maneuver may be used to eject from Kerbin to a solar orbit.
+ This maneuver may be used to eject from Kerbin (or any other planet) to a solar orbit with
+ a specified altitude over the sun.
  
 
 ***
@@ -394,5 +391,5 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-*This documentation was automatically generated from source code at 19:27 UTC on 6/Jan/2018.*
+*This documentation was automatically generated from source code at 15:00 UTC on 17/Jan/2018.*
 
