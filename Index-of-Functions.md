@@ -283,7 +283,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **MapIconV(double iconId):** `fc.MapIconV(double iconId)` Returns the V texture shift requ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmapiconvdouble-iconid))
 * **Mass(bool wetMass):** `fc.Mass(bool wetMass)` Returns the mass of the vessel. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmassbool-wetmass))
 * **MASVersion():** `fc.MASVersion()` Returns the version number of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmasversion))
-* **MatchPlane():** `transfer.MatchPlane()` ** NOT IMPLEMENTED **   Match th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchplane))
+* **MatchPlane():** `transfer.MatchPlane()` Match the plane of the target's ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchplane))
 * **MatchVelocities():** `mechjeb.MatchVelocities()` Instructs MechJeb to match veloc... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebmatchvelocities))
 * **MatchVelocities():** `transfer.MatchVelocities()` Match velocities with the target... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchvelocities))
 * **Max(double a, double b):** `fc.Max(double a, double b)` Return the larger value ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaxdouble-a-double-b))
@@ -408,7 +408,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **ResourceStagePercent(string resourceName):** `fc.ResourceStagePercent(string resourceName)` Returns the maximum amount of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagepercentstring-resourcename))
 * **ResourceStageThreshold(string resourceName, double firstBound, double secondBound):** `fc.ResourceStageThreshold(string resourceName, double firstBound, double secondBound)` Reports whether the named resour... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagethresholdstring-resourcename-double-firstbound-double-secondbound))
 * **ResourceThreshold(string resourceName, double firstBound, double secondBound):** `fc.ResourceThreshold(string resourceName, double firstBound, double secondBound)` Reports whether the vessel's tot... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcethresholdstring-resourcename-double-firstbound-double-secondbound))
-* **ReturnFromMoon(double newAltitude):** `transfer.ReturnFromMoon(double newAltitude)` **NOT IMPLEMENTED**   Return fro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferreturnfrommoondouble-newaltitude))
+* **ReturnFromMoon(double newAltitude):** `transfer.ReturnFromMoon(double newAltitude)` Return from a moon with a result... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferreturnfrommoondouble-newaltitude))
 * **Roll():** `fc.Roll()` Return roll relative to the surf... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcroll))
 * **RollDockingAlignment():** `fc.RollDockingAlignment()` Returns the roll angle between t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrolldockingalignment))
 * **RollRate():** `fc.RollRate()` Returns the roll rate of the ves... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrollrate))
@@ -630,4 +630,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 15:14 UTC on 12/Jan/2018.*
+*This documentation was automatically generated from source code at 15:00 UTC on 17/Jan/2018.*
