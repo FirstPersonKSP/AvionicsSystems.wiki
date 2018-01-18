@@ -852,6 +852,90 @@
  Clears any targets being tracked.
  
 
+### fc.ClearTargetFilter(double vesselType)
+
+* `vesselType`: An integer value between 1 and 13, inclusive.
+
+**Returns**: 1 if the vesselType was cleared, 0 if it was not.
+
+
+ Removes the specified vesselType from the target tracking filter.  vesselType
+ must be one of:
+
+ * 1 - Ship
+ * 2 - Plane
+ * 3 - Probe
+ * 4 - Lander
+ * 5 - Station
+ * 6 - Relay
+ * 7 - Rover
+ * 8 - Base
+ * 9 - EVA
+ * 10 - Flag
+ * 11 - Debris
+ * 12 - Space Object
+ * 13 - Unknown
+
+ Returns 1 if the provided vesselType was previously set, or 0 if it was not set
+ or an invalid vesselType was supplied.
+ 
+
+### fc.GetTargetFilter(double vesselType)
+
+* `vesselType`: An integer value between 1 and 13, inclusive.
+
+**Returns**: 1 if the vesselType was cleared, 0 if it was not.
+
+
+ Indicates whether the specified vesselType is set in the target selection filter.  vesselType
+ must be one of:
+
+ * 1 - Ship
+ * 2 - Plane
+ * 3 - Probe
+ * 4 - Lander
+ * 5 - Station
+ * 6 - Relay
+ * 7 - Rover
+ * 8 - Base
+ * 9 - EVA
+ * 10 - Flag
+ * 11 - Debris
+ * 12 - Space Object
+ * 13 - Unknown
+
+ Returns 1 if the provided vesselType is a target that will be selected, or 0 if it will not be selected
+ or an invalid vesselType was supplied.
+ 
+
+### fc.SetTargetFilter(double vesselType)
+
+* `vesselType`: An integer value between 1 and 13, inclusive.
+
+**Returns**: 1 if the vesselType was set, 0 if it was not.
+
+
+ Adds the specified vesselType to the target tracking filter.  vesselType
+ must be one of:
+
+ * 1 - Ship
+ * 2 - Plane
+ * 3 - Probe
+ * 4 - Lander
+ * 5 - Station
+ * 6 - Relay
+ * 7 - Rover
+ * 8 - Base
+ * 9 - EVA
+ * 10 - Flag
+ * 11 - Debris
+ * 12 - Space Object
+ * 13 - Unknown
+
+ Returns 1 if the provided vesselType was not previously set, or 0 if it was already set
+ or an invalid vesselType was supplied.
+ 
+
 ### fc.SetTargetVessel(double id)
 
 * `id`: The id of the vessel to target.
@@ -1170,7 +1254,7 @@
  * 2: Target is a Docking Port
  * 3: Target is a Celestial Body
  * 4: Target is a Waypoint
- * 5: Target is an asteroid *(not yet implemented)*
+ * 5: Target is an asteroid
  
 
 ### fc.TargetTypeId()
@@ -1265,6 +1349,34 @@
 
 
  Returns the name of the target vessel type (eg, "Ship", "Plane", "Station", etc).
+ 
+
+### fc.ToggleTargetFilter(double vesselType)
+
+* `vesselType`: An integer value between 1 and 13, inclusive.
+
+**Returns**: 1 if the vesselType was cleared, 0 if it was not.
+
+
+ Toggles the specified vesselType in the target tracking filter.  vesselType
+ must be one of:
+
+ * 1 - Ship
+ * 2 - Plane
+ * 3 - Probe
+ * 4 - Lander
+ * 5 - Station
+ * 6 - Relay
+ * 7 - Rover
+ * 8 - Base
+ * 9 - EVA
+ * 10 - Flag
+ * 11 - Debris
+ * 12 - Space Object
+ * 13 - Unknown
+
+ Returns 1 if the provided vesselType was previously set, or 0 if it was not set
+ or an invalid vesselType was supplied.
  
 
 ***
@@ -1712,5 +1824,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:07 UTC on 4/Jan/2018.*
+*This documentation was automatically generated from source code at 17:44 UTC on 18/Jan/2018.*
 
