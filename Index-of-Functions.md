@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 626 functions:
+**Master Index**, 630 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -87,6 +87,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **Clamp(double value, double a, double b):** `fc.Clamp(double value, double a, double b)` Clamps  value  to stay within th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcclampdouble-value-double-a-double-b))
 * **ClearManeuverNode():** `fc.ClearManeuverNode()` Clear all scheduled maneuver nod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcclearmaneuvernode))
 * **ClearTarget():** `fc.ClearTarget()` Clears any targets being tracked... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccleartarget))
+* **ClearTargetFilter(double vesselType):** `fc.ClearTargetFilter(double vesselType)` Removes the specified vesselType... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccleartargetfilterdouble-vesseltype))
 * **ClimateControlLoad():** `fc.ClimateControlLoad()` When the MASClimateControl modul... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcclimatecontrolload))
 * **CoeffBallistic():** `far.CoeffBallistic()` Return the ballistic coefficient... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoeffballistic))
 * **CoeffDrag():** `far.CoeffDrag()` Return the coefficient of drag f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoeffdrag))
@@ -219,6 +220,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **GetSASSpeedMode():** `fc.GetSASSpeedMode()` Return the current speed display... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsasspeedmode))
 * **GetSpoilerSetting():** `far.GetSpoilerSetting()` Returns 1 if spoilers are deploy... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fargetspoilersetting))
 * **GetStageLocked():** `fc.GetStageLocked()` Returns 1 if staging is locked, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetstagelocked))
+* **GetTargetFilter(double vesselType):** `fc.GetTargetFilter(double vesselType)` Indicates whether the specified ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgettargetfilterdouble-vesseltype))
 * **GetThrottle():** `fc.GetThrottle()` Returns the current main throttl... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetthrottle))
 * **GetThrottleLimit():** `fc.GetThrottleLimit()` Returns the average of the throt... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetthrottlelimit))
 * **GetTilt(double index):** `fc.GetTilt(double index)` Retrieve the tilt setting on the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgettiltdouble-index))
@@ -442,6 +444,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **SetSASSMode(double mode):** `mechjeb.SetSASSMode(double mode)` Set the SASS pilot to the specif... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetsassmodedouble-mode))
 * **SetSpoilers(bool newState):** `far.SetSpoilers(bool newState)` Deploy or retract spoilers. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farsetspoilersbool-newstate))
 * **SetStageLocked(bool locked):** `fc.SetStageLocked(bool locked)` Sets stage locking to the specif... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetstagelockedbool-locked))
+* **SetTargetFilter(double vesselType):** `fc.SetTargetFilter(double vesselType)` Adds the specified vesselType to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsettargetfilterdouble-vesseltype))
 * **SetTargetVessel(double id):** `fc.SetTargetVessel(double id)` Set the active target to the ves... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsettargetvesseldouble-id))
 * **SetThrottle(double throttlePercentage):** `fc.SetThrottle(double throttlePercentage)` Set the throttle.  May be set to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetthrottledouble-throttlepercentage))
 * **SetThrottleLimit(double newLimit):** `fc.SetThrottleLimit(double newLimit)` Set the throttle limit.  May be ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetthrottlelimitdouble-newlimit))
@@ -570,6 +573,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **ToggleSASSpeedMode():** `fc.ToggleSASSpeedMode()` Toggles the SAS speed mode. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctogglesasspeedmode))
 * **ToggleSolarPanel():** `fc.ToggleSolarPanel()` Deploys / undeploys solar panels... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglesolarpanel))
 * **ToggleStageLocked():** `fc.ToggleStageLocked()` Toggle the stage lock on or off.... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctogglestagelocked))
+* **ToggleTargetFilter(double vesselType):** `fc.ToggleTargetFilter(double vesselType)` Toggles the specified vesselType... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctoggletargetfilterdouble-vesseltype))
 * **ToggleThrustReverser():** `engine.ToggleThrustReverser()` Toggles installed thrust reverse... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginetogglethrustreverser))
 * **TransferEjectionAngle():** `transfer.TransferEjectionAngle()` Reports the ejection angle when ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertransferejectionangle))
 * **TransferOberthEjectionAngle():** `transfer.TransferOberthEjectionAngle()` Returns the ejection angle requi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertransferoberthejectionangle))
@@ -630,4 +634,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 15:00 UTC on 17/Jan/2018.*
+*This documentation was automatically generated from source code at 17:44 UTC on 18/Jan/2018.*
