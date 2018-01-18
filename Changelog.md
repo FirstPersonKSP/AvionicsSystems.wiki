@@ -79,6 +79,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) allows the FoV parameters to range between 1 and 179.  Issue #71.
 * The MAS [Maneuver Planner](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#maneuver-planning-category) can generate maneuver nodes for a variety of basic operations (change Ap, change Pe, circularize, Hohmann transfer, etc) without the use of an external mod.  Issue #107.
 * Stock parachute support has been improved - deployed parachutes no longer cause `parachute.DeploymentSafe()` to return 0 or -1, and `parachute.ToggleParachuteArmed()` will activate stock parachutes that are configured to deploy when safe.  Issue #108.
+* The filter used to list the number of vessel targets can now be modified using `fc.SetTargetFilter(vesselType)`, `fc.ClearTargetFilter(vesselType)`, and `fc.ToggleTargetFilter(vesselType)`.  The current state of the filter can be queried with `fc.GetTargetFilter(vesselType)`.  All methods are in the [Target and Rendezvous Category](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#target-and-rendezvous-category).  Issue #109.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
