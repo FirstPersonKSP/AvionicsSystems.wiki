@@ -56,6 +56,8 @@ MODULE
 ## Camera Modes
 Each MASCamera may include one or more MODE configuration nodes.  These nodes allow configuring a camera with different post-processing shaders, resolutions, etc.  If no MODEs are included, the camera is configured with no post-processing effects, a mode name of "Default", and a 256 x 256 pixel resolution.
 
+If more than one MODE is included, the first one is the default.  MODE selection persists, and it applies to all monitors that display that camera.
+
 ```
 MODE
 {
