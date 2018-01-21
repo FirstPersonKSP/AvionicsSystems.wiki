@@ -106,17 +106,14 @@ the desired page.  In the example config above, for instance, a button on the sa
 
 The Camera node renders the view from cameras on board the vessel.  Such cameras can be used for
 docking, or inspecting the exterior of the craft, or surveying things from a distance.  The
-camera objects are created by adding a MASCamera module to a part, and correctly configuring it
-(see MASCamera).
+camera objects are created by adding a [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) module to a part and correctly configuring it.
 
 Cameras are accessed by name, and each camera should have a unique name.  To allow some generalization
-in monitor configuration, the MASFlightComputer has method that allow cameras to be addressed by
+in monitor configuration, the MASFlightComputer has methods that allow cameras to be addressed by
 number, but MAS makes no guarantees on the ordering of those cameras.
 
 For the most efficient use of memory, the size of the camera should be a power-of-2 (64, 128, 256,
 512).  It does not have to be square. For instance, a 512 x 256 size is okay.
-
-TODO: Add an invalid camera texture optional parameter.
 
 ```
 CAMERA
@@ -129,9 +126,6 @@ CAMERA
 	//camera = fc.GetPersistent("My-Active-Camera-Variable")
 	//variable = fc.GetPersistentAsNumber("ShowCamera")
 	//range = 0.5, 1.1
-	//shader = ""
-	//properties = ""
-	//texture = ""
 	//missingTexture = ""
 }
 ```
@@ -147,9 +141,6 @@ is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
 'variable' operates in Threshold Mode; when absent, the 'variable' operates in
 Boolean Mode.
-* **shader**: Optional.  If present, and set to one of the included [[Shaders]], this camera node will apply a post-processing shader effect to the image before showing it.  If the 'shader' is not included, the camera node will display a color image with no effects applied.
-* **properties**: Optional.  Ignored if 'shader' is absent.  The 'properties' field is a semi-colon (;) separated list of name:value pairs that controls various tunable parameters in the shader.  Refer to the [[Shaders]] page for more information.
-* **texture**: Optional.  Ignored if 'shader' is absent.  The texture field provides the name of a texture that is used in the shader (where applicable, such as the noise shaders).
 * **missingTexture**: Optional.  The 'missingTexture' provides the URI to a texture that should be displayed if MAS is unable to find the selected camera.  This "missing camera" texture is also displayed when the active camera is no longer available (for instance, if it is lost due to staging or undocking).
 
 
