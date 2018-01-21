@@ -66,6 +66,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 
 #### ATTENTION IVA Prop Makers
 * The `realchute` module, [MASIRealChute](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute), will be renamed to `parachute` in v0.13.0.  Starting in v0.12.0, both `realchute` and `parachute` may be used.  However, with v0.13.0, `realchute` will no longer work.  Props should be updated before v0.13.0 by finding `realchute.` and replacing it with `parachute.`.
+* Applying post-processing effects to a [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) has changed.  Post-processing effects are now attached to the camera instead of the monitor.  See below in "New Features" for more information.
 
 #### New Features
 * `fc.CancelTimeWarp(instantCancel)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarp)) cancels time warp / auto warp.  `fc.SetWarp(warpRate, instantChange)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetwarpdouble-warprate-bool-instantchange)) sets the time warp rate.  `fc.WarpTo(UT)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcwarptodouble-ut)) warps to the specified UT.  Issue #103.
@@ -80,6 +81,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * The MAS [Maneuver Planner](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#maneuver-planning-category) can generate maneuver nodes for a variety of basic operations (change Ap, change Pe, circularize, Hohmann transfer, etc) without the use of an external mod.  Issue #107.
 * Stock parachute support has been improved - deployed parachutes no longer cause `parachute.DeploymentSafe()` to return 0 or -1, and `parachute.ToggleParachuteArmed()` will activate stock parachutes that are configured to deploy when safe.  Issue #108.
 * The filter used to list the number of vessel targets can now be modified using `fc.SetTargetFilter(vesselType)`, `fc.ClearTargetFilter(vesselType)`, and `fc.ToggleTargetFilter(vesselType)`.  The current state of the filter can be queried with `fc.GetTargetFilter(vesselType)`.  All methods are in the [Target and Rendezvous Category](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#target-and-rendezvous-category).  Issue #109.
+* The [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) monitor page node no longer apples post-processing effects.  Effects are now configured in the camera directly by adding one or more [MODE](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#camera-modes) nodes to MASCamera.  Issue #71.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
