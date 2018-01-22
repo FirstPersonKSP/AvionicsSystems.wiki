@@ -19,7 +19,8 @@ MODULE
    currentTilt = 0
 
    cameraTransformName = ""
-   cameraResolution = 256
+   panTransformName = ""
+   tiltTransformName = ""
    refreshRate = 1
 
    translation = 0, 0, 0
@@ -46,7 +47,8 @@ MODULE
 * **tiltRange** - Defines the maximum up and down rotation of the camera, in degrees.
 * **currentTilt** - This value will change in flight if the user tilts a camera.
 * **cameraTransformName** - Required.  Specifies the transform in the prop where the camera is attached.  The following two fields allow the camera to be moved and rotated from that location.
-* **cameraResolution** - Optional.  Defaults to 256.  Determines the size of the render texture that the camera uses.  Valid values range from 64 to 2048.  Values outside of that range will be clamped to that range.  Values that are not a power-of-2 will be rounded down to the next lower power-of-2.  Note that larger render textures may not be beneficial for most players, since their hardware may not support the large sizes, and it could slow down game performance.
+* **panTransformName** - Optional.  When present, specifies a transform in the model that will be rotated to correspond with the current pan value.  Using the pan transform allows the camera model to rotate physically when it is rotated.  The pan rotation takes place around the Y axis of the transform.
+* **tiltTransformName** - Optional.  When present, specifies a transform in the model that will be rotated to correspond with the current tilt value.  Using the tilt transform allows the camera model to tilt physically when it is tilted.  The tilt rotation takes place around the X axis of the transform.
 * **refreshRate** - Optional.  Defaults to 1.  Controls how frequently the camera's render texture is updated (every `refreshRate` Unity updates).  A 1 means the camera's view updates every Update, while a 2 means every other update, a 3 means every 3rd update, etc.
 * **translation** - Specifies the offset from `cameraTransformName` where the camera should be created.
 * **rotation** - Specifies the rotation (in degrees) that the camera should be rotated from `cameraTransformName`'s forward (blue) axis.
