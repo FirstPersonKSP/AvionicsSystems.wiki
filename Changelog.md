@@ -82,6 +82,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * Stock parachute support has been improved - deployed parachutes no longer cause `parachute.DeploymentSafe()` to return 0 or -1, and `parachute.ToggleParachuteArmed()` will activate stock parachutes that are configured to deploy when safe.  Issue #108.
 * The filter used to list the number of vessel targets can now be modified using `fc.SetTargetFilter(vesselType)`, `fc.ClearTargetFilter(vesselType)`, and `fc.ToggleTargetFilter(vesselType)`.  The current state of the filter can be queried with `fc.GetTargetFilter(vesselType)`.  All methods are in the [Target and Rendezvous Category](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#target-and-rendezvous-category).  Issue #109.
 * The [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) monitor page node no longer apples post-processing effects.  Effects are now configured in the camera directly by adding one or more [MODE](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#camera-modes) nodes to MASCamera.  Issue #71.
+* [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) allows the IVA maker to specify one or both of a pan transform name and a tilt transform name.  These fields allow MAS to move the camera's model in response to user pan and tilt changes.  Issue #71.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
