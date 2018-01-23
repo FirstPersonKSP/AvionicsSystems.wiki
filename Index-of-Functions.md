@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 634 functions:
+**Master Index**, 639 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -172,9 +172,13 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **GetAbort():** `fc.GetAbort()` Returns 1 if the Abort action ha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetabort))
 * **GetActionGroup(double groupID):** `fc.GetActionGroup(double groupID)` Get the current state of the spe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetactiongroupdouble-groupid))
 * **GetBrakes():** `fc.GetBrakes()` Returns the current state of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetbrakes))
+* **GetCameraDamaged(double index):** `fc.GetCameraDamaged(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradamageddouble-index))
+* **GetCameraDeployable(double index):** `fc.GetCameraDeployable(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradeployabledouble-index))
+* **GetCameraDeployed(double index):** `fc.GetCameraDeployed(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradeployeddouble-index))
 * **GetCameraMode(double index):** `fc.GetCameraMode(double index)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodedouble-index))
 * **GetCameraModeCount(double index):** `fc.GetCameraModeCount(double index)` Returns the number of modes avai... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodecountdouble-index))
 * **GetCameraModeName(double index, double mode):** `fc.GetCameraModeName(double index, double mode)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodenamedouble-index-double-mode))
+* **GetCameraMoving(double index):** `fc.GetCameraMoving(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramovingdouble-index))
 * **GetCameraName(double index):** `fc.GetCameraName(double index)` Returns the name of the camera s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameranamedouble-index))
 * **GetClimateControl():** `fc.GetClimateControl()` Returns 1 if the MASClimateContr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetclimatecontrol))
 * **GetDesiredLaunchAltitude():** `mechjeb.GetDesiredLaunchAltitude()` Returns the MJ Ascent Autopilot'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetdesiredlaunchaltitude))
@@ -556,6 +560,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **ToggleAntenna():** `fc.ToggleAntenna()` Deploys / undeploys antennae. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleantenna))
 * **ToggleAscentAutopilot():** `mechjeb.ToggleAscentAutopilot()` Toggles the Ascent Autopilot on ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtoggleascentautopilot))
 * **ToggleBrakes():** `fc.ToggleBrakes()` Toggle the state of the brakes. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglebrakes))
+* **ToggleCameraDeployment(double index):** `fc.ToggleCameraDeployment(double index)` Toggles a deployable camera (ret... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglecameradeploymentdouble-index))
 * **ToggleClimateControl():** `fc.ToggleClimateControl()` Toggle the MASClimateControl mod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleclimatecontrol))
 * **ToggleEnginesEnabled():** `fc.ToggleEnginesEnabled()` Turns on/off engines for the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleenginesenabled))
 * **ToggleFuelCellActive():** `fc.ToggleFuelCellActive()` Toggles fuel cells from off to o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglefuelcellactive))
@@ -638,4 +643,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 19:30 UTC on 20/Jan/2018.*
+*This documentation was automatically generated from source code at 19:11 UTC on 23/Jan/2018.*
