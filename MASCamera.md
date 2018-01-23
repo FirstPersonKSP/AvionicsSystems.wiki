@@ -12,22 +12,24 @@ MODULE
    name = MASCamera
 
    fovRange = 50, 50
-   currentFov = 50
+   fovRate = 0
+
    panRange = 0, 0
-   currentPan = 0
+   panRate = 0
+
    tiltRange = 0, 0
-   currentTilt = 0
+   tiltRate = 0
 
    cameraTransformName = ""
    panTransformName = ""
    tiltTransformName = ""
+
    refreshRate = 1
 
    translation = 0, 0, 0
    rotation = 0, 0, 0
 
    cameraName = ""
-   showFov = false
 
    MODE
    {
@@ -41,19 +43,20 @@ MODULE
 ```
 
 * **fovRange** - Defines the minimum and maximum field of view for the camera, in degrees.
-* **currentFov** - This value will change in flight if the user zooms a camera, but putting it in the part config allows the part maker to specify the initial setting for the part.
+* **fovRate** - The maximum number of degrees per second that the field of view can change.  If 0, field of view changes are instantaneous.
 * **panRange** - Defines the maximum left and right rotation of the camera, in degrees.
-* **currentPan** - This value will change in flight if the user pans a camera.
+* **panRate** - The maximum number of degrees per second that the camera can pan.  If 0, pan changes are instantaneous.
 * **tiltRange** - Defines the maximum up and down rotation of the camera, in degrees.
-* **currentTilt** - This value will change in flight if the user tilts a camera.
+* **tiltRate** - The maximum number of degrees per second that the camera can tilt.  If 0, tiltchanges are instantaneous.
 * **cameraTransformName** - Required.  Specifies the transform in the prop where the camera is attached.  The following two fields allow the camera to be moved and rotated from that location.
 * **panTransformName** - Optional.  When present, specifies a transform in the model that will be rotated to correspond with the current pan value.  Using the pan transform allows the camera model to rotate physically when it is rotated.  The pan rotation takes place around the Y axis of the transform.
 * **tiltTransformName** - Optional.  When present, specifies a transform in the model that will be rotated to correspond with the current tilt value.  Using the tilt transform allows the camera model to tilt physically when it is tilted.  The tilt rotation takes place around the X axis of the transform.
-* **refreshRate** - Optional.  Defaults to 1.  Controls how frequently the camera's render texture is updated (every `refreshRate` Unity updates).  A 1 means the camera's view updates every Update, while a 2 means every other update, a 3 means every 3rd update, etc.
+* **refreshRate** - Optional.  Defaults to 1.  Controls how frequently the camera's render texture is updated.  Camera render textures are updated with every Unity update, typically 60 frames a second.  A `refreshRate` of 1 means the camera's view updates every Update, while a 2 means every other update, a 3 means every 3rd update, etc.
 * **translation** - Specifies the offset from `cameraTransformName` where the camera should be created.
 * **rotation** - Specifies the rotation (in degrees) that the camera should be rotated from `cameraTransformName`'s forward (blue) axis.
 * **cameraName** - A user-configurable field naming the camera.  An initial default name may be provided in the config.
-* **showFov** - Whether the field-of-view cones should be visible in the VAB/SPH.  This option is controlled by the player using the context menu in the VAB/SPH, and it should not be added to the config file.
+
+Note that additional fields are used by the MASCamera to keep track of changes during flight, but these fields should not be added to the MASCamera config under normal circumstances.
 
 ## Camera Modes
 Each MASCamera may include one or more MODE configuration nodes.  These nodes allow configuring a camera with different post-processing shaders, resolutions, etc.  If no MODEs are included, the camera is configured with no post-processing effects, a mode name of "Default", and a 256 x 256 pixel resolution.
