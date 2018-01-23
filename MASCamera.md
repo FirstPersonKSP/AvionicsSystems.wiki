@@ -78,3 +78,44 @@ MODE
 * **shader**: Optional.  If present, and set to one of the included [[Shaders]], this camera mode will apply a post-processing shader effect to the image before showing it.  If the 'shader' is not included, the camera mode will display a color image with no effects applied.
 * **properties**: Optional.  Ignored if 'shader' is absent.  The 'properties' field is a semi-colon (;) separated list of name:value pairs that controls various tunable parameters in the shader.  Refer to the [[Shaders]] page for more information.
 * **texture**: Optional.  Ignored if 'shader' is absent.  The texture field provides the name of a texture that is used in the shader (where applicable, such as the noise shaders).
+
+# MASDeployableCamera
+
+The MASDeployableCamera part module may be added to any MASCamera part.  When configured properly, the MASDeployableCamera controls an animation that can be used to deploy the camera, similar to the way some solar panels, radiators, and antennae may be deployed.  This could allow, for instance, a camera that is mounted on a long boom that can be deployed once the vessel is on orbit.
+
+Similar to the other deployable parts, the deployable camera is subject to aerodynamic forces (configurable in the module's config node, of course).
+
+*NOTE:* The fields below are primarily from the stock KSP [ModuleDeployablePart](https://kerbalspaceprogram.com/api/class_module_deployable_part.html).  I have guessed in some cases what values are appropriate.  If I am not sure about a field, I will include *(?)* after the description.
+
+```
+MODULE
+{
+	name = MASDeployableCamera
+
+	animationName = rtg
+	pivotName = Cylinder_002
+	raycastTransformName = Cylinder
+
+	isBreakable = true
+	//isTracking = false
+
+	showStatus = true
+	retractable = true
+
+		// kPa * sin(AoA)
+	windResistance = 2.5
+
+	extendActionName = Extend Camera
+	retractActionName = Retract Camera
+	extendpanelsActionName = Extend Panels Action
+}
+```
+* **animationName**: Required. The deployment animation.
+* **pivotName**: Required.  The transform that is the anchor of the animation.  If the camera is damaged because of excessive wind or g-forces, the part will break at this transform. *(?)*
+* **raycastTransformName**: Required.  A transform on the part of the camera that is extended.  This transform appears to be involved with sun / target tracking.  In the test design, I used the same transform that I used for the camera. *(?)*
+* **isBreakable**: Boolean, Optional.  Default true.  Controls whether the deployed camera can be broken by aerodynamic forces.
+* **isTracking**: Boolean, Optional.  Default false.  Setting this to true will cause the camera to behave like a sun-tracking solar panel.  I recommend leaving it at false for now - future updates may allow for automatic tracking.
+* **showStatus**: Boolean, Optional.  Default true.  Controls whether the deployment status (RETRACTED, DEPLOYED, BROKEN, MOVING) shows in the right-click menu for the part during flight.
+* **retractable**: Boolean, Optional.  Default true.  Controls whether the camera may be retracted after it has been deployed.
+* **windResistance**: Optional.  Default 3.0.  Determines the maximum aero-forces that the part can survive.  KSP documentation says that this value is Q-alpha (that is, dynamic pressure in kPa times sin(angle of attack)).
+* **extendActionName**, **retractActionName**, **extendpanelsActionName**: Required.  Recommend using the values provided here.  This is the text that is displayed in the right-click menu for the part, as well as during action group assignment in the VAB/SPH.
