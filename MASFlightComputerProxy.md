@@ -560,6 +560,69 @@
  Returns a count of the valid MASCamera modules found on this vessel.
  
 
+### fc.GetCameraDamaged(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+
+ Returns 1 if the selected camera is damaged, 0 otherwise.  Deployable cameras may be damaged.
+ 
+
+### fc.GetCameraDeployable(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+
+ Returns 1 if the selected camera is deployable, 0 otherwise.
+ 
+
+### fc.GetCameraDeployed(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+
+ Returns 1 if the selected camera is deployed, 0 otherwise.
+ 
+
+### fc.GetCameraMode(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: The number of the modes (between 0 and fc.GetCameraModeCount(index)-1), or 0 if an invalid camera was selected.
+
+
+ Returns the id number of the currently-active mode on the MASCamera selected by `index`.
+ 
+
+### fc.GetCameraModeCount(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: The number of modes (1 or higher), or 0 if an invalid camera was selected.
+
+
+ Returns the number of modes available to the MASCamera selected by `index`.
+ 
+
+### fc.GetCameraModeName(double index, double mode)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+* `mode`: A number between 0 and `fc.GetCameraModeCount(index)` - 1.
+
+**Returns**: The name of the selected mode, or an empty string if an invalid camera or mode was selected.
+
+
+ Returns the id number of the currently-active mode on the MASCamera selected by `index`.
+ 
+
+### fc.GetCameraMoving(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+
+ Returns 1 if the selected camera is moving, 0 otherwise.  Only deployable cameras move.
+ 
+
 ### fc.GetCameraName(double index)
 
 * `index`: A number between 0 and `fc.CameraCount()` - 1.
@@ -595,6 +658,17 @@
  Retrieve the tilt setting on the selected camera.
  
 
+### fc.SetCameraMode(double index, double mode)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+* `mode`: A number between 0 and `fc.GetCameraModeCount(index)` - 1.
+
+**Returns**: The mode that was selected, or 0 if an invalid camera was selected.
+
+
+ Returns the id number of the currently-active mode on the MASCamera selected by `index`.
+ 
+
 ### fc.SetFoV(double index, double newFoV)
 
 **Returns**: The new field of view setting, or 0 if an invalid index was supplied.
@@ -617,6 +691,15 @@
 
 
  Adjusts the tilt setting on the selected camera.
+ 
+
+### fc.ToggleCameraDeployment(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+
+ Toggles a deployable camera (retracts it if extended, extends it if retracted).  Has
+ no effect on non-deployable cameras.
  
 
 ***
@@ -1523,5 +1606,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:44 UTC on 18/Jan/2018.*
+*This documentation was automatically generated from source code at 19:11 UTC on 23/Jan/2018.*
 
