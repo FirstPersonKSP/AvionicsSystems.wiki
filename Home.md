@@ -52,6 +52,7 @@ If you're suffering from insomnia, you can always peruse the [[Introduction]] fo
 The following modules may be added to parts to enhance the IVA experience, or, in the case of [[MASRadar]] and [[MASContextMenu]], to enhance gameplay experience in general.
 
 * [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences.
+* [MASDeployableCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#masdeployablecamera) - This part module allows a MASCamera to be on an extendable boom or other animated part.  Deployable cameras are subject to damage from excessive aerodynamic forces.
 * [[MASContextMenu]] - This part module allows a MAS action to be accessed from the context menu of a part.  It may only be placed on a part that has a MASFlightComputer.
 * [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
 * [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
