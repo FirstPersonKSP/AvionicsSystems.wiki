@@ -85,6 +85,7 @@ For KSP 1.3.0 - KSP 1.3.1, unreleased.
 * [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) allows the IVA maker to specify one or both of a pan transform name and a tilt transform name.  These fields allow MAS to move the camera's model in response to user pan and tilt changes.  Issue #71.
 * [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) now supports rate limits on Field of View, Pan, and Tilt, allowing the MASCamera to simulate mechanical limits.  Issue #57.
 * All MAS part modules support localization in the VAB/SPH and flight right-click menus.  In addition, the MAS Settings menu in the Space Center scene also supports localization.  Currently, only English (en-us) is available.  Issue #111.
+* [MASIEngine](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#aje-propellers-category) reports data from Advanced Jet Engine propeller engines, and allows adjusting RPM, mixture, and charger boost settings.  Issue #56.
 
 #### Fixes
 * MFD1 (older style) camera select controls (Prev/Next) work.
