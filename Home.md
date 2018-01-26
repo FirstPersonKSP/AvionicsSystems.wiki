@@ -53,6 +53,7 @@ The following modules may be added to parts to enhance the IVA experience, or, i
 
 * [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences.
 * [[MASContextMenu]] - This part module allows a MAS action to be accessed from the context menu of a part.  It may only be placed on a part that has a MASFlightComputer.
+* [MASIdEngine](https://github.com/MOARdV/AvionicsSystems/wiki/MASIdGeneric#masidengine) - Used to provide unique identifiers for supported engine props.
 * [[MASIdGeneric]] - The basis for the MAS Identification part modules.  It should not be used directly.
 * [MASDeployableCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#masdeployablecamera) - This part module allows a MASCamera to be on an extendable boom or other animated part.  Deployable cameras are subject to damage from excessive aerodynamic forces.
 * [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
