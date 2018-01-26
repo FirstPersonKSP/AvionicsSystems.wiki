@@ -1,8 +1,219 @@
 # MASIEngine.cs
 
+## Contents
+
+* [AJE Propellers](#aje-propellers-category)
+* [Thrust Reverser](#thrust-reverser-category)
+
 
  The MASIEngine class provides an interface between Avionics Systems
  and aircraft engine related features.
+
+ Interaction with Advanced Jet Engine propeller engines is done through this
+ modules.
+ 
+
+***
+## AJE Propellers Category
+
+
+ The AJE Propellers category provides an interface with engines using
+ ModuleEnginesAJEPropeller from the Advanced Jet Engines mod.
+
+ In order to control the engines, those engines must have a properly-configured
+ MASIdEngine module installed.  In particular, each engine must have a MAS Part ID
+ other than zero, and each engine must have a unique MAS Part ID.
+
+ The "Set" functions may use an `engineId` of 0 to set all controlled engines
+ simultaneously.
+
+ **Note 1:** AJE Propellers are complex devices, and not all engines support all of the
+ features listed here.  MAS does not screen the engine for suitability, so some of these
+ values may be meaningless for some engines.  Likewise, some functions will have no
+ effect, such as adjusting the propeller RPM setting on a fixed-pitch properller.
+ For IVA makers who plan on including AJE propeller support in
+ their IVAs, it is important to make sure your players understand which engines
+ are intended for use with the IVA.  Alternatively, provide craft files using
+ the supported engines.
+
+ **Note 2:** Currently, the manifold pressure and brake shaft power values may be in
+ either Imperial or SI values, depending on a config setting in ModuleEnginesAJEPropeller.
+ A future MAS update may make these values agnostic of that config setting (either always Imperial, or
+ always SI) - just let MOARdV know which system should be used for the values.
+ 
+
+### engine.GetPropellerBoost(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Engine boost, between 0 and 1, or 0 for an invalid engineId.
+
+
+ Get the current supercharger/turbocharger boost setting.
+ 
+
+### engine.GetPropellerBrakeShaftPower(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Brake shaft power, between 0 and 1, or 0 for an invalid engineId.
+
+
+ Get the current brake shaft power.  **NOTE:** units may be in HP or PS,
+ depending on the engine's "useHP" field (which defaults to true).
+ 
+
+### engine.GetPropellerChargeAirTemp(double engineId, bool useKelvin)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `useKelvin`: If true, returns units are in Kelvin.  If false, units are in Celsius.
+
+**Returns**: Charge air temperature, or 0 for an invalid engineId.
+
+
+ Get the charge air temperature.
+ 
+
+### engine.GetPropellerCount()
+
+**Returns**: The number of configured AJE Propeller engines.
+
+
+ Returns the number of correctly configured AJE propeller engines.
+ 
+
+### engine.GetPropellerManifoldPressure(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Manifold pressure, or 0 for an invalid engineId.
+
+
+ Get the current manifold pressure.  **NOTE:** units may be in InHg or ata,
+ depending on the engine's "useInHg" field (which defaults to true).
+ 
+
+### engine.GetPropellerMixture(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Mixture, between 0 and 1, or 0 for an invalid engineId.
+
+
+ Get the current mixture setting for the engine, between 0 (full lean) and 1 (full rich)
+ 
+
+### engine.GetPropellerNetExhaustThrust(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Exhaust thrust in kN, or 0 for an invalid engineId.
+
+
+ Get the net exhaust thrust of the engine, in kN.
+ 
+
+### engine.GetPropellerNetMeredithEffect(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Net Meredith effect, or 0 for an invalid engineId.
+
+
+ Get the net Meredith effect of the engine in kN.
+ 
+
+### engine.GetPropellerPitch(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Pitch in degrees, or 0 for an invalid engineId.
+
+
+ Get the current pitch of the propeller in degrees.
+ 
+
+### engine.GetPropellerRPM(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Current propeller speed in RPM, or 0.
+
+
+ Returns the current RPM of the selected engine.  If an invalid engineId is
+ provided, or the selected engine is not an AJE propeller engine, returns 0.
+ 
+
+### engine.GetPropellerRPMLever(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+
+ Returns the current RPM lever position for the selected engine.  The lever
+ position ranges between 0 and 1.  Returns 0 for invalid engineIDs or engines
+ that are not AJE propeller engines.
+ 
+
+### engine.GetPropellerThrust(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Engine thrust in kN, or 0 for an invalid engineId.
+
+
+ Get the thrust of the engine, in kN.
+ 
+
+### engine.SetPropellerBoost(double engineId, double newBoost)
+
+* `engineId`: The id of the engine to change, between 1 and engine.GetPropellerCount(), or 0 to set all engines at the same time.
+* `newBoost`: The new boost setting , between 0 and 1 (inclusive).
+
+**Returns**: 1 if the setting was changed, 0 otherwise.
+
+
+ Sets the turbo/super charger boost for the selected engine to the value in `newBoost`.
+ Returns 1 if the position was updated, 0 otherwise.
+
+ To set engines individually, set `engineId` to any number between 1 and engine.GetPropellerCount() (inclusive).
+ To set all engines at once, set engineId to 0.
+ 
+
+### engine.SetPropellerMixture(double engineId, double newMixture)
+
+* `engineId`: The id of the engine to change, between 1 and engine.GetPropellerCount(), or 0 to set all engines at the same time.
+* `newMixture`: The new mixture setting, between 0 (full lean) and 1 (full rich).
+
+**Returns**: 1 if the setting was changed, 0 otherwise.
+
+
+ Sets the engine mixture for the selected engine to the value in `newMixture`.
+ Returns 1 if the position was updated, 0 otherwise.
+
+ To set engines individually, set `engineId` to any number between 1 and engine.GetPropellerCount() (inclusive).
+ To set all engines at once, set engineId to 0.
+ 
+
+### engine.SetPropellerRPM(double engineId, double newPosition)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount(), or 0 to set all engines at the same time.
+* `newPosition`: The new lever position, between 0 and 1 (inclusive).
+
+**Returns**: 1 if the setting was changed, 0 otherwise.
+
+
+ Sets the RPM lever position for the selected engine to the value in `newPosition`.
+ Returns 1 if the position was updated, 0 otherwise.
+
+ To set engines individually, set `engineId` to any number between 1 and engine.GetPropellerCount() (inclusive).
+ To set all engines at once, set engineId to 0.
+ 
+
+***
+## Thrust Reverser Category
+
+
+ The Thrust Reverser section controls thrust reversers attached to engines.
  
 
 ### engine.ThrustReverserCount()
@@ -31,5 +242,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:38 UTC on 27/Dec/2017.*
+*This documentation was automatically generated from source code at 15:15 UTC on 26/Jan/2018.*
 
