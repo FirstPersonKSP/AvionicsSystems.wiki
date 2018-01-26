@@ -1,22 +1,23 @@
 # MOARdV's Avionics Systems (MAS)
 
-An updated replacement for [RasterPropMonitor](https://forum.kerbalspaceprogram.com/index.php?/topic/105821-131-rasterpropmonitor-still-putting-the-a-in-iva-v0292-18-october-2017/), for Kerbal Space Program.
+MAS is an updated replacement for [RasterPropMonitor](https://forum.kerbalspaceprogram.com/index.php?/topic/105821-131-rasterpropmonitor-still-putting-the-a-in-iva-v0292-18-october-2017/), for Kerbal Space Program.
 
 Take a look at the first parts of the [[Introduction]] to get a quick sketch of what this mod is about and why it's here.
 
 ## Requirements
 
-Most prop config files in the ASET_Props directory require alexustas' [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/).  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVA requires installation of the command pod from the appropriate mod (see the readme).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
+Most prop config files in the ASET_Props directory require alexustas' [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/).  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVA requires installation of the command pod from the appropriate mod (see the [readme](https://github.com/MOARdV/AvionicsSystems/blob/master/README.md)).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
 
 Many / most IVAs using MAS require **Module Manager**, which is not included in the MAS distribution.  Visit [Module Manager](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-130-module-manager-281-june-29th-2017-with-n-cats-physics/) on the KSP forum to get your copy.
 
 Some features in MAS require other mods in order to function.  If the prerequisite mod is not installed, then MAS will still operate, but that feature will be unavailable.
 
+* **Advanced Jet Engine**: Required for some `engine.` features.  Visit [AJE](https://forum.kerbalspaceprogram.com/index.php?/topic/139868-131-advanced-jet-engine-v2100-january-13/) on the KSP forum.
 * **Chatterer**: Required for the `chatterer.` features.  Visit [Chatterer](https://forum.kerbalspaceprogram.com/index.php?/topic/83290-13x-chatterer-v0993-whos-talked-about-words-27-may-2017/) on the KSP forum.
 * **Ferram Aerospace Research**: Required for the `far.` features.  Visit [FAR](https://forum.kerbalspaceprogram.com/index.php?/topic/19321-130-ferram-aerospace-research-v0159-liebe-82117/) on the KSP forum.
 * **Kerbal Alarm Clock**: Required for the `kac.` features.  Visit [KAC](https://forum.kerbalspaceprogram.com/index.php?/topic/22809-13x-kerbal-alarm-clock-v3850-may-30/) on the KSP forum.
 * **MechJeb**: Required for delta-V computations and all of the `mechjeb.` functionality.  Visit [MechJeb](https://forum.kerbalspaceprogram.com/index.php?/topic/154834-130-anatid-robotics-mumech-mechjeb-autopilot-261-27-may-2017/) on the KSP forum.
-* **RealChute**: Required for the `realchute.` features.  Visit [RealChute](https://forum.kerbalspaceprogram.com/index.php?/topic/52931-13-realchute-parachute-systems-v144-010617/) on the KSP forum.
+* **RealChute**: Required for some `realchute.` features.  Visit [RealChute](https://forum.kerbalspaceprogram.com/index.php?/topic/52931-13-realchute-parachute-systems-v144-010617/) on the KSP forum.
 
 ## Development Builds
 
@@ -36,14 +37,13 @@ Review the [[Changelog]] for updates and a list of known issues.  Releases are o
 
 ## Getting Started for Prop Makers
 
-For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Example 1 Throttle]].  For an interactive prop, look at [[Example 2 Action Group Button]].  A more involved example is [[Example 3 RPM Modules]], which shows suggested values for using external modules designed to interact with RasterPropMonitor.  [[Example 4 JSIActionGroupSwitch]] shows how to use MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.  [[Example 5 RasterPropMonitor]] shows a rudimentary start to configuring an MFD, although you're better off looking at MOARdV/MAS_ASET/ALCORMFD40x20 and MOARdV/MFD in the installation.
-
+For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Example 1 Throttle]].  For an interactive prop, look at [[Example 2 Action Group Button]].  A more involved example is [[Example 3 RPM Modules]], which shows suggested values for using external modules designed to interact with RasterPropMonitor.  [[Example 4 JSIActionGroupSwitch]] shows how to use MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.  [[Example 5 RasterPropMonitor]] shows a rudimentary start to configuring an MFD, although you're better off looking at MOARdV/MAS_ASET/ALCORMFD60x30 and MOARdV/MFD in the installation.
 
 Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you concrete examples.  [[Tips and Tricks]] provides some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.  Familiarity with [[Persistent Variables]] is a must for immersive IVA development.  The [[Formatted Rich Text]] used in MAS is very similar to that used in RasterPropMonitor.
 
 [[Named Colors]] allow for a consistent look-and-feel in a set of props, and they allow the IVA creator to change those colors by editing only one file, instead of hundreds of prop configurations.  In addition, all of the colors from the [XKCD color table](https://xkcd.com/color/rgb/), as well as some KSP custom colors are available through the Named Color system.
 
-[[Lua Scripting]] is a key enhancement for Avionics Systems.  No, seriously - basic MAS has a lot of capability, but you can do much, much more with a little bit of scripting effort.
+[[Lua Scripting]] is a key enhancement for Avionics Systems.  Basic MAS has a lot of capability, but you can do much, much more with a little bit of scripting.
 
 If you're suffering from insomnia, you can always peruse the [[Introduction]] for some background information and rationale for this mod.  If that doesn't put you to sleep, there's also a lengthy look [[Under the Hood]].
 
@@ -70,7 +70,7 @@ MAS uses two prop modules to provide functionality in IVA, and one to extend sto
 
 ### Avionics Systems Variable Documentation
 
-This documentation is automatically generated from the source code.  In addition to the detailed listing below, there is the [[Index of Functions]] that lists all functions / methods / variables available in MAS in a single, alphabetized index (over 600 functions as of January, 2018). Generally, I update the wiki documentation at about the same time that I update the source code.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
+This documentation is automatically generated from the source code.  In addition to the detailed listing below, there is the [[Index of Functions]] that lists all functions / methods / variables available in MAS in a single, alphabetized index (over 650 functions as of late January 2018). Generally, I update the wiki documentation at about the same time that I update the source code.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
 
 * [[MASFlightComputerProxy]], [[MASFlightComputerProxy2]], and [[MASFlightComputerProxy3]] - `fc` - The interface with the core Flight Computer module.  The module is split across three pages, grouped by category.
 * [[MASIChatterer]] - `chatterer` - The interface with the Chatterer mod.
@@ -88,9 +88,7 @@ Available fonts (for use on [[MASMonitor]] displays, and for [[MASComponent]] TE
 
 ### Shaders
 
-The [[MASMonitor]] CAMERA node may optionally apply a post-processing shader to the camera output it displays.  The available shaders and the tunable properties of those shaders are described on the [[Shaders]] page.
-
-**CAUTION:** The interface between cameras and shaders will change in the near future, such that shaders are attached to *cameras*, not to *monitors*.
+[[MASCamera]] cameras may apply a post-processing shader to the camera output it creates.  The available shaders and the tunable properties of those shaders are described on the [[Shaders]] page.
 
 ## Configuring Avionics Systems
 
