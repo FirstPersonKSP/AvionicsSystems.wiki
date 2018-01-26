@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 639 functions:
+**Master Index**, 654 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -214,6 +214,18 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **GetParachuteDeployed():** `parachute.GetParachuteDeployed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutedeployed))
 * **GetPodIsReference():** `fc.GetPodIsReference()` Returns 1 if the current IVA pod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpodisreference))
 * **GetPrecisionMode():** `fc.GetPrecisionMode()` Returns whether the controls are... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetprecisionmode))
+* **GetPropellerBoost(double engineId):** `engine.GetPropellerBoost(double engineId)` Get the current supercharger/tur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerboostdouble-engineid))
+* **GetPropellerBrakeShaftPower(double engineId):** `engine.GetPropellerBrakeShaftPower(double engineId)` Get the current brake shaft powe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerbrakeshaftpowerdouble-engineid))
+* **GetPropellerChargeAirTemp(double engineId, bool useKelvin):** `engine.GetPropellerChargeAirTemp(double engineId, bool useKelvin)` Get the charge air temperature. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerchargeairtempdouble-engineid-bool-usekelvin))
+* **GetPropellerCount():** `engine.GetPropellerCount()` Returns the number of correctly ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellercount))
+* **GetPropellerManifoldPressure(double engineId):** `engine.GetPropellerManifoldPressure(double engineId)` Get the current manifold pressur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellermanifoldpressuredouble-engineid))
+* **GetPropellerMixture(double engineId):** `engine.GetPropellerMixture(double engineId)` Get the current mixture setting ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellermixturedouble-engineid))
+* **GetPropellerNetExhaustThrust(double engineId):** `engine.GetPropellerNetExhaustThrust(double engineId)` Get the net exhaust thrust of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellernetexhaustthrustdouble-engineid))
+* **GetPropellerNetMeredithEffect(double engineId):** `engine.GetPropellerNetMeredithEffect(double engineId)` Get the net Meredith effect of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellernetmereditheffectdouble-engineid))
+* **GetPropellerPitch(double engineId):** `engine.GetPropellerPitch(double engineId)` Get the current pitch of the pro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerpitchdouble-engineid))
+* **GetPropellerRPM(double engineId):** `engine.GetPropellerRPM(double engineId)` Returns the current RPM of the s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerrpmdouble-engineid))
+* **GetPropellerRPMLever(double engineId):** `engine.GetPropellerRPMLever(double engineId)` Returns the current RPM lever po... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerrpmleverdouble-engineid))
+* **GetPropellerThrust(double engineId):** `engine.GetPropellerThrust(double engineId)` Get the thrust of the engine, in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerthrustdouble-engineid))
 * **GetRadioFrequency(double radioId):** `nav.GetRadioFrequency(double radioId)` Returns the radio frequency sett... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetradiofrequencydouble-radioid))
 * **GetRCS():** `fc.GetRCS()` Returns 1 if RCS is on, 0 otherw... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcs))
 * **GetRCSActive():** `fc.GetRCSActive()` Returns 1 if any RCS thrusters a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcsactive))
@@ -444,6 +456,9 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **SetPersistent(string persistentName, object value):** `fc.SetPersistent(string persistentName, object value)` Set a persistent to  value .   v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetpersistentstring-persistentname-object-value))
 * **SetPersistentBlended(string persistentName, double value, double maxChangePerSecond):** `fc.SetPersistentBlended(string persistentName, double value, double maxChangePerSecond)` Set a persistent to  value , but... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetpersistentblendedstring-persistentname-double-value-double-maxchangepersecond))
 * **SetPodToReference():** `fc.SetPodToReference()` Set the current IVA pod to be th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetpodtoreference))
+* **SetPropellerBoost(double engineId, double newBoost):** `engine.SetPropellerBoost(double engineId, double newBoost)` Sets the turbo/super charger boo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginesetpropellerboostdouble-engineid-double-newboost))
+* **SetPropellerMixture(double engineId, double newMixture):** `engine.SetPropellerMixture(double engineId, double newMixture)` Sets the engine mixture for the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginesetpropellermixturedouble-engineid-double-newmixture))
+* **SetPropellerRPM(double engineId, double newPosition):** `engine.SetPropellerRPM(double engineId, double newPosition)` Sets the RPM lever position for ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginesetpropellerrpmdouble-engineid-double-newposition))
 * **SetRadioFrequency(double radioId, double frequency):** `nav.SetRadioFrequency(double radioId, double frequency)` Sets the specified navigational ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navsetradiofrequencydouble-radioid-double-frequency))
 * **SetRCS(bool active):** `fc.SetRCS(bool active)` Set the state of RCS. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcsbool-active))
 * **SetRCSThrustLimit(double limit):** `fc.SetRCSThrustLimit(double limit)` Set the maximum thrust limit of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcsthrustlimitdouble-limit))
@@ -643,4 +658,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 19:11 UTC on 23/Jan/2018.*
+*This documentation was automatically generated from source code at 15:15 UTC on 26/Jan/2018.*
