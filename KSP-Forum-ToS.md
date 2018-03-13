@@ -2,15 +2,9 @@ Effective 6 March 2018, new Terms of Service apply to the KSP forums.
 
 In these Terms of Service (ToS), Take-Two Interactive (TTI) asserts that any rights reserved
 by licensees (that is, modders and players) with respect to user generated content (UGC) posted
-on the forum have no effect,
-which is the opposite of the attitude Squad expressed about modding.
+on the forum have no effect, which is the opposite of the attitude Squad expressed about modding.
 
-My mods incorporate licensed code and assets from other creators (open source fonts, MIT licensed
-or GPL licensed source code, Creative Commons licensed models, and so forth).  Since I cannot
-waive other people's rights to their intellectual property in order to comply with the
-ToS, effective 5 March 2018, I will no longer release updates on the forum for mods I have created or maintained.
-
-The relevant terms are at http://www.take2games.com/legal/
+The relevant ToS are at http://www.take2games.com/legal/
 
 The problem sections are quoted below, my emphasis added.
 
@@ -28,13 +22,8 @@ My interpretation of these clauses is:
 
 The SUBMISSIONS section gives TTI a perpetual license to display and redistribute anything you post, which is standard boilerplate.  However,
 it adds that no purported reservation of rights has any effect, which suggests that whatever license I apply to my mod
-may be ignored.  The LICENSE TO THE COMPANY indicates that by creating UGC or creating files, you provide TTI
+may be ignored.  The LICENSE TO THE COMPANY indicates that by "creating UGC" or "creating files", you provide TTI
 license to display and redistribute: standard boilerplate, once again.  However, it also grants TTI the right to exploit any proprietary rights,
-including rights under copyright, trademark, and so forth.  This clause again suggests that TTI may use these materials for any purpose, regardless of
-license.
+including rights under copyright, trademark, and so forth.  This clause again suggests that TTI may use these materials for any purpose, regardless of license.
 
-I acknowledge that it is possible that these clauses are not as broad in scope as their language suggests,
-but I am not willing to spend a considerable sum consulting with an IP lawyer to determine what effect these terms have
-on my intellectual property, and that of the people I've licensed from.  This is a hobby I do in my spare time,
-and I have never received financial compensation for the time I've dedicated to it.  It's not worth my time and money to hire a lawyer to tease
-apart other meanings from the provided Terms of Service.
+It is not clear if TTI believes that UGC includes mods, or if it is limited to screenshots and other types of content created specifically inside the game executable (such as missions in the Making History expansion).  Regardless of TTI's belief, my mods retain their stated licenses.  I do not waive my intellectual property rights by discussing my mods on a TTI-hosted forum, and I do not waive other content creator's licenses by incorporating their content in my mods.
