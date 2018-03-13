@@ -39,12 +39,18 @@ For KSP 1.3.0 - KSP 1.3.1, released 27 January 2018.
 ## Under Development
 
 ### MAS v0.13.0
-For KSP 1.3.0 - KSP 1.3.1, unreleased.
+For KSP 1.4.0 - KSP 1.4.1, unreleased.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
+
+#### ATTENTION IVA Prop Makers
+* The `realchute` module, [MASIRealChute](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute), was renamed to `parachute` in v0.13.0.  Errors will occur if any props attempt to call `realchute`.
+
+#### Fixes
+* Shaders and code updated for Unity 2017.1.3p1.  Issue #117
 
 ## Earlier Releases
 
