@@ -1,12 +1,9 @@
 # MASIRealChute.cs
 
 
- The MASIRealChute component allows Avionics Systems to interact with the
+ The MASIParachute component allows Avionics Systems to interact with the
  RealChute mod.  In addition, it allows some control with the stock
  parachute systems regardless of whether RealChute is installed.
-
- **ATTENTION:** `realchute` will be renamed `parachute` in MAS v0.13.0.
- For v0.12.0, both names will work equally.
  
 
 ### parachute.Available()
@@ -70,5 +67,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:25 UTC on 7/Jan/2018.*
+*This documentation was automatically generated from source code at 20:13 UTC on 27/Jan/2018.*
 
