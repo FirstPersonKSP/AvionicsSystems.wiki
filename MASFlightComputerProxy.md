@@ -341,6 +341,17 @@
  Returns 1 if the selected body is "Home" (Kerbin in un-modded KSP).
  
 
+### fc.BodyIsMoon(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: 1 if the body is a moon, 0 if it is a planet.
+
+
+ Returns 0 if the selected body orbits the star; returns 1 if the
+ body is a moon of another body.
+ 
+
 ### fc.BodyMass(object id)
 
 * `id`: The name or index of the body of interest.
@@ -392,6 +403,17 @@
 
 
  Returns the radius of the selected body.
+ 
+
+### fc.BodyParent(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: Returns the index of the body that the current body orbits.
+
+
+ Returns the index of the parent of the selected body.  Returns 0 (the Sun)
+ on an invalid id.
  
 
 ### fc.BodyRotationPeriod(object id)
@@ -1606,5 +1628,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:11 UTC on 23/Jan/2018.*
+*This documentation was automatically generated from source code at 12:21 UTC on 17/Mar/2018.*
 
