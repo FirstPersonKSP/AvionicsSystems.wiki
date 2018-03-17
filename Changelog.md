@@ -53,7 +53,8 @@ For KSP 1.4.0 - KSP 1.4.1, unreleased.
 * `fc.BodyIsMoon(id)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyismoonobject-id)) returns 0 if the body orbits the sun, 1 if it is a moon of another body.  `fc.BodyParent(id)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyparentobject-id)) returns the id of the parent of the selected body.  Issue #114.
 
 #### Fixes
-* Shaders and code updated for Unity 2017.1.3p1.  Issue #117
+* Shaders and code updated for Unity 2017.1.3p1.  Issue #117.
+* `fc.SIFormatValue()` guards against NaN and INF values.  Issue #90.
 
 ## Earlier Releases
 
