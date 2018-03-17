@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 654 functions:
+**Master Index**, 656 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -59,10 +59,12 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **BodyHasOxygen(object id):** `fc.BodyHasOxygen(object id)` Indicates if the selected body's... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyhasoxygenobject-id))
 * **BodyIndex(object id):** `fc.BodyIndex(object id)` Returns the numeric identifier f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyindexobject-id))
 * **BodyIsHome(object id):** `fc.BodyIsHome(object id)` Returns 1 if the selected body i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyishomeobject-id))
+* **BodyIsMoon(object id):** `fc.BodyIsMoon(object id)` Returns 0 if the selected body o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyismoonobject-id))
 * **BodyMass(object id):** `fc.BodyMass(object id)` Returns the mass of the requeste... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodymassobject-id))
 * **BodyMoonCount(object id):** `fc.BodyMoonCount(object id)` Returns the number of natural sa... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodymooncountobject-id))
 * **BodyName(object id):** `fc.BodyName(object id)` Returns the name of the requeste... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodynameobject-id))
 * **BodyNumMoons(object id):** `fc.BodyNumMoons(object id)` Returns the number of worlds orb... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodynummoonsobject-id))
+* **BodyParent(object id):** `fc.BodyParent(object id)` Returns the index of the parent ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyparentobject-id))
 * **BodyRadius(object id):** `fc.BodyRadius(object id)` Returns the radius of the select... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyradiusobject-id))
 * **BodyRotationPeriod(object id):** `fc.BodyRotationPeriod(object id)` Returns the rotation period of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyrotationperiodobject-id))
 * **BodySoI(object id):** `fc.BodySoI(object id)` Returns the radius of the body's... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodysoiobject-id))
@@ -658,4 +660,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 15:15 UTC on 26/Jan/2018.*
+*This documentation was automatically generated from source code at 12:21 UTC on 17/Mar/2018.*
