@@ -31,6 +31,7 @@ For KSP 1.4.0 - KSP 1.4.1, unreleased.
 #### New Features
 
 #### Fixes
+* Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
 
 ## Earlier Releases
 
