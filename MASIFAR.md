@@ -45,6 +45,14 @@
  Reduce flap setting one step, unless flaps are already at 0.
  
 
+### far.DragForce()
+
+**Returns**: Drag force in kN.
+
+
+ Return the total force applied to the vessel due to drag.
+ 
+
 ### far.DynamicPressure()
 
 
@@ -71,6 +79,14 @@
 
 
  Increase flap setting one step, unless flaps are already at 3.
+ 
+
+### far.LiftForce()
+
+**Returns**: Lift force in kN.
+
+
+ Return the total force applied to the vessel due to lift.
  
 
 ### far.RefArea()
@@ -118,5 +134,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:35 UTC on 9/Jun/2017.*
+*This documentation was automatically generated from source code at 15:18 UTC on 25/Mar/2018.*
 
