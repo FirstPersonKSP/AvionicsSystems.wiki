@@ -181,6 +181,24 @@
  Returns the atmospheric density.
  
 
+### fc.Drag()
+
+**Returns**: Drag in kN.
+
+
+ Returns the drag force on the vessel.  If FAR is installed, this variable uses
+ FAR's computation for drag.
+ 
+
+### fc.DragAccel()
+
+**Returns**: Drag acceleration in m/s^2.
+
+
+ Returns the drag effect on the vessel as acceleration.  If FAR is installed, this variable uses
+ FAR's computation for drag.
+ 
+
 ### fc.DynamicPressure()
 
 **Returns**: Dynamic pressure in kPa.
@@ -198,6 +216,15 @@
  Returns 1 if the body the vessel is orbiting has an atmosphere.
  
 
+### fc.Lift()
+
+**Returns**: Lift in kN.
+
+
+ Returns the lift force on the vessel.  If FAR is installed, this variable uses
+ FAR's computation for lift.
+ 
+
 ### fc.StaticPressureAtm()
 
 
@@ -210,6 +237,16 @@
 
 
  Returns the static atmospheric pressure in kiloPascals.
+ 
+
+### fc.TerminalVelocity()
+
+**Returns**: Terminal velocity in m/s.
+
+
+ Returns the current terminal velocity of the vessel.  If the vessel is not in
+ an atmosphere, returns 0.  If FAR is installed, returns FAR's terminal velocity
+ result.
  
 
 ***
@@ -1628,5 +1665,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:21 UTC on 17/Mar/2018.*
+*This documentation was automatically generated from source code at 15:59 UTC on 25/Mar/2018.*
 
