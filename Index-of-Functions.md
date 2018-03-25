@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 656 functions:
+**Master Index**, 662 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -153,6 +153,9 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **DestinationLongitudeFromVessel(double range, double bearing):** `nav.DestinationLongitudeFromVessel(double range, double bearing)` Returns the longitude found at t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navdestinationlongitudefromvesseldouble-range-double-bearing))
 * **Docked():** `fc.Docked()` Return 1 if the dock is attached... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdocked))
 * **DockReady():** `fc.DockReady()` Return 1 if the dock is ready; r... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdockready))
+* **Drag():** `fc.Drag()` Returns the drag force on the ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdrag))
+* **DragAccel():** `fc.DragAccel()` Returns the drag effect on the v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdragaccel))
+* **DragForce():** `far.DragForce()` Return the total force applied t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fardragforce))
 * **DynamicPressure():** `far.DynamicPressure()` Returns the current dynamic pres... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fardynamicpressure))
 * **DynamicPressure():** `fc.DynamicPressure()` Returns the current dynamic pres... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdynamicpressure))
 * **Eccentricity():** `fc.Eccentricity()` Return the eccentricity of the o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fceccentricity))
@@ -279,6 +282,8 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **LandingPredictorActive():** `fc.LandingPredictorActive()` Returns 1 if landing predictions... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclandingpredictoractive))
 * **LandingTime():** `mechjeb.LandingTime()` When the prediction computer is ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingtime))
 * **Latitude():** `fc.Latitude()` Return the vessel's latitude. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclatitude))
+* **Lift():** `fc.Lift()` Returns the lift force on the ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fclift))
+* **LiftForce():** `far.LiftForce()` Return the total force applied t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farliftforce))
 * **LightsHasActions():** `fc.LightsHasActions()` Returns 1 if the Lights action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fclightshasactions))
 * **LineOfSight(double altitude):** `nav.LineOfSight(double altitude)` Returns the distance to the hori... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navlineofsightdouble-altitude))
 * **LogMessage(string message):** `fc.LogMessage(string message)` Log messages to the KSP.log.  Me... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclogmessagestring-message))
@@ -554,6 +559,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **TargetVesselName(double id):** `fc.TargetVesselName(double id)` Returns the name of the non-debr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvesselnamedouble-id))
 * **TargetVesselType():** `fc.TargetVesselType()` Returns the name of the target v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvesseltype))
 * **TerminalVelocity():** `far.TerminalVelocity()` Returns an estimate of the termi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farterminalvelocity))
+* **TerminalVelocity():** `fc.TerminalVelocity()` Returns the current terminal vel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcterminalvelocity))
 * **TerrainHeight():** `fc.TerrainHeight()` Returns the terrain height benea... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcterrainheight))
 * **ThrustReverserCount():** `engine.ThrustReverserCount()` The number of thrust reverser mo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginethrustreversercount))
 * **ThrustReverserPosition():** `engine.ThrustReverserPosition()` Returns the normalized thrust re... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginethrustreverserposition))
@@ -660,4 +666,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 12:21 UTC on 17/Mar/2018.*
+*This documentation was automatically generated from source code at 15:59 UTC on 25/Mar/2018.*
