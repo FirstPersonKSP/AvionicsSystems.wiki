@@ -1421,6 +1421,12 @@
  Returns 1 if at least one engine is enabled.
  
 
+### fc.GetActiveEnginesGimbal()
+
+
+ Returns 1 if any currently-active engines have gimbals.  Returns 0 if no active engine has a gimbal.
+ 
+
 ### fc.GetGimbalLimit()
 
 
@@ -1665,5 +1671,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:59 UTC on 25/Mar/2018.*
+*This documentation was automatically generated from source code at 00:08 UTC on 27/Mar/2018.*
 
