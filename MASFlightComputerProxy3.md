@@ -611,12 +611,50 @@
  in this category.
  
 
-### fc.Acceleration()
+### fc.AccelEngines()
 
-**Returns**: Acceleration in m/s^2.
+**Returns**: Engine acceleration in m/s^2.
 
 
  Returns the current acceleration of the vessel from engines, in m/s^2.
+ 
+
+### fc.Acceleration()
+
+**Returns**: Net acceleration in m/s^2.
+
+
+ Returns the net acceleration on the vessel from all forces in m/s^2.
+ 
+
+### fc.AccelForward()
+
+**Returns**: Forward acceleration in m/s^2.
+
+
+ Returns the forward (towards the vessel nose) component of the net
+ acceleration on the vessel in m/s^2.  Negative values represent a
+ rearward acceleration.
+ 
+
+### fc.AccelRight()
+
+**Returns**: Right acceleration in m/s^2.
+
+
+ Returns the rightward component of the net
+ acceleration on the vessel in m/s^2.  Negative values represent a
+ leftward acceleration.
+ 
+
+### fc.AccelTop()
+
+**Returns**: Top acceleration in m/s^2.
+
+
+ Returns the top (towards the 'top' of an aircraft, or the typical 'up' direction of kerbals in pods) component of the net
+ acceleration on the vessel in m/s^2.  Negative values represent a
+ downward acceleration.
  
 
 ### fc.AltitudeTerrainRate()
@@ -1824,5 +1862,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:44 UTC on 18/Jan/2018.*
+*This documentation was automatically generated from source code at 15:24 UTC on 29/Mar/2018.*
 
