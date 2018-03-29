@@ -1652,6 +1652,13 @@
  Returns 1 if any RCS thrusters are firing, 0 otherwise.
  
 
+### fc.GetRCSRotate()
+
+
+ Returns 1 if any RCS thrusters are configured to allow rotation,
+ 0 otherwise.
+ 
+
 ### fc.GetRCSThrustLimit()
 
 **Returns**: A weighted average between 0 (no thrust) and 1 (full rated thrust).
@@ -1659,6 +1666,13 @@
 
  Returns the thrust-weighted average of the RCS thrust limit for
  all enabled RCS thrusters.
+ 
+
+### fc.GetRCSTranslate()
+
+
+ Returns 1 if any RCS thrusters are configured to allow translation,
+ 0 otherwise.
  
 
 ### fc.HasRCS()
@@ -1675,6 +1689,26 @@
  Set the state of RCS.
  
 
+### fc.SetRCSRotate(bool active)
+
+* `active`: Whether RCS should be used for rotation.
+
+**Returns**: The number of RCS modules updated (0 if none, more than 0 if any RCS are installed).
+
+
+ Enable or disable RCS rotation control.
+ 
+
+### fc.SetRCSTranslate(bool active)
+
+* `active`: Whether RCS should be used for translation.
+
+**Returns**: The number of RCS modules updated (0 if none, more than 0 if any RCS are installed).
+
+
+ Enable or disable RCS translation control.
+ 
+
 ### fc.SetRCSThrustLimit(double limit)
 
 * `limit`: A value between 0 (no thrust) and 1 (full thrust).
@@ -1687,6 +1721,22 @@
 
 
  Toggle RCS off-to-on or vice versa.
+ 
+
+### fc.ToggleRCSRotate()
+
+**Returns**: 1 if rotation is now on, 0 otherwise.
+
+
+ Toggle RCS rotation control.
+ 
+
+### fc.ToggleRCSTranslate()
+
+**Returns**: 1 if translation is now on, 0 otherwise.
+
+
+ Toggle RCS translation control.
  
 
 ***
@@ -1762,5 +1812,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:26 UTC on 17/Mar/2018.*
+*This documentation was automatically generated from source code at 18:09 UTC on 29/Mar/2018.*
 
