@@ -33,6 +33,7 @@ For KSP 1.4.0 - KSP 1.4.1, unreleased.
 * `fc.GetActiveEnginesGimbal()` returns 1 if any currently-active engines have a gimbal.  Issue #126.
 * The `position`, `sourceColor`, and `borderColor` fields for VERTICAL_BAR and HORIZONTAL_BAR accept variables.  Issue #123
 * `fc.Acceleration()` has been renamed `fc.AccelEngines()`.  New acceleration methods `fc.Acceleration()` (net acceleration), `fc.AccelTop()`, `fc.AccelForward()`, `fc.AccelRight()`, `fc.AccelUp()`, and `fc.AccelHorizontal()` have been added to the [Speed, Velocity, and Acceleration](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#speed-velocity-and-acceleration-category) category.  Issue #121.
+* RCS translation control and rotation control can be queried, toggled, and enabled/disabled using `fc.GetRCSRotate()`, `fc.GetRCSTranslate()`, `fc.ToggleRCSRotate()`, `fc.ToggleRCSTranslate()`, `fc.SetRCSRotate(bool)`, and `fc.SetRCSTranslate(bool)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#rcs-category)).  Issue #128.
 
 #### Fixes
 * Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
