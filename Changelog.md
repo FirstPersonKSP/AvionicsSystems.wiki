@@ -32,6 +32,7 @@ For KSP 1.4.0 - KSP 1.4.1, unreleased.
 * `fc.Lift()` and `fc.Drag()` return the lift force and drag force on the vessel, in kN.  `fc.DragAccel()` returns the effect of drag on the vessel in m/s^2.  `fc.TerminalVelocity()` reports the current terminal velocity, or 0 if the vessel is out of the atmosphere.  Issue #122.
 * `fc.GetActiveEnginesGimbal()` returns 1 if any currently-active engines have a gimbal.  Issue #126.
 * The `position`, `sourceColor`, and `borderColor` fields for VERTICAL_BAR and HORIZONTAL_BAR accept variables.  Issue #123
+* `fc.Acceleration()` has been renamed `fc.AccelEngines()`.  New acceleration methods `fc.Acceleration()` (net acceleration), `fc.AccelTop()`, `fc.AccelForward()`, `fc.AccelRight()`, `fc.AccelUp()`, and `fc.AccelHorizontal()` have been added to the [Speed, Velocity, and Acceleration](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#speed-velocity-and-acceleration-category) category.  Issue #121.
 
 #### Fixes
 * Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
