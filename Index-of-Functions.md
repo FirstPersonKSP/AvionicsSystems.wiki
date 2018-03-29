@@ -1,10 +1,14 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 662 functions:
+**Master Index**, 667 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
-* **Acceleration():** `fc.Acceleration()` Returns the current acceleration... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcacceleration))
+* **AccelEngines():** `fc.AccelEngines()` Returns the current acceleration... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaccelengines))
+* **Acceleration():** `fc.Acceleration()` Returns the net acceleration on ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcacceleration))
+* **AccelForward():** `fc.AccelForward()` Returns the forward (towards the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaccelforward))
+* **AccelRight():** `fc.AccelRight()` Returns the rightward component ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaccelright))
+* **AccelTop():** `fc.AccelTop()` Returns the top (towards the 'to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcacceltop))
 * **ActionGroupHasActions(double groupID):** `fc.ActionGroupHasActions(double groupID)` Returns 1 if there is at least o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactiongrouphasactionsdouble-groupid))
 * **AddFoV(double index, double deltaFoV):** `fc.AddFoV(double index, double deltaFoV)` Adjusts the field of view settin... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcaddfovdouble-index-double-deltafov))
 * **AddManeuverNode(double progradedV, double normaldV, double radialdV, double timeUT):** `fc.AddManeuverNode(double progradedV, double normaldV, double radialdV, double timeUT)` Replace any scheduled maneuver n... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcaddmaneuvernodedouble-progradedv-double-normaldv-double-radialdv-double-timeut))
@@ -176,6 +180,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **GeneratorOutput():** `fc.GeneratorOutput()` Returns the current output of in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgeneratoroutput))
 * **GetAbort():** `fc.GetAbort()` Returns 1 if the Abort action ha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetabort))
 * **GetActionGroup(double groupID):** `fc.GetActionGroup(double groupID)` Get the current state of the spe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetactiongroupdouble-groupid))
+* **GetActiveEnginesGimbal():** `fc.GetActiveEnginesGimbal()` Returns 1 if any currently-activ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetactiveenginesgimbal))
 * **GetBrakes():** `fc.GetBrakes()` Returns the current state of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetbrakes))
 * **GetCameraDamaged(double index):** `fc.GetCameraDamaged(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradamageddouble-index))
 * **GetCameraDeployable(double index):** `fc.GetCameraDeployable(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradeployabledouble-index))
@@ -666,4 +671,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 15:59 UTC on 25/Mar/2018.*
+*This documentation was automatically generated from source code at 15:24 UTC on 29/Mar/2018.*
