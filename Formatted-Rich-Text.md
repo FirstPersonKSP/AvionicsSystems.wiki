@@ -106,6 +106,8 @@ text back to its normal position.  Variables can be used for the nudges, so
 one common technique is to use nudges to move text on a monitor, such as cues for
 docking alignment or altimeter strips.  Nudges reset to zero at the end of a row of text.
 
+Note that a TEXT node on an MFD can also use variables to control the text's position.  This has the advantage of being much less computationally expensive, since MAS does not have to regenerate all of the characters in the text.  If all you need to do is move a block of text around, use a variable `position`.  Try to use nudge tags only for nudging part of a text block.
+
 With Label Text in a [[MASComponent]], the nudge moves the text by an amount based on
 the resolution of the underlying font, but the distance is affected by scaling and
 other factors, so it may require some tuning to position it correctly.  Note that
