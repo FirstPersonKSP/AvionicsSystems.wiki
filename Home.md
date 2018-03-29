@@ -90,6 +90,10 @@ Available fonts (for use on [[MASMonitor]] displays, and for [[MASComponent]] TE
 
 [[MASCamera]] cameras may apply a post-processing shader to the camera output it creates.  The available shaders and the tunable properties of those shaders are described on the [[Shaders]] page.
 
+## Credits
+
+MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  MOARdV thanks Alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS a much better mod.  MOARdV also wishes to thank DeputyLOL and theonegalen for their feedback during this mod's development.
+
 ## Configuring Avionics Systems
 
 ![MAS Settings Button](http://imageshack.com/a/img922/2494/6U07SR.png)
