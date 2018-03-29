@@ -21,7 +21,7 @@ Some features in MAS require other mods in order to function.  If the prerequisi
 
 ## Development Builds
 
-Dev builds are available occasionally on DropBox.  Development builds are released haphazardly in various issues when fixes or features are implemented.  In addition, [Issue #95](https://github.com/MOARdV/AvionicsSystems/issues/95) will contain semi-formal announcements when I remember to do them.  Be aware that older dev builds will disappear without warning, and I will overwrite dev builds with updates using the same version names.  These are not formal releases, and they do not follow any formal release process.  Dev builds are geared more towards IVA developers and testers than players.
+Dev builds are available occasionally on [DropBox](https://www.dropbox.com/s/tzctvykru1p6b49/AvionicsSystems-0.14.0b1.zip?dl=0).  Development builds are released haphazardly in various issues when fixes or features are implemented.  Be aware that older dev builds disappear without warning, and I overwrite dev builds with updates using the same version names.  These are not formal releases, and they do not follow any formal release process.  Dev builds are geared more towards IVA developers and testers than players.
 
 ## Installation Quick Start
 
