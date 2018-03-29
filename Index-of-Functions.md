@@ -1,14 +1,16 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 667 functions:
+**Master Index**, 675 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
 * **AccelEngines():** `fc.AccelEngines()` Returns the current acceleration... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaccelengines))
 * **Acceleration():** `fc.Acceleration()` Returns the net acceleration on ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcacceleration))
 * **AccelForward():** `fc.AccelForward()` Returns the forward (towards the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaccelforward))
+* **AccelHorizontal():** `fc.AccelHorizontal()` Returns the surface-relative hor... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaccelhorizontal))
 * **AccelRight():** `fc.AccelRight()` Returns the rightward component ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaccelright))
 * **AccelTop():** `fc.AccelTop()` Returns the top (towards the 'to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcacceltop))
+* **AccelUp():** `fc.AccelUp()` Returns the surface-relative up ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaccelup))
 * **ActionGroupHasActions(double groupID):** `fc.ActionGroupHasActions(double groupID)` Returns 1 if there is at least o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactiongrouphasactionsdouble-groupid))
 * **AddFoV(double index, double deltaFoV):** `fc.AddFoV(double index, double deltaFoV)` Adjusts the field of view settin... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcaddfovdouble-index-double-deltafov))
 * **AddManeuverNode(double progradedV, double normaldV, double radialdV, double timeUT):** `fc.AddManeuverNode(double progradedV, double normaldV, double radialdV, double timeUT)` Replace any scheduled maneuver n... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcaddmaneuvernodedouble-progradedv-double-normaldv-double-radialdv-double-timeut))
@@ -239,7 +241,9 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **GetRadioFrequency(double radioId):** `nav.GetRadioFrequency(double radioId)` Returns the radio frequency sett... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetradiofrequencydouble-radioid))
 * **GetRCS():** `fc.GetRCS()` Returns 1 if RCS is on, 0 otherw... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcs))
 * **GetRCSActive():** `fc.GetRCSActive()` Returns 1 if any RCS thrusters a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcsactive))
+* **GetRCSRotate():** `fc.GetRCSRotate()` Returns 1 if any RCS thrusters a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcsrotate))
 * **GetRCSThrustLimit():** `fc.GetRCSThrustLimit()` Returns the thrust-weighted aver... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcsthrustlimit))
+* **GetRCSTranslate():** `fc.GetRCSTranslate()` Returns 1 if any RCS thrusters a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcstranslate))
 * **GetReactionWheelActive():** `fc.GetReactionWheelActive()` Returns 1 if at least one reacti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetreactionwheelactive))
 * **GetReactionWheelDamaged():** `fc.GetReactionWheelDamaged()` Returns 1 if at least one reacti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetreactionwheeldamaged))
 * **GetSAS():** `fc.GetSAS()` Returns 1 if SAS is on, 0 otherw... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsas))
@@ -473,7 +477,9 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **SetPropellerRPM(double engineId, double newPosition):** `engine.SetPropellerRPM(double engineId, double newPosition)` Sets the RPM lever position for ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginesetpropellerrpmdouble-engineid-double-newposition))
 * **SetRadioFrequency(double radioId, double frequency):** `nav.SetRadioFrequency(double radioId, double frequency)` Sets the specified navigational ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navsetradiofrequencydouble-radioid-double-frequency))
 * **SetRCS(bool active):** `fc.SetRCS(bool active)` Set the state of RCS. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcsbool-active))
+* **SetRCSRotate(bool active):** `fc.SetRCSRotate(bool active)` Enable or disable RCS rotation c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcsrotatebool-active))
 * **SetRCSThrustLimit(double limit):** `fc.SetRCSThrustLimit(double limit)` Set the maximum thrust limit of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcsthrustlimitdouble-limit))
+* **SetRCSTranslate(bool active):** `fc.SetRCSTranslate(bool active)` Enable or disable RCS translatio... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcstranslatebool-active))
 * **SetSAS(bool active):** `fc.SetSAS(bool active)` Set the SAS state to on or off p... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetsasbool-active))
 * **SetSASMode(double mode):** `fc.SetSASMode(double mode)` Set the SAS mode.  Note that whi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetsasmodedouble-mode))
 * **SetSASSMode(double mode):** `mechjeb.SetSASSMode(double mode)` Set the SASS pilot to the specif... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetsassmodedouble-mode))
@@ -604,6 +610,8 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **ToggleRadar():** `fc.ToggleRadar()` Toggle any installed radar from ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctoggleradar))
 * **ToggleRadiator():** `fc.ToggleRadiator()` Deploys deployable radiators, or... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctoggleradiator))
 * **ToggleRCS():** `fc.ToggleRCS()` Toggle RCS off-to-on or vice ver... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglercs))
+* **ToggleRCSRotate():** `fc.ToggleRCSRotate()` Toggle RCS rotation control. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglercsrotate))
+* **ToggleRCSTranslate():** `fc.ToggleRCSTranslate()` Toggle RCS translation control. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglercstranslate))
 * **ToggleReactionWheel():** `fc.ToggleReactionWheel()` Toggle the reaction wheels. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglereactionwheel))
 * **ToggleRendezvousAutopilot():** `mechjeb.ToggleRendezvousAutopilot()` Engages / disengages the MechJeb... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtogglerendezvousautopilot))
 * **ToggleSAS():** `fc.ToggleSAS()` Toggles SAS on-to-off or vice-ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctogglesas))
@@ -671,4 +679,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 15:24 UTC on 29/Mar/2018.*
+*This documentation was automatically generated from source code at 18:09 UTC on 29/Mar/2018.*
