@@ -637,6 +637,15 @@
  rearward acceleration.
  
 
+### fc.AccelHorizontal()
+
+**Returns**: Horizontal acceleration in m/s^2.
+
+
+ Returns the surface-relative horizontal component of the net
+ acceleration on the vessel in m/s^2.
+ 
+
 ### fc.AccelRight()
 
 **Returns**: Right acceleration in m/s^2.
@@ -654,7 +663,17 @@
 
  Returns the top (towards the 'top' of an aircraft, or the typical 'up' direction of kerbals in pods) component of the net
  acceleration on the vessel in m/s^2.  Negative values represent a
- downward acceleration.
+ vessel-downward acceleration.
+ 
+
+### fc.AccelUp()
+
+**Returns**: Top acceleration in m/s^2.
+
+
+ Returns the surface-relative up component of the net
+ acceleration on the vessel in m/s^2.  Negative values represent
+ acceleration towards the surface.
  
 
 ### fc.AltitudeTerrainRate()
@@ -1431,20 +1450,7 @@
 **Returns**: Ambient temperature in Kelvin or Celsius.
 
 
- Returns the current atmosphere / ambient temperature outside the
- craft.
- 
-
-### fc.CabinTemperature(bool useKelvin)
-
-* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
-
-**Returns**: Cabin temperature in Kelvin or Celsius.
-
-
- Returns the temperature of the current IVA's cabin atmosphere, if the
- pod has the appropriate PartModule (MASClimateControl).  Otherwise,
- the part's internal temperature is provided.
+ Returns the current atmosphere / ambient temperature outside the craft.
  
 
 ### fc.ExternalTemperature(bool useKelvin)
@@ -1455,6 +1461,14 @@
 
 
  Returns the current temperature outside the vessel.
+ 
+
+### fc.HottestEngineTemperatureSign()
+
+**Returns**: -1 if the temperature is cooling, +1 if it is increasing, +0 if it is stable or no heat shields are installed.
+
+
+ Returns the direction of temperature change of the hottest engine.
  
 
 ### fc.HottestEngineTemperature(bool useKelvin)
@@ -1468,7 +1482,7 @@
  is defined as "closest to its maximum temperature".
  
 
-### fc.HottestEngineTemperatureMax(bool useKelvin)
+### fc.HottestEngineMaxTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
 
@@ -1479,6 +1493,44 @@
  is defined as "closest to its maximum temperature".
  
 
+### fc.HeatShieldMaxTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Heat shield maximum temperature in Kelvin or Celsius, or 0 if no heatshields are installed.
+
+
+ Returns the maximum temperature of the hottest heat shield.
+ 
+
+### fc.HeatShieldTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Heat shield temperature in Kelvin or Celsius, or 0 if no heatshields are installed.
+
+
+ Returns the current temperature of the hottest heat shield.
+ 
+
+### fc.HeatShieldTemperatureSign()
+
+**Returns**: -1 if the temperature is cooling, +1 if it is increasing, +0 if it is stable or no heat shields are installed.
+
+
+ Returns the direction of temperature change of the hottest heat shield.
+ 
+
+### fc.InternalMaxTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Maximum temperature of the interior of the current IVA pod in Kelvin or Celsius.
+
+
+ Returns the maximum interior temperature of the current IVA pod.
+ 
+
 ### fc.InternalTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
@@ -1486,9 +1538,43 @@
 **Returns**: Current temperature of the interior of the current IVA pod in Kelvin or Celsius.
 
 
- Returns the interior temperature of the current IVA pod.  This is the part's interior
- temperature.  For cabin temperature (with the appropriate mods), use
- `fc.CabinTemperature()`.
+ Returns the interior temperature of the current IVA pod.
+ 
+
+### fc.InternalTemperatureSign()
+
+**Returns**: -1 if the temperature is cooling, +1 if it is increasing, +0 if it is stable.
+
+
+ Returns the direction of the temperature change in the pod interior.
+ 
+
+### fc.PodMaxTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Maximum temperature of the skin of the current IVA pod in Kelvin or Celsius.
+
+
+ Returns the maximum skin temperature of the current IVA pod.
+ 
+
+### fc.PodTemperature(bool useKelvin)
+
+* `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
+
+**Returns**: Current temperature of the skin of the current IVA pod in Kelvin or Celsius.
+
+
+ Returns the skin temperature of the current IVA pod.
+ 
+
+### fc.PodTemperatureSign()
+
+**Returns**: -1 if the temperature is cooling, +1 if it is increasing, +0 if it is stable.
+
+
+ Returns the direction of the temperature change on the pod skin.
  
 
 ### fc.RadiatorActive()
@@ -1862,5 +1948,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:24 UTC on 29/Mar/2018.*
+*This documentation was automatically generated from source code at 13:34 UTC on 30/Mar/2018.*
 
