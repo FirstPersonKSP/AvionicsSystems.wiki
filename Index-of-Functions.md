@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 675 functions:
+**Master Index**, 680 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -81,7 +81,6 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **BodyTerrainHeight(object id, double latitude, double longitude):** `fc.BodyTerrainHeight(object id, double latitude, double longitude)` Returns the terrain height at a ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyterrainheightobject-id-double-latitude-double-longitude))
 * **BodyTerrainSlope(object id, double latitude, double longitude):** `fc.BodyTerrainSlope(object id, double latitude, double longitude)` Returns an estimate of the terra... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyterrainslopeobject-id-double-latitude-double-longitude))
 * **BrakesHasActions():** `fc.BrakesHasActions()` Returns 1 if the brakes action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbrakeshasactions))
-* **CabinTemperature(bool useKelvin):** `fc.CabinTemperature(bool useKelvin)` Returns the temperature of the c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccabintemperaturebool-usekelvin))
 * **CameraCount():** `fc.CameraCount()` Returns a count of the valid MAS... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccameracount))
 * **CancelTimeWarp(bool instantCancel):** `fc.CancelTimeWarp(bool instantCancel)` Cancel time warp. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarpbool-instantcancel))
 * **Ceiling(double value):** `fc.Ceiling(double value)` Rounds a number up to the next i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcceilingdouble-value))
@@ -96,7 +95,6 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **ClearManeuverNode():** `fc.ClearManeuverNode()` Clear all scheduled maneuver nod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcclearmaneuvernode))
 * **ClearTarget():** `fc.ClearTarget()` Clears any targets being tracked... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccleartarget))
 * **ClearTargetFilter(double vesselType):** `fc.ClearTargetFilter(double vesselType)` Removes the specified vesselType... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccleartargetfilterdouble-vesseltype))
-* **ClimateControlLoad():** `fc.ClimateControlLoad()` When the MASClimateControl modul... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcclimatecontrolload))
 * **CoeffBallistic():** `far.CoeffBallistic()` Return the ballistic coefficient... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoeffballistic))
 * **CoeffDrag():** `far.CoeffDrag()` Return the coefficient of drag f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoeffdrag))
 * **CoeffLift():** `far.CoeffLift()` Return the coefficient of lift f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoefflift))
@@ -192,7 +190,6 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **GetCameraModeName(double index, double mode):** `fc.GetCameraModeName(double index, double mode)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodenamedouble-index-double-mode))
 * **GetCameraMoving(double index):** `fc.GetCameraMoving(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramovingdouble-index))
 * **GetCameraName(double index):** `fc.GetCameraName(double index)` Returns the name of the camera s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameranamedouble-index))
-* **GetClimateControl():** `fc.GetClimateControl()` Returns 1 if the MASClimateContr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetclimatecontrol))
 * **GetDesiredLaunchAltitude():** `mechjeb.GetDesiredLaunchAltitude()` Returns the MJ Ascent Autopilot'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetdesiredlaunchaltitude))
 * **GetDesiredLaunchInclination():** `mechjeb.GetDesiredLaunchInclination()` Returns the MJ Ascent Autopilot'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetdesiredlaunchinclination))
 * **GetDMESlantDistance(double radioId):** `nav.GetDMESlantDistance(double radioId)` Returns the slant distance in me... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetdmeslantdistancedouble-radioid))
@@ -267,16 +264,22 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **HasRCS():** `fc.HasRCS()` Returns 1 if there is at least o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fchasrcs))
 * **Heading():** `fc.Heading()` Return heading relative to the s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcheading))
 * **HeadingPrograde():** `fc.HeadingPrograde()` Return the heading of the surfac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcheadingprograde))
+* **HeatShieldMaxTemperature(bool useKelvin):** `fc.HeatShieldMaxTemperature(bool useKelvin)` Returns the maximum temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcheatshieldmaxtemperaturebool-usekelvin))
+* **HeatShieldTemperature(bool useKelvin):** `fc.HeatShieldTemperature(bool useKelvin)` Returns the current temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcheatshieldtemperaturebool-usekelvin))
+* **HeatShieldTemperatureSign():** `fc.HeatShieldTemperatureSign()` Returns the direction of tempera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcheatshieldtemperaturesign))
 * **HohmannTransfer():** `transfer.HohmannTransfer()` Generate a maneuver to conduct a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferhohmanntransfer))
 * **HorizontalSpeed():** `fc.HorizontalSpeed()` Measure of the surface speed of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fchorizontalspeed))
+* **HottestEngineMaxTemperature(bool useKelvin):** `fc.HottestEngineMaxTemperature(bool useKelvin)` Returns the maximum temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fchottestenginemaxtemperaturebool-usekelvin))
 * **HottestEngineTemperature(bool useKelvin):** `fc.HottestEngineTemperature(bool useKelvin)` Returns the current temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fchottestenginetemperaturebool-usekelvin))
-* **HottestEngineTemperatureMax(bool useKelvin):** `fc.HottestEngineTemperatureMax(bool useKelvin)` Returns the maximum temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fchottestenginetemperaturemaxbool-usekelvin))
+* **HottestEngineTemperatureSign():** `fc.HottestEngineTemperatureSign()` Returns the direction of tempera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fchottestenginetemperaturesign))
 * **HourOfDay(double time):** `fc.HourOfDay(double time)` Returns the hour of the day (0-5... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fchourofdaydouble-time))
 * **HoursPerDay():** `fc.HoursPerDay()` Returns the number of hours per ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fchoursperday))
 * **Inclination():** `fc.Inclination()` Return the vessel's orbital incl... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcinclination))
 * **IncreaseFlapSetting():** `far.IncreaseFlapSetting()` Increase flap setting one step, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farincreaseflapsetting))
 * **IndicatedAirspeed():** `fc.IndicatedAirspeed()` Returns the indicated airspeed i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcindicatedairspeed))
+* **InternalMaxTemperature(bool useKelvin):** `fc.InternalMaxTemperature(bool useKelvin)` Returns the maximum interior tem... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcinternalmaxtemperaturebool-usekelvin))
 * **InternalTemperature(bool useKelvin):** `fc.InternalTemperature(bool useKelvin)` Returns the interior temperature... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcinternaltemperaturebool-usekelvin))
+* **InternalTemperatureSign():** `fc.InternalTemperatureSign()` Returns the direction of the tem... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcinternaltemperaturesign))
 * **IntersectionOfTwoPathsLatitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2):** `nav.IntersectionOfTwoPathsLatitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2)` Return the latitude where two gr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navintersectionoftwopathslatitudedouble-latitude1-double-longitude1-double-bearing1-double-latitude2-double-longitude2-double-bearing2))
 * **IntersectionOfTwoPathsLongitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2):** `nav.IntersectionOfTwoPathsLongitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2)` Return the longitude where two g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navintersectionoftwopathslongitudedouble-latitude1-double-longitude1-double-bearing1-double-latitude2-double-longitude2-double-bearing2))
 * **KerbinTime():** `fc.KerbinTime()` Returns 1 if the KSP UI is confi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fckerbintime))
@@ -367,6 +370,9 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **PitchWaypoint():** `fc.PitchWaypoint()` Pitch of the vessel relative to ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcpitchwaypoint))
 * **PlayAudio(string sound, double volume, bool stopCurrent):** `fc.PlayAudio(string sound, double volume, bool stopCurrent)` Play the audio file specified in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcplayaudiostring-sound-double-volume-bool-stopcurrent))
 * **PlotTransfer():** `mechjeb.PlotTransfer()` When a target is selected and th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebplottransfer))
+* **PodMaxTemperature(bool useKelvin):** `fc.PodMaxTemperature(bool useKelvin)` Returns the maximum skin tempera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpodmaxtemperaturebool-usekelvin))
+* **PodTemperature(bool useKelvin):** `fc.PodTemperature(bool useKelvin)` Returns the skin temperature of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpodtemperaturebool-usekelvin))
+* **PodTemperatureSign():** `fc.PodTemperatureSign()` Returns the direction of the tem... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpodtemperaturesign))
 * **PowerCurrent():** `fc.PowerCurrent()` Returns the current level of ava... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpowercurrent))
 * **PowerDelta():** `fc.PowerDelta()` Returns the rate of change in av... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpowerdelta))
 * **PowerMax():** `fc.PowerMax()` Returns the maximum capacity of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpowermax))
@@ -595,7 +601,6 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **ToggleAscentAutopilot():** `mechjeb.ToggleAscentAutopilot()` Toggles the Ascent Autopilot on ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtoggleascentautopilot))
 * **ToggleBrakes():** `fc.ToggleBrakes()` Toggle the state of the brakes. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglebrakes))
 * **ToggleCameraDeployment(double index):** `fc.ToggleCameraDeployment(double index)` Toggles a deployable camera (ret... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglecameradeploymentdouble-index))
-* **ToggleClimateControl():** `fc.ToggleClimateControl()` Toggle the MASClimateControl mod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleclimatecontrol))
 * **ToggleEnginesEnabled():** `fc.ToggleEnginesEnabled()` Turns on/off engines for the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleenginesenabled))
 * **ToggleFuelCellActive():** `fc.ToggleFuelCellActive()` Toggles fuel cells from off to o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglefuelcellactive))
 * **ToggleGear():** `fc.ToggleGear()` Toggle the landing gear action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglegear))
@@ -679,4 +684,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 18:09 UTC on 29/Mar/2018.*
+*This documentation was automatically generated from source code at 13:34 UTC on 30/Mar/2018.*
