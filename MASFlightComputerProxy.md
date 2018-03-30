@@ -16,7 +16,6 @@
 * [Engine](#engine-category)
 * [Flight Status](#flight-status-category)
 * [Gear](#gear-category)
-* [Life Support](#life-support-category)
 * [Lights](#lights-category)
 
 
@@ -1607,39 +1606,6 @@
  
 
 ***
-## Life Support Category
-
-
- The Life Support region provides specialized functionality for interfacing with
- the MASClimateControl cabin temperature system.
- 
-
-### fc.ClimateControlLoad()
-
-**Returns**: A value between 0 and 1.
-
-
- When the MASClimateControl module is installed, returns the current load on
- the heating / cooling system as a percentage (from 0 to 1).  If the module is
- off, or it is not installed, this method returns 0.
- 
-
-### fc.GetClimateControl()
-
-**Returns**: 1 if MASClimateControl is installed and active, 0 otherwise.
-
-
- Returns 1 if the MASClimateControl module is installed in this pod, and it
- is enabled.  Returns 0 otherwise.
- 
-
-### fc.ToggleClimateControl()
-
-
- Toggle the MASClimateControl module on or off.
- 
-
-***
 ## Lights Category
 
 
@@ -1671,5 +1637,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 00:08 UTC on 27/Mar/2018.*
+*This documentation was automatically generated from source code at 22:14 UTC on 29/Mar/2018.*
 
