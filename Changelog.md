@@ -37,6 +37,7 @@ For KSP 1.4.0 - KSP 1.4.1, unreleased.
 * [TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#text) page nodes support the use of variables for `position`.  Issue #130.
 * The [Thermal](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#thermal-category) category has multiple new methods: `fc.InternalMaxTemperature(bool)` for max pod internal temperature, `fc.InternalTemperatureSign()` to indicate warming/cooling.  `fc.PodTemperature(bool)`, `fc.PodMaxTemperature(bool)`, and `fc.PodTemperatureSign()` for pod skin temperature.  `fc.HeatShieldTemperature(bool)`, `fc.HeatShieldMaxTemperature(bool)`, and `fc.HeatShieldTemperatureSign()` for the hottest heat shield.  `fc.HottestEngineTemperatureSign()` for heating/cooling of the hottest engine.  `fc.HottestEngineTemperatureMax(bool)` has been renamed `fc.HottestEngineMaxTemperature(bool)` to be consistent with the other methods.  Issue #120.
 * The MASClimateControl module and methods related to it have been removed.
+* `fc.GetReactionWheelAuthority()` and `fc.SetReactionWheelAuthority(authority)` allow changing reaction wheel authority in-flight.  Issue #22.
 
 #### Fixes
 * Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
