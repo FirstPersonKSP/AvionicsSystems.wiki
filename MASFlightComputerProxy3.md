@@ -141,6 +141,12 @@
  Reports the current percentage of propellant aboard the vessel.
  
 
+### fc.PropellantStageCount()
+
+
+ Reports the number of propellants currently in use.
+ 
+
 ### fc.PropellantStageCurrent()
 
 **Returns**: The current mass of propellant accessible by the current stage, in kg.
@@ -158,12 +164,34 @@
  current stage.
  
 
+### fc.PropellantStageName(double index)
+
+* `index`: A number between 0 and `fc.PropellantStageCount()` - 1, inclusive.
+
+**Returns**: The name of the propellant, or an empty string for invalid indices.
+
+
+ Returns the name of the active propellant indexed by `index`.  This call is equivalent
+ to `fc.ResourceName(fc.PropellantStageResourceId(index))`.
+ 
+
 ### fc.PropellantStagePercent()
 
 **Returns**: The percentage of maximum stage propellant capacity that contains propellant, between 0 and 1.
 
 
  Reports the percentage of propellant remaining on the current stage for the active engines.
+ 
+
+### fc.PropellantStageResourceId(double index)
+
+* `index`: A number between 0 and `fc.PropellantStageCount()` - 1, inclusive.
+
+**Returns**: The resourceId of the propellant, or -1 for invalid indices.
+
+
+ Returns the resourceId of the active propellant indexed by `index`.  This value can be used
+ in the various Resource methods in this category.
  
 
 ### fc.PropellantStageThreshold(double firstBound, double secondBound)
@@ -288,167 +316,124 @@
  Returns the total number of resources found on this vessel.
  
 
-### fc.ResourceCurrent(double resourceId)
+### fc.ResourceCurrent(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the current amount of the Nth resource from a name-sorted
- list of resources.
+ Returns the current amount of the selected resource.
  
 
-### fc.ResourceCurrent(string resourceName)
+### fc.ResourceDelta(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Return the current amount of the named resource, or zero if the
- resource does not exist.
- 
-
-### fc.ResourceDelta(double resourceId)
-
-
- Returns the instantaneous change-per-second of the Nth resource,
- or zero if the Nth resource is invalid.
+ Returns the instantaneous change-per-second of the selected resource,
+ or zero if the resource is invalid.
 
  A positive number means the resource is being consumed (burning fuel,
  for instance).
  
 
-### fc.ResourceDelta(string resourceName)
+### fc.ResourceDensity(object resourceId)
 
-
- Returns the instantaneous change-per-second of the resource, or
- zero if the resource wasn't found.
-
- A positive number means the resource is being consumed (burning fuel,
- for instance).
- 
-
-### fc.ResourceDensity(double resourceId)
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 **Returns**: Density in kg / unit
 
 
- Returns the density of the Nth resource, or zero if it is invalid.
+ Returns the density of the selected resource, or zero if it is invalid.
  
 
-### fc.ResourceDensity(string resourceName)
+### fc.ResourceExists(object resourceId)
 
-**Returns**: Density in kg / unit
-
-
- Returns the density of the named resource, or zero if it wasn't found.
- 
-
-### fc.ResourceExists(double resourceId)
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
  Returns 1 if resourceId is valid (there is a resource with that
- index on the craft).
+ id on the craft).
  
 
-### fc.ResourceExists(string resourceName)
+### fc.ResourceIsPropellant(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+
+**Returns**: 1 if the resource is currently a propellant, 0 otherwise.
 
 
- Returns 1 if the named resource is valid (the vessel has storage for
- that resource).
+ Returns 1 if the identified resource is currently marked as a propellant.
  
 
-### fc.ResourceMass(double resourceId)
+### fc.ResourceMass(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the current mass of the Nth resource in kg.
+ Returns the current mass of the selected resource in kg.
  
 
-### fc.ResourceMass(string resourceName)
+### fc.ResourceMassMax(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the mass of the current resource supply
- in kg.
+ Returns the maximum mass of the selected resource.
  
 
-### fc.ResourceMassMax(double resourceId)
+### fc.ResourceMax(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the maximum mass of the Nth resource.
+ Returns the maximum quantity of the selected resource.
  
 
-### fc.ResourceMassMax(string resourceName)
+### fc.ResourceName(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the maximum mass of the resource in (units).
- 
-
-### fc.ResourceMax(double resourceId)
-
-
- Returns the maximum quantity of the Nth resource.
- 
-
-### fc.ResourceMax(string resourceName)
-
-
- Return the maximum capacity of the resource, or zero if the resource
- doesn't exist.
- 
-
-### fc.ResourceName(double resourceId)
-
-
- Returns the name of the Nth resource, or an empty string if it doesn't
+ Returns the name of the selected resource, or an empty string if it doesn't
  exist.
  
 
-### fc.ResourcePercent(double resourceId)
+### fc.ResourcePercent(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the amount of the Nth resource remaining as a percentage in
+ Returns the amount of the selected resource remaining as a percentage in
  the range [0, 1].
  
 
-### fc.ResourcePercent(string resourceName)
+### fc.ResourceStageCurrent(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the amount of the resource remaining as a percentage in the
- range [0, 1].
+ Returns the current amount of the selected resource in the current stage.
  
 
-### fc.ResourceStageCurrent(double resourceId)
+### fc.ResourceStageMax(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the current amount of the Nth resource in the current stage.
+ Returns the max amount of the selected resource in the current stage.
  
 
-### fc.ResourceStageCurrent(string resourceName)
+### fc.ResourceStagePercent(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the amount of the resource remaining in the current stage.
+ Returns the max amount of the selected resource in the current stage.
  
 
-### fc.ResourceStageMax(double resourceId)
+### fc.ResourceStageThreshold(object resourceId, double firstBound, double secondBound)
 
-
- Returns the max amount of the Nth resource in the current stage.
- 
-
-### fc.ResourceStageMax(string resourceName)
-
-
- Returns the maximum amount of the resource in the current stage.
- 
-
-### fc.ResourceStagePercent(double resourceId)
-
-
- Returns the max amount of the Nth resource in the current stage.
- 
-
-### fc.ResourceStagePercent(string resourceName)
-
-
- Returns the maximum amount of the resource in the current stage.
- 
-
-### fc.ResourceStageThreshold(string resourceName, double firstBound, double secondBound)
-
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 * `firstBound`: The first boundary percentage, between 0 and 1.
 * `secondBound`: The second boundary percentage, between 0 and 1.
 
@@ -462,8 +447,9 @@
  function useful for alerts, for example.
  
 
-### fc.ResourceThreshold(string resourceName, double firstBound, double secondBound)
+### fc.ResourceThreshold(object resourceId, double firstBound, double secondBound)
 
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 * `firstBound`: The first boundary percentage, between 0 and 1.
 * `secondBound`: The second boundary percentage, between 0 and 1.
 
@@ -637,15 +623,6 @@
  rearward acceleration.
  
 
-### fc.AccelHorizontal()
-
-**Returns**: Horizontal acceleration in m/s^2.
-
-
- Returns the surface-relative horizontal component of the net
- acceleration on the vessel in m/s^2.
- 
-
 ### fc.AccelRight()
 
 **Returns**: Right acceleration in m/s^2.
@@ -654,6 +631,33 @@
  Returns the rightward component of the net
  acceleration on the vessel in m/s^2.  Negative values represent a
  leftward acceleration.
+ 
+
+### fc.AccelSurfaceForward()
+
+**Returns**: Surface forward acceleration in m/s^2.
+
+
+ Returns the surface forward-relative component of the net
+ acceleration on the vessel in m/s^2.
+ 
+
+### fc.AccelSurfacePrograde()
+
+**Returns**: Surface prograde acceleration in m/s^2.
+
+
+ Returns the surface prograde-relative component of the net
+ acceleration on the vessel in m/s^2.
+ 
+
+### fc.AccelSurfaceRight()
+
+**Returns**: Surface right acceleration in m/s^2.
+
+
+ Returns the surface right-relative component of the net
+ acceleration on the vessel in m/s^2.
  
 
 ### fc.AccelTop()
@@ -1948,5 +1952,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:34 UTC on 30/Mar/2018.*
+*This documentation was automatically generated from source code at 19:29 UTC on 4/Apr/2018.*
 
