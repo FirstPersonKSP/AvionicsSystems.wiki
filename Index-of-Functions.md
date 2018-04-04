@@ -1,6 +1,6 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
 
-**Master Index**, 675 functions:
+**Master Index**, 677 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -244,6 +244,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **GetRCSThrustLimit():** `fc.GetRCSThrustLimit()` Returns the thrust-weighted aver... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcsthrustlimit))
 * **GetRCSTranslate():** `fc.GetRCSTranslate()` Returns 1 if any RCS thrusters a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetrcstranslate))
 * **GetReactionWheelActive():** `fc.GetReactionWheelActive()` Returns 1 if at least one reacti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetreactionwheelactive))
+* **GetReactionWheelAuthority():** `fc.GetReactionWheelAuthority()` Returns the current reaction whe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetreactionwheelauthority))
 * **GetReactionWheelDamaged():** `fc.GetReactionWheelDamaged()` Returns 1 if at least one reacti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetreactionwheeldamaged))
 * **GetSAS():** `fc.GetSAS()` Returns 1 if SAS is on, 0 otherw... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsas))
 * **GetSASMode():** `fc.GetSASMode()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsasmode))
@@ -481,6 +482,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **SetRCSRotate(bool active):** `fc.SetRCSRotate(bool active)` Enable or disable RCS rotation c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcsrotatebool-active))
 * **SetRCSThrustLimit(double limit):** `fc.SetRCSThrustLimit(double limit)` Set the maximum thrust limit of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcsthrustlimitdouble-limit))
 * **SetRCSTranslate(bool active):** `fc.SetRCSTranslate(bool active)` Enable or disable RCS translatio... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcstranslatebool-active))
+* **SetReactionWheelAuthority(double authority):** `fc.SetReactionWheelAuthority(double authority)` Update all active reaction wheel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetreactionwheelauthoritydouble-authority))
 * **SetSAS(bool active):** `fc.SetSAS(bool active)` Set the SAS state to on or off p... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetsasbool-active))
 * **SetSASMode(double mode):** `fc.SetSASMode(double mode)` Set the SAS mode.  Note that whi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetsasmodedouble-mode))
 * **SetSASSMode(double mode):** `mechjeb.SetSASSMode(double mode)` Set the SASS pilot to the specif... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetsassmodedouble-mode))
@@ -679,4 +681,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 19:29 UTC on 4/Apr/2018.*
+*This documentation was automatically generated from source code at 20:14 UTC on 4/Apr/2018.*
