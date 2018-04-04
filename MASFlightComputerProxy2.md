@@ -1759,6 +1759,14 @@
  Returns 1 if at least one reaction wheel is on the vessel and active.  Returns 0 otherwise.
  
 
+### fc.GetReactionWheelAuthority()
+
+**Returns**: Reaction wheel authority in the range of [0, 1].
+
+
+ Returns the current reaction wheel authority as a percentage of maximum.
+ 
+
 ### fc.GetReactionWheelDamaged()
 
 
@@ -1803,6 +1811,16 @@
  opposite directions, this value will cancel out and reprot 0.
  
 
+### fc.SetReactionWheelAuthority(double authority)
+
+* `authority`: The new authority percentage, between 0 and 1.  Value is clamped if it is outside that range.
+
+**Returns**: The new reaction wheel authority, or 0 if no wheels are available.
+
+
+ Update all active reaction wheels' authority.
+ 
+
 ### fc.ToggleReactionWheel()
 
 **Returns**: 1 if any reaction wheels are installed, otherwise 0.
@@ -1812,5 +1830,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:00 UTC on 3/Apr/2018.*
+*This documentation was automatically generated from source code at 20:14 UTC on 4/Apr/2018.*
 
