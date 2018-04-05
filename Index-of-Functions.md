@@ -1,6 +1,7 @@
 The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partial summaries are included, along with a link to the full documentation.
 
-**Master Function Index**, 682 functions:
+The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
+**Master Function Index**, 688 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -192,6 +193,12 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **GetCameraDamaged(double index):** `fc.GetCameraDamaged(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradamageddouble-index))
 * **GetCameraDeployable(double index):** `fc.GetCameraDeployable(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradeployabledouble-index))
 * **GetCameraDeployed(double index):** `fc.GetCameraDeployed(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradeployeddouble-index))
+* **GetCameraMaxFoV(double index):** `fc.GetCameraMaxFoV(double index)` Returns the maximum field of vie... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramaxfovdouble-index))
+* **GetCameraMaxPan(double index):** `fc.GetCameraMaxPan(double index)` Returns the maximum pan angle su... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramaxpandouble-index))
+* **GetCameraMaxTilt(double index):** `fc.GetCameraMaxTilt(double index)` Returns the maximum tilt angle s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramaxtiltdouble-index))
+* **GetCameraMinFoV(double index):** `fc.GetCameraMinFoV(double index)` Returns the minimum field of vie... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameraminfovdouble-index))
+* **GetCameraMinPan(double index):** `fc.GetCameraMinPan(double index)` Returns the minimum pan angle su... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameraminpandouble-index))
+* **GetCameraMinTilt(double index):** `fc.GetCameraMinTilt(double index)` Returns the minimum tilt angle s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramintiltdouble-index))
 * **GetCameraMode(double index):** `fc.GetCameraMode(double index)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodedouble-index))
 * **GetCameraModeCount(double index):** `fc.GetCameraModeCount(double index)` Returns the number of modes avai... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodecountdouble-index))
 * **GetCameraModeName(double index, double mode):** `fc.GetCameraModeName(double index, double mode)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodenamedouble-index-double-mode))
@@ -686,4 +693,67 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 17:34 UTC on 5/Apr/2018.*
+
+### Categories
+**Master Category Index**, 57 categories:
+
+* **AJE Propellers:** `engine` The AJE Propellers category provides an interface with engines u... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#aje-propellers))
+* **Thrust Reverser:** `engine` The Thrust Reverser section controls thrust reversers attached t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#thrust-reverser))
+* **General:** `mechjeb` The General category provides some non-specific queries and  act... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#general))
+* **Ascent Autopilot and Guidance:** `mechjeb` The Ascent Autopilot and Guidance methods provide an interface t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#ascent-autopilot-and-guidance))
+* **Landing Autopilot and Computer:** `mechjeb` The Landing Autopilot and Computer methods provide an interface ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#landing-autopilot-and-computer))
+* **Maneuver Planner and Node Executor:** `mechjeb` The Maneuver Planner and Node Executor section provides access t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#maneuver-planner-and-node-executor))
+* **Performance:** `mechjeb` The Performance section provides metrics of vessel performance a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#performance))
+* **Rendezvous Autopilot:** `mechjeb` The Rendezvous Autopilot category contains methods to interact w... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#rendezvous-autopilot))
+* **SASS:** `mechjeb` MechJeb's SASS attitude control system can be queried and contro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#sass))
+* **General Navigation:** `nav` The General Navigation section contains general-purpose navigati... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#general-navigation))
+* **Radio Navigation:** `nav` The Radio Navigation section provides methods for emulating navi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#radio-navigation))
+* **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation))
+* **Delta-V:** `transfer` The Delta-V section provides information on the amount of veloci... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#delta-v))
+* **Ejection Angle:** `transfer` The Ejection Angle region provides information on the ejection a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#ejection-angle))
+* **Maneuver Planning:** `transfer` The Maneuver Planning region provides functions that can be used... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#maneuver-planning))
+* **Oberth Effect:** `transfer` The Oberth Effect region provides information specific to taking... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#oberth-effect))
+* **Phase Angle:** `transfer` The Phase Angle section provides measurements of the phase angle... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#phase-angle))
+* **Abort:** `fc` The Abort action and the GetAbort query belong in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#abort))
+* **Action Groups:** `fc` Variables and actions related to player-configured action groups... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#action-groups))
+* **Altitudes:** `fc` Variables relating to the current vessel's altitude are found in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#altitudes))
+* **Atmosphere:** `fc` Atmosphere and airflow variables are found in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#atmosphere))
+* **Body:** `fc` Information about the Celestial Bodies may be fetched using the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#body))
+* **Brakes:** `fc` Variables related to a vessel's brakes are in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#brakes))
+* **Cameras:** `fc` The methods in this section are focused around controlling exter... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cameras))
+* **CommNet:** `fc` Variables related to CommNet connectivity are in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#commnet))
+* **Control Input State:** `fc` Variables and actions related to the controls (roll / pitch / ya... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#control-input-state))
+* **Crew:** `fc` The Crew category provides information about the crew aboard the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#crew))
+* **Docking:** `fc` Docking control and status are in the Docking category.   Many o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#docking))
+* **Engine:** `fc` Engine status and control methods are in the Engine category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#engine))
+* **Flight Status:** `fc` Flight status variables are in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#flight-status))
+* **Gear:** `fc` Variables and control methods for the Gear action group are in t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#gear))
+* **Lights:** `fc` The Lights action group can be controlled and queried through th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#lights))
+* **Maneuver Node:** `fc` Methods for querying and controlling maneuver nodes are in this ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#maneuver-node))
+* **Mass:** `fc` Vessel mass may be queried with these methods. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#mass))
+* **Math:** `fc` Provides MAS-native methods for common math primitives.  These m... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#math))
+* **Meta:** `fc` Meta variables and functions are variables provide information a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#meta))
+* **Orbit Parameters:** `fc` Information on the vessel's current orbit are available in this ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#orbit-parameters))
+* **Orientation:** `fc` Variables related to the vessel's orientation in space, relative... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#orientation))
+* **Periodic Variables:** `fc` Periodic variables change value over time, based on a requested ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#periodic-variables))
+* **Persistent Vars:** `fc` Persistent variables are the primary means of data storage in Av... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#persistent-vars))
+* **Position:** `fc` The Position category provides information about the vessel's po... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#position))
+* **Power Production:** `fc` Queries and controls related to power production belong in this ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#power-production))
+* **Procedural Fairings:** `fc` This section contains the functions used to interact with the st... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#procedural-fairings))
+* **Radar:** `fc` The Radar category provides the interface for controlling MASRad... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#radar))
+* **Random:** `fc` Random number generators are in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#random))
+* **RCS:** `fc` The RCS controls may be accessed in this category along with sta... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#rcs))
+* **Reaction Wheels:** `fc` Methods for controlling and reporting information from reaction ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#reaction-wheels))
+* **Resources:** `fc` The resource methods report the availability of various resource... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#resources))
+* **SAS:** `fc` The SAS section provides methods to control and query the state ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#sas))
+* **Speed, Velocity, and Acceleration:** `fc` Variables related to the vessels speed, velocity, and accelerati... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#speed-velocity-and-acceleration))
+* **Staging:** `fc` Controls for staging a vessel, and controlling the stage lock, a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#staging))
+* **Survival:** `fc` Information related to the survivability of the current pod are ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#survival))
+* **Target and Rendezvous:** `fc` The Target and Rendezvous section provides functions and methods... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#target-and-rendezvous))
+* **Thermal:** `fc` The Thermal section contains temperature monitoring values. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#thermal))
+* **Time:** `fc` The Time section provides access to the various timers in MAS (a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#time))
+* **Unassigned Region:** `fc` Variables that have not been assigned to a different category ar... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#unassigned-region))
+* **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info))
+
+***
+*This documentation was automatically generated from source code at 20:04 UTC on 5/Apr/2018.*
