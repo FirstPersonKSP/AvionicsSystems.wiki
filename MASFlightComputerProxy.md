@@ -1578,13 +1578,67 @@
 
 
  Variables and control methods for the Gear action group are in this
- category.
+ category.  In addition, status and information methods for deployable
+ landing gear and wheels are in this category.  For simplicity, landing gear
+ and wheels may be simply called "landing gear" in the descriptions.
+ 
+
+### fc.GearBrokenCount()
+
+**Returns**: The number of landing gear that are broken.
+
+
+ Returns the number of landing gear or wheels that are broken.  Returns 0 if none are, or if there
+ are no gear.
+ 
+
+### fc.GearCount()
+
+**Returns**: Number of gear, or 0.
+
+
+ Returns the number of wheels / landing gear installed on the craft.  This counts all
+ landing gear and wheels, including those that do not deploy.
  
 
 ### fc.GearHasActions()
 
 
  Returns 1 if there are actions assigned to the landing gear AG.
+ 
+
+### fc.GearMoving()
+
+**Returns**: 1 if any landing gear are moving, 0 otherwise.
+
+
+ Returns 1 if any deployable landing gear or wheels are moving; otherwise
+ returns 0.
+ 
+
+### fc.GearPosition()
+
+**Returns**: An integer between 0 and 3 as described in the summary.
+
+
+ Returns a number representing the position of deployable landing gear or wheels, as follows:
+
+ * 0 - No deployable gear.
+ * 1 - Gear retracted.
+ * 2 - Gear moving (retracting or extending).
+ * 3 - Gear extended.
+
+ Note that due to limitations in the wheel deployment module, determining which direction gear
+ are moving is difficult.
+ 
+
+### fc.GearStress()
+
+**Returns**: Highest stress percentage, or 0 if no gear/wheels.
+
+
+ Returns the highest stress percentage of any non-broken landing gear in the
+ range [0, 1].
  
 
 ### fc.GetGear()
@@ -1595,11 +1649,15 @@
 
 ### fc.SetGear(bool active)
 
+**Returns**: 1 if active is true, 0 otherwise.
+
 
  Set the landing gear action group to the specified state.
  
 
 ### fc.ToggleGear()
+
+**Returns**: 1 if the gear action group is active, 0 if not.
 
 
  Toggle the landing gear action group
@@ -1637,5 +1695,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:14 UTC on 29/Mar/2018.*
+*This documentation was automatically generated from source code at 17:34 UTC on 5/Apr/2018.*
 
