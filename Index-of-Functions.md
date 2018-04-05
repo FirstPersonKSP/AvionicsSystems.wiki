@@ -1,6 +1,6 @@
-The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partially summaries are included, along with a link to the full documentation.
+The following is an index to all functions available in MOARdV's Avionics Systems, sorted by function name.  Partial summaries are included, along with a link to the full documentation.
 
-**Master Index**, 677 functions:
+**Master Function Index**, 682 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -177,7 +177,12 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **Floor(double value):** `fc.Floor(double value)` Rounds a number down to the next... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcfloordouble-value))
 * **FuelCellCount():** `fc.FuelCellCount()` Returns the number of fuel cells... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcfuelcellcount))
 * **FuelCellOutput():** `fc.FuelCellOutput()` Returns the current output of in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcfuelcelloutput))
+* **GearBrokenCount():** `fc.GearBrokenCount()` Returns the number of landing ge... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearbrokencount))
+* **GearCount():** `fc.GearCount()` Returns the number of wheels / l... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearcount))
 * **GearHasActions():** `fc.GearHasActions()` Returns 1 if there are actions a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearhasactions))
+* **GearMoving():** `fc.GearMoving()` Returns 1 if any deployable land... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearmoving))
+* **GearPosition():** `fc.GearPosition()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearposition))
+* **GearStress():** `fc.GearStress()` Returns the highest stress perce... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearstress))
 * **GeneratorCount():** `fc.GeneratorCount()` Returns the number of generators... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgeneratorcount))
 * **GeneratorOutput():** `fc.GeneratorOutput()` Returns the current output of in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgeneratoroutput))
 * **GetAbort():** `fc.GetAbort()` Returns 1 if the Abort action ha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetabort))
@@ -681,4 +686,4 @@ The following is an index to all functions available in MOARdV's Avionics System
 * **YawWaypoint():** `fc.YawWaypoint()` Yaw of the vessel relative to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcyawwaypoint))
 
 ***
-*This documentation was automatically generated from source code at 20:14 UTC on 4/Apr/2018.*
+*This documentation was automatically generated from source code at 17:34 UTC on 5/Apr/2018.*
