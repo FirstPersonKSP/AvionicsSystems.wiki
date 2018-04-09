@@ -95,6 +95,10 @@ or the text reaches the end of the line.  The alpha values are optional, and the
 default to 255 (ff) if they are omitted.  There is no option to reset the color to
 the default text color within a line of text once it's been changed.
 
+### Newline Tag [n] or [n#]
+
+Newline tags may be used to create vertical text with optional variable vertical advances.  This feature is only available with the fixed-width [TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#text) nodes used on a [[MASMonitor]] MFD.  The `[n]` tag will advance the line by one, and it will back up the cursor by one character unless other `[n]` tags immediately preceded the current `[n]`.  The `[n#]` tag will also back up the cursor by one character, but it will advance the line by the number of rows indicated in the '#'.  For example, `[n2]` move the cursor down by two lines of text.  `[n-1.5]` will move the cursor up by 1.5 lines.  The newline tag does not cancel X and Y nudge tags, so a block of vertical text created with `[n]` tags may be moved around the screen using only a single X and Y tag.  Likewise, this node does not cancel other text tags, such as color and style.
+
 ### X and Y Nudge Tags [@x#] and [@y#]
 
 Text position can be changed using nudge tags.  On an MFD [[MASMonitor]], a nudge moves
@@ -143,7 +147,7 @@ Width tags are reset at the end of a line.
 
 ### Superscript and Subscript Tags [sup][/sup] and [sub][/sub]
 
-These tags have not been implemented.
+These tags have not been implemented.  MAS will silently ignore them and remove them from displayed text.
 
 
 ## Custom Formatting
