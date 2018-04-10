@@ -586,6 +586,16 @@
  the MASCamera part module and CAMERA nodes in a monitor page.
  
 
+### fc.ActiveDockingPortCamera()
+
+**Returns**: The name of the MASCamera on the reference docking port, or an empty string.
+
+
+ Returns the name of the camera (if any) attached to the current reference docking port.
+ If the reference transform is not a docking port, or there is no camera on the reference
+ docking port, an empty string is returned.
+ 
+
 ### fc.AddFoV(double index, double deltaFoV)
 
 **Returns**: The new field of view setting, or 0 if an invalid index was supplied.
@@ -640,6 +650,66 @@
 
 
  Returns 1 if the selected camera is deployed, 0 otherwise.
+ 
+
+### fc.GetCameraMaxFoV(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: The maximum field of view in degrees, or 0 for an invalid camera index.
+
+
+ Returns the maximum field of view supported by the selected camera.
+ 
+
+### fc.GetCameraMaxPan(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: The maximum pan in degrees, or 0 for an invalid camera index.
+
+
+ Returns the maximum pan angle supported by the selected camera.
+ 
+
+### fc.GetCameraMaxTilt(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: The maximum tilt in degrees, or 0 for an invalid camera index.
+
+
+ Returns the maximum tilt angle supported by the selected camera.
+ 
+
+### fc.GetCameraMinFoV(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: The minimum field of view in degrees, or 0 for an invalid camera index.
+
+
+ Returns the minimum field of view supported by the selected camera.
+ 
+
+### fc.GetCameraMinPan(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: The minimum pan in degrees, or 0 for an invalid camera index.
+
+
+ Returns the minimum pan angle supported by the selected camera.
+ 
+
+### fc.GetCameraMinTilt(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: The minimum tilt in degrees, or 0 for an invalid camera index.
+
+
+ Returns the minimum tilt angle supported by the selected camera.
  
 
 ### fc.GetCameraMode(double index)
@@ -1695,5 +1765,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:34 UTC on 5/Apr/2018.*
+*This documentation was automatically generated from source code at 16:12 UTC on 10/Apr/2018.*
 
