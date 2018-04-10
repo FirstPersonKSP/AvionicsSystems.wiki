@@ -41,6 +41,7 @@ For KSP 1.4.0 - KSP 1.4.1, unreleased.
 * The [Gear](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#gear-category) category now includes `fc.GearCount()`, `fc.GearBrokenCount()`, `fc.GearMoving()`, `fc.GearPosition()`, and `fc.GearStress()`.  Issue #125.
 * The `[n]` or `[n#]` tag ([see](https://github.com/MOARdV/AvionicsSystems/wiki/Formatted-Rich-Text#newline-tag-n-or-n)) may be used to create vertical text in [TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#text) nodes of a MASMonitor.  Issue #136.
 * [COLOR_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#color_shift) and [TEXT_LABEL](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#text_label) `activeColor` and `passiveColor` fields support variables for the color channels (R, G, B, and A).  [LINE_GRAPH](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_graph) `borderColor` and `sourceColor` fields likewise support variables for the color channels.  Issue #74.
+* `fc.ActiveDockingPortCamera()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactivedockingportcamera)) returns the name of a MASCamera attached to the current reference transform when that transform is a docking port.
 
 #### Fixes
 * Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
