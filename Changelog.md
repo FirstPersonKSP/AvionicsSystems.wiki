@@ -42,9 +42,11 @@ For KSP 1.4.0 - KSP 1.4.1, unreleased.
 * The `[n]` or `[n#]` tag ([see](https://github.com/MOARdV/AvionicsSystems/wiki/Formatted-Rich-Text#newline-tag-n-or-n)) may be used to create vertical text in [TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#text) nodes of a MASMonitor.  Issue #136.
 * [COLOR_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#color_shift) and [TEXT_LABEL](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#text_label) `activeColor` and `passiveColor` fields support variables for the color channels (R, G, B, and A).  [LINE_GRAPH](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_graph) `borderColor` and `sourceColor` fields likewise support variables for the color channels.  Issue #74.
 * `fc.ActiveDockingPortCamera()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactivedockingportcamera)) returns the name of a MASCamera attached to the current reference transform when that transform is a docking port.
+* `fc.GetCameraMaxTilt(index)`, `fc.GetCameraMinTilt(index)`, `fc.GetCameraMaxPan(index)`, and `fc.GetCameraMinPan(index)` in the [Camera](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cameras-category) section report the maximum and minimum tilt and pan limits of the selected camera.  Issue #133.
 
 #### Fixes
 * Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
+* The FoV marker for the MASCamera has been fixed so that it updates for animated cameras.  Issue #133.
 
 ## Earlier Releases
 
