@@ -52,6 +52,7 @@ If you're suffering from insomnia, you can always peruse the [[Introduction]] fo
 The following modules may be added to parts to enhance the IVA experience, or, in the case of [[MASRadar]] and [[MASContextMenu]], to enhance gameplay experience in general.
 
 * [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences.
+* [MASCameraMount](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#mascameramount) - This part module rotates the part around specified axes in response to pan and tilt commands so that the part can visibly show where the camera is aimed.
 * [[MASContextMenu]] - This part module allows a MAS action to be accessed from the context menu of a part.  It may only be placed on a part that has a MASFlightComputer.
 * [MASIdEngine](https://github.com/MOARdV/AvionicsSystems/wiki/MASIdGeneric#masidengine) - Used to provide unique identifiers for supported engine props.
 * [[MASIdGeneric]] - The basis for the MAS Identification part modules.  It should not be used directly.
