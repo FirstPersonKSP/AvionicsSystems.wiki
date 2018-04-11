@@ -3,6 +3,10 @@ The MASCamera module represents a camera installed on a part.  The camera may be
 * Camera parameters (zoom limits, pan and tilt limits) are part of MASCamera.  In RPM, they were part of the page definition, allowing different pages to use different values for the same camera.  Putting the limits in the part config better duplicates a physical camera, and it allows the part maker to specify limits based on what the part is emulating.
 * Likewise, post-processing shaders belong to the MASCamera module, not the monitor.  This allows cameras to be designed for specific applications.  Cameras may have more than one post-processing configuration, such as a simple color mode and a highly-gained green monochrome (to represent a night vision setting), or a camera may be designed as a monochrome, low-resolution, noisy camera to represent early television.
 * Camera names are user-configurable in the VAB/SPH (or in flight) using a text input box.  RPM used a named prefix (traditionally, "ExtCam"), and it allowed the user to increment or decrement a number that was added to the prefix.  Default names for a camera may be set in the config file, but a user is always allowed to edit it.
+* Multiple cameras may be specified on the same part, and each camera may have unique settings.
+* A part may have transforms specified for pan and tilt within a MASCameraMount part module, allowing the part to move in response to camera steering.
+
+When MAS loads during flight, if it finds duplicate names, it will automatically number those cameras.  For example, if several cameras were named "ExtCam" in the VAB, MAS will name them "ExtCam 1", "ExtCam 2", etc.  Which cameras receive which number is arbitrary, and it cannot be specified.  If cameras are unnamed, MAS will name them either "Camera #" or "Dock #", depending on whether the camera is on a regular part or on a docking port.
 
 The MASCamera is configured with the following values.  All user-configurable values and their defaults are included.
 
@@ -21,8 +25,6 @@ MODULE
    tiltRate = 0
 
    cameraTransformName = ""
-   panTransformName = ""
-   tiltTransformName = ""
 
    refreshRate = 1
 
@@ -47,16 +49,16 @@ MODULE
 * **panRange** - Defines the maximum left and right rotation of the camera, in degrees.
 * **panRate** - The maximum number of degrees per second that the camera can pan.  If 0, pan changes are instantaneous.
 * **tiltRange** - Defines the maximum up and down rotation of the camera, in degrees.
-* **tiltRate** - The maximum number of degrees per second that the camera can tilt.  If 0, tiltchanges are instantaneous.
+* **tiltRate** - The maximum number of degrees per second that the camera can tilt.  If 0, tilt changes are instantaneous.
 * **cameraTransformName** - Required.  Specifies the transform in the prop where the camera is attached.  The following two fields allow the camera to be moved and rotated from that location.
-* **panTransformName** - Optional.  When present, specifies a transform in the model that will be rotated to correspond with the current pan value.  Using the pan transform allows the camera model to rotate physically when it is rotated.  The pan rotation takes place around the Y axis of the transform.
-* **tiltTransformName** - Optional.  When present, specifies a transform in the model that will be rotated to correspond with the current tilt value.  Using the tilt transform allows the camera model to tilt physically when it is tilted.  The tilt rotation takes place around the X axis of the transform.
 * **refreshRate** - Optional.  Defaults to 1.  Controls how frequently the camera's render texture is updated.  Camera render textures are updated with every Unity update, typically 60 frames a second.  A `refreshRate` of 1 means the camera's view updates every Update, while a 2 means every other update, a 3 means every 3rd update, etc.
 * **translation** - Specifies the offset from `cameraTransformName` where the camera should be created.
 * **rotation** - Specifies the rotation (in degrees) that the camera should be rotated from `cameraTransformName`'s forward (blue) axis.
 * **cameraName** - A user-configurable field naming the camera.  An initial default name may be provided in the config.
 
 Note that additional fields are used by the MASCamera to keep track of changes during flight, but these fields should not be added to the MASCamera config under normal circumstances.
+
+If `tiltRange` and `panRange` are both set to `0, 0` (or omitted from the config), but the part also has a MASCameraMount (see below), then when MAS tells the camera to pan or tilt, the MASCameraMount will pan or tilt instead.  If either `panRange` or `tiltRange` is not zero, then pan and tilt affects only the current camera, not the camera mount.
 
 ## Camera Modes
 Each MASCamera may include one or more MODE configuration nodes.  These nodes allow configuring a camera with different post-processing shaders, resolutions, etc.  If no MODEs are included, the camera is configured with no post-processing effects, a mode name of "Default", and a 256 x 256 pixel resolution.
@@ -78,6 +80,38 @@ MODE
 * **shader**: Optional.  If present, and set to one of the included [[Shaders]], this camera mode will apply a post-processing shader effect to the image before showing it.  If the 'shader' is not included, the camera mode will display a color image with no effects applied.
 * **properties**: Optional.  Ignored if 'shader' is absent.  The 'properties' field is a semi-colon (;) separated list of name:value pairs that controls various tunable parameters in the shader.  Refer to the [[Shaders]] page for more information.
 * **texture**: Optional.  Ignored if 'shader' is absent.  The texture field provides the name of a texture that is used in the shader (where applicable, such as the noise shaders).
+
+# MASCameraMount
+
+The MASCameraMount is used to control transforms on a part to control the pan and tilt position of the camera.  This functionality allows a part to physically move as the camera's view is adjusted.  Putting this pan and tilt control in a separate module also allows multiple cameras to share the same camera mount and be updated at the same time.
+
+A MASCamera automatically controls the MASCameraMount when the MASCamera has `panRange = 0, 0` and `tiltRange = 0, 0`.  If either of those ranges are not zero, the MASCamera will change its own facing instead of moving the part.  *NOTE:* It is possible to have multiple cameras installed on the same MASCameraMount.  As long as all of them use a `panRange` and `tiltRange` of `0, 0`, all cameras will pan and tilt when any of them are changed.  A MASCamera that has a non-zero `panRange` or `tiltRange` will update itself, but not the MASCameraMount.
+
+The fields to configure a MASCameraMount are very similar to the MASCamera:
+
+```
+MODULE
+{
+   name = MASCameraMount
+
+   panRange = 0, 0
+   panRate = 0
+
+   tiltRange = 0, 0
+   tiltRate = 0
+
+   panTransformName = ""
+   tiltTransformName = ""
+}
+```
+
+* **panRange** - Defines the maximum left and right rotation of the camera mount, in degrees.
+* **panRate** - The maximum number of degrees per second that the camera mount can pan.  If 0, pan changes are instantaneous.
+* **tiltRange** - Defines the maximum up and down rotation of the camera mount, in degrees.
+* **tiltRate** - The maximum number of degrees per second that the camera mount can tilt.  If 0, tilt changes are instantaneous.
+* **panTransformName** - Optional.  When present, specifies a transform in the model that will be rotated to correspond with the current pan value.  Using the pan transform allows the camera model to rotate physically when it is rotated.  The pan rotation takes place around the Y axis of the transform.
+* **tiltTransformName** - Optional.  When present, specifies a transform in the model that will be rotated to correspond with the current tilt value.  Using the tilt transform allows the camera model to tilt physically when it is tilted.  The tilt rotation takes place around the X axis of the transform.
+
 
 # MASDeployableCamera
 
