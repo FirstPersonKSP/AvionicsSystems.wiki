@@ -27,6 +27,7 @@ For KSP 1.4.0 - KSP 1.4.1, unreleased.
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display missing skyboxes and misplaced Scaled Space components at high pan/tilt positions.  Issue #133.
 
 #### New Features
 * `fc.Lift()` and `fc.Drag()` return the lift force and drag force on the vessel, in kN.  `fc.DragAccel()` returns the effect of drag on the vessel in m/s^2.  `fc.TerminalVelocity()` reports the current terminal velocity, or 0 if the vessel is out of the atmosphere.  Issue #122.
@@ -43,10 +44,14 @@ For KSP 1.4.0 - KSP 1.4.1, unreleased.
 * [COLOR_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#color_shift) and [TEXT_LABEL](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#text_label) `activeColor` and `passiveColor` fields support variables for the color channels (R, G, B, and A).  [LINE_GRAPH](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_graph) `borderColor` and `sourceColor` fields likewise support variables for the color channels.  Issue #74.
 * `fc.ActiveDockingPortCamera()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactivedockingportcamera)) returns the name of a MASCamera attached to the current reference transform when that transform is a docking port.
 * `fc.GetCameraMaxTilt(index)`, `fc.GetCameraMinTilt(index)`, `fc.GetCameraMaxPan(index)`, and `fc.GetCameraMinPan(index)` in the [Camera](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cameras-category) section report the maximum and minimum tilt and pan limits of the selected camera.  Issue #133.
+* `fc.ActiveDockingPortCamera()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactivedockingportcamera)) returns the name of the [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) installed on the current reference transform when that transform is a docking port.  If the reference transform is not a docking port, this function returns "", indicating "no active camera".  Issue #133.
+* Unnamed [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) modules will automatically be named and numbered, "Camera #" by default (ie, "Camera 1", or "Dock #" if the camera is on a docking port.  Cameras with duplicate names will automatically be numbered (ie, if two cameras are called "ExtCam", MAS will name them "ExtCam 1" and "ExtCam 2").  Issue #133.
+* [MASCameraMount](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#mascameramount) is a new part module that controls a pan transform and tilt transform on a camera's part.  This allows for the part to move as the camera is panned or tilted.  **NOTE:** This functionality was previously part of MASCamera (`panTransformName` and `tiltTransformName`), so any cameras including those fields need to updated to add the new MASCameraMount module.  Issue #133.
 
 #### Fixes
 * Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
-* The FoV marker for the MASCamera has been fixed so that it updates for animated cameras.  Issue #133.
+* The FoV marker for the [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) has been fixed so that it updates for animated cameras.  Issue #133.
+* Multiple [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) modules may be installed on a single part, with each module containing unique MODE settings.  Issue #133.
 
 ## Earlier Releases
 
