@@ -21,7 +21,7 @@ For KSP 1.4.0 - KSP 1.4.1, released 18 March 2018.
 ## Under Development
 
 ### MAS v0.14.0
-For KSP 1.4.0 - KSP 1.4.1, unreleased.
+For KSP 1.4.0 - KSP 1.4.2, unreleased.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
