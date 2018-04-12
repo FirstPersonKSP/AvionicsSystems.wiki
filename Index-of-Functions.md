@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 691 functions:
+**Master Function Index**, 693 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -208,6 +208,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetCameraMoving(double index):** `fc.GetCameraMoving(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramovingdouble-index))
 * **GetCameraName(double index):** `fc.GetCameraName(double index)` Returns the name of the camera s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameranamedouble-index))
 * **GetCoreThrottle(double engineId):** `engine.GetCoreThrottle(double engineId)` Returns the core (non-afterburni... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetcorethrottledouble-engineid))
+* **GetCurrentJetTemperature(double engineId, bool useKelvin):** `engine.GetCurrentJetTemperature(double engineId, bool useKelvin)` Returns the current temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetcurrentjettemperaturedouble-engineid-bool-usekelvin))
 * **GetDesiredLaunchAltitude():** `mechjeb.GetDesiredLaunchAltitude()` Returns the MJ Ascent Autopilot'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetdesiredlaunchaltitude))
 * **GetDesiredLaunchInclination():** `mechjeb.GetDesiredLaunchInclination()` Returns the MJ Ascent Autopilot'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetdesiredlaunchinclination))
 * **GetDMESlantDistance(double radioId):** `nav.GetDMESlantDistance(double radioId)` Returns the slant distance in me... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetdmeslantdistancedouble-radioid))
@@ -227,6 +228,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetILSLocalizerError(double radioId):** `nav.GetILSLocalizerError(double radioId)` Returns the horizontal error fro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilslocalizererrordouble-radioid))
 * **GetILSLocalizerValid(double radioId):** `nav.GetILSLocalizerValid(double radioId)` Returns 1 if the localizer signa... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilslocalizervaliddouble-radioid))
 * **GetLights():** `fc.GetLights()` Returns 1 if the Lights action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetlights))
+* **GetMaxJetTemperature(double engineId, bool useKelvin):** `engine.GetMaxJetTemperature(double engineId, bool useKelvin)` Returns the maximum temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetmaxjettemperaturedouble-engineid-bool-usekelvin))
 * **GetNavAidBearing(double radioId, bool relativeBearing):** `nav.GetNavAidBearing(double radioId, bool relativeBearing)` Returns the bearing to the navai... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaidbearingdouble-radioid-bool-relativebearing))
 * **GetNavAidCrossTrackDistance(double radioId):** `nav.GetNavAidCrossTrackDistance(double radioId)` Returns the cross-track distance... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaidcrosstrackdistancedouble-radioid))
 * **GetNavAidDME(double radioId):** `nav.GetNavAidDME(double radioId)` Queries the radio beacon selecte... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaiddmedouble-radioid))
@@ -761,4 +763,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info))
 
 ***
-*This documentation was automatically generated from source code at 14:20 UTC on 12/Apr/2018.*
+*This documentation was automatically generated from source code at 15:45 UTC on 12/Apr/2018.*
