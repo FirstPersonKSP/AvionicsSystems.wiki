@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 689 functions:
+**Master Function Index**, 691 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -191,6 +191,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetAbort():** `fc.GetAbort()` Returns 1 if the Abort action ha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetabort))
 * **GetActionGroup(double groupID):** `fc.GetActionGroup(double groupID)` Get the current state of the spe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetactiongroupdouble-groupid))
 * **GetActiveEnginesGimbal():** `fc.GetActiveEnginesGimbal()` Returns 1 if any currently-activ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetactiveenginesgimbal))
+* **GetAfterburnerThrottle(double engineId):** `engine.GetAfterburnerThrottle(double engineId)` Returns the afterburner throttle... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetafterburnerthrottledouble-engineid))
 * **GetBrakes():** `fc.GetBrakes()` Returns the current state of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetbrakes))
 * **GetCameraDamaged(double index):** `fc.GetCameraDamaged(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradamageddouble-index))
 * **GetCameraDeployable(double index):** `fc.GetCameraDeployable(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradeployabledouble-index))
@@ -206,10 +207,12 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetCameraModeName(double index, double mode):** `fc.GetCameraModeName(double index, double mode)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodenamedouble-index-double-mode))
 * **GetCameraMoving(double index):** `fc.GetCameraMoving(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramovingdouble-index))
 * **GetCameraName(double index):** `fc.GetCameraName(double index)` Returns the name of the camera s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameranamedouble-index))
+* **GetCoreThrottle(double engineId):** `engine.GetCoreThrottle(double engineId)` Returns the core (non-afterburni... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetcorethrottledouble-engineid))
 * **GetDesiredLaunchAltitude():** `mechjeb.GetDesiredLaunchAltitude()` Returns the MJ Ascent Autopilot'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetdesiredlaunchaltitude))
 * **GetDesiredLaunchInclination():** `mechjeb.GetDesiredLaunchInclination()` Returns the MJ Ascent Autopilot'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetdesiredlaunchinclination))
 * **GetDMESlantDistance(double radioId):** `nav.GetDMESlantDistance(double radioId)` Returns the slant distance in me... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetdmeslantdistancedouble-radioid))
 * **GetDockIsReference():** `fc.GetDockIsReference()` Returns 1 if the primary docking... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetdockisreference))
+* **GetEngineCount():** `engine.GetEngineCount()` Returns the number of correctly ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetenginecount))
 * **GetEnginesEnabled():** `fc.GetEnginesEnabled()` Returns 1 if at least one engine... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetenginesenabled))
 * **GetFlapSetting():** `far.GetFlapSetting()` Returns the current flap setting... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fargetflapsetting))
 * **GetFoV(double index):** `fc.GetFoV(double index)` Retrieve the field of view setti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetfovdouble-index))
@@ -242,7 +245,6 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetPropellerBoost(double engineId):** `engine.GetPropellerBoost(double engineId)` Get the current supercharger/tur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerboostdouble-engineid))
 * **GetPropellerBrakeShaftPower(double engineId):** `engine.GetPropellerBrakeShaftPower(double engineId)` Get the current brake shaft powe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerbrakeshaftpowerdouble-engineid))
 * **GetPropellerChargeAirTemp(double engineId, bool useKelvin):** `engine.GetPropellerChargeAirTemp(double engineId, bool useKelvin)` Get the charge air temperature. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerchargeairtempdouble-engineid-bool-usekelvin))
-* **GetPropellerCount():** `engine.GetPropellerCount()` Returns the number of correctly ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellercount))
 * **GetPropellerManifoldPressure(double engineId):** `engine.GetPropellerManifoldPressure(double engineId)` Get the current manifold pressur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellermanifoldpressuredouble-engineid))
 * **GetPropellerMixture(double engineId):** `engine.GetPropellerMixture(double engineId)` Get the current mixture setting ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellermixturedouble-engineid))
 * **GetPropellerNetExhaustThrust(double engineId):** `engine.GetPropellerNetExhaustThrust(double engineId)` Get the net exhaust thrust of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellernetexhaustthrustdouble-engineid))
@@ -697,8 +699,9 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 ***
 
 ### Categories
-**Master Category Index**, 57 categories:
+**Master Category Index**, 58 categories:
 
+* **AJE Jet:** `engine` The AJE Jet category provides an interface to engines using Modu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#aje-jet))
 * **AJE Propellers:** `engine` The AJE Propellers category provides an interface with engines u... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#aje-propellers))
 * **Thrust Reverser:** `engine` The Thrust Reverser section controls thrust reversers attached t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#thrust-reverser))
 * **General:** `mechjeb` The General category provides some non-specific queries and  act... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#general))
@@ -758,4 +761,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info))
 
 ***
-*This documentation was automatically generated from source code at 16:12 UTC on 10/Apr/2018.*
+*This documentation was automatically generated from source code at 14:20 UTC on 12/Apr/2018.*
