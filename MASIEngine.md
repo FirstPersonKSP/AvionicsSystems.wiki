@@ -39,6 +39,30 @@
  Returns the afterburner throttle position for the selected jet engine.
  
 
+### engine.GetCurrentJetTemperature(double engineId, bool useKelvin)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `useKelvin`: If true, returns units are in Kelvin.  If false, units are in Celsius.
+
+**Returns**: Current temperature in Kelvin or Celsius, or 0.
+
+
+ Returns the current temperature of the selected jet.  If the selected engine is
+ not a jet, returns 0.
+ 
+
+### engine.GetMaxJetTemperature(double engineId, bool useKelvin)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `useKelvin`: If true, returns units are in Kelvin.  If false, units are in Celsius.
+
+**Returns**: Maximum temperature in Kelvin or Celsius, or 0.
+
+
+ Returns the maximum temperature of the selected jet.  If the selected engine is
+ not a jet, returns 0.
+ 
+
 ### engine.GetCoreThrottle(double engineId)
 
 * `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
@@ -278,5 +302,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:20 UTC on 12/Apr/2018.*
+*This documentation was automatically generated from source code at 15:45 UTC on 12/Apr/2018.*
 
