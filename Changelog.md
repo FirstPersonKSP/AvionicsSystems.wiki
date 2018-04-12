@@ -52,6 +52,7 @@ For KSP 1.4.0 - KSP 1.4.2, unreleased.
 * Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
 * The FoV marker for the [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) has been fixed so that it updates for animated cameras.  Issue #133.
 * Multiple [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) modules may be installed on a single part, with each module containing unique MODE settings.  Issue #133.
+* `transfer.MatchPlane()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchplane)) now does not increase relative inclination for some maneuvers.  Issue #107.
 
 ## Earlier Releases
 
