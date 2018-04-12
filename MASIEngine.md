@@ -2,6 +2,7 @@
 
 ## Contents
 
+* [AJE Jet](#aje-jet-category)
 * [AJE Propellers](#aje-propellers-category)
 * [Thrust Reverser](#thrust-reverser-category)
 
@@ -9,8 +10,43 @@
  The MASIEngine class provides an interface between Avionics Systems
  and aircraft engine related features.
 
- Interaction with Advanced Jet Engine propeller engines is done through this
+ Interaction with Advanced Jet Engine jet and propeller engines is done through this
  modules.
+ 
+
+***
+## AJE Jet Category
+
+
+ The AJE Jet category provides an interface to engines using ModuleEnginesAJEJet from the
+ Advanced Jet Engines mod.
+
+ In order to control the engines, those engines must have a properly-configured
+ MASIdEngine module installed.  In particular, each engine must have a MAS Part ID
+ other than zero, and each engine must have a unique MAS Part ID.
+
+ **Note:** There is a limited amount of information that the AJE mod exposes for jets in an accessible
+ manner.
+ 
+
+### engine.GetAfterburnerThrottle(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Afterburner throttle, between 0 and 1; if the selected engine is invalid, not a jet, or does not have an afterburner, returns 0.
+
+
+ Returns the afterburner throttle position for the selected jet engine.
+ 
+
+### engine.GetCoreThrottle(double engineId)
+
+* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+
+**Returns**: Core throttle, between 0 and 1; if the selected engine is invalid or not a jet, returns 0.
+
+
+ Returns the core (non-afterburning) throttle position for the selected jet engine.
  
 
 ***
@@ -42,6 +78,14 @@
  always SI) - just let MOARdV know which system should be used for the values.
  
 
+### engine.GetEngineCount()
+
+**Returns**: The number of configured AJE engines.
+
+
+ Returns the number of correctly configured AJE engines (both jet and propeller).
+ 
+
 ### engine.GetPropellerBoost(double engineId)
 
 * `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
@@ -56,7 +100,7 @@
 
 * `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
 
-**Returns**: Brake shaft power, between 0 and 1, or 0 for an invalid engineId.
+**Returns**: Brake shaft power or 0 for an invalid engineId.
 
 
  Get the current brake shaft power.  **NOTE:** units may be in HP or PS,
@@ -72,14 +116,6 @@
 
 
  Get the charge air temperature.
- 
-
-### engine.GetPropellerCount()
-
-**Returns**: The number of configured AJE Propeller engines.
-
-
- Returns the number of correctly configured AJE propeller engines.
  
 
 ### engine.GetPropellerManifoldPressure(double engineId)
@@ -242,5 +278,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:15 UTC on 26/Jan/2018.*
+*This documentation was automatically generated from source code at 14:20 UTC on 12/Apr/2018.*
 
