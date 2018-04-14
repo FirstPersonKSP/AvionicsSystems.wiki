@@ -585,7 +585,7 @@ NAVBALL
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
-'model**: Required.  The URI to the navball model.  While this is typically a
+* **model**: Required.  The URI to the navball model.  While this is typically a
 simple sphere, there is no requirement to use a ball for this component.
 * **texture**: Required.  The texture that is applied to the navball model.
 * **position**: Optional.  Default the middle of the screen.  A displacement to
@@ -600,6 +600,35 @@ is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
 'variable' operates in Threshold Mode; when absent, the 'variable' operates in
 Boolean Mode.
+
+## ORBIT_DISPLAY
+
+*Still under development, details may change*
+
+The Orbit Display node behaves similarly to the [JSIOrbitDisplay](https://github.com/Mihara/RasterPropMonitor/wiki/Background-handlers#jsiorbitdisplay) in RasterPropMonitor.  It is used to draw ellipses representing the current vessel's orbit, the orbit of its target, the resulting orbit of any planned maneuver node, and a representation of the body the vessel currently orbits.  The MAS Orbit Display is more advanced that the RPM module, and it contains more configuration options as well.
+
+```
+ORBIT_DISPLAY
+{
+  name = Orbital Schematic
+
+  position = 0, 432
+  size = 1024, 512
+
+  vertexCount = 32
+  orbitWidth = 3
+
+  vesselStartColor = COLOR_XKCD_KSPUNNAMEDCYAN
+  vesselEndColor = 95, 189, 185, 127 // KSPUNNAMEDCYAN with 50% alpha
+}
+```
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **position**: Optional.  Default (0, 0).  The upper left corner of the location where the orbits will display.
+* **size**: Required.  Specifies the pixel width and height of the region used to display the orbits.  Since the Orbit Display uses a render texture, best results will be given if the width and height are powers of 2 (although they may be different).
+* **vertexCount**: Required, must be at least 3.  The number of vertices used to draw the orbit ellipses and planetary bodies.  The larger the value, the smoother the curves, but the more computations required to update everything.
+* **orbitWidth**: Optional, default 1.  The width of the lines used to draw orbits, in pixels.
+* **vesselStartColor**: Optional, default white.  The color of the line used to represent the beginning of the current vessel's orbit.
+* **vesselEndColor**: Optional, default `vesselStartColor`.  The color used to represent the end of the current vessel's orbit.  If the `vesselEndColor` is omitted, the orbit is drawn in one color.  Otherwise, the orbit fades from `vesselStartColor` at the vessel's current location to `vesselEndColor` at the end of one orbit (or the end of the current orbital patch).
 
 ## RPM_MODULE
 
