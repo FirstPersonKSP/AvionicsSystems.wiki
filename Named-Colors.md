@@ -30,8 +30,8 @@ Why would you use named colors?  There are two benefits to named colors.  First,
 In addition, MAS includes the colors from the [XKCD Color Table](https://xkcd.com/color/rgb/).  These are generated automatically from the KSP game data.  They can be accessed using the name `COLOR_XKCD_(colorname)`, such as `COLOR_XKCD_SUNYELLOW`.  Note that spaces ' ' in a name are removed, like in this example.
 
 Squad included some of their own colors in this table, and they can be accessed the same way (colors are approximate, and may be off by 1):
-* **COLOR_XKCD_KSPBADASSGREEN**: (#b8c971)
-* **COLOR_XKCD_KSPNOTSOGOODORANGE**: (#ffb000)
-* **COLOR_XKCD_KSPUIGREY**: (#36393d)
-* **COLOR_XKCD_KSPUNNAMEDCYAN**: (#5fbdb9)
-* **COLOR_XKCD_KSPNEUTRALUIGREY**: (#cac6b7)
+* **COLOR_XKCD_KSPBADASSGREEN**: (#b8c971), (184, 201, 113), or (0.72, 0.79, 0.44).
+* **COLOR_XKCD_KSPNOTSOGOODORANGE**: (#ffb000), (255, 176, 0), or (1.0, 0.69, 0.00).
+* **COLOR_XKCD_KSPUIGREY**: (#36393d), (54, 57, 61), or (0.21, 0.22, 0.24).
+* **COLOR_XKCD_KSPUNNAMEDCYAN**: (#5fbdb9), (95, 189, 185), or (0.37, 0.74, 0.73).
+* **COLOR_XKCD_KSPNEUTRALUIGREY**: (#cac6b7), (202, 198, 183), or (0.79, 0.78, 0.72).
