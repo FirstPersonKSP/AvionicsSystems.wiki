@@ -617,9 +617,13 @@ ORBIT_DISPLAY
 
   vertexCount = 32
   orbitWidth = 3
+  bodyWidth = 5
 
   vesselStartColor = COLOR_XKCD_KSPUNNAMEDCYAN
   vesselEndColor = 95, 189, 185, 127 // KSPUNNAMEDCYAN with 50% alpha
+
+  //bodyColor = 255, 255, 255, 255
+  //atmoColor = 255, 255, 255, 255
 }
 ```
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
@@ -627,8 +631,11 @@ ORBIT_DISPLAY
 * **size**: Required.  Specifies the pixel width and height of the region used to display the orbits.  Since the Orbit Display uses a render texture, best results will be given if the width and height are powers of 2 (although they may be different).
 * **vertexCount**: Required, must be at least 3.  The number of vertices used to draw the orbit ellipses and planetary bodies.  The larger the value, the smoother the curves, but the more computations required to update everything.
 * **orbitWidth**: Optional, default 1.  The width of the lines used to draw orbits, in pixels.
+* **bodyWidth**: Optional, default 1.  The width of the lines used to draw the current body and its atmosphere, in pixels.
 * **vesselStartColor**: Optional, default white.  The color of the line used to represent the beginning of the current vessel's orbit.
 * **vesselEndColor**: Optional, default `vesselStartColor`.  The color used to represent the end of the current vessel's orbit.  If the `vesselEndColor` is omitted, the orbit is drawn in one color.  Otherwise, the orbit fades from `vesselStartColor` at the vessel's current location to `vesselEndColor` at the end of one orbit (or the end of the current orbital patch).
+* **bodyColor**: Optional, default automatic color.  When present, this color is always used to render the body that the vessel currently orbits.  When it is omitted, MAS automatically selects a color based on the body currently being orbited.
+* **atmoColor**: Optional, default automatic color.  When present, this color is always used to render the edge of the atmosphere (when present) of the body the vessel currently orbits.  When it is omitted, MAS selects a color based on the atmosphere's ambient color.
 
 ## RPM_MODULE
 
