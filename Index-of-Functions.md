@@ -56,7 +56,6 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Available():** `far.Available()` Returns 1 if FAR is installed an... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#faravailable))
 * **Available():** `kac.Available()` Returns 1 if Kerbal Alarm Clock ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kacavailable))
 * **Available():** `mechjeb.Available()` Returns 1 if MechJeb is installe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebavailable))
-* **Available():** `parachute.Available()` Returns 1 if RealChute is instal... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachuteavailable))
 * **Bearing(double latitude1, double longitude1, double latitude2, double longitude2):** `nav.Bearing(double latitude1, double longitude1, double latitude2, double longitude2)` Returns the great-circle route b... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navbearingdouble-latitude1-double-longitude1-double-latitude2-double-longitude2))
 * **BearingFromVessel(double latitude, double longitude):** `nav.BearingFromVessel(double latitude, double longitude)` Returns the great-circle bearing... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navbearingfromvesseldouble-latitude-double-longitude))
 * **Between(double value, double lowerBound, double upperBound):** `fc.Between(double value, double lowerBound, double upperBound)` Returns 1 if  value  is at least... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcbetweendouble-value-double-lowerbound-double-upperbound))
@@ -439,6 +438,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ReactionWheelRoll():** `fc.ReactionWheelRoll()` Returns the net roll being appli... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcreactionwheelroll))
 * **ReactionWheelTorque():** `fc.ReactionWheelTorque()` Returns the total torque percent... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcreactionwheeltorque))
 * **ReactionWheelYaw():** `fc.ReactionWheelYaw()` Returns the net yaw being applie... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcreactionwheelyaw))
+* **RealChuteAvailable():** `parachute.RealChuteAvailable()` Returns 1 if RealChute is instal... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachuterealchuteavailable))
 * **Receiving():** `chatterer.Receiving()` Reports on whether or not Missio... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIChatterer#chattererreceiving))
 * **RecoverVessel():** `fc.RecoverVessel()` Recover the vessel if it is reco... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrecovervessel))
 * **RefArea():** `far.RefArea()` Return the RefArea for this vess... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farrefarea))
@@ -763,4 +763,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info))
 
 ***
-*This documentation was automatically generated from source code at 15:45 UTC on 12/Apr/2018.*
+*This documentation was automatically generated from source code at 19:31 UTC on 19/Apr/2018.*
