@@ -31,7 +31,7 @@
 
 ### engine.GetAfterburnerThrottle(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Afterburner throttle, between 0 and 1; if the selected engine is invalid, not a jet, or does not have an afterburner, returns 0.
 
@@ -41,7 +41,7 @@
 
 ### engine.GetCurrentJetTemperature(double engineId, bool useKelvin)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 * `useKelvin`: If true, returns units are in Kelvin.  If false, units are in Celsius.
 
 **Returns**: Current temperature in Kelvin or Celsius, or 0.
@@ -53,7 +53,7 @@
 
 ### engine.GetMaxJetTemperature(double engineId, bool useKelvin)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 * `useKelvin`: If true, returns units are in Kelvin.  If false, units are in Celsius.
 
 **Returns**: Maximum temperature in Kelvin or Celsius, or 0.
@@ -65,7 +65,7 @@
 
 ### engine.GetCoreThrottle(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Core throttle, between 0 and 1; if the selected engine is invalid or not a jet, returns 0.
 
@@ -112,7 +112,7 @@
 
 ### engine.GetPropellerBoost(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Engine boost, between 0 and 1, or 0 for an invalid engineId.
 
@@ -122,7 +122,7 @@
 
 ### engine.GetPropellerBrakeShaftPower(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Brake shaft power or 0 for an invalid engineId.
 
@@ -133,7 +133,7 @@
 
 ### engine.GetPropellerChargeAirTemp(double engineId, bool useKelvin)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 * `useKelvin`: If true, returns units are in Kelvin.  If false, units are in Celsius.
 
 **Returns**: Charge air temperature, or 0 for an invalid engineId.
@@ -144,7 +144,7 @@
 
 ### engine.GetPropellerManifoldPressure(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Manifold pressure, or 0 for an invalid engineId.
 
@@ -155,7 +155,7 @@
 
 ### engine.GetPropellerMixture(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Mixture, between 0 and 1, or 0 for an invalid engineId.
 
@@ -165,7 +165,7 @@
 
 ### engine.GetPropellerNetExhaustThrust(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Exhaust thrust in kN, or 0 for an invalid engineId.
 
@@ -175,7 +175,7 @@
 
 ### engine.GetPropellerNetMeredithEffect(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Net Meredith effect, or 0 for an invalid engineId.
 
@@ -185,7 +185,7 @@
 
 ### engine.GetPropellerPitch(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Pitch in degrees, or 0 for an invalid engineId.
 
@@ -195,7 +195,7 @@
 
 ### engine.GetPropellerRPM(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Current propeller speed in RPM, or 0.
 
@@ -206,7 +206,7 @@
 
 ### engine.GetPropellerRPMLever(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 
  Returns the current RPM lever position for the selected engine.  The lever
@@ -216,7 +216,7 @@
 
 ### engine.GetPropellerThrust(double engineId)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount()
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount()
 
 **Returns**: Engine thrust in kN, or 0 for an invalid engineId.
 
@@ -226,7 +226,7 @@
 
 ### engine.SetPropellerBoost(double engineId, double newBoost)
 
-* `engineId`: The id of the engine to change, between 1 and engine.GetPropellerCount(), or 0 to set all engines at the same time.
+* `engineId`: The id of the engine to change, between 1 and engine.GetEngineCount(), or 0 to set all engines at the same time.
 * `newBoost`: The new boost setting , between 0 and 1 (inclusive).
 
 **Returns**: 1 if the setting was changed, 0 otherwise.
@@ -235,13 +235,13 @@
  Sets the turbo/super charger boost for the selected engine to the value in `newBoost`.
  Returns 1 if the position was updated, 0 otherwise.
 
- To set engines individually, set `engineId` to any number between 1 and engine.GetPropellerCount() (inclusive).
+ To set engines individually, set `engineId` to any number between 1 and engine.GetEngineCount() (inclusive).
  To set all engines at once, set engineId to 0.
  
 
 ### engine.SetPropellerMixture(double engineId, double newMixture)
 
-* `engineId`: The id of the engine to change, between 1 and engine.GetPropellerCount(), or 0 to set all engines at the same time.
+* `engineId`: The id of the engine to change, between 1 and engine.GetEngineCount(), or 0 to set all engines at the same time.
 * `newMixture`: The new mixture setting, between 0 (full lean) and 1 (full rich).
 
 **Returns**: 1 if the setting was changed, 0 otherwise.
@@ -250,13 +250,13 @@
  Sets the engine mixture for the selected engine to the value in `newMixture`.
  Returns 1 if the position was updated, 0 otherwise.
 
- To set engines individually, set `engineId` to any number between 1 and engine.GetPropellerCount() (inclusive).
+ To set engines individually, set `engineId` to any number between 1 and engine.GetEngineCount() (inclusive).
  To set all engines at once, set engineId to 0.
  
 
 ### engine.SetPropellerRPM(double engineId, double newPosition)
 
-* `engineId`: The id of the engine to check, between 1 and engine.GetPropellerCount(), or 0 to set all engines at the same time.
+* `engineId`: The id of the engine to check, between 1 and engine.GetEngineCount(), or 0 to set all engines at the same time.
 * `newPosition`: The new lever position, between 0 and 1 (inclusive).
 
 **Returns**: 1 if the setting was changed, 0 otherwise.
@@ -265,7 +265,7 @@
  Sets the RPM lever position for the selected engine to the value in `newPosition`.
  Returns 1 if the position was updated, 0 otherwise.
 
- To set engines individually, set `engineId` to any number between 1 and engine.GetPropellerCount() (inclusive).
+ To set engines individually, set `engineId` to any number between 1 and engine.GetEngineCount() (inclusive).
  To set all engines at once, set engineId to 0.
  
 
@@ -302,5 +302,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:45 UTC on 12/Apr/2018.*
+*This documentation was automatically generated from source code at 19:31 UTC on 19/Apr/2018.*
 
