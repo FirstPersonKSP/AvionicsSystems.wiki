@@ -47,6 +47,10 @@ Some general discussion for prop makers can be found in the notes for [[Porting 
 
 If you're suffering from insomnia, you can always peruse the [[Introduction]] for some background information and rationale for this mod.  If that doesn't put you to sleep, there's also a lengthy look [[Under the Hood]].
 
+### Prop Generation Tool
+
+The [[Prop Config]] tool is a Windows executable written in C#.  It is designed to automate most of the copy/paste/edit tedium of generating MAS-compatible prop configurations for the ASET prop packs.
+
 ### Avionics Systems Part Modules
 
 The following modules may be added to parts to enhance the IVA experience, or, in the case of [[MASRadar]] and [[MASContextMenu]], to enhance gameplay experience in general.
