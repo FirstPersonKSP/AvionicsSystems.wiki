@@ -6,7 +6,7 @@
  parachute systems regardless of whether RealChute is installed.
  
 
-### parachute.Available()
+### parachute.RealChuteAvailable()
 
 
  Returns 1 if RealChute is installed and available on this craft, 0 if it
@@ -67,5 +67,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:13 UTC on 27/Jan/2018.*
+*This documentation was automatically generated from source code at 12:41 UTC on 16/Apr/2018.*
 
