@@ -31,6 +31,7 @@ For KSP 1.4.0 - KSP 1.4.2, unreleased.
 
 #### ATTENTION IVA Prop Makers
 * `parachute.Available()` has been renamed to `parachute.RealChuteAvailable()` to make it clear that it's specific to whether RealChute is installed.
+* The [Prop Config](https://github.com/MOARdV/AvionicsSystems/wiki/Prop-Config) tool is now available for MAS.  This tool allows for the automation of prop configuration.  Issue #135.
 
 #### New Features
 * `fc.Lift()` and `fc.Drag()` return the lift force and drag force on the vessel, in kN.  `fc.DragAccel()` returns the effect of drag on the vessel in m/s^2.  `fc.TerminalVelocity()` reports the current terminal velocity, or 0 if the vessel is out of the atmosphere.  Issue #122.
@@ -57,6 +58,7 @@ For KSP 1.4.0 - KSP 1.4.2, unreleased.
 * The FoV marker for the [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) has been fixed so that it updates for animated cameras.  Issue #133.
 * Multiple [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) modules may be installed on a single part, with each module containing unique MODE settings.  Issue #133.
 * `transfer.MatchPlane()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchplane)) now does not increase relative inclination for some maneuvers.  Issue #107.
+* Multiple props that were still referencing `realchute` instead of `parachute` were updated.
 
 ## Earlier Releases
 
