@@ -11,9 +11,13 @@ Module Manager scripts to edit the config, as well.  You are not required to inc
 MODULE
 {
   name = MASComponent
+
+  //startupScript = MyStartup()
+
   // one or more MASAction actions as described below
 }
 ```
+* **startupScript:** Optional.  Allows the prop designer to specify a script that is executed while MAS configures the prop.
 
 CAUTION: Only use one MASComponent per prop.  Multiple MASComponent modules will lead to incorrect behavior.
 
