@@ -23,6 +23,8 @@ Some features in MAS require other mods in order to function.  If the prerequisi
 
 Dev builds are available occasionally on [DropBox](https://www.dropbox.com/s/lgffr6rtdf0cc6b/AvionicsSystems-0.14.0b2.zip?dl=0).  Development builds are released haphazardly in various issues when fixes or features are implemented.  Be aware that older dev builds disappear without warning, and I overwrite dev builds with updates using the same version names.  These are not formal releases, and they do not follow any formal release process.  Dev builds are geared more towards IVA developers and testers than players.
 
+A beta for the [[Prop Config]] utility is also available on [DropBox](https://www.dropbox.com/s/lp56hqok8xkiam7/PropConfig-0.14.0b1.zip?dl=0).
+
 ## Installation Quick Start
 
 The quick start guide for [[Installation]] should help you through the manual installation process.  Once you're ready to fly, the [[Yarbrough Quickstart]] will guide you through the basics of going to space.
