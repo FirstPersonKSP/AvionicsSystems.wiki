@@ -70,7 +70,7 @@ A Prop defines a single prop.  It consists of a name element, a style element, z
 </prop>
 ```
 
-The name element may contain any name that can be used for both a file name and a KSP prop name.  PropConfig will automatically replace any empty space (' ') with an underscore ('_') for the prop name, since ModuleManager is not able to parse whitespace in a name.  When creating the config file, PropConfig will replace any '.' characters with '_'.  In the example above, the prop is named "MAS.toggle_ARRT_Power".  The config file is named "MAS_toggle_ARRT_Power.cfg".
+The name element may contain any name that can be used for both a file name and a KSP prop name.  PropConfig will automatically replace any empty space (' ') with an underscore ('\_') for the prop name, since ModuleManager is not able to parse whitespace in a name.  When creating the config file, PropConfig will replace any '.' characters with '\_'.  In the example above, the prop is named "MAS.toggle_ARRT_Power".  The config file is named "MAS_toggle_ARRT_Power.cfg".
 
 The style element names the Style that is used as a template for this prop.  If an invalid style is selected, PropConfig will skip the part.
 
@@ -103,7 +103,7 @@ Although they are not included in this example, the MODEL options for `scale` an
 
 ### MASComponent
 
-Any element in a Style or Prop that is not named `MODEL` is treated as a MASComponent node.  The name of the node in the config file is exactly the same as the name of the element.  For instance, if the element is called `<ROTATION>`, then the config file will include a node named `ROTATION`.  If more than one node of the same type is used in the prop, each element should be given a unique `id` in the same way described for `MODEL`.  If an element does not have an id, it is 0.
+Any element in a Style or Prop that is not named `MODEL` is treated as a MASComponent node.  The name of the node in the config file is exactly the same as the name of the element.  For instance, if the element is called `<ROTATION>`, then the config file will include a node named `ROTATION`.  If more than one node of the same type is used in the prop, each element should be given a unique `id` in the same way described for `MODEL`.  If an element does not have an id, it defaults to 0.
 
 Like the `MODEL` element, a MASComponent element contains multiple child elements.  The MASComponent element also supports the `comment` child element like the `MODEL`.  Each child element is converted into a ConfigNode name/value pair.  For example,
 
@@ -234,4 +234,4 @@ PROP
 ```
 It's not an interesting prop, since there are no components under MASComponent.  But it illustrates the merging system.
 
-One thing to watch out for, especially for MODEL texture fields: there is no way to distinguish between duplicated fields in a style.  If a style has a MODEL with multiple `texture` fields, such as the Part3 MODEL node above, and a prop edits the `texture` field, all of the style's `texture` fields are changed.
+One thing to watch out for, especially for MODEL texture fields: there is no way to distinguish between duplicated fields in a style.  If a style has a MODEL with multiple `texture` fields, such as the Part3 MODEL node above, and a prop edits the `texture` field, all of the style's `texture` fields are changed.  If you need to have MODEL nodes with multiple, different textures, you will have to put each one in its own, separate style.
