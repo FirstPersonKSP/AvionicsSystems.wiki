@@ -58,6 +58,7 @@ A Prop defines a single prop.  It consists of a name element, a style element, z
 <prop>
   <name>MAS.toggle_ARRT_Power</name>
   <style>MOARdV Power Switch</style>
+  <startupScript>SwitchInitializer()</startupScript>
   <COLLIDER_EVENT id="0">
     <onClick>ARRT_TogglePower()</onClick>
   </COLLIDER_EVENT>
@@ -70,9 +71,11 @@ A Prop defines a single prop.  It consists of a name element, a style element, z
 </prop>
 ```
 
-The name element may contain any name that can be used for both a file name and a KSP prop name.  PropConfig will automatically replace any empty space (' ') with an underscore ('\_') for the prop name, since ModuleManager is not able to parse whitespace in a name.  When creating the config file, PropConfig will replace any '.' characters with '\_'.  In the example above, the prop is named "MAS.toggle_ARRT_Power".  The config file is named "MAS_toggle_ARRT_Power.cfg".
+The `name` element may contain any name that can be used for both a file name and a KSP prop name.  PropConfig will automatically replace any empty space (' ') with an underscore ('\_') for the prop name, since ModuleManager is not able to parse whitespace in a name.  When creating the config file, PropConfig will replace any '.' characters with '\_'.  In the example above, the prop is named "MAS.toggle_ARRT_Power".  The config file is named "MAS_toggle_ARRT_Power.cfg".
 
-The style element names the Style that is used as a template for this prop.  If an invalid style is selected, PropConfig will skip the part.
+The `style` element names the Style that is used as a template for this prop.  If an invalid style is selected, PropConfig will skip the part.
+
+The `startupScript` element is optional, and it may be omitted.  When present, this element defines the startupScript that will be executed by the [[MASComponent]] when it loads an initializes.  Refer to MASComponent for more information on the startup script.
 
 ### MODEL
 
