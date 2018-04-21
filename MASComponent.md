@@ -1,5 +1,6 @@
-The MASComponent module is the main functional block of Avionics Systems.  By itself, the MASComponent does nothing useful,
-but it is composed of multiple MASAction objects, each of which is defined in the MASAction's config block.
+The MASComponent module is the main functional block of Avionics Systems.  By itself, the MASComponent does nothing useful, but it is composed of multiple MASAction objects, each of which is defined in the MASAction's config block.
+
+Each MASComponent may have a `startupScript` specified.  When present, MAS will execute this script when the vessel is loaded (for instance, switching to the vessel, or launching the vessel).  This script will be executed each time the vessel is loaded, so it can be used to initialize important variables, or to check the state of the vessel or important values.
 
 All MASAction config blocks include a 'name' field.  This is an /optional/ field that can be used to name the block, so if
 there is a configuration error, the output log will contain a name to help identify the problem.  It can potentially allow
