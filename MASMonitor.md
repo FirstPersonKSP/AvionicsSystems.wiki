@@ -1,12 +1,8 @@
-The MASMonitor prop module powers monitor displays ranging from simple single-line
-digital readouts to full-featured MFDs.  MASMonitor is more complex to set up than
-a MASComponent, since it entails a render texture and multiple pages.  The MASMonitor
-is comparable to the RasterPropMonitor class, but it is substantially more flexible
-in its design.
+The MASMonitor prop module powers monitor displays ranging from simple single-line digital readouts to full-featured MFDs.  MASMonitor is more complex to set up than a MASComponent, since it entails a render texture and multiple pages.  The MASMonitor is comparable to the RasterPropMonitor class, but it is substantially more flexible in its design.
 
-When placing components in a monitor, the upper left corner is treated as the
-origin (0, 0), and positive Y is "down" on the display.  For graphical components,
-displacement is by pixel, while text displacement is by character (based on the fontSize).
+Each monitor may have a `startupScript` specified.  When present, MAS will execute this script when the vessel is loaded (for instance, switching to the vessel, or launching the vessel).  This script will be executed each time the vessel is loaded, so it can be used to initialize important variables, or to check the state of the vessel or important values.
+
+When placing components in a monitor, the upper left corner is treated as the origin (0, 0), and positive Y is "down" on the display.  For graphical components, displacement is by pixel, while text displacement is by character (based on the fontSize).
 
 ```
 MODULE
