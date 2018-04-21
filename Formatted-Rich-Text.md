@@ -37,6 +37,14 @@ text = Ap: {0:#####0.0}km / Pe: {1:#####0.0}km $&$ fc.GetApoapsis() / 1000; fc.G
 Note in this case that in addition to using two variables, we are also converting the Ap
 and Pe from meters to km.  Mathematical expressions are allowed in variables.
 
+To support the [[Prop Config]] tool and the XML data files it uses, the token `$#$` may be used as the variable separator:
+
+```
+text = Ap: {0:#####0.0}km / Pe: {1:#####0.0}km $#$ fc.GetApoapsis() / 1000; fc.GetPeriapsis() / 1000
+```
+
+MAS accepts either token interchangeably.
+
 ## Multiline Text
 
 Monitor pages can use layout info stored in text files, like RasterPropMonitor
