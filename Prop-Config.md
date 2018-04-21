@@ -126,6 +126,13 @@ ROTATION
 
 in the prop config file.
 
+**WARNING:** Because this is an XML file, you *must* substitute certain character to form a valid XML text, as follows:
+* `<` uses `&lt;`
+* `>` uses `&gt;`
+* `&` uses `&amp;`
+
+These restrictions will primarily affect text display variables.
+
 # Using Prop Config
 
 Once you create the XML file to create props, run Prop Config from the command line:
