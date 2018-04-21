@@ -126,19 +126,22 @@ ROTATION
 
 in the prop config file.
 
-**WARNING:** Because this is an XML file, you *must* substitute certain character to form a valid XML text, as follows:
-* `<` uses `&lt;`
-* `>` uses `&gt;`
-* `&` uses `&amp;`
+### XML Limitations
 
-These restrictions will primarily affect text display variables.  So, for instance, if the text field is supposed to be:
+Because the prop configuration script is an XML file, certain characters are illegal.  These characters are part of MAS variable text processing, so some workarounds must be applied.
+
+* `<=` and `=>` may not be used for string formatting in a `<text>` (or any other) element.  Instead, use the standard C# `{` and `}`.  Prop Config will convert them for you.
+* `&` may not be used, so MAS allows using either `$&$` or `$#$` to separate string formatting information from the variable list (for instance, `{0:0.00} $#$ fc.Apoapsis() * 0.001`).
+* `<` may not be used by itself for comparisons such as `fc.Periapsis() < 0`.  Either the equation needs to be flipped around to use `>`, or you must use the substitution `&lt;`.
+
+These restrictions will primarily affect `<text>` and `<variable>`.  For instance, if the text field is supposed to be:
 ```
 <=0:METHHH[@x8]mm[@x16]ss=> $&$ fc.OrbitPeriod()
 ```
 
-you will need to use
+you may use
 ```
-&lt;=0:METHHH[@x8]mm[@x16]ss=&gt; $&amp;$ fc.OrbitPeriod()
+{0:METHHH[@x8]mm[@x16]ss} $#$ fc.OrbitPeriod()
 ```
 
 Future updates will hopefully provide easier substitution options.
