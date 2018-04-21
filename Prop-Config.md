@@ -131,7 +131,17 @@ in the prop config file.
 * `>` uses `&gt;`
 * `&` uses `&amp;`
 
-These restrictions will primarily affect text display variables.
+These restrictions will primarily affect text display variables.  So, for instance, if the text field is supposed to be:
+```
+<=0:METHHH[@x8]mm[@x16]ss=> $&$ fc.OrbitPeriod()
+```
+
+you will need to use
+```
+&lt;=0:METHHH[@x8]mm[@x16]ss=&gt; $&amp;$ fc.OrbitPeriod()
+```
+
+Future updates will hopefully provide easier substitution options.
 
 # Using Prop Config
 
