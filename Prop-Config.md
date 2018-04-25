@@ -1,4 +1,4 @@
-Prop Config is a tool designed to automate prop generation.  It allows props to be grouped by arbitrary groups and output into separate folders based on those groups.  Within each group, Prop Config allows the definition of one or more Styles.  A Style is a collection of MODEL elements and [[MASComponent]] elements that defines common traits found in props.  Each element in a Style may be overridden in the prop config, and additional fields may be added by a prop to further customize it.
+Prop Config is a tool designed to automate prop generation.  It allows props to be grouped by arbitrary groups and output into separate folders based on those groups.  Within each group, Prop Config allows the definition of one or more Styles.  A Style is a collection of MODEL elements, MODULE elements, and [[MASComponent]] elements that defines common traits found in props.  Each element in a Style may be overridden in the prop config, and additional fields may be added by a prop to further customize it.
 
 Prop Config uses XML files for input.  One or more XML files may be provided on the command line, ie. `PropConfig.exe myprops.xml otherprops.xml`.
 
@@ -75,7 +75,7 @@ The `name` element may contain any name that can be used for both a file name an
 
 The `style` element names the Style that is used as a template for this prop.  If an invalid style is selected, PropConfig will skip the part.
 
-The `startupScript` element is optional, and it may be omitted.  When present, this element defines the startupScript that will be executed by the [[MASComponent]] when it loads an initializes.  Refer to MASComponent for more information on the startup script.
+The `startupScript` element is optional, and it may be omitted.  When present, this element defines the startupScript that will be executed by the [[MASComponent]] when it loads and initializes upon entering the Flight scene.  Refer to MASComponent for more information on the startup script.
 
 ### MODEL
 
@@ -104,9 +104,38 @@ MODEL
 ```
 Although they are not included in this example, the MODEL options for `scale` and `rotation` may also be included in the XML script.
 
+### MODULE
+
+Both Styles and Props may include MODULE elements.  A MODULE element is converted into a MODULE node in the config file.  This element is useful for adding minor additional functionality to a given prop.  It will support a simple prop module; that is, a module that does not contain nested nodes.  The original impetus for this element was to support the Flight Director/Attitude Indicator prop, which uses a MASNavBall module in addition to a MASComponent.
+
+Like the `MODEL` element, a MODULE element contains multiple child elements.  The MODULE element also supports the `comment` child element like the `MODEL`.  Each child element is converted into a ConfigNode name/value pair.  For example,
+
+```
+<MODULE>
+  <name>MASNavBall</name>
+  <navBallName>NavSphereRotGO</navBallName>
+  <range>-0.5, 0.5</range>
+  <maxAngleChange>180</maxAngleChange>
+  <variable>fdaiOffFlag(1)</variable>
+</MODULE>
+```
+
+results in the ConfigNode
+
+```
+MODULE
+{
+  name = MASNavBall
+  navBallName = NavSphereRotGO
+  range = -0.5, 0.5
+  maxAngleChange = 180
+  variable = fdaiOffFlag(1)
+}
+```
+
 ### MASComponent
 
-Any element in a Style or Prop that is not named `MODEL` is treated as a MASComponent node.  The name of the node in the config file is exactly the same as the name of the element.  For instance, if the element is called `<ROTATION>`, then the config file will include a node named `ROTATION`.  If more than one node of the same type is used in the prop, each element should be given a unique `id` in the same way described for `MODEL`.  If an element does not have an id, it defaults to 0.
+Any element in a Style or Prop that is named neither `MODEL` nor `MODULE` is treated as a MASComponent node.  The name of the node in the config file is exactly the same as the name of the element.  For instance, if the element is called `<ROTATION>`, then the config file will include a node named `ROTATION`.  If more than one node of the same type is used in the prop, each element should be given a unique `id` in the same way described for `MODEL`.  If an element does not have an id, it defaults to 0.
 
 Like the `MODEL` element, a MASComponent element contains multiple child elements.  The MASComponent element also supports the `comment` child element like the `MODEL`.  Each child element is converted into a ConfigNode name/value pair.  For example,
 
