@@ -3,31 +3,34 @@ The MASFlightComputer is the core of Avionics Systems. All MAS-enabled props use
 ```
 MODULE
 {
-	name = MASFlightComputer
+  name = MASFlightComputer
 
-	gLimit = (a ridiculously large number)
-	baseDisruptionChance = 0.0
-	requiresPower = false
+  gLimit = (a ridiculously large number)
+  baseDisruptionChance = 0.0
+  requiresPower = false
+  powerOnVariable = ""
 
-	PERSISTENT_VARIABLES
-	{
-		MAS_IMP_Mode_Select = 1
-	}
-	RPM_COLOROVERRIDE
-	{
-		COLORDEFINITION
-		{
-			// 'white' label unlit color
-			name = ASET_SWITCHER_NAME_ZEROCOLOR
-			color =  213, 213, 213, 255
-		}
-	}
+  PERSISTENT_VARIABLES
+  {
+    MAS_IMP_Mode_Select = 1
+  }
+
+  RPM_COLOROVERRIDE
+  {
+    COLORDEFINITION
+    {
+      // 'white' label unlit color
+      name = ASET_SWITCHER_NAME_ZEROCOLOR
+      color =  213, 213, 213, 255
+    }
+  }
 }
 ```
 
 * **gLimit** - The maximum number of gees that MASFlightComputer can sustain before there is a risk of power disruption. See below for more information on this feature.
 * **baseDisruptionChance** - A number between 0 (never) and 1 (always) that controls the likelihood each FixedUpdate of g forces in excess of the gLimit causing a power disruption. See below for more information on this feature.
 * **requiresPower** - Indicates whether the craft running out of ElectricCharge (or whatever the power resource is in the MAS config file) can disrupt instruments. Setting this to `true` can cause instrumentation to black out if batteries are depleted.
+* **powerOnVariable** - An optional variable that is evaluated to control power disruption. See below for more information on this feature.
 
 ### PERSISTENT_VARIABLES
 This is an optional node that may be used to pre-configure some persistent variables in the pod. Each persistent variable is listed on its own line, and it is assigned its initial value (either a number or a string). In the above example, the pod pre-configures the persistent variable `MAS_IMP_Mode_Select` to 1. If no persistent variables need configured, this node may be omitted.
@@ -46,6 +49,8 @@ The IVA creator can control the capability in general using the MASFlightCompute
 
 `gLimit` and `baseDisruptionChance` configure intermittent disruption effects. When the pod is subjected to a g-load equal to `gLimit`, there is a `baseDisruptionChance` chance each FixedUpdate that a given instrument is disabled. As the g-load increases, the disruption chance increases with the square root of the difference between the g-load and `gLimit`. That is, if `gLimit` is 5, and the pod is under a 9g load, the disruption chance is (sqrt(9-5) = ) 2 times `baseDisruptionChance`.
 
+`powerOnVariable` is an optional MAS variable that may provide a per-IVA power control without having to duplicate props to add extra conditions.  For instance, an IVA's lamps and gauges may require a master power circuit to be switched on.  This behavior may be emulated by using `powerOnVariable = fc.GetPersistentAsNumber("Cockpit_Master_Power")`, with a circuit breaker prop configured to toggle "Cockpit_Master_Power".
+
 The second component of this feature is the use of `fc.Conditioned()` for controlling variables. Any variable that should be affected by power disruption (such as lights, electrically-controlled gauges, etc) should have their condition variable wrapped in `fc.Conditioned()`. For example, a lamp that indicates landing gear are deployed would use `fc.Conditioned(fc.GetGear())` instead of simply `fc.GetGear()`.
 
-By requiring the use of `fc.Conditioned()`, only those props that are affected by electrical disruption will change - for instance, it would look weird if the throttle controls on a craft started jumping around because of g-loads, or they snapped off if the batteries were dead.
+By using `fc.Conditioned()`, only those props that are affected by electrical disruption will change - for instance, it would look weird if the throttle controls on a craft started jumping around because of g-loads, or they snapped to the off position if the batteries were dead.
