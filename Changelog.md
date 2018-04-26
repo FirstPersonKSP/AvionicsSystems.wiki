@@ -32,7 +32,7 @@ For KSP 1.4.0 - KSP 1.4.2, unreleased.
 #### ATTENTION IVA Prop Makers
 * `parachute.Available()` has been renamed to `parachute.RealChuteAvailable()` to make it clear that it's specific to whether RealChute is installed.
 * The [Prop Config](https://github.com/MOARdV/AvionicsSystems/wiki/Prop-Config) tool is now available for MAS.  This tool allows for the automation of prop configuration.  Issue #135.
-* Many of the prop configs in MAS_ASET have been processed by the Prop Config tool.  In most cases, this will have no effect on an IVA.  However, a small number of nearly-identical props were removed, a few had stylistic changes, and some have new names.  You are recommended to delete the MAS_ASET directory and overwrite it when updating.
+* Many of the prop configs in MAS_ASET have been processed by the Prop Config tool.  In most cases, this will have no effect on an IVA.  However, a small number of nearly-identical props were removed, a few had stylistic changes, and some have new names.  In particular, the original MFD1 mode buttons have been removed.  You are recommended to delete the MAS_ASET directory and overwrite it when updating.
 
 #### New Features
 * `fc.Lift()` and `fc.Drag()` return the lift force and drag force on the vessel, in kN.  `fc.DragAccel()` returns the effect of drag on the vessel in m/s^2.  `fc.TerminalVelocity()` reports the current terminal velocity, or 0 if the vessel is out of the atmosphere.  Issue #122.
