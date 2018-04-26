@@ -51,6 +51,8 @@ The IVA creator can control the capability in general using the MASFlightCompute
 
 `powerOnVariable` is an optional MAS variable that may provide a per-IVA power control without having to duplicate props to add extra conditions.  For instance, an IVA's lamps and gauges may require a master power circuit to be switched on.  This behavior may be emulated by using `powerOnVariable = fc.GetPersistentAsNumber("Cockpit_Master_Power")`, with a circuit breaker prop configured to toggle "Cockpit_Master_Power".
 
+The `powerOnVariable` is evaluated in Boolean mode.  If the result of the variable is 0 or less, it will disrupt power.  If the result is any positive value, it will not disrupt power.
+
 The second component of this feature is the use of `fc.Conditioned()` for controlling variables. Any variable that should be affected by power disruption (such as lights, electrically-controlled gauges, etc) should have their condition variable wrapped in `fc.Conditioned()`. For example, a lamp that indicates landing gear are deployed would use `fc.Conditioned(fc.GetGear())` instead of simply `fc.GetGear()`.
 
 By using `fc.Conditioned()`, only those props that are affected by electrical disruption will change - for instance, it would look weird if the throttle controls on a craft started jumping around because of g-loads, or they snapped to the off position if the batteries were dead.
