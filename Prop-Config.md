@@ -77,6 +77,16 @@ The `style` element names the Style that is used as a template for this prop.  I
 
 The `startupScript` element is optional, and it may be omitted.  When present, this element defines the startupScript that will be executed by the [[MASComponent]] when it loads and initializes upon entering the Flight scene.  Refer to MASComponent for more information on the startup script.
 
+Within a prop element, you may add new MODEL, MODULE, or MASComponents by specifying all of the fields that need to be in that config node.  Make sure you use a unique `id` for the new node.  You may also delete nodes from the Style by adding the attribute `delete="true"`:
+
+```
+<prop>
+  ... // name, style, overrides omitted
+  <TEXT_LABEL id="1" delete="true" />
+</prop>
+```
+In the above example, the TEXT_LABEL with id="1" in the prop's style is deleted.  Using this approach may reduce the number of unique styles that need to be created.
+
 ### MODEL
 
 Both Styles and Props may include MODEL elements.  A MODEL element is converted into a MODEL node in the config file.  Each MODEL element should include one `model` element, an optional `comment` element, and zero or more `texture` elements.  When more than one MODEL element is required in a prop (such as the ASET modular props), each MODEL element must be identified by an `id` attribute, which is an integer number.  If the `id` attribute is omitted, it defaults to 0.
