@@ -446,6 +446,9 @@
  interrupted.  This chance increases as the g-forces exceed the
  threshold using a square-root curve.
 
+ 3) The optional variable `powerOnVariable` in MASFlightComputer returns
+ 0 or less.
+
  The variable `fc.Conditioned(1)` behaves the same as the RasterPropMonitor
  ASET Props custom variable `CUSTOM_ALCOR_POWEROFF`, with an inverted
  value (`CUSTOM_ALCOR_POWEROFF` returns 1 to indicate "disrupt", but
@@ -615,7 +618,7 @@
 **Returns**: The number of scripts executed.
 
 
- Run the `startupScript` on every monitor in the pod that has a defined `startupScript`.
+ Run the `startupScript` on every monitor and prop in the pod that has a defined `startupScript`.
  
 
 ### fc.ScrollingMarquee(string inputString, double maxChars, double scrollRate)
@@ -1830,5 +1833,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:11 UTC on 13/Apr/2018.*
+*This documentation was automatically generated from source code at 13:21 UTC on 26/Apr/2018.*
 
