@@ -413,40 +413,40 @@ If 'variable' and 'activeColor' are omitted, the Text Label operates in Static M
 
 ## TEXTURE_SHIFT
 
-This action is used to shift the texture coordinates attached to a specified
-Transform in the prop object.
+This action is used to shift the texture coordinates attached to a specified Transform in the prop object.
+
+The texture shift may be controlled in several ways.  When only `startUV` is specified, the texture shift may be a static shift, such as for a texture atlas.  It may also be a variable-controlled shift, since `startUV` may contain variables.  In addition, texture shift supports Boolean mode, Threshold mode, and Blend mode.
+
+Both `startUV` and `endUV` support variables for their values, so it is possible to create very complex shifts involving variable `startUV` and `endUV` values blended with `variable`.
+
 
 ```
 TEXTURE_SHIFT
 {
-    name = Arrow
-    transform = LabelObj
-    startUV = 0.5, 0.6
-	//endUV = 1.0, 0.6
-    layers = _MainTex _Emissive
-	//variable = fc.GetPersistent("Interior Lights")
-	//range = 0.5, 1.5
-	//blend = true
+  name = Arrow
+  transform = LabelObj
+  startUV = 0.5, 0.6
+  //endUV = 1.0, 0.6
+  layers = _MainTex _Emissive
+  //variable = fc.GetPersistent("Interior Lights")
+  //range = 0.5, 1.5
+  //blend = true
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
 * **transform**: Required.  The transform in the prop where you want to shift the texture.
-* **startUV**: Required.  The (u,v) displacement for the texture when the variable is out of range.
-* **endUV**: Required.  The (u,v) displacement for the texture when the variable is in range.
+* **startUV**: Required.  The initial (u,v) displacement for the texture.
+* **endUV**: Optional, required if `variable` is present.  The (u,v) displacement for the texture when the variable is in range.
 * **layers**: Optional.  Default '_MainTex'.  A space-delimited list of layers where the texture shift should be applied.
 Known valid options are '_MainTex' and '_Emissive'.
-* **variable**: Required.  The name of the variable script to evaluate.
+* **variable**: Optional.  The name of the variable script to evaluate.
 * **range**: Optional.  When present, the Texture Shift operates in Threshold Mode.  When absent, it operates
 in Boolean Mode.
 * **blend**: Optional. Default false.  Ignored if 'range' is not present.  When true, the texture is linearly
 interpolated between startUV and endUV based on where in the range the variable falls.
 
-Texture Shift has an alternate Static Mode where it can be used to apply a one-time change to a texture.  This mode
-is useful for texture atlases.  Omitting 'variable', and not included 'range' or 'blend' will activate this mode.
-When active, 'startUV' is applied to the texture at startup, but the action has no further affect.  The sample above
-demonstrates this static mode
-
+The example above shows a static texture shift.
 
 ## TRANSLATION
 
