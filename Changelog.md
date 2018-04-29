@@ -1,7 +1,7 @@
 ## Current Release
 
 ### MAS v0.13.0
-For KSP 1.4.0 - KSP 1.4.1, released 18 March 2018.
+For KSP 1.4.0 - KSP 1.4.3, released 18 March 2018.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
@@ -21,7 +21,7 @@ For KSP 1.4.0 - KSP 1.4.1, released 18 March 2018.
 ## Under Development
 
 ### MAS v0.14.0
-For KSP 1.4.0 - KSP 1.4.2, unreleased.
+For KSP 1.4.0 - KSP 1.4.3, unreleased.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
@@ -55,6 +55,8 @@ For KSP 1.4.0 - KSP 1.4.2, unreleased.
 * `engine.GetCoreThrottle(engineId)`, `engine.GetAfterburningThrottle(engineId)`, `engine.GetCurrentJetTemperature(engineId, useKelvin)`, and `engine.GetMaxJetTemperature(engineId, useKelvin)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#aje-jet-category)) report the core throttle and afterburning throttle positions and the current and maximum temperatures for Advanced Jet Engines jet engines (ModuleEnginesAJEJet).  Issue #56.
 * [MASComponent](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent) modules now support an optional `startupScript`.  Issue #148.
 * The [MASFlightComputer](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer) module supports a new optional field, `powerOnVariable`.  When present, this variable can affect the results of `fc.Conditioned()`.  Refer to [Power Disruption](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer#power-disruption) for details.  Issue #146.
+* The MRK-DM IVA has had some minor updates, in addition to some MFD page updates.
+* [TEXTURE_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_shift) supports variables for both `startUV` and `endUV` fields.  Issue #151.
 
 #### Fixes
 * Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
