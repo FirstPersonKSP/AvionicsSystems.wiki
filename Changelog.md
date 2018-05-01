@@ -64,6 +64,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * Multiple [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) modules may be installed on a single part, with each module containing unique MODE settings.  Issue #133.
 * `transfer.MatchPlane()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchplane)) now does not increase relative inclination for some maneuvers.  Issue #107.
 * Multiple props that were still referencing `realchute` instead of `parachute` were updated.
+* Various bugs related to the atmosphere/skybox in [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) rendering on the MFD have been fixed.  Issue #139.
 
 ## Earlier Releases
 
