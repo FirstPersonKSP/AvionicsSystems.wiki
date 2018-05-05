@@ -26,12 +26,13 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
-* [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.
+* [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.  **NOTE:** The Unity update should have fixed this issue.  It has not been verified.
 
 #### ATTENTION IVA Prop Makers
 * `parachute.Available()` has been renamed to `parachute.RealChuteAvailable()` to make it clear that it's specific to whether RealChute is installed.
 * The [Prop Config](https://github.com/MOARdV/AvionicsSystems/wiki/Prop-Config) tool is now available for MAS.  This tool allows for the automation of prop configuration.  Issue #135.
 * Many of the prop configs in MAS_ASET have been processed by the Prop Config tool.  In most cases, this will have no effect on an IVA.  However, a small number of nearly-identical props were removed, a few had stylistic changes, and some have new names.  In particular, the original MFD1 mode buttons have been removed.  You are recommended to delete the MAS_ASET directory and overwrite it when updating.
+* Error reporting for incorrect parameters is improved.  Instead of a NullReferenceException, MAS will tell you that a parameter did not match what MAS expected, and it will tell you the variable that it was evaluating.  Issue #155.
 
 #### New Features
 * `fc.Lift()` and `fc.Drag()` return the lift force and drag force on the vessel, in kN.  `fc.DragAccel()` returns the effect of drag on the vessel in m/s^2.  `fc.TerminalVelocity()` reports the current terminal velocity, or 0 if the vessel is out of the atmosphere.  Issue #122.
@@ -64,6 +65,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * `transfer.MatchPlane()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchplane)) now does not increase relative inclination for some maneuvers.  Issue #107.
 * Multiple props that were still referencing `realchute` instead of `parachute` were updated.
 * Various bugs related to the atmosphere/skybox in [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) rendering on the MFD have been fixed.  Issue #139.
+* MAS props no longer stop updating when using internal camera views (such as double-clicking IVA windows). Issue #152.
 
 ## Earlier Releases
 
