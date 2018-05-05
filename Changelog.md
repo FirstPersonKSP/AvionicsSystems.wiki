@@ -1,29 +1,10 @@
 ## Current Release
 
-### MAS v0.13.0
-For KSP 1.4.0 - KSP 1.4.3, released 18 March 2018.
-
-#### Known Issues
-* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
-* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
-* [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.  **NOTE:** The Unity update should have fixed this issue.  It has not been verified.
-
-#### ATTENTION IVA Prop Makers
-* The `realchute` module, [MASIRealChute](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute), was renamed to `parachute` in v0.13.0.  Errors will occur if any props attempt to call `realchute`.  Issue #108.
-
-#### New Features
-* `fc.BodyIsMoon(id)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyismoonobject-id)) returns 0 if the body orbits the sun, 1 if it is a moon of another body.  `fc.BodyParent(id)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyparentobject-id)) returns the id of the parent of the selected body.  Issue #114.
-
-#### Fixes
-* Shaders and code updated for Unity 2017.1.3p1.  Issue #117.
-* `fc.SIFormatValue()` guards against NaN and INF values.  Issue #90.
-
-## Under Development
-
 ### MAS v0.14.0
-For KSP 1.4.0 - KSP 1.4.3, unreleased.
+For KSP 1.4.0 - KSP 1.4.3, released 5 May 2018.
 
 #### Known Issues
+* MAS supports localization in the KSP GUI!  If you are able to provide translations, please take a look at [the localizations file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).  Currently supported languages are *en-us*.
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.  **NOTE:** The Unity update should have fixed this issue.  It has not been verified.
@@ -33,6 +14,15 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * The [Prop Config](https://github.com/MOARdV/AvionicsSystems/wiki/Prop-Config) tool is now available for MAS.  This tool allows for the automation of prop configuration.  Issue #135.
 * Many of the prop configs in MAS_ASET have been processed by the Prop Config tool.  In most cases, this will have no effect on an IVA.  However, a small number of nearly-identical props were removed, a few had stylistic changes, and some have new names.  In particular, the original MFD1 mode buttons have been removed.  You are recommended to delete the MAS_ASET directory and overwrite it when updating.
 * Error reporting for incorrect parameters is improved.  Instead of a NullReferenceException, MAS will tell you that a parameter did not match what MAS expected, and it will tell you the variable that it was evaluating.  Issue #155.
+
+#### Fixes
+* Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
+* The FoV marker for the [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) has been fixed so that it updates for animated cameras.  Issue #133.
+* Multiple [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) modules may be installed on a single part, with each module containing unique MODE settings.  Issue #133.
+* `transfer.MatchPlane()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchplane)) now does not increase relative inclination for some maneuvers.  Issue #107.
+* Multiple props that were still referencing `realchute` instead of `parachute` were updated.
+* Various bugs related to the atmosphere/skybox in [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) rendering on the MFD have been fixed.  Issue #139.
+* MAS props no longer stop updating when using internal camera views (such as double-clicking IVA windows). Issue #152.
 
 #### New Features
 * `fc.Lift()` and `fc.Drag()` return the lift force and drag force on the vessel, in kN.  `fc.DragAccel()` returns the effect of drag on the vessel in m/s^2.  `fc.TerminalVelocity()` reports the current terminal velocity, or 0 if the vessel is out of the atmosphere.  Issue #122.
@@ -58,15 +48,27 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * The MRK-DM IVA has had some minor updates, in addition to some MFD page updates.
 * [TEXTURE_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_shift) supports variables for both `startUV` and `endUV` fields.  Issue #151.
 
+## Under Development
+
+### MAS v0.15.0
+For KSP 1.4.0 - KSP 1.4.3, unreleased.
+
+#### Known Issues
+* MAS supports localization in the KSP GUI!  If you are able to provide translations, please take a look at [the localizations file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).  Currently supported languages are *en-us*.
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.  **NOTE:** The Unity update should have fixed this issue.  It has not been verified.
+
+#### ATTENTION IVA Prop Makers
+* No notices
+
 #### Fixes
-* Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
-* The FoV marker for the [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) has been fixed so that it updates for animated cameras.  Issue #133.
-* Multiple [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) modules may be installed on a single part, with each module containing unique MODE settings.  Issue #133.
-* `transfer.MatchPlane()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchplane)) now does not increase relative inclination for some maneuvers.  Issue #107.
-* Multiple props that were still referencing `realchute` instead of `parachute` were updated.
-* Various bugs related to the atmosphere/skybox in [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) rendering on the MFD have been fixed.  Issue #139.
-* MAS props no longer stop updating when using internal camera views (such as double-clicking IVA windows). Issue #152.
+* No fixes
+
+#### New Features
+* No features
 
 ## Earlier Releases
 
-[Releases for KSP 1.3.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.3.x-and-older)
+* [Releases for KSP 1.4.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.4.x)
+* [Releases for KSP 1.3.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.3.x-and-older)
