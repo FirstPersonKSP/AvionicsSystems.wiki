@@ -1074,6 +1074,15 @@
  lithobraking (impact).
  
 
+### fc.TargetClosestApproachSpeed()
+
+**Returns**: Speed at closest approach in m/s, or 0 if there is no target.
+
+
+ Returns the relative speed of the target at closest approach.  If there is no
+ target, returns 0.
+ 
+
 ### fc.TargetClosestApproachTime()
 
 **Returns**: Time to closest approach in seconds, or 0 if there is no target.
@@ -1952,5 +1961,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:29 UTC on 4/Apr/2018.*
+*This documentation was automatically generated from source code at 12:34 UTC on 8/May/2018.*
 
