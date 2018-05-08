@@ -66,7 +66,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * No fixes
 
 #### New Features
-* No features
+* `fc.TargetClosestApproachSpeed()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachspeed)) and `fc.ManeuverNodeTargetClosestApproachSpeed()`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetargetclosestapproachspeed)) report the relative speed of a target at closest approach, and at closest approach after the scheduled maneuver node.  Issue #157.
 
 ## Earlier Releases
 
