@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 693 functions:
+**Master Function Index**, 695 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -336,6 +336,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ManeuverNodePe():** `fc.ManeuverNodePe()` Returns the periapsis of the orb... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodepe))
 * **ManeuverNodeRelativeInclination():** `fc.ManeuverNodeRelativeInclination()` Returns the relative inclination... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernoderelativeinclination))
 * **ManeuverNodeTargetClosestApproachDistance():** `fc.ManeuverNodeTargetClosestApproachDistance()` Closest approach to the target a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetargetclosestapproachdistance))
+* **ManeuverNodeTargetClosestApproachSpeed():** `fc.ManeuverNodeTargetClosestApproachSpeed()` Relative speed of the target at ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetargetclosestapproachspeed))
 * **ManeuverNodeTargetClosestApproachTime():** `fc.ManeuverNodeTargetClosestApproachTime()` Time when the closest approach w... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetargetclosestapproachtime))
 * **ManeuverNodeTime():** `fc.ManeuverNodeTime()` Returns time in seconds until th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetime))
 * **ManeuverNodeTimeToNextSoI():** `fc.ManeuverNodeTimeToNextSoI()` Returns the time to the next SoI... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetimetonextsoi))
@@ -556,6 +557,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TargetBearing(bool relative):** `nav.TargetBearing(bool relative)` Returns the bearing to the curre... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navtargetbearingbool-relative))
 * **TargetBodyName():** `fc.TargetBodyName()` Returns the name of the body tha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetbodyname))
 * **TargetClosestApproachDistance():** `fc.TargetClosestApproachDistance()` Returns the distance of the clos... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachdistance))
+* **TargetClosestApproachSpeed():** `fc.TargetClosestApproachSpeed()` Returns the relative speed of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachspeed))
 * **TargetClosestApproachTime():** `fc.TargetClosestApproachTime()` Returns the time until the close... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachtime))
 * **TargetDistance():** `fc.TargetDistance()` Returns the distance to the curr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetdistance))
 * **TargetDistanceX():** `fc.TargetDistanceX()` Returns the displacement between... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetdistancex))
@@ -763,4 +765,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info))
 
 ***
-*This documentation was automatically generated from source code at 13:21 UTC on 26/Apr/2018.*
+*This documentation was automatically generated from source code at 12:39 UTC on 8/May/2018.*
