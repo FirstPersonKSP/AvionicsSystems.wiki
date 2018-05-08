@@ -176,6 +176,15 @@
  is no maneuver scheduled, or no target, returns 0.
  
 
+### fc.ManeuverNodeTargetClosestApproachSpeed()
+
+**Returns**: Relative speed of the target at closest approach after the maneuver, m/s.
+
+
+ Relative speed of the target at closest approach after the scheduled maneuver, in m/s.  If there
+ is no maneuver scheduled, or no target, returns 0.
+ 
+
 ### fc.ManeuverNodeTargetClosestApproachTime()
 
 **Returns**: Time until closest approach after the maneuver.
@@ -1833,5 +1842,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:21 UTC on 26/Apr/2018.*
+*This documentation was automatically generated from source code at 12:39 UTC on 8/May/2018.*
 
