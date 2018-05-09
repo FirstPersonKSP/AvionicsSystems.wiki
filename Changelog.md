@@ -63,7 +63,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * No notices
 
 #### Fixes
-* No fixes
+* The closest approach computations should be more stable, and the solver should behave better with targets orbiting other bodies.  Issue #101.
 
 #### New Features
 * `fc.TargetClosestApproachSpeed()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachspeed)) and `fc.ManeuverNodeTargetClosestApproachSpeed()`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetargetclosestapproachspeed)) report the relative speed of a target at closest approach, and at closest approach after the scheduled maneuver node.  Issue #157.
