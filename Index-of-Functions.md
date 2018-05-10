@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 695 functions:
+**Master Function Index**, 697 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -15,7 +15,9 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **AccelSurfaceRight():** `fc.AccelSurfaceRight()` Returns the surface right-relati... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaccelsurfaceright))
 * **AccelTop():** `fc.AccelTop()` Returns the top (towards the 'to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcacceltop))
 * **AccelUp():** `fc.AccelUp()` Returns the surface-relative up ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaccelup))
+* **ActionGroupActiveMemo(double groupID):** `fc.ActionGroupActiveMemo(double groupID)` Returns the current memo from th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactiongroupactivememodouble-groupid))
 * **ActionGroupHasActions(double groupID):** `fc.ActionGroupHasActions(double groupID)` Returns 1 if there is at least o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactiongrouphasactionsdouble-groupid))
+* **ActionGroupMemo(double groupID, bool active):** `fc.ActionGroupMemo(double groupID, bool active)` Returns the action group memo sp... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactiongroupmemodouble-groupid-bool-active))
 * **ActiveDockingPortCamera():** `fc.ActiveDockingPortCamera()` Returns the name of the camera (... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactivedockingportcamera))
 * **AddFoV(double index, double deltaFoV):** `fc.AddFoV(double index, double deltaFoV)` Adjusts the field of view settin... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcaddfovdouble-index-double-deltafov))
 * **AddManeuverNode(double progradedV, double normaldV, double radialdV, double timeUT):** `fc.AddManeuverNode(double progradedV, double normaldV, double radialdV, double timeUT)` Replace any scheduled maneuver n... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcaddmaneuvernodedouble-progradedv-double-normaldv-double-radialdv-double-timeut))
@@ -765,4 +767,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info))
 
 ***
-*This documentation was automatically generated from source code at 12:39 UTC on 8/May/2018.*
+*This documentation was automatically generated from source code at 23:18 UTC on 9/May/2018.*
