@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 697 functions:
+**Master Function Index**, 698 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -479,6 +479,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ScrollingMarquee(string inputString, double maxChars, double scrollRate):** `fc.ScrollingMarquee(string inputString, double maxChars, double scrollRate)` The ScrollingMarquee function ta... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcscrollingmarqueestring-inputstring-double-maxchars-double-scrollrate))
 * **SeatOccupied(double seatNumber):** `fc.SeatOccupied(double seatNumber)` Indicates whether a given seat i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcseatoccupieddouble-seatnumber))
 * **SecondsOfMinute(double time):** `fc.SecondsOfMinute(double time)` Given a standard time in seconds... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsecondsofminutedouble-time))
+* **Select(bool condition, object trueValue, object falseValue):** `fc.Select(bool condition, object trueValue, object falseValue)` Returns  trueValue  when  condit... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcselectbool-condition-object-truevalue-object-falsevalue))
 * **SemiMajorAxis():** `fc.SemiMajorAxis()` Returns the semi-major axis of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsemimajoraxis))
 * **SendSoftkey(string monitorName, double softkeyNumber):** `fc.SendSoftkey(string monitorName, double softkeyNumber)` Send a softkey event to the name... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsendsoftkeystring-monitorname-double-softkeynumber))
 * **SetActionGroup(double groupID, bool active):** `fc.SetActionGroup(double groupID, bool active)` Set the specified action group t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetactiongroupdouble-groupid-bool-active))
@@ -767,4 +768,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info))
 
 ***
-*This documentation was automatically generated from source code at 23:18 UTC on 9/May/2018.*
+*This documentation was automatically generated from source code at 13:05 UTC on 10/May/2018.*
