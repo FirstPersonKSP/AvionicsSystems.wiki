@@ -1886,19 +1886,6 @@
  dumped in this region until I figured out where to put them.
  
 
-### fc.SendSoftkey(string monitorName, double softkeyNumber)
-
-* `monitorName`: The name of the monitor.
-* `softkeyNumber`: The softkey code to send.
-
-**Returns**: 1 if the code was processed, 0 otherwise.
-
-
- Send a softkey event to the named monitor.  A softkey is a numeric integer code that
- may be interpreted by the active page on that monitor, or it may be forwarded to
- the components of that page (such as an `RPM_MODULE` node).
- 
-
 ### fc.Remap(double value, double bound1, double bound2, double map1, double map2)
 
 * `value`: An input number
@@ -1914,6 +1901,35 @@
  The order of the bound and map parameters will be interpreted
  correctly.  For instance, `fc.Remap(var, 1, 0, 0, 1)` will
  have the same effect as `1 - var`.
+ 
+
+### fc.Select(bool condition, object trueValue, object falseValue)
+
+* `condition`: The condition that selects the value.
+* `trueValue`: The value returned when `condition` is true.
+* `falseValue`: The value returned when `condition` is false.
+
+
+ Returns `trueValue` when `condition` is true, otherwise returns `falseValue`.
+
+ `trueValue` and `falseValue` may be numbers or strings.  They do not *have* to
+ both be numbers or both be strings.
+
+ `condition` must be a boolean value.  For example, `fc.GetActionGroup(0)` returns
+ a number.  To make it a boolean, you would need to use `fc.GetActionGroup(0) == 1`.
+ 
+
+### fc.SendSoftkey(string monitorName, double softkeyNumber)
+
+* `monitorName`: The name of the monitor.
+* `softkeyNumber`: The softkey code to send.
+
+**Returns**: 1 if the code was processed, 0 otherwise.
+
+
+ Send a softkey event to the named monitor.  A softkey is a numeric integer code that
+ may be interpreted by the active page on that monitor, or it may be forwarded to
+ the components of that page (such as an `RPM_MODULE` node).
  
 
 ***
@@ -1961,5 +1977,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:34 UTC on 8/May/2018.*
+*This documentation was automatically generated from source code at 13:05 UTC on 10/May/2018.*
 
