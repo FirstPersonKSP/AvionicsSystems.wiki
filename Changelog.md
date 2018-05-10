@@ -67,6 +67,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 
 #### New Features
 * `fc.TargetClosestApproachSpeed()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachspeed)) and `fc.ManeuverNodeTargetClosestApproachSpeed()`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetargetclosestapproachspeed)) report the relative speed of a target at closest approach, and at closest approach after the scheduled maneuver node.  Issue #157.
+* `fc.ActionGroupActiveMemo(groupID)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactiongroupactivememodouble-groupid)) and `fc.ActionGroupMemo(groupID, active)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactiongroupmemodouble-groupid-bool-active)) report the action group memo as specified in the ship's description.  This feature works the same as RPM's AGMEMO.  Issue #147.
 
 ## Earlier Releases
 
