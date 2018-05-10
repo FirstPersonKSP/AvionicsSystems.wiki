@@ -2,6 +2,19 @@
 
 The following are frequently asked questions (and frequently anticipated questions):
 
+## How do I make custom action group names?
+
+MAS supports the RasterPropMonitor "AGMEMO" feature.  This feature reads the vessel's description (from the Editor) and interprets specifically-formatted lines as action group memos.  The format of the line is simple: 
+
+```
+AG1 = ACTION
+AG2 = ON ACTION | OFF ACTION
+```
+
+The line must begin with "AG" (upper case) followed immediately by a number between 0 and 9 to identify which action group the memo is for.  After the equal sign '=' is the description of the action.  Different names for the ON action and the OFF action may be specified be separating the descriptions with the '|' character.
+
+Any action groups that do not have memos specified for them use 'AG#' for the memo (with the number replaced by the action group number, such as 'AG2' for action group 2.
+
 ## Where are the IVAs?
 
 MAS previously (version v0.10.0 and earlier) included IVAs for two command pods: The Mk3-9 command
