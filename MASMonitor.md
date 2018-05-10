@@ -601,7 +601,7 @@ Boolean Mode.
 
 *Still under development, details may change*
 
-The Orbit Display node behaves similarly to the [JSIOrbitDisplay](https://github.com/Mihara/RasterPropMonitor/wiki/Background-handlers#jsiorbitdisplay) in RasterPropMonitor.  It is used to draw ellipses representing the current vessel's orbit, the orbit of its target, the resulting orbit of any planned maneuver node, and a representation of the body the vessel currently orbits.  The MAS Orbit Display is more advanced that the RPM module, and it contains more configuration options as well.
+The Orbit Display node behaves similarly to the [JSIOrbitDisplay](https://github.com/Mihara/RasterPropMonitor/wiki/Background-handlers#jsiorbitdisplay) in RasterPropMonitor.  It is used to draw ellipses representing the current vessel's orbit, the orbit of its target, the resulting orbit of any planned maneuver node, and a representation of the body the vessel currently orbits.  The MAS Orbit Display is more advanced than the RPM module, and it contains more configuration options as well.
 
 ```
 ORBIT_DISPLAY
@@ -621,6 +621,9 @@ ORBIT_DISPLAY
   targetStartColor = 255, 0, 255, 255
   targetEndColor = 255, 0, 255, 127
 
+  maneuverStartColor = COLOR_XKCD_KSPNOTSOGOODORANGE
+  maneuverEndColor = 255, 176, 0, 127 // 50% alpha for COLOR_XKCD_KSPNOTSOGOODORANGE
+
   //bodyColor = 255, 255, 255, 255
   //atmoColor = 255, 255, 255, 255
 }
@@ -634,6 +637,7 @@ ORBIT_DISPLAY
 * **vesselStartColor**: Optional, default white.  The color of the line used to represent the beginning of the current vessel's orbit.
 * **vesselEndColor**: Optional, default `vesselStartColor`.  The color used to represent the end of the current vessel's orbit.  If the `vesselEndColor` is omitted, the orbit is drawn in one color.  Otherwise, the orbit fades from `vesselStartColor` at the vessel's current location to `vesselEndColor` at the end of one orbit (or the end of the current orbital patch).
 * **targetStartColor**, **targetEndColor**: Optional, default white and `targetStartColor`, respectively.  Behaves the same as the vessel start and end color, but applies to target orbit paths.
+* **maneuverStartColor**, **maneuverEndColor**: Optional, default white and `maneuverStartColor`, respectively.  Behaves the same as the vessel start and end color, but applies to post-maneuver orbit paths.
 * **bodyColor**: Optional, default automatic color.  When present, this color is always used to render the body that the vessel currently orbits.  When it is omitted, MAS automatically selects a color based on the body currently being orbited.
 * **atmoColor**: Optional, default automatic color.  When present, this color is always used to render the edge of the atmosphere (when present) of the body the vessel currently orbits.  When it is omitted, MAS selects a color based on the atmosphere's ambient color.
 
