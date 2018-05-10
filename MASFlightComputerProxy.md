@@ -76,6 +76,36 @@
  group.  0 otherwise, or if an invalid action group is specified.
  
 
+### fc.ActionGroupActiveMemo(double groupID)
+
+* `groupID`: A number between 0 and 9 (inclusive)
+
+**Returns**: The memo for the requested group, or an empty string.
+
+
+ Returns the current memo from the action group selected by groupID.  If
+ the memo was configured with active and inactive descriptions, this memo
+ will change.  If an invalid groupID is provided, the result is an
+ empty string.  If no memo was specified, the result is "AG0" for action
+ group 0, "AG1" for action group 1, etc.
+ 
+
+### fc.ActionGroupMemo(double groupID, bool active)
+
+* `groupID`: A number between 0 and 9 (inclusive)
+* `active`: Whether the memo is for the active (true) or inactive (false) setting.
+
+**Returns**: The memo for the requested group and state, or an empty string.
+
+
+ Returns the action group memo specified by the groupID, with active
+ selecting whether the memo is for the active mode or the inactive mode.
+ If the selected memo does not differentiate between active and inactive,
+ the result is the same.  If an invalid groupID is provided, the result is an
+ empty string.  If no memo was specified, the result is "AG0" for action
+ group 0, "AG1" for action group 1, etc.
+ 
+
 ### fc.GetActionGroup(double groupID)
 
 * `groupID`: A number between 0 and 9 (inclusive)
@@ -1765,5 +1795,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:12 UTC on 17/Apr/2018.*
+*This documentation was automatically generated from source code at 23:18 UTC on 9/May/2018.*
 
