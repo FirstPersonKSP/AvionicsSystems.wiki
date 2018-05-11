@@ -626,6 +626,9 @@ ORBIT_DISPLAY
 
   //bodyColor = 255, 255, 255, 255
   //atmoColor = 255, 255, 255, 255
+
+  //variable = MyEnableThis()
+  //range = 0.5, 1.5
 }
 ```
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
@@ -640,6 +643,8 @@ ORBIT_DISPLAY
 * **maneuverStartColor**, **maneuverEndColor**: Optional, default white and `maneuverStartColor`, respectively.  Behaves the same as the vessel start and end color, but applies to post-maneuver orbit paths.
 * **bodyColor**: Optional, default automatic color.  When present, this color is always used to render the body that the vessel currently orbits.  When it is omitted, MAS automatically selects a color based on the body currently being orbited.
 * **atmoColor**: Optional, default automatic color.  When present, this color is always used to render the edge of the atmosphere (when present) of the body the vessel currently orbits.  When it is omitted, MAS selects a color based on the atmosphere's ambient color.
+* **variable**: Optional.  When present, the variable will control whether the orbit schematic is rendered or not.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
 
 ## RPM_MODULE
 
