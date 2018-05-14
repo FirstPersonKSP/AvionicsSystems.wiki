@@ -69,6 +69,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * `fc.TargetClosestApproachSpeed()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachspeed)) and `fc.ManeuverNodeTargetClosestApproachSpeed()`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetargetclosestapproachspeed)) report the relative speed of a target at closest approach, and at closest approach after the scheduled maneuver node.  Issue #157.
 * `fc.ActionGroupActiveMemo(groupID)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactiongroupactivememodouble-groupid)) and `fc.ActionGroupMemo(groupID, active)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactiongroupmemodouble-groupid-bool-active)) report the action group memo as specified in the ship's description.  This feature works the same as RPM's AGMEMO.  Issue #147.
 * `fc.Select(condition, trueValue, falseValue)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcselectbool-condition-object-truevalue-object-falsevalue)) can be used to return one of two different values depending on `condition`.
+* Some internal code changes may reduce the impact MAS has on save games with many vessels.  Issue #159.
 
 ## Earlier Releases
 
