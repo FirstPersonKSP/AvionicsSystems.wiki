@@ -152,8 +152,6 @@ In the example below, if `startAngle` and `endAngle` were uncommented, the ellip
 
 There is no arbitrary limit to the number of vertices that can be used in an ellipse.
 
-**NOTE:** KSP 1.3 uses Unity 5.4. The Unity 5.4 LineRenderer object that Ellipse uses has a bug that may affect the line quality.  Some segments of the line string have coordinates crossed so the line segment looks like a bowtie (it gets narrow in the middle).
-
 ```
 ELLIPSE
 {
@@ -644,6 +642,43 @@ ORBIT_DISPLAY
 * **bodyColor**: Optional, default automatic color.  When present, this color is always used to render the body that the vessel currently orbits.  When it is omitted, MAS automatically selects a color based on the body currently being orbited.
 * **atmoColor**: Optional, default automatic color.  When present, this color is always used to render the edge of the atmosphere (when present) of the body the vessel currently orbits.  When it is omitted, MAS selects a color based on the atmosphere's ambient color.
 * **variable**: Optional.  When present, the variable will control whether the orbit schematic is rendered or not.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
+
+## POLYGON
+
+A Polygon node provides a way to make arbitrary two-dimensional filled primitives (triangles, squares, or more complex shapes).  There are some caveats to using these polygons:
+
+1) Vertex order matters.  MAS must slice the polygon into a series of triangles, and if the vertices are wound the wrong way, they are not visible.  Polygon vertices *must* be specified with a counter-clockwise ordering as viewed on the MFD display.  Remember that MASMonitor uses a left-handed coordinate system (the top-left corner is 0, 0).  If your polygon is not visible when it should be, you most likely wound the polygon the wrong way.
+2) Polygons are solid-filled only.  They do not support multiple (or per-vertex) colors, and they do not support texturing.
+3) Polygons that have "bowties" where the vertices cross over may or may not render correctly.
+
+The first two restrictions may be relaxed in future updates.  The third restriction is a side-effect of the algorithm used to slice the polygon into triangles.
+
+```
+POLYGON
+{
+  name = poly
+  position = 64, 96
+  color = 0, 255, 255, 255
+
+  rotation = -90 * fc.GetThrottle()
+
+  vertex = 0, 32
+  vertex = 64, 32
+  vertex = 128 + 32 * fc.GetThrottle(), 0
+  vertex = 64, -32
+  vertex = 0, -32
+
+  //variable = MyEnableThis()
+  //range = 0.5, 1.5
+}
+```
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **position**: Required.  The screen position for the origin of the polygon's coordinates.
+* **color**: Required.  Defines the color of the polygon.
+* **rotation**: Optional.  Default 0.  The variable that controls the rotation of the polygon.  The polygon is rotated around the origin as defined by 'position'.
+* **vertex**: Required, minimum 3.  The vertices of the polygon.  Each vertex position may be a constant or a numeric variable.
+* **variable**: Optional.  When present, the variable will control if the polygon is rendered.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
 
 ## RPM_MODULE
