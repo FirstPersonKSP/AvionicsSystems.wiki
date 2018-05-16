@@ -37,7 +37,7 @@ Review the [[Changelog]] for updates and a list of known issues.  Releases are o
 
 ## Getting Started for Prop Makers
 
-For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Tutorial 1 Throttle]].  For an interactive prop, look at [[Tutorial 2 Action Group Button]].  A more involved example is [[Tutorial 3 RPM Modules]], which shows suggested values for using external modules designed to interact with RasterPropMonitor.  [[Tutorial 4 JSIActionGroupSwitch]] shows how to use MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.  [[Tutorial 5 RasterPropMonitor]] shows a rudimentary start to configuring an MFD, although you're better off looking at MOARdV/MAS_ASET/ALCORMFD60x30 and MOARdV/MFD in the installation.
+For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Tutorial 1 Throttle]].  For an interactive prop, look at [[Tutorial 2 Action Group Button]].  A more involved example is [[Tutorial 3 RPM Modules]], which shows suggested values for using external modules designed to interact with RasterPropMonitor.  [[Tutorial 4 JSIActionGroupSwitch]] shows how to use MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.  [[Tutorial 5 RasterPropMonitor]] shows a rudimentary start to configuring an MFD, although you're better off looking at MOARdV/MAS_ASET/ALCORMFD60x30 and MOARdV/MFD in the installation.  Another description of converting a prop to MAS is available on the [KSP Forum](https://forum.kerbalspaceprogram.com/index.php?/topic/173879-wip-real-ivas-for-bdb/&tab=comments#comment-3356741).  It's primarily geared towards converting an ASET toggle switch to MAS.
 
 Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you concrete examples.  [[Tips and Tricks]] provides some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.  Familiarity with [[Persistent Variables]] is a must for immersive IVA development.  The [[Formatted Rich Text]] used in MAS is very similar to that used in RasterPropMonitor.
 
@@ -67,7 +67,7 @@ The following modules may be added to parts to enhance the IVA experience, or, i
 
 ### Avionics Systems Prop Modules
 
-MAS uses two prop modules to provide functionality in IVA, and one to extend stock behavior.  Each module can contain multiple components.  The modules are:
+MAS uses two prop modules to provide functionality in IVA, and one to extend stock behavior.  The first two modules can contain multiple components.  The modules are:
 
 * [[MASComponent]] - The general-purpose prop module.  It can be used for handling colliders, animating props, providing labels, and so forth.
 * [[MASMonitor]] - The prop module for MFDs and other "monitor" style displays.
