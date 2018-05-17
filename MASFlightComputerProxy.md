@@ -9,6 +9,7 @@
 * [Body](#body-category)
 * [Brakes](#brakes-category)
 * [Cameras](#cameras-category)
+* [Cargo Bay](#cargo-bay-category)
 * [CommNet](#commnet-category)
 * [Control Input State](#control-input-state-category)
 * [Crew](#crew-category)
@@ -858,6 +859,51 @@
 
  Toggles a deployable camera (retracts it if extended, extends it if retracted).  Has
  no effect on non-deployable cameras.
+ 
+
+***
+## Cargo Bay Category
+
+
+ The methods in this section provide information on cargo bays, including the
+ number of such bays and their deployment state.  There are also methods to
+ open and close such bays.
+
+ Note that, for the purpose of this section, cargo bays are defined as parts
+ that use ModuleAnimateGeneric to control access to the cargo bay.  The
+ ModuleServiceModule introduced for the KSP Making History expansion is not
+ counted, since it does not provide a method that MAS can use to deploy the
+ covers.
+ 
+
+### fc.CargoBayCount()
+
+**Returns**: The number of controllable cargo bays on the vessel.
+
+
+ Returns a count of the number of controllable cargo bays on the vessel.
+ 
+
+### fc.CargoBayPosition()
+
+**Returns**: 0, 1, 2, or 3.
+
+
+ Provides the status of cargo bay doors.
+
+ * 0 - No cargo bays on the vessel.
+ * 1 - At least one cargo bay is closed.
+ * 2 - At least cargo bay is moving (opening or closing).
+ * 3 - All cargo bays are open.
+ 
+
+### fc.ToggleCargoBay()
+
+**Returns**: 1 if at least one cargo bay is now moving, 0 otherwise.
+
+
+ Opens closed cargo bays, closes open cargo bays.  Will not try to toggle any cargo bays
+ that are already in motion.
  
 
 ***
@@ -1795,5 +1841,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 23:18 UTC on 9/May/2018.*
+*This documentation was automatically generated from source code at 13:32 UTC on 17/May/2018.*
 
