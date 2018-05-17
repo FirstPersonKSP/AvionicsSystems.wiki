@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 698 functions:
+**Master Function Index**, 703 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -89,6 +89,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **BrakesHasActions():** `fc.BrakesHasActions()` Returns 1 if the brakes action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbrakeshasactions))
 * **CameraCount():** `fc.CameraCount()` Returns a count of the valid MAS... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccameracount))
 * **CancelTimeWarp(bool instantCancel):** `fc.CancelTimeWarp(bool instantCancel)` Cancel time warp. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarpbool-instantcancel))
+* **CargoBayCount():** `fc.CargoBayCount()` Returns a count of the number of... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccargobaycount))
+* **CargoBayPosition():** `fc.CargoBayPosition()` Provides the status of cargo bay... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccargobayposition))
 * **Ceiling(double value):** `fc.Ceiling(double value)` Rounds a number up to the next i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcceilingdouble-value))
 * **ChangeApoapsis(double newAltitude):** `transfer.ChangeApoapsis(double newAltitude)` Raise or lower the altitude of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferchangeapoapsisdouble-newaltitude))
 * **ChangeApoapsis(double newAp):** `mechjeb.ChangeApoapsis(double newAp)` Change apoapsis to the specified... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebchangeapoapsisdouble-newap))
@@ -464,6 +466,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ResourceName(object resourceId):** `fc.ResourceName(object resourceId)` Returns the name of the selected... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcenameobject-resourceid))
 * **ResourcePercent(object resourceId):** `fc.ResourcePercent(object resourceId)` Returns the amount of the select... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcepercentobject-resourceid))
 * **ResourceStageCurrent(object resourceId):** `fc.ResourceStageCurrent(object resourceId)` Returns the current amount of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagecurrentobject-resourceid))
+* **ResourceStageMass(object resourceId):** `fc.ResourceStageMass(object resourceId)` Returns the current mass of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagemassobject-resourceid))
+* **ResourceStageMassMax(object resourceId):** `fc.ResourceStageMassMax(object resourceId)` Returns the maximum mass of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagemassmaxobject-resourceid))
 * **ResourceStageMax(object resourceId):** `fc.ResourceStageMax(object resourceId)` Returns the max amount of the se... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagemaxobject-resourceid))
 * **ResourceStagePercent(object resourceId):** `fc.ResourceStagePercent(object resourceId)` Returns the max amount of the se... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagepercentobject-resourceid))
 * **ResourceStageThreshold(object resourceId, double firstBound, double secondBound):** `fc.ResourceStageThreshold(object resourceId, double firstBound, double secondBound)` Reports whether the named resour... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagethresholdobject-resourceid-double-firstbound-double-secondbound))
@@ -621,6 +625,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ToggleAscentAutopilot():** `mechjeb.ToggleAscentAutopilot()` Toggles the Ascent Autopilot on ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtoggleascentautopilot))
 * **ToggleBrakes():** `fc.ToggleBrakes()` Toggle the state of the brakes. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglebrakes))
 * **ToggleCameraDeployment(double index):** `fc.ToggleCameraDeployment(double index)` Toggles a deployable camera (ret... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglecameradeploymentdouble-index))
+* **ToggleCargoBay():** `fc.ToggleCargoBay()` Opens closed cargo bays, closes ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglecargobay))
 * **ToggleEnginesEnabled():** `fc.ToggleEnginesEnabled()` Turns on/off engines for the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleenginesenabled))
 * **ToggleFuelCellActive():** `fc.ToggleFuelCellActive()` Toggles fuel cells from off to o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglefuelcellactive))
 * **ToggleGear():** `fc.ToggleGear()` Toggle the landing gear action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglegear))
@@ -706,7 +711,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 ***
 
 ### Categories
-**Master Category Index**, 58 categories:
+**Master Category Index**, 59 categories:
 
 * **AJE Jet:** `engine` The AJE Jet category provides an interface to engines using Modu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#aje-jet))
 * **AJE Propellers:** `engine` The AJE Propellers category provides an interface with engines u... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#aje-propellers))
@@ -733,6 +738,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Body:** `fc` Information about the Celestial Bodies may be fetched using the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#body))
 * **Brakes:** `fc` Variables related to a vessel's brakes are in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#brakes))
 * **Cameras:** `fc` The methods in this section are focused around controlling exter... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cameras))
+* **Cargo Bay:** `fc` The methods in this section provide information on cargo bays, i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cargo-bay))
 * **CommNet:** `fc` Variables related to CommNet connectivity are in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#commnet))
 * **Control Input State:** `fc` Variables and actions related to the controls (roll / pitch / ya... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#control-input-state))
 * **Crew:** `fc` The Crew category provides information about the crew aboard the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#crew))
@@ -768,4 +774,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info))
 
 ***
-*This documentation was automatically generated from source code at 13:05 UTC on 10/May/2018.*
+*This documentation was automatically generated from source code at 13:32 UTC on 17/May/2018.*
