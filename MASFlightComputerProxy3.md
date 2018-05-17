@@ -415,6 +415,22 @@
  Returns the current amount of the selected resource in the current stage.
  
 
+### fc.ResourceStageMass(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+
+
+ Returns the current mass of the selected resource in the current stage.
+ 
+
+### fc.ResourceStageMassMax(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+
+
+ Returns the maximum mass of the selected resource in the current stage.
+ 
+
 ### fc.ResourceStageMax(object resourceId)
 
 * `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
@@ -1977,5 +1993,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:05 UTC on 10/May/2018.*
+*This documentation was automatically generated from source code at 21:29 UTC on 16/May/2018.*
 
