@@ -72,6 +72,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * Some internal code changes may reduce the impact MAS has on games with many vessels / debris.  Issue #159.
 * The [POLYGON](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#polygon) MASMonitor node allows the creation of arbitrary solid-filled polygons on an MFD display.  These polygons can have variable colors, and all vertices can be variable (allowing the shape to be altered).  Issue #158.
 * `fc.ResourceStageMass(id)` and `fc.ResourceStageMassMax(id)` returns the mass of the selected resource available to the current stage, and the maximum mass of that resource on the current stage.  Issue #160.
+* Methods related to [Cargo Bays](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cargo-bay) have been added.  These work with ModuleAnimateGeneric cargo bays (such as the stock 1.25m Service Bay).  Issue #160.
 
 ## Earlier Releases
 
