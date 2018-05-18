@@ -221,10 +221,10 @@
 
 * `wetMass`: wet mass if true, dry mass otherwise
 
-**Returns**: Vessel mass in kg.
+**Returns**: Vessel mass in tonnes.
 
 
- Returns the mass of the vessel.
+ Returns the mass of the vessel in tonnes.
  
 
 ***
@@ -1842,5 +1842,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:23 UTC on 9/May/2018.*
+*This documentation was automatically generated from source code at 14:53 UTC on 18/May/2018.*
 
