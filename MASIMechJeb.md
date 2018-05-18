@@ -73,6 +73,29 @@ MASIMechJeb provides the interface for controlling and querying
  Returns the MJ Ascent Autopilot's targeted orbital inclination in degrees.
  
 
+### mechjeb.GetForceRoll()
+
+
+ Returns 1 if MechJeb is installed and the ascent autopilot's Force Roll mode is
+ enabled.  Returns 0 otherwise.
+ 
+
+### mechjeb.GetTurnRoll()
+
+**Returns**: Current turn roll setting.
+
+
+ Return the current ascent autopilot turn roll.
+ 
+
+### mechjeb.GetVerticalRoll()
+
+**Returns**: Current vertical roll setting.
+
+
+ Return the current ascent autopilot vertical roll.
+ 
+
 ### mechjeb.SetDesiredLaunchAltitude(double altitude)
 
 
@@ -85,12 +108,38 @@ MASIMechJeb provides the interface for controlling and querying
  Set the desired launch inclination in the ascent guidance.
  
 
+### mechjeb.SetTurnRoll(double turnRoll)
+
+* `turnRoll`: The turn roll, in degrees.
+
+**Returns**: 1 if the value was set, 0 otherwise.
+
+
+ Set the ascent autopilot's turn roll to the value specified.
+ 
+
+### mechjeb.SetVerticalRoll(double verticalRoll)
+
+* `turnRoll`: The vertical roll, in degrees.
+
+**Returns**: 1 if the value was set, 0 otherwise.
+
+
+ Set the ascent autopilot's vertical roll to the value specified.
+ 
+
 ### mechjeb.ToggleAscentAutopilot()
 
 **Returns**: 1 if the autopilot was engaged, 0 if it was disengaged or unavailable.
 
 
  Toggles the Ascent Autopilot on or off.
+ 
+
+### mechjeb.ToggleForceRoll()
+
+
+ Toggle the Ascent Autopilot's "Force Roll" option.
  
 
 ***
@@ -406,5 +455,5 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-*This documentation was automatically generated from source code at 18:18 UTC on 9/May/2018.*
+*This documentation was automatically generated from source code at 12:07 UTC on 18/May/2018.*
 
