@@ -1533,12 +1533,8 @@
 
 **Returns**: Remaining delta-V for this stage in m/s.
 
-**Required Mod(s)**: MechJeb
 
-
- If MechJeb is installed, returns the total delta-V remaining for the current stage.
-
- Otherwise, 0 is returned.
+ Returns an estimate of the delta-V remaining for the current stage.
  
 
 ### fc.EngineCountActive()
@@ -1841,5 +1837,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:32 UTC on 17/May/2018.*
+*This documentation was automatically generated from source code at 14:53 UTC on 18/May/2018.*
 
