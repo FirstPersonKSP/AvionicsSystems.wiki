@@ -6,6 +6,7 @@
 * [Action Groups](#action-groups-category)
 * [Altitudes](#altitudes-category)
 * [Atmosphere](#atmosphere-category)
+* [Autopilot](#autopilot-category)
 * [Body](#body-category)
 * [Brakes](#brakes-category)
 * [Cameras](#cameras-category)
@@ -277,6 +278,143 @@
  Returns the current terminal velocity of the vessel.  If the vessel is not in
  an atmosphere, returns 0.  If FAR is installed, returns FAR's terminal velocity
  result.
+ 
+
+***
+## Autopilot Category
+
+
+ The Autopilot region provides information about and control over the MAS Vessel
+ Computer Control system (which needs a cool name amenable to acronyms).
+
+ The attitude control pilot is very similar to MechJeb's advanced SASS modes.
+
+ Some caveats about the autopilot subsystems:
+
+ The attitude control pilot uses the stock SAS feature to provide steering control.
+ When it is engaged, SAS is in Stability Control mode.  If SAS is changed to a
+ different mode (such as Prograde), the attitude control pilot is disengaged.
+ Likewise, if Stability Control is selected, the attitude pilot disengages.
+
+ Other autopilots may use the attitude control system to steer the vessel.  If
+ the attitude control pilot is disengaged, the other autopilot is also disengaged.
+ 
+
+### fc.GetAttitudePilotActive()
+
+**Returns**: 1 if the attitude control pilot is active, 0 otherwise.
+
+
+ Reports if the attitude control pilot is actively attempting to control
+ the vessel's heading.  This pilot could be active if the crew used
+ `fc.SetHeading()` to set the vessel's heading, or if another pilot module
+ is using the attitude pilot's service.
+ 
+
+### fc.GetAttitudePilotHeading()
+
+**Returns**: Heading relative to the reference attitude, in degrees.
+
+
+ Returns the currently stored heading offset in the atittude control pilot.
+ 
+
+### fc.GetAttitudePilotPitch()
+
+**Returns**: Pitch relative to the reference attitude, in degrees.
+
+
+ Returns the currently stored pitch offset in the atittude control pilot.
+ 
+
+### fc.GetAttitudePilotRoll()
+
+**Returns**: Roll relative to the reference attitude, in degrees.
+
+
+ Returns the currently stored roll offset in the atittude control pilot.
+ 
+
+### fc.GetAttitudeReference()
+
+**Returns**: One of the numbers listed in the summary.
+
+
+ Returns the current attitude reference mode.  This value may be one of
+ the following:
+
+ * 0 - Inertial Frame
+ * 1 - Orbital Prograde
+ * 2 - Orbital Prograde Horizontal
+ * 3 - Surface Prograde
+ * 4 - Surface Prograde Horizontal
+ * 5 - Surface North
+ * 6 - Target
+ * 7 - Target Prograde
+ * 8 - Target Orientation
+ * 9 - Maneuver Node
+ * 10 - Sun
+
+ This reference mode does not indicate whether the attitude control pilot is
+ active, but it does indicate which reference attitude will take effect if the
+ pilot is engaged.  Refer to the documentation for `fc.SetHeading()` for a
+ detailed explanation of the attitude references.
+ 
+
+### fc.SetAttitudePilotActive(bool active)
+
+* `active`: If true, engage the autopilot and restore the previous attitude.
+
+**Returns**: Returns 1 if the autopilot is now on, 0 if it is now off.
+
+
+ Set the attitude pilot to the selected state.  If another pilot is using
+ the attitude pilot (such as the launch pilot), switching off the attitude
+ pilot will disengage the other pilot as well.
+
+ **CAUTION:** If the attitude system has not been initialized, it selects an inertial reference
+ attitude, which will cause problems during launch or reentry.
+ 
+
+### fc.SetHeading(double reference, double heading, double pitch, double roll)
+
+* `reference`: Reference attitude, as described in the summary.
+* `heading`: Heading (yaw) relative to the reference attitude.
+* `pitch`: Pitch relative to the reference attitude.
+* `roll`: Roll relative to the reference attitude.
+
+**Returns**: 1 if the SetHeading command succeeded, 0 otherwise.
+
+
+ Engages SAS and sets the vessel's heading based on the reference attitude, heading, pitch, and roll.
+ The reference attitude is one of the following:
+
+ * 0 - Inertial Frame - the universe's inertial frame of reference, relative to no bodies or vessels.
+ * 1 - Orbital Prograde - The orbital prograde direction with Radial Out up.
+ * 2 - Orbital Prograde Horizontal - The orbital prograde direction with a surface-relative up.
+ * 3 - Surface Prograde - The surface prograde direction with Radial Out up.
+ * 4 - Surface Prograde Horizontal - The surface prograde direction with a surface-relative up.
+ * 5 - Surface North - Local planetary north with a surface-relative up.
+ * 6 - Target - Pointed towards the target with an up direction based on Radial Out.
+ * 7 - Target Relative Prograde - Target-relative prograde with an up direction based on Radial Out.
+ * 8 - Target Orientation - target's "forward" and "up" directions (for celestial bodies, this
+ is an arbitrary direction).
+ * 9 - Maneuver Node - towards the maneuver node, with up based on Radial Out.
+ * 10 - Sun - towards the Sun, with an inertial reference frame "up".
+ 
+
+### fc.ToggleAttitudePilot()
+
+**Returns**: Returns 1 if the autopilot is now on, 0 if it is now off.
+
+
+ Toggle the MAS attitude pilot.  The exisiting reference attitude and heading, pitch, and roll
+ are restored.  If another pilot is using
+ the attitude pilot (such as the launch pilot), switching off the attitude
+ pilot will disengage the other pilot as well.
+
+ **CAUTION:** If the attitude system has not been initialized, it selects an inertial reference
+ attitude, which will cause problems during launch or reentry.
  
 
 ***
@@ -1837,5 +1975,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:53 UTC on 18/May/2018.*
+*This documentation was automatically generated from source code at 18:29 UTC on 19/May/2018.*
 
