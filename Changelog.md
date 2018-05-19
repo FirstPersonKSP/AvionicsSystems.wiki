@@ -76,6 +76,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * `fc.ResourceStageMass(id)` and `fc.ResourceStageMassMax(id)` returns the mass of the selected resource available to the current stage, and the maximum mass of that resource on the current stage.  Issue #160.
 * Methods related to [Cargo Bays](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cargo-bay) have been added.  These work with ModuleAnimateGeneric cargo bays (such as the stock 1.25m Service Bay).  Issue #160.
 * The MechJeb [Ascent Autopilot and Guidance](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#ascent-autopilot-and-guidance-category) Category now supports controlling "Force Roll" during the ascent guidance, as well as setting both the vertical roll and turn roll values.  Issue #154.
+* The [MAS Attitude Control](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#autopilot-category) is the first autopilot for MAS.  It provides attitude control similar to the advanced MechJeb SASS modes.  Issue #137.
 
 ## Earlier Releases
 
