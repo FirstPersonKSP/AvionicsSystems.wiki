@@ -8,7 +8,7 @@ One caveat about Prop Config: it is a fairly dumb tool.  You can tell it to crea
 
 # XML Layout
 
-An example of the PropConfig XML file can be found in the repo under GameData/MOARdV/MAS_ASET/[prop.xml](https://github.com/MOARdV/AvionicsSystems/blob/master/prop.xml).
+An example of the PropConfig XML file can be found in the repo under [prop.xml](https://github.com/MOARdV/AvionicsSystems/blob/master/prop.xml).
 
 ## Root Node
 
