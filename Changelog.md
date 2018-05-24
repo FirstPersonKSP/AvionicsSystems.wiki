@@ -41,7 +41,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * No notices
 
 #### Fixes
-* No fixes
+* MFD1's engine status page no longer throws an error due to a function name changing in a previous MAS version.
 
 #### New Features
 * No new features
