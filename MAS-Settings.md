@@ -1,4 +1,4 @@
-![MAS Settings dialog](http://imageshack.com/a/img922/8176/Teuw2A.jpg)
+![MAS Settings dialog](https://imageshack.com/a/img921/7902/BwbEWa.jpg)
 
 Settings are stored in a KSP Scenario block in the persistent save file, so settings are per-save game, not per-installation.
 
