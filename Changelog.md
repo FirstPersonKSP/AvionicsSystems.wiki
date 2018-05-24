@@ -1,71 +1,19 @@
 ## Current Release
 
-### MAS v0.14.0
-For KSP 1.4.0 - KSP 1.4.3, released 5 May 2018.
-
-#### Known Issues
-* MAS supports localization in the KSP GUI!  If you are able to provide translations, please take a look at [the localizations file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).  Currently supported languages are *en-us*.
-* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
-* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
-* [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.  **NOTE:** The Unity update should have fixed this issue.  It has not been verified.
-
-#### ATTENTION IVA Prop Makers
-* `parachute.Available()` has been renamed to `parachute.RealChuteAvailable()` to make it clear that it's specific to whether RealChute is installed.
-* The [Prop Config](https://github.com/MOARdV/AvionicsSystems/wiki/Prop-Config) tool is now available for MAS.  This tool allows for the automation of prop configuration.  Issue #135.
-* Many of the prop configs in MAS_ASET have been processed by the Prop Config tool.  In most cases, this will have no effect on an IVA.  However, a small number of nearly-identical props were removed, a few had stylistic changes, and some have new names.  In particular, the original MFD1 mode buttons have been removed.  You are recommended to delete the MAS_ASET directory and overwrite it when updating.
-* Error reporting for incorrect parameters is improved.  Instead of a NullReferenceException, MAS will tell you that a parameter did not match what MAS expected, and it will tell you the variable that it was evaluating.  Issue #155.
-
-#### Fixes
-* Multiple [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) texture and position errors have been fixed. Issue #123.
-* The FoV marker for the [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) has been fixed so that it updates for animated cameras.  Issue #133.
-* Multiple [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) modules may be installed on a single part, with each module containing unique MODE settings.  Issue #133.
-* `transfer.MatchPlane()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchplane)) now does not increase relative inclination for some maneuvers.  Issue #107.
-* Multiple props that were still referencing `realchute` instead of `parachute` were updated.
-* Various bugs related to the atmosphere/skybox in [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) rendering on the MFD have been fixed.  Issue #139.
-* MAS props no longer stop updating when using internal camera views (such as double-clicking IVA windows). Issue #152.
-
-#### New Features
-* `fc.Lift()` and `fc.Drag()` return the lift force and drag force on the vessel, in kN.  `fc.DragAccel()` returns the effect of drag on the vessel in m/s^2.  `fc.TerminalVelocity()` reports the current terminal velocity, or 0 if the vessel is out of the atmosphere.  Issue #122.
-* `fc.GetActiveEnginesGimbal()` returns 1 if any currently-active engines have a gimbal.  Issue #126.
-* The `position`, `sourceColor`, and `borderColor` fields for VERTICAL_BAR and HORIZONTAL_BAR accept variables.  Issue #123
-* `fc.Acceleration()` has been renamed `fc.AccelEngines()`.  New acceleration methods `fc.Acceleration()` (net acceleration), `fc.AccelTop()`, `fc.AccelForward()`, `fc.AccelRight()`, `fc.AccelUp()`, `fc.AccelSurfacePrograde()`, `fc.AccelSurfaceForward()`, and `fc.AccelSurfaceRight()` have been added to the [Speed, Velocity, and Acceleration](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#speed-velocity-and-acceleration-category) category.  Issue #121.
-* RCS translation control and rotation control can be queried, toggled, and enabled/disabled using `fc.GetRCSRotate()`, `fc.GetRCSTranslate()`, `fc.ToggleRCSRotate()`, `fc.ToggleRCSTranslate()`, `fc.SetRCSRotate(bool)`, and `fc.SetRCSTranslate(bool)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#rcs-category)).  Issue #128.
-* [TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#text) page nodes support the use of variables for `position`.  Issue #130.
-* The [Thermal](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#thermal-category) category has multiple new methods: `fc.InternalMaxTemperature(bool)` for max pod internal temperature, `fc.InternalTemperatureSign()` to indicate warming/cooling.  `fc.PodTemperature(bool)`, `fc.PodMaxTemperature(bool)`, and `fc.PodTemperatureSign()` for pod skin temperature.  `fc.HeatShieldTemperature(bool)`, `fc.HeatShieldMaxTemperature(bool)`, and `fc.HeatShieldTemperatureSign()` for the hottest heat shield.  `fc.HottestEngineTemperatureSign()` for heating/cooling of the hottest engine.  `fc.HottestEngineTemperatureMax(bool)` has been renamed `fc.HottestEngineMaxTemperature(bool)` to be consistent with the other methods.  Issue #120.
-* The MASClimateControl module and methods related to it have been removed.
-* `fc.GetReactionWheelAuthority()` and `fc.SetReactionWheelAuthority(authority)` allow changing reaction wheel authority in-flight.  Issue #22.
-* The [Gear](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#gear-category) category now includes `fc.GearCount()`, `fc.GearBrokenCount()`, `fc.GearMoving()`, `fc.GearPosition()`, and `fc.GearStress()`.  Issue #125.
-* The `[n]` or `[n#]` tag ([see](https://github.com/MOARdV/AvionicsSystems/wiki/Formatted-Rich-Text#newline-tag-n-or-n)) may be used to create vertical text in [TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#text) nodes of a MASMonitor.  Issue #136.
-* [COLOR_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#color_shift) and [TEXT_LABEL](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#text_label) `activeColor` and `passiveColor` fields support variables for the color channels (R, G, B, and A).  [LINE_GRAPH](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_graph) `borderColor` and `sourceColor` fields likewise support variables for the color channels.  Issue #74.
-* `fc.ActiveDockingPortCamera()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactivedockingportcamera)) returns the name of a MASCamera attached to the current reference transform when that transform is a docking port.
-* `fc.GetCameraMaxTilt(index)`, `fc.GetCameraMinTilt(index)`, `fc.GetCameraMaxPan(index)`, and `fc.GetCameraMinPan(index)` in the [Camera](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cameras-category) section report the maximum and minimum tilt and pan limits of the selected camera.  Issue #133.
-* `fc.ActiveDockingPortCamera()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcactivedockingportcamera)) returns the name of the [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) installed on the current reference transform when that transform is a docking port.  If the reference transform is not a docking port, this function returns "", indicating "no active camera".  Issue #133.
-* Unnamed [MASCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera) modules will automatically be named and numbered, "Camera #" by default (ie, "Camera 1", or "Dock #" if the camera is on a docking port.  Cameras with duplicate names will automatically be numbered (ie, if two cameras are called "ExtCam", MAS will name them "ExtCam 1" and "ExtCam 2").  Issue #133.
-* [MASCameraMount](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#mascameramount) is a new part module that controls a pan transform and tilt transform on a camera's part.  This allows for the part to move as the camera is panned or tilted.  **NOTE:** This functionality was previously part of MASCamera (`panTransformName` and `tiltTransformName`), so any cameras including those fields need to updated to add the new MASCameraMount module.  Issue #133.
-* `engine.GetCoreThrottle(engineId)`, `engine.GetAfterburningThrottle(engineId)`, `engine.GetCurrentJetTemperature(engineId, useKelvin)`, and `engine.GetMaxJetTemperature(engineId, useKelvin)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#aje-jet-category)) report the core throttle and afterburning throttle positions and the current and maximum temperatures for Advanced Jet Engines jet engines (ModuleEnginesAJEJet).  Issue #56.
-* [MASComponent](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent) modules now support an optional `startupScript`.  Issue #148.
-* The [MASFlightComputer](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer) module supports a new optional field, `powerOnVariable`.  When present, this variable can affect the results of `fc.Conditioned()`.  Refer to [Power Disruption](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer#power-disruption) for details.  Issue #146.
-* The MRK-DM IVA has had some minor updates, in addition to some MFD page updates.
-* [TEXTURE_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_shift) supports variables for both `startUV` and `endUV` fields.  Issue #151.
-
-## Under Development
-
 ### MAS v0.15.0
-For KSP 1.4.0 - KSP 1.4.3, unreleased.
+For KSP 1.4.0 - KSP 1.4.3, 24 May 2018.
 
 #### Known Issues
-* MAS supports localization in the KSP GUI!  If you are able to provide translations, please take a look at [the localizations file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).  Currently supported languages are *en-us*.
+* MAS supports localization in the KSP GUI!  If you are able to provide translations, please take a look at [the localization file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).  Currently supported languages are *en-us*.
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.  **NOTE:** The Unity update should have fixed this issue.  It has not been verified.
-
-#### ATTENTION IVA Prop Makers
-* No notices
 
 #### Fixes
 * The closest approach computations should be more stable, and the solver should behave better with targets orbiting other bodies.  Issue #101.
 * Temperature queries always return 0 if there are no applicable components (for instance, `fc.HottestEngineTemperature()` will return 0 if there are no engines).  Previously, these values returned 0 for Kelvin, or -273.15 for Celsius.
 * LINE_GRAPH functionality has been restored.
+* MAS Radio Navigation Beacons are no longer added to the custom waypoints database by default.  Instead, the player must opt-in from the [MAS Settings](https://github.com/MOARdV/AvionicsSystems/wiki/MAS-Settings) dialog in the Space Center scene.  Issue #161.
 
 #### New Features
 * `fc.TargetClosestApproachSpeed()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachspeed)) and `fc.ManeuverNodeTargetClosestApproachSpeed()`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetargetclosestapproachspeed)) report the relative speed of a target at closest approach, and at closest approach after the scheduled maneuver node.  Issue #157.
@@ -77,6 +25,26 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * Methods related to [Cargo Bays](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cargo-bay) have been added.  These work with ModuleAnimateGeneric cargo bays (such as the stock 1.25m Service Bay).  Issue #160.
 * The MechJeb [Ascent Autopilot and Guidance](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#ascent-autopilot-and-guidance-category) Category now supports controlling "Force Roll" during the ascent guidance, as well as setting both the vertical roll and turn roll values.  Issue #154.
 * The [MAS Attitude Control](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#autopilot-category) is the first autopilot for MAS.  It provides attitude control similar to the advanced MechJeb SASS modes.  Issue #137.
+
+## Under Development
+
+### MAS v0.16.0
+For KSP 1.4.0 - KSP 1.4.3, unreleased.
+
+#### Known Issues
+* MAS supports localization in the KSP GUI!  If you are able to provide translations, please take a look at [the localization file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).  Currently supported languages are *en-us*.
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.  **NOTE:** The Unity update should have fixed this issue.  It has not been verified.
+
+#### ATTENTION IVA Prop Makers
+* No notices
+
+#### Fixes
+* No fixes
+
+#### New Features
+* No new features
 
 ## Earlier Releases
 
