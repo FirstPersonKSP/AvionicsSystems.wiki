@@ -8,6 +8,8 @@ The MASCamera module represents a camera installed on a part.  The camera may be
 
 When MAS loads during flight, if it finds duplicate names, it will automatically number those cameras.  For example, if several cameras were named "ExtCam" in the VAB, MAS will name them "ExtCam 1", "ExtCam 2", etc.  Which cameras receive which number is arbitrary, and it cannot be specified.  If cameras are unnamed, MAS will name them either "Camera #" or "Dock #", depending on whether the camera is on a regular part or on a docking port.
 
+Cameras are attached to transforms.  The camera lens points along the Z+ axis (the blue axis in Unity), with the right side of the camera field of view aligned with the X+ axis (red axis in Unity).  The camera moves with the transform, so if the transform is animated (such as with the MASDeployableCamera, below), the camera will move with the transform.
+
 The MASCamera is configured with the following values.  All user-configurable values and their defaults are included.
 
 ```
