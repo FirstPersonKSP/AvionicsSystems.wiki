@@ -361,6 +361,12 @@
  detailed explanation of the attitude references.
  
 
+### fc.GetManeuverPilotActive()
+
+
+ Returns 1 if the maneuver autopilot is active, 0 if it is idle.
+ 
+
 ### fc.SetAttitudePilotActive(bool active)
 
 * `active`: If true, engage the autopilot and restore the previous attitude.
@@ -403,6 +409,17 @@
  * 10 - Sun - towards the Sun, with an inertial reference frame "up".
  
 
+### fc.SetManeuverPilotActive(bool active)
+
+* `active`: If true, attempts to activate the maneuver autopilot; if false, deactivates it.
+
+**Returns**: 1 if the maneuver autopilot is active, 0 if it is not active.
+
+
+ Sets the maneuver autopilot state to active or not based on 'active'.
+ If no valid maneuver node exists, activating the maneuver pilot has no effect.
+ 
+
 ### fc.ToggleAttitudePilot()
 
 **Returns**: Returns 1 if the autopilot is now on, 0 if it is now off.
@@ -415,6 +432,14 @@
 
  **CAUTION:** If the attitude system has not been initialized, it selects an inertial reference
  attitude, which will cause problems during launch or reentry.
+ 
+
+### fc.ToggleManeuverPilot()
+
+**Returns**: 1 if the maneuver pilot is now active, 0 if it is now inactive.
+
+
+ Toggles the maneuver autopilot.
  
 
 ***
@@ -713,6 +738,16 @@
  Returns an estimate of the terrain slope at a given latitude and longitude.
  If the location is beneath the ocean, it provides the slope of the ocean floor.
  Values near the poles may be very inaccurate.
+ 
+
+### fc.SetBodyTarget(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: 1 if the command succeeds, 0 if an invalid body name or index was provided.
+
+
+ Set the vessel's target to the selected body.
  
 
 ***
@@ -1975,5 +2010,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:29 UTC on 19/May/2018.*
+*This documentation was automatically generated from source code at 18:16 UTC on 24/May/2018.*
 
