@@ -1,6 +1,6 @@
 ## Current Release
 
-### MAS v0.15.0
+### MAS v0.15.0 / v0.15.1
 For KSP 1.4.0 - KSP 1.4.3, 24 May 2018.
 
 #### Known Issues
