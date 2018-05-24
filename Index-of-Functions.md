@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 717 functions:
+**Master Function Index**, 721 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -237,6 +237,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetILSLocalizerError(double radioId):** `nav.GetILSLocalizerError(double radioId)` Returns the horizontal error fro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilslocalizererrordouble-radioid))
 * **GetILSLocalizerValid(double radioId):** `nav.GetILSLocalizerValid(double radioId)` Returns 1 if the localizer signa... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilslocalizervaliddouble-radioid))
 * **GetLights():** `fc.GetLights()` Returns 1 if the Lights action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetlights))
+* **GetManeuverPilotActive():** `fc.GetManeuverPilotActive()` Returns 1 if the maneuver autopi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetmaneuverpilotactive))
 * **GetMaxJetTemperature(double engineId, bool useKelvin):** `engine.GetMaxJetTemperature(double engineId, bool useKelvin)` Returns the maximum temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetmaxjettemperaturedouble-engineid-bool-usekelvin))
 * **GetNavAidBearing(double radioId, bool relativeBearing):** `nav.GetNavAidBearing(double radioId, bool relativeBearing)` Returns the bearing to the navai... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaidbearingdouble-radioid-bool-relativebearing))
 * **GetNavAidCrossTrackDistance(double radioId):** `nav.GetNavAidCrossTrackDistance(double radioId)` Returns the cross-track distance... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaidcrosstrackdistancedouble-radioid))
@@ -496,6 +497,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SendSoftkey(string monitorName, double softkeyNumber):** `fc.SendSoftkey(string monitorName, double softkeyNumber)` Send a softkey event to the name... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsendsoftkeystring-monitorname-double-softkeynumber))
 * **SetActionGroup(double groupID, bool active):** `fc.SetActionGroup(double groupID, bool active)` Set the specified action group t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetactiongroupdouble-groupid-bool-active))
 * **SetAttitudePilotActive(bool active):** `fc.SetAttitudePilotActive(bool active)` Set the attitude pilot to the se... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetattitudepilotactivebool-active))
+* **SetBodyTarget(object id):** `fc.SetBodyTarget(object id)` Set the vessel's target to the s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetbodytargetobject-id))
 * **SetBrakes(bool active):** `fc.SetBrakes(bool active)` Set the brakes to the specified ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetbrakesbool-active))
 * **SetCameraMode(double index, double mode):** `fc.SetCameraMode(double index, double mode)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetcameramodedouble-index-double-mode))
 * **SetDesiredLaunchAltitude(double altitude):** `mechjeb.SetDesiredLaunchAltitude(double altitude)` Set the ascent guidance desired ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetdesiredlaunchaltitudedouble-altitude))
@@ -506,6 +508,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetGimbalLimit(double newLimit):** `fc.SetGimbalLimit(double newLimit)` Change the gimbal limit for acti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetgimballimitdouble-newlimit))
 * **SetHeading(double reference, double heading, double pitch, double roll):** `fc.SetHeading(double reference, double heading, double pitch, double roll)` Engages SAS and sets the vessel'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetheadingdouble-reference-double-heading-double-pitch-double-roll))
 * **SetLights(bool active):** `fc.SetLights(bool active)` Set the state of the lights acti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetlightsbool-active))
+* **SetManeuverPilotActive(bool active):** `fc.SetManeuverPilotActive(bool active)` Sets the maneuver autopilot stat... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetmaneuverpilotactivebool-active))
 * **SetPan(double index, double setPan):** `fc.SetPan(double index, double setPan)` Adjusts the pan setting on the s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetpandouble-index-double-setpan))
 * **SetPersistent(string persistentName, object value):** `fc.SetPersistent(string persistentName, object value)` Set a persistent to  value .   v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetpersistentstring-persistentname-object-value))
 * **SetPersistentBlended(string persistentName, double value, double maxChangePerSecond):** `fc.SetPersistentBlended(string persistentName, double value, double maxChangePerSecond)` Set a persistent to  value , but... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetpersistentblendedstring-persistentname-double-value-double-maxchangepersecond))
@@ -648,6 +651,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ToggleLandingComputer():** `mechjeb.ToggleLandingComputer()` Toggles the MechJeb landing pred... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtogglelandingcomputer))
 * **ToggleLights():** `fc.ToggleLights()` Toggle the lights action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglelights))
 * **ToggleManeuverNodeExecutor():** `mechjeb.ToggleManeuverNodeExecutor()` Enables / disables Maneuver Node... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtogglemaneuvernodeexecutor))
+* **ToggleManeuverPilot():** `fc.ToggleManeuverPilot()` Toggles the maneuver autopilot. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglemaneuverpilot))
 * **ToggleParachuteArmed():** `parachute.ToggleParachuteArmed()` Toggles the armed state of any R... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutetoggleparachutearmed))
 * **TogglePersistent(string persistentName):** `fc.TogglePersistent(string persistentName)` Toggle a persistent between 0 an... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglepersistentstring-persistentname))
 * **TogglePrecisionMode():** `fc.TogglePrecisionMode()` Toggle precision control mode ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctoggleprecisionmode))
@@ -789,4 +793,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation))
 
 ***
-*This documentation was automatically generated from source code at 20:33 UTC on 19/May/2018.*
+*This documentation was automatically generated from source code at 18:16 UTC on 24/May/2018.*
