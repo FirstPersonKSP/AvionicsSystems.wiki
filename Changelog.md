@@ -44,7 +44,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * MFD1's engine status page no longer throws an error due to a function name changing in a previous MAS version.
 
 #### New Features
-* No new features
+* `fc.SetBodyTarget(id)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetbodytargetobject-id)) allows MAS to target any body using either the numeric index of the body or its name.  Issue #162.
 
 ## Earlier Releases
 
