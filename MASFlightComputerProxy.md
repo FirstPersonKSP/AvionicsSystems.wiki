@@ -430,7 +430,7 @@
  the attitude pilot (such as the launch pilot), switching off the attitude
  pilot will disengage the other pilot as well.
 
- **CAUTION:** If the attitude system has not been initialized, it selects an inertial reference
+ **CAUTION:** If the attitude system has not been initialized, it defaults to an inertial reference
  attitude, which will cause problems during launch or reentry.
  
 
@@ -2010,5 +2010,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:16 UTC on 24/May/2018.*
+*This documentation was automatically generated from source code at 21:31 UTC on 25/May/2018.*
 
