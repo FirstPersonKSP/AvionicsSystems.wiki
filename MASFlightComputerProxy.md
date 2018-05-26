@@ -367,6 +367,12 @@
  Returns 1 if the maneuver autopilot is active, 0 if it is idle.
  
 
+### fc.GetPilotActive()
+
+
+ Returns 1 if any MAS autopilot is active, 0 if all are idle.
+ 
+
 ### fc.SetAttitudePilotActive(bool active)
 
 * `active`: If true, engage the autopilot and restore the previous attitude.
@@ -2010,5 +2016,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:31 UTC on 25/May/2018.*
+*This documentation was automatically generated from source code at 12:53 UTC on 26/May/2018.*
 
