@@ -50,6 +50,8 @@
 * `radialdV`: ΔV in the radial direction at the time of the maneuver, in m/s.
 * `timeUT`: UT to schedule the maneuver, in seconds.
 
+**Returns**: 1 if the manuever node was created, 0 on any errors.
+
 
  Replace any scheduled maneuver nodes with this maneuver node.
  
@@ -1842,5 +1844,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:53 UTC on 21/May/2018.*
+*This documentation was automatically generated from source code at 12:08 UTC on 26/May/2018.*
 
