@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 721 functions:
+**Master Function Index**, 722 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -252,6 +252,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetParachuteArmed():** `parachute.GetParachuteArmed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutearmed))
 * **GetParachuteArmedOrDeployed():** `parachute.GetParachuteArmedOrDeployed()` Returns 1 is at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutearmedordeployed))
 * **GetParachuteDeployed():** `parachute.GetParachuteDeployed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutedeployed))
+* **GetPilotActive():** `fc.GetPilotActive()` Returns 1 if any MAS autopilot i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpilotactive))
 * **GetPodIsReference():** `fc.GetPodIsReference()` Returns 1 if the current IVA pod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpodisreference))
 * **GetPrecisionMode():** `fc.GetPrecisionMode()` Returns whether the controls are... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetprecisionmode))
 * **GetPropellerBoost(double engineId):** `engine.GetPropellerBoost(double engineId)` Get the current supercharger/tur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetpropellerboostdouble-engineid))
@@ -793,4 +794,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 21:31 UTC on 25/May/2018.*
+*This documentation was automatically generated from source code at 12:53 UTC on 26/May/2018.*
