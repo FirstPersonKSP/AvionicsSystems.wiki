@@ -217,13 +217,15 @@ will occur.
 
 ## INT_LIGHT
 
-This action is used to control interior lights.
+This action is used to control interior lights.  The color and intensity of the light may be changed from what is embedded in the IVA model using this component.
 
 ```
 INT_LIGHT
 {
   name = Mk1 Cockpit
   lightName = Point light
+  //color = 255, 255, 255, 255
+  //intensity = 1
   variable = fc.GetPersistent("Interior Lights")
   //range = 0.5, 1.5
 }
@@ -231,6 +233,8 @@ INT_LIGHT
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
 * **lightName**: Required.  The name of the lights to control.
+* **color**: Optional.  When present, the interior light colors are set to this value.  Note that the R, G, B, and A color values may be variable.
+* **intensity**: Optional.  When present, the intensity of the interior light may be changed using a variable for this field.  MAS clamps the values to between 0 and 8 (although 1 is probably a good maximum).
 * **variable**: Required.  The name of the variable script to evaluate.
 * **range**: Optional.  When present, the Int Light operates in threshold mode.  When absent, it operates
 in boolean mode.
