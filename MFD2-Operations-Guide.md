@@ -34,7 +34,11 @@ This page provides the option to configure the MechJeb Ascent Autopilot prior to
 
 This page also displays a map of the current world (for Kerbin, Mun, or Minmus) identifying where the vessel currently is.  It also has signal lamps for MechJeb (indicating if it is installed and available) and the MechJeb Ascent Autopilot (indicating if the autopilot is engaged).
 
-One feature to note with this page - some soft keys have a yellowish border, while some have a bluish border.  Some soft keys are used to toggle a mode on or off.  For instance, the AUTO button (Soft Key R2) toggles the MechJeb ascent autopilot.  When the pilot is on, the soft key will have a yellowish border.  However, in this screen shot, it is off, so it has a bluish border.  The ALT key has the brighter yellowish border to indicate that the page is configured to edit the target launch altitude.  Likewise, the altitude window below it has a bright border.
+If MechJeb is not installed, this page doesn't really do anything.
+
+A couple of things to note with this page - some soft keys have a yellowish border, while some have a bluish border.  Some soft keys are used to toggle a mode on or off.  For instance, the AUTO button (Soft Key R2) toggles the MechJeb ascent autopilot.  When the pilot is on, the soft key will have a yellowish border.  However, in this screen shot, it is off, so it has a bluish border.
+
+The ALT key has the brighter yellowish border to indicate that the page is configured to edit the target launch altitude.  Likewise, the altitude window below it has a bright border.  When the crew presses the INC soft key, its border will switch to the highlight color, and ALT will switch to bluish.  This is how MFD2 designates multiple exclusive keys (radio buttons, in desktop UI parlance).
 
 ### Active Soft Keys
 
@@ -59,7 +63,15 @@ The Launch page provides information about the vessel and its orbit for use duri
 
 ![MFD2_Launch](https://imageshack.com/a/img923/7972/NbQrQS.jpg)
 
-**(TODO)**
+The Launch page provides essential information during the trip to orbit.  The upper-left corner displays the vessel's current altitude (ASL) as well as the current Ap, Pe and times to both apsides, as well as the inclination.  Near the center-top is an estimate of the delta-V remaining in the current stage as well as the settings for altitude and inclination that were set on the Pre-Launch page.
+
+Along the right are status lamps for MechJeb available and the Ascent Autopilot (the same as the Pre-Launch page) as well as warning lamps for FUEL (low fuel) and ENGINE (engine flameout), and a STAGE lamp (stage ready / stage locked).
+
+On the left side, below the orbit status fields, are readouts for static and dynamic pressure, as well as vertical speed, surface speed, and orbital speed.  Below those readouts are graphs for the current throttle position and current stage fuel.
+
+The lower-center of the page shows a navball / attitude indicator with heading, pitch, and roll fields, as well as sideslip and angle-of-attack.  The error needles (the yellow-orange lines coming from the right side and the bottom side of the navball) report the error relative to the current prograde (surface, orbit, or target velocity).
+
+A G meter is on the lower-right of the page.
 
 ### Active Soft Keys
 * AUTO - Engage/disengaged the MechJeb Ascent Autopilot (does nothing if MJ is not installed).
