@@ -52,6 +52,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * `fc.SetBodyTarget(id)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetbodytargetobject-id)) allows MAS to target any body using either the numeric index of the body or its name.  Issue #162.
 * The [MAS Maneuver Autopilot](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#autopilot-category) is now available.  Issue #137.
 * The [INT_LIGHT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#int_light) component may now control the color and intensity of interior lights in addition to switching them on or off.  Issue #164.
+* MAS's FixedUpdate processing overhead has been reduced.  Local testing has shown about a 20% reduction in time spent updating variables.  This change may help lower-spec computers.  Issue #166.
 
 ## Earlier Releases
 
