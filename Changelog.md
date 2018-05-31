@@ -39,8 +39,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 
 #### ATTENTION IVA Prop Makers
 * MFD2's maneuver control pages now use the (still experimental) MAS Maneuver Autopilot (see New Features, below).  MechJeb is no longer required to execute maneuver nodes automatically.
-* There is now a note in [MODEL_SCALE](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#model_scale) warning of side-effects of the scaling, including potential misplacement of text.  This issue has been present all along, and there is no likely fix.
-* The ASET_HUD has been imported to MAS (prop name MAS_ASET_HUD).
+* The ASET_HUD has been imported to MAS (prop name MAS_ASET_HUD).  This prop requires [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/) to be installed.
 
 #### Fixes
 * MFD1's engine status page no longer throws an error due to a function name changing in a previous MAS version.
