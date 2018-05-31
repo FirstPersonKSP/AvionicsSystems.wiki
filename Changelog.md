@@ -39,6 +39,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 
 #### ATTENTION Players
 * MAS uses its own maneuver planner (accessible from the MFD2 PLAN page) as well as its own Maneuver Autopilot (accessible from the MFD2 PLAN and MFD2 MNVR pages).  These may be buggy, but I would like feedback on both.  If you prefer using MechJeb to plan or to execute maneuvers, it is still accessible from the MechJeb control panel (in the lower-central portion of the MRK-DM IVA).
+* MFD2 (the modern MAS MFD design) now has an [operations guide](https://github.com/MOARdV/AvionicsSystems/wiki/MFD2-Operations-Guide) on the wiki.  This is still a work-in-progress.
 
 #### ATTENTION IVA Prop Makers
 * MFD2's maneuver control pages now use the (still experimental) MAS Maneuver Autopilot (see New Features, below).  MechJeb is no longer required to execute maneuver nodes automatically.
