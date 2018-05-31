@@ -37,30 +37,23 @@ GameData +
 
 The contents of each directory are:
 
-* MOARdV/AvionicsSystems: The MAS plugin, the MoonSharp Lua interpreter, and other
- required files.  If you delete this directory, the mod will not work.
-* MOARdV/FlightSystems: Config files for MAS-enabled IVAs, and MM configs to supplement
-the IVAs.  A text file is included for each IVA that provides supplemental information about that IVA.
-* MOARdV/MAS_ASET: MAS-enabled props using alexustas's [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/) pack.  These
- DO NOT replace RPM props.  They are the props I use for developing and testing MAS.
+* MOARdV/AvionicsSystems: The MAS plugin, the MoonSharp Lua interpreter, and other required files.  If you delete this directory, the mod will not work.
+* MOARdV/FlightSystems: Config files for MAS-enabled IVAs, and MM configs to supplement the IVAs.  A text file is included for each IVA that provides supplemental information about that IVA.
+* MOARdV/MAS_ASET: MAS-enabled props using alexustas's [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/) and [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/) packs.  These props DO NOT replace RPM props.  They are the props I use for developing and testing MAS.
  If you are not using one of my MAS-enabled IVAs, you do not have to keep this directory.
 * MOARdV/MFD: Page definitions, text, and textures for MFDs.
-* MOARdV/Props: Props developed by alexustas that are not part of his official
- props packs that may be used in my MAS-enabled IVAs.  Like the MAS_ASET directory,
- you do not need to keep this directory if you're not using one of my IVAs.
-* MOARdV/Scripts: Lua scripts used by the props in MOARdV/Props.  You can use
- these for reference writing your own scripts, or you can delete them if you're deleting
- the Props directory.
+* MOARdV/Props: Props developed by alexustas that are not part of his official props packs that may be used in my MAS-enabled IVAs.  Like the MAS_ASET directory, you do not need to keep this directory if you're not using one of my IVAs.
+* MOARdV/Scripts: Lua scripts used by the props in MOARdV/Props.  You can use these for reference writing your own scripts, or you can delete them if you're deleting the Props directory.
 * MOARdV/Sounds: Sound files bundled as part of the MAS installation.
 
 ### Playing
 
-Start KSP.  In the VAB (or the SPH, if you're one of those spaceplane players :-) ), grab the Yarbrough command pod and put its heat shield beneath it.  Build the rest of a spaceship.
+Start KSP.  In the VAB (or the SPH, if you're one of those spaceplane players :-) ), grab the MRK-DM command pod and put its heat shield beneath it.  Build the rest of a spaceship.
 
-Some things to note: cameras in MAS behave a little differently than they did in RPM.  Most importantly, you *must* name each camera.  To do this: in the editor, right-click the camera.  There is a button to change its name.  Click that, and type in a name.  Each name should be unique, and you should probably give it a useful name.  However, if there is a camera on a docking port module, it should already have the name "DockCam".  Do not change this name - this is how the MFD is able to select the docking port view during docking operations.
+Some things to note: cameras in MAS behave a little differently than they did in RPM.  Most importantly, you *should* name each camera.  To do this: in the editor, right-click the camera.  There is a button to change its name.  Click that, and type in a name.  Each name should be unique, and you should probably give it a useful name.
 
 The SDHI Para-docks (both the Clamp-o-Tron and IACBM) have docking cameras and radars, as does the stock Clamp-o-Tron (1.25m variant).  The ALCOR external camera part has a camera installed on it, as well.  Remember to name each ALCOR camera in the VAB.
 
-Once you're done building, launch the ship.  When everything settles down, switch to IVA view.  You'll be in the left seat, with three MFDs, a fancy FDAI NavBall, and lots of buttons in front of you.  On the left panel, below the side window, are the light switches and dimmer knobs.  Adjust the instrument panel and cabin lights until you're happy.
+Once you're done building, launch the ship.  When everything settles down, switch to IVA view.  You'll be in the left seat, with three MFDs, a couple of smaller displays, and lots of buttons.  On the left panel are the light switches and dimmer knobs.  Adjust the instrument panel and cabin lights until you're happy.
 
-Start pushing buttons!  (or, read the [[Yarbrough Quickstart]] for better instructions)
+Start pushing buttons!  (or, read the [[Yarbrough Quickstart]] or [[MFD2 Operations Guide]] for somewhat better instructions)
