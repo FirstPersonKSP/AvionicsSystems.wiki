@@ -6,7 +6,9 @@ Take a look at the first parts of the [[Introduction]] to get a quick sketch of 
 
 ## Requirements
 
-Most prop config files in the ASET_Props directory require alexustas' [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/).  The core Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVA requires installation of the command pod from the appropriate mod (see the [readme](https://github.com/MOARdV/AvionicsSystems/blob/master/README.md)).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
+Most prop config files in the MAS_ASET directory require alexustas' [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/).  Some prop config files in the MAS_ASET directory require alexustas's [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/) props pack.
+
+The core MOARdV's Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVA requires installation of the command pod from the appropriate mod (see the [readme](https://github.com/MOARdV/AvionicsSystems/blob/master/README.md)).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
 
 Many / most IVAs using MAS require **Module Manager**, which is not included in the MAS distribution.  Visit [Module Manager](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-130-module-manager-281-june-29th-2017-with-n-cats-physics/) on the KSP forum to get your copy.
 
