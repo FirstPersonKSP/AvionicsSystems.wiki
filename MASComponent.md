@@ -245,8 +245,6 @@ in boolean mode.
 This action is used to scale a transform (and its children).  It supports Boolean Mode, Threshold Mode,
 and Blend Mode.
 
-Use caution with this feature - the scale is applied immediately, before actions listed later in the same config are created, so it is possible that a Model Scale can affect the placement of text if that text's transform is a child of the Model Scale.  As a best practice, the MODEL_SCALE node should be placed at the end of the MASComponent configuration, after any other nodes that configure a child of the MODEL_SCALE's transformation.
-
 ```
 MODEL_SCALE
 {
