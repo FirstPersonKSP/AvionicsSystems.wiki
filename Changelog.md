@@ -38,10 +38,13 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) segments occasionally appear as bowties.  In addition, the texture UV pattern repeats at a different rate on line segments that are a different length.  Both of these are Unity issues.  **NOTE:** The Unity update should have fixed this issue.  It has not been verified.
 
 #### ATTENTION IVA Prop Makers
-* MFD2's maneuver control pages now use the MAS Maneuver Autopilot (see New Features, below).  MechJeb is no longer required to execute maneuver nodes automatically.
+* MFD2's maneuver control pages now use the (still experimental) MAS Maneuver Autopilot (see New Features, below).  MechJeb is no longer required to execute maneuver nodes automatically.
+* There is now a note in [MODEL_SCALE](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#model_scale) warning of side-effects of the scaling, including potential misplacement of text.  This issue has been present all along, and there is no likely fix.
+* The ASET_HUD has been imported to MAS (prop name MAS_ASET_HUD).
 
 #### Fixes
 * MFD1's engine status page no longer throws an error due to a function name changing in a previous MAS version.
+* -force-glcore on Windows no longer causes textures, the nav ball, and most other MFD components to disappear.  Issue #168.
 
 #### New Features
 * `fc.SetBodyTarget(id)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetbodytargetobject-id)) allows MAS to target any body using either the numeric index of the body or its name.  Issue #162.
