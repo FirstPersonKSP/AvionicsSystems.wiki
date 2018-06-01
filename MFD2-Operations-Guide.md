@@ -1,5 +1,7 @@
 This page provides an overview for using the MAS MFD2 prop.
 
+Note that a number of pages are still under development, and they may be incomplete.
+
 ## Standby
 
 The Standby page is the default starting page for the MFD.  It provides a launching point to access multiple pages.  It also serves as a good page to use for familiarization with several MFD2 features and conventions.
@@ -81,3 +83,36 @@ A G meter is on the lower-right of the page.
 * PRE- - The Pre-Launch configuration page.
 * ORBIT - The Orbital Information page.
 * STBY - The Standby page.
+
+## Orbit
+
+The Orbit page provides an overview of on-orbit data, such as current altitude and speed and basic orbital parameters (Ap, Pe, inclination, period).  It also is the central page to access most of the other in-flight pages.
+
+![MFD2_Orbit1](https://imageshack.com/a/img923/1506/6T6NgT.jpg)
+
+The Orbit page can provide a map of Kerbin (or the Mun or Minmus) showing the vessel's current location and its orbital track.  It can also display a target's location and track, as well as navigation waypoints, planned maneuvers, point-of-impact, and current Comm Net relay.  Pressing the left / right arrow keys will bring up the orbital schematic page:
+
+![MFD2_Orbit2](https://imageshack.com/a/img924/362/mcQxnu.jpg)
+
+(Note that the schematic display is still under development - it is a little bit buggy).
+
+When targets or waypoints are active, some information about them are displayed on this page.
+
+This page also includes signal lamps to indicate when onboard Radar is active (RADAR), when a target is being tracked (TARGET), when a maneuver node is scheduled (NODE), when staging is available (STAGE), when a waypoint is active (NAV), when RCS is armed (RCS), when one of the MAS autopilots is active (PILOT), and when SAS is enabled (SAS).  In addition, the currently-active SAS mode icon is displayed next to the SAS lamp.
+
+### Active Soft Keys
+* Left / Right Arrows - switch between orbital map view and orbital schematic view.
+
+### Accessible Pages
+* NAVBALL - The attitude indicator page.
+* NAV - Navigation Waypoint selection page.
+* PLAN - The Maneuver Planning page.
+* MNVR - The Maneuver Execution page.
+* LAUNCH - The launch operations page.
+* LAND - The re-entry / landing page
+* STBY - The Standby page.
+* TARGET - Target selection.
+* RSRC - Configurable resource display.
+* RNDZ - Rendezvous approach.
+* SYSTEM - Additional Systems pages (under development).
+* CAMERA - External camera display.
