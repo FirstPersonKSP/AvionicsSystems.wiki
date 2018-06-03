@@ -94,6 +94,7 @@ This documentation is automatically generated from the source code.  In addition
 * [[MASINavigation]] - `nav` - Interfaces to planetary navigation functions, including [[Radio Navigation]] emulation and Waypoint selection.
 * [[MASIRealChute]] - `parachute` - The interface with the RealChute mod and methods to control stock parachutes.
 * [[MASITransfer]] - `transfer` - The interface to interplanetary transfer calculations such as those found in the Protractor mod and the MAS Maneuver Planner, which allows for basic orbital maneuvers.
+* [[MASIVTOL]] - `vtol` - The interface with the WBI VTOL Manager mod.
 
 ### Fonts
 
