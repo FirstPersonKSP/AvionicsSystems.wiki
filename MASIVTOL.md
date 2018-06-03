@@ -1,0 +1,69 @@
+# MASIVTOL.cs
+
+
+ MASIVTOL is the AvionicsSystems interface with the Wild Blue Industries VTOL manager.
+ 
+
+### vtol.Available()
+
+
+ Indicates whether the Wild Blue Industries VTOL manager mod is available.
+ 
+
+### vtol.ChangeVerticalSpeed(double amount)
+
+
+ Increase (positive amount) or decrease (negative amount) the
+ commanded vertical speed in m/s.
+ 
+
+### vtol.GetHover()
+
+
+ Returns 1 if the VTOL manager reports that this vessel is in hover mode.  Returns 0 otherwise.
+ 
+
+### vtol.GetThrustMode()
+
+
+ Returns the current thrust mode for the VTOL engines.  If none are
+ available, returns 1 (forward).
+
+ Valid return values:
+ * -1: Reverse Thrust
+ * 0: VTOL Thrust
+ * 1: Forward Thrust
+ 
+
+### vtol.GetVerticalSpeed()
+
+
+ Returns the commanded vertical speed in m/s.
+ 
+
+### vtol.KillVerticalSpeed()
+
+
+ Set the commanded vertical speed to zero.
+ 
+
+### vtol.SetThrustMode(double mode)
+
+**Returns**: 1 if the mode was changed, 0 if it was not
+
+
+ Set the VTOL manager thrust mode.  Valid settings are:
+ * -1: Reverse Thrust
+ * 0: VTOL Thrust
+ * 1: Forward Thrust
+ 
+
+### vtol.ToggleHover()
+
+
+ Toggles VTOL hover mode.
+ 
+
+***
+*This documentation was automatically generated from source code at 15:21 UTC on 3/Jun/2018.*
+
