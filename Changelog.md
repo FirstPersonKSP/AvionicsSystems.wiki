@@ -50,7 +50,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * No fixes
 
 #### New Features
-* No features
+* MAS can interact with the Wild Blue Industries VTOL Manager, as found in the [Flying Saucers](https://forum.kerbalspaceprogram.com/index.php?/topic/173857-14x-pre-release-live-kerbal-flying-saucers-build-flying-saucers-in-ksp/) mod.  Interaction is presently limited to controlling thrust vector direction and hover mode.  Issue #169.
 
 ## Earlier Releases
 
