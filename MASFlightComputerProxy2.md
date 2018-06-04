@@ -1219,6 +1219,42 @@
  it is converted to a string, and then `addon` is added.
  
 
+### fc.GetPersistent(string persistentName)
+
+* `persistentName`: The name of the persistent variable to query.
+
+**Returns**: The value of the persistent, or its name if it does not exist.
+
+
+ Return value of the persistent.  Strings are returned as strings,
+ numbers are returned as numbers.  If the persistent does not exist
+ yet, the name is returned.
+ 
+
+### fc.GetPersistentAsNumber(string persistentName)
+
+* `persistentName`: The name of the persistent variable to query.
+
+**Returns**: The numeric value of the persistent, or 0 if it either does not
+ exist, or it cannot be converted to a number.
+
+
+ Return the value of the persistent as a number.  If the persistent
+ does not exist yet, or it is a string that can not be converted to
+ a number, return 0.
+ 
+
+### fc.GetPersistentExists(string persistentName)
+
+* `persistentName`: The persistent variable name to check.
+
+**Returns**: 1 if the variable contains initialized data, 0 if it does not.
+
+
+ Returns 1 if the named persistent variable has been initialized.  Returns 0
+ if the variable does not exist yet.
+ 
+
 ### fc.SetPersistent(string persistentName, object value)
 
 * `persistentName`: The name of the persistent variable to change.
@@ -1354,6 +1390,11 @@
 
  For all of these components, if the player has changed the `ElectricCharge` field
  in the MAS config file, these components will track that resource instead.
+
+ The Fuel Cell methods track any ModuleResourceConverter that outputs
+ ElectricCharge, unless a different resource converter tracker has been installed
+ with a higher priority.  For general-purpose ModuleResourceConverter tracking,
+ refer to Resource Converter category.
  
 
 ### fc.AlternatorCount()
@@ -1844,5 +1885,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:08 UTC on 26/May/2018.*
+*This documentation was automatically generated from source code at 21:32 UTC on 4/Jun/2018.*
 
