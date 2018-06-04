@@ -3,6 +3,7 @@
 ## Contents
 
 * [Resources](#resources-category)
+* [Resource Converter](#resource-converter-category)
 * [SAS](#sas-category)
 * [Speed, Velocity, and Acceleration](#speed-velocity-and-acceleration-category)
 * [Staging](#staging-category)
@@ -487,6 +488,107 @@
  Returns 1 when there is at least 0.0001 units of power available
  to the craft.  By default, 'power' is the ElectricCharge resource,
  but users may change that in the MAS config file.
+ 
+
+***
+## Resource Converter Category
+
+
+ The Resource Converter category allows an IVA creator to register to track specific resources
+ converters (ModuleResourceConverter) that are of interest to the IVA.  By default, the
+ MASFlightComputer installs a Resource Converter tracker for "ElectricCharge" (or whatever
+ override resource is configured in the persistent file) as `id` number 0.  This tracker
+ is used to provide information for the Fuel Cell functions (FuelCellCount(), etc).
+
+ Any number of trackers may be installed.  The only requirement is that each must be given a
+ unique `id` that is a positive integer (1 or higher).  When assigning a ModuleResourceConverter
+ that has multiple outputs to a group, MAS will place it in the group with the highest `id`.
+
+ For example, say a ModuleResourceConverter took "Water" as an input, and it generated "LqdHydrogen"
+ and "Oxidizer" for output.  If Resource Converter group 1 tracked "LqdHydrogen" output and group 2
+ tracked "Oxidizer", then this resource converter would be assigned to group 2, since it is the
+ highest priority resource of the two listed.
+
+ If an IVA tries to register more than one resource type to the same `id`, only the first
+ one found will be registered.  For instance, if a MASFlightComputer script attempts to
+ call `fc.TrackResourceConverter(1, "LqdHydrogen")` and then calls `fc.TrackResourceConverter(1, "Oxidizer")`,
+ then group 1 will track "LqdHydrogen".  MAS will return a -1 on the second call to indicate that
+ the requested group id is already in use with a different resource.
+ 
+
+### fc.GetResourceConverterActive(double id)
+
+* `id`: The id number of the resource converter group to query.  Must be an integer 0 or larger.
+
+**Returns**: 1 if any selected resource converter is switched on; 0 otherwise.
+
+
+ Returns 1 if at least one resource converter in the group selected by `id` is enabled; 0 otherwise.
+ 
+
+### fc.ResourceConverterCount(double id)
+
+* `id`: The id number of the resource converter group to query.  Must be an integer 0 or larger.
+
+
+ Returns the number of resource converters that generate the output selected by the
+ resource converter group `id`.
+ 
+
+### fc.ResourceConverterOutput(double id)
+
+* `id`: The id number of the resource converter group to query.  Must be an integer 0 or larger.
+
+**Returns**: Units of the resource generated per second.
+
+
+ Returns the current output of installed fuel cells.
+ 
+
+### fc.ToggleResourceConverterActive(double id)
+
+* `id`: The id number of the resource converter group to query.  Must be an integer 0 or larger.
+
+**Returns**: 1 if resource converters are now active, 0 if they're off or they could not be toggled.
+
+
+ Toggles the resource converter group selected by `id` on or off.
+ 
+
+### fc.TrackResourceConverter(double id, string resourceName)
+
+* `id`: The id number to assign to this resource.  Must be an integer 1 or larger.
+* `resourceName`: The name of the resource (from the `name` field of a RESOURCE_DEFINITION).
+
+**Returns**: 1 if the converter was registered (or was already registered with the same id), -1 if a resource converter was registered using that `id` with a different `resourceName`,
+ and 0 if an invalid `id` was provided.
+
+
+ Registers a family of Resource Converters with MAS.  A resource converter is defined by two components:
+ the `id` and the `resourceName`.
+
+ The `id` defines the priority, with larger numbers indicating
+ a higher priority.  When a specific ModuleResourceConverter has more than one output,
+ MAS will add the module to the highest-priority tracked resource converter.
+
+ For example, if a particular resource converter outputs "LiquidFuel" and "Oxidizer", and
+ "LiquidFuel" is registered as `id = 1`, and "Oxidizer" is registered as `id = 2`, then MAS
+ will treat that resource converter as `id = 2` with an "Oxidizer" output.
+
+ If more than one call to `TrackResourceConverter` uses the same `id` with different `resourceName`
+ values, only the first such call applies.  Additional calls using a different `resourceName` will
+ have no effect, and `TrackResourceConverter()` will return -1.
+
+ `id` must be a positive number.  `id = 0` is reserved for "ElectricCharge", which corresponds with
+ the Fuel Cell methods.  If a call to `TrackResourceConverter` uses "ElectricCharge" with an `id`
+ greater than zero, then the Fuel Cell methods will behave as if no fuel cells
+ are installed.
+
+ The `resourceName` must be one of the `name` fields for a `RESOURCE_DEFINITION`, such as
+ "ElectricCharge" in GameData/Squad/Resources/ResourcesGeneric.cfg.  If an invalid `resourceName`
+ is provided (for instance, if it is for a resource included in a mod that is not installed),
+ there are no errors - MAS behaves as if there are no relevant resource converters.
+
  
 
 ***
@@ -1993,5 +2095,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:33 UTC on 19/May/2018.*
+*This documentation was automatically generated from source code at 22:01 UTC on 4/Jun/2018.*
 
