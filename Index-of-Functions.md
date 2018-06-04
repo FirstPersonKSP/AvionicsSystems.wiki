@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 733 functions:
+**Master Function Index**, 738 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -281,6 +281,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetReactionWheelActive():** `fc.GetReactionWheelActive()` Returns 1 if at least one reacti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetreactionwheelactive))
 * **GetReactionWheelAuthority():** `fc.GetReactionWheelAuthority()` Returns the current reaction whe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetreactionwheelauthority))
 * **GetReactionWheelDamaged():** `fc.GetReactionWheelDamaged()` Returns 1 if at least one reacti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetreactionwheeldamaged))
+* **GetResourceConverterActive(double id):** `fc.GetResourceConverterActive(double id)` Returns 1 if at least one resour... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetresourceconverteractivedouble-id))
 * **GetSAS():** `fc.GetSAS()` Returns 1 if SAS is on, 0 otherw... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsas))
 * **GetSASMode():** `fc.GetSASMode()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsasmode))
 * **GetSASSMode():** `mechjeb.GetSASSMode()` Returns the number of the curren... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetsassmode))
@@ -473,6 +474,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Remap(double value, double bound1, double bound2, double map1, double map2):** `fc.Remap(double value, double bound1, double bound2, double map1, double map2)` Remaps  value  from the range [ ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcremapdouble-value-double-bound1-double-bound2-double-map1-double-map2))
 * **RendezvousAutopilotActive():** `mechjeb.RendezvousAutopilotActive()` Returns 1 if the rendezvous auto... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebrendezvousautopilotactive))
 * **Reset():** `mechjeb.Reset()` Resets / disables all auto pilot... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebreset))
+* **ResourceConverterCount(double id):** `fc.ResourceConverterCount(double id)` Returns the number of resource c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourceconvertercountdouble-id))
+* **ResourceConverterOutput(double id):** `fc.ResourceConverterOutput(double id)` Returns the current output of in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourceconverteroutputdouble-id))
 * **ResourceCount():** `fc.ResourceCount()` Returns the total number of reso... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcecount))
 * **ResourceCurrent(object resourceId):** `fc.ResourceCurrent(object resourceId)` Returns the current amount of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcecurrentobject-resourceid))
 * **ResourceDelta(object resourceId):** `fc.ResourceDelta(object resourceId)` Returns the instantaneous change... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcedeltaobject-resourceid))
@@ -674,12 +677,14 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ToggleRCSTranslate():** `fc.ToggleRCSTranslate()` Toggle RCS translation control. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglercstranslate))
 * **ToggleReactionWheel():** `fc.ToggleReactionWheel()` Toggle the reaction wheels. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglereactionwheel))
 * **ToggleRendezvousAutopilot():** `mechjeb.ToggleRendezvousAutopilot()` Engages / disengages the MechJeb... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtogglerendezvousautopilot))
+* **ToggleResourceConverterActive(double id):** `fc.ToggleResourceConverterActive(double id)` Toggles the resource converter g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctoggleresourceconverteractivedouble-id))
 * **ToggleSAS():** `fc.ToggleSAS()` Toggles SAS on-to-off or vice-ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctogglesas))
 * **ToggleSASSpeedMode():** `fc.ToggleSASSpeedMode()` Toggles the SAS speed mode. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctogglesasspeedmode))
 * **ToggleSolarPanel():** `fc.ToggleSolarPanel()` Deploys / undeploys solar panels... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglesolarpanel))
 * **ToggleStageLocked():** `fc.ToggleStageLocked()` Toggle the stage lock on or off.... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctogglestagelocked))
 * **ToggleTargetFilter(double vesselType):** `fc.ToggleTargetFilter(double vesselType)` Toggles the specified vesselType... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctoggletargetfilterdouble-vesseltype))
 * **ToggleThrustReverser():** `engine.ToggleThrustReverser()` Toggles installed thrust reverse... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginetogglethrustreverser))
+* **TrackResourceConverter(double id, string resourceName):** `fc.TrackResourceConverter(double id, string resourceName)` Registers a family of Resource C... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctrackresourceconverterdouble-id-string-resourcename))
 * **TransferEjectionAngle():** `transfer.TransferEjectionAngle()` Reports the ejection angle when ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertransferejectionangle))
 * **TransferOberthEjectionAngle():** `transfer.TransferOberthEjectionAngle()` Returns the ejection angle requi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertransferoberthejectionangle))
 * **TransferPhaseAngle():** `transfer.TransferPhaseAngle()` Returns the phase angle required... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertransferphaseangle))
@@ -741,7 +746,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 ***
 
 ### Categories
-**Master Category Index**, 60 categories:
+**Master Category Index**, 61 categories:
 
 * **Abort:** `fc` The Abort action and the GetAbort query belong in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#abort-category))
 * **Action Groups:** `fc` Variables and actions related to player-configured action groups... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#action-groups-category))
@@ -790,6 +795,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **RCS:** `fc` The RCS controls may be accessed in this category along with sta... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#rcs-category))
 * **Reaction Wheels:** `fc` Methods for controlling and reporting information from reaction ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#reaction-wheels-category))
 * **Rendezvous Autopilot:** `mechjeb` The Rendezvous Autopilot category contains methods to interact w... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#rendezvous-autopilot-category))
+* **Resource Converter:** `fc` The Resource Converter category allows an IVA creator to registe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#resource-converter-category))
 * **Resources:** `fc` The resource methods report the availability of various resource... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#resources-category))
 * **SAS:** `fc` The SAS section provides methods to control and query the state ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#sas-category))
 * **SASS:** `mechjeb` MechJeb's SASS attitude control system can be queried and contro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#sass-category))
@@ -805,4 +811,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 15:21 UTC on 3/Jun/2018.*
+*This documentation was automatically generated from source code at 22:01 UTC on 4/Jun/2018.*
