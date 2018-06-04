@@ -9,6 +9,7 @@ MODULE
   baseDisruptionChance = 0.0
   requiresPower = false
   powerOnVariable = ""
+  startupScript = ""
 
   PERSISTENT_VARIABLES
   {
@@ -31,6 +32,7 @@ MODULE
 * **baseDisruptionChance** - A number between 0 (never) and 1 (always) that controls the likelihood each FixedUpdate of g forces in excess of the gLimit causing a power disruption. See below for more information on this feature.
 * **requiresPower** - Indicates whether the craft running out of ElectricCharge (or whatever the power resource is in the MAS config file) can disrupt instruments. Setting this to `true` can cause instrumentation to black out if batteries are depleted.
 * **powerOnVariable** - An optional variable that is evaluated to control power disruption. See below for more information on this feature.
+* **startupScript** - An optional function that is run once when the MASFlightComputer initializes.  This function is executed prior to loading and configuring props.
 
 ### PERSISTENT_VARIABLES
 This is an optional node that may be used to pre-configure some persistent variables in the pod. Each persistent variable is listed on its own line, and it is assigned its initial value (either a number or a string). In the above example, the pod pre-configures the persistent variable `MAS_IMP_Mode_Select` to 1. If no persistent variables need configured, this node may be omitted.
