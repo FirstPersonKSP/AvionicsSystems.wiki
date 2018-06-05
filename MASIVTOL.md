@@ -17,6 +17,15 @@
  commanded vertical speed in m/s.
  
 
+### vtol.GetEnginesActive()
+
+**Returns**: 1 if engines are active, otherwise 0.
+
+
+ Returns 1 if the engines managed by the VTOL manager are active, or 0 if they are
+ shut down, or if there are no managed engines.
+ 
+
 ### vtol.GetHover()
 
 
@@ -58,6 +67,18 @@
  * 1: Forward Thrust
  
 
+### vtol.ToggleEngines()
+
+**Returns**: 1 if engines toggled, 0 if there is no manager.
+
+
+ Toggles engines managed by the VTOL manager.
+
+ Note that these engines are also reported and controlled through the
+ standard `fc` engine interface, so it is possible to switch them on
+ and off through both.
+ 
+
 ### vtol.ToggleHover()
 
 
@@ -65,5 +86,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:38 UTC on 3/Jun/2018.*
+*This documentation was automatically generated from source code at 12:31 UTC on 5/Jun/2018.*
 
