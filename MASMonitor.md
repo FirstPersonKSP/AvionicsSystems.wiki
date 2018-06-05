@@ -190,6 +190,8 @@ IMPORTANT
 
 because the NOTIFICATION is a lower-priority message, and the Compound Text was configured to display only the top two texts.
 
+A Compound Text node should contain at least one TEXT child node, but it's intended to contain many (MAS does not impose a limit).
+
 ```
 COMPOUND_TEXT
 {
@@ -220,10 +222,10 @@ omitted, the default found in MASMonitor is used.
 * **position**: Optional.  Default (0, 0).  An offset from the upper-left corner for the text being rendered.  The offset is in units of character columns and rows, not pixels.  The row and column size is based on the 'fontSize' of the MASMonitor, not the optional 'fontSize' specified in the COMPOUND_TEXT node.
 * **maxLines**: Required.  Tells MAS the maximum number of lines to display.
 
-In addition, each Compound Text node contains child TEXT nodes.  These describe the text that is displayed, the conditions to display that text, and the priority of the text (TEXT nodes listed earlier take priority over TEXT nodes listed later).
+In addition, each Compound Text node contains child TEXT nodes (possibly many).  These describe the text that is displayed, the conditions to display that text, and the priority of the text (TEXT nodes listed earlier take priority over TEXT nodes listed later).  The 'text' entry for each TEXT node should be a single line of text (no '$$$' line breaks), since MAS can not track line breaks embedded in the 'text' field.  If multiple lines of text are needed, list each one as a separate TEXT node using the same 'variable' and 'range' settings.
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the TEXT child node.
-* **text**: Optional.  If not present, will insert a blank line, allowing space between different categories of notices.  When present, this is the text that is displayed when this TEXT child node is visible.  Note that you should not use line break tokens '$&$' in these text fields, since COMPOUND_TEXT will not account for them.
+* **text**: Optional.  If not present, will insert a blank line, allowing space between different categories of notices.  When present, this is the text that is displayed when this TEXT child node is visible.
 * **variable**: Optional.  When present, the variable will control whether this text is rendered or not.  When missing, this text is always visible.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
 
