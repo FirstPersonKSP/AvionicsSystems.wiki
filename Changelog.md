@@ -52,6 +52,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 #### New Features
 * MAS can interact with the Wild Blue Industries VTOL Manager, as found in the [Flying Saucers](https://forum.kerbalspaceprogram.com/index.php?/topic/173857-14x-pre-release-live-kerbal-flying-saucers-build-flying-saucers-in-ksp/) mod.  Interaction is presently limited to controlling thrust vector direction and hover mode.  Issue #169.
 * The [MASFlightComputer](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer) now supports running an optional startup script when it initializes, allowing IVA-specific customization of the MAS state.
+* The [Resource Converter](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#resource-converter-category) category contains functions for interacting with parts that have ModuleResourceConverter.  The IVA creator can register for resource conversions that need to be tracked (such as using `startupScript` in MASFlightComputer, as mentioned in the previous entry), and then use these functions to control toggling the tracked resource converters on or off, tracking how much resource they generate, or even whether they were installed.  By default, MAS installs "ElectricCharge" in group 0, which is also used by the Fuel Cell functions in the Power category.  Issue #170.
 
 ## Earlier Releases
 
