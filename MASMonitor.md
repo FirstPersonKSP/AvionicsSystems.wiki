@@ -139,6 +139,94 @@ is rendered or not.
 Boolean Mode.
 * **missingTexture**: Optional.  The 'missingTexture' provides the URI to a texture that should be displayed if MAS is unable to find the selected camera.  This "missing camera" texture is also displayed when the active camera is no longer available (for instance, if it is lost due to staging or undocking).
 
+## COMPOUND_TEXT
+
+A Compound Text node allows multiple lines of text to be displayed, with a separate variable controlling whether each line is visible.  This feature could be used to provide a checklist, with text disappearing when a given task is completed.  It could also be used for a prioritized alert system, with higher-priority warnings displayed above lower-priority warnings.
+
+While such a capability can be accomplished using a TEXT node, the results would have blank lines scattered about.  COMPOUND_TEXT will move text lines together to prevent blank lines in the middle of the text region.  It can also be configured to show a maximum number of lines of text, so the display can be used in a limited space with only high-priority information visible.
+
+As an attempt to illustrate this, say there vessel has several different alarms.  There are URGENT alarms, IMPORTANT alarms, WARNING alarms, and NOTIFICATION alarms.  Using a TEXT node for each category, the MFD would have four rows of text:
+```
+URGENT
+IMPORTANT
+WARNING
+NOTIFICATION
+```
+
+If only the URGENT and NOTIFICATION alerts were active, the display would look like
+
+```
+URGENT
+
+
+NOTIFICATION
+```
+
+If you later want to add a VERY IMPORTANT alert, you would need to resize the space you're setting aside on-screen for these notices to have five rows of text, potentially wasting valuable screen space when most of them aren't visible.
+
+With Compound Text, the URGENT and NOTIFICATION alerts would be displayed as
+
+```
+URGENT
+NOTIFICATION
+
+
+```
+instead.
+
+In this example, it's not that big of an improvement.  But, the COMPOUND_TEXT can be told to limit the number of items it will display.  Instead of using four lines to display the four alert categories, COMPOUND_TEXT could be told to display only two lines, so the alerts would appear as 
+
+```
+URGENT
+NOTIFICATION
+```
+
+If an IMPORTANT alert triggered, the display would contain
+
+```
+URGENT
+IMPORTANT
+```
+
+because the NOTIFICATION is a lower-priority message, and the Compound Text was configured to display only the top two texts.
+
+```
+COMPOUND_TEXT
+{
+  name = testCT
+  position = 0, 3
+  maxLines = 4
+  //font = 
+  //style = 
+  //fontSize = 
+  //textColor = 
+
+  TEXT
+  {
+    name = node1
+    text = Rcs ON: <=0:0=> $&$ fc.AltitudeTerrain(false)
+    variable = fc.GetRCS()
+    //range = 
+  }
+}
+```
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **font**: Optional. The name of the font to use for rendering this text.  If this parameter is omitted, the font listed in the MASMonitor config section is used.
+* **style**: Optional.  Default 'Normal'.  The style of font to use, if available.  Valid options are `Normal` (the default), `Bold`, `Italic`, and `BoldAndItalic`.  Note that the use of [[Formatted Rich Text]] tags that change the style will override the `style` field.
+* **fontSize**: Optional.  The width and height of this text as rendered on the
+screen, in pixels.  If it is omitted, the default from MASMonitor is used.
+* **textColor**: Optional.  The default text color for this text.  If the entry is
+omitted, the default found in MASMonitor is used.
+* **position**: Optional.  Default (0, 0).  An offset from the upper-left corner for the text being rendered.  The offset is in units of character columns and rows, not pixels.  The row and column size is based on the 'fontSize' of the MASMonitor, not the optional 'fontSize' specified in the COMPOUND_TEXT node.
+* **maxLines**: Required.  Tells MAS the maximum number of lines to display.
+
+In addition, each Compound Text node contains child TEXT nodes.  These describe the text that is displayed, the conditions to display that text, and the priority of the text (TEXT nodes listed earlier take priority over TEXT nodes listed later).
+
+* **name**: Optional.  Default '(anonymous)'.  A name for the TEXT child node.
+* **text**: Optional.  If not present, will insert a blank line, allowing space between different categories of notices.  When present, this is the text that is displayed when this TEXT child node is visible.  Note that you should not use line break tokens '$&$' in these text fields, since COMPOUND_TEXT will not account for them.
+* **variable**: Optional.  When present, the variable will control whether this text is rendered or not.  When missing, this text is always visible.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
+
 
 ## ELLIPSE
 
