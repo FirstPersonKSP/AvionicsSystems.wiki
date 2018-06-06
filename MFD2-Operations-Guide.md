@@ -21,11 +21,11 @@ MFD2 uses a green border around a soft key caption to indicate that the soft key
 The following pages are accessible from the Standby page:
 
 * NAV - Navigation Waypoint selection page.
-* LAUNCH - Pre-launch configuration page.
-* ORBIT - Overview on-orbit data.
+* [LAUNCH](#pre-launch) - Pre-launch configuration page.
+* [ORBIT](#orbit) - Overview on-orbit data.
 * INFO - A text summary of navigating MFDs.
 * TARGET - Target selection.
-* RSRC - Configurable resource display.
+* [RSRC](#resources) - Configurable resource display.
 * CAMERA - External camera display.
 
 ## Pre-Launch
@@ -56,8 +56,8 @@ The ALT key has the brighter yellowish border to indicate that the page is confi
 
 ### Accessible Pages
 
-* LAUNCH - The launch operations page.
-* STBY - The Standby page.
+* [LAUNCH](#launch) - The launch operations page.
+* [STBY](#standby) - The Standby page.
 
 ## Launch
 
@@ -80,9 +80,9 @@ A G meter is on the lower-right of the page.
 * MODE - Toggle the navball between SRF (surface-relative), OBT (orbit-relative), or TGT (target-relative, if applicable) prograde/retrograde info.
 
 ### Accessible Pages
-* PRE- - The Pre-Launch configuration page.
-* ORBIT - The Orbital Information page.
-* STBY - The Standby page.
+* [PRE-](#pre-launch) - The Pre-Launch configuration page.
+* [ORBIT](#orbit) - Overview on-orbit data.
+* [STBY](#standby) - The Standby page.
 
 ## Orbit
 
@@ -104,15 +104,44 @@ This page also includes signal lamps to indicate when onboard Radar is active (R
 * Left / Right Arrows - switch between orbital map view and orbital schematic view.
 
 ### Accessible Pages
-* NAVBALL - The attitude indicator page.
+* [NAVBALL](#navball) - The attitude indicator page.
 * NAV - Navigation Waypoint selection page.
 * PLAN - The Maneuver Planning page.
 * MNVR - The Maneuver Execution page.
-* LAUNCH - The launch operations page.
+* [LAUNCH](#launch) - The launch operations page.
 * LAND - The re-entry / landing page
-* STBY - The Standby page.
+* [STBY](#standby) - The Standby page.
 * TARGET - Target selection.
-* RSRC - Configurable resource display.
+* [RSRC](#resources) - Configurable resource display.
 * RNDZ - Rendezvous approach.
 * SYSTEM - Additional Systems pages (under development).
 * CAMERA - External camera display.
+
+## NavBall
+
+The NavBall page provides the flight director / attitude indicator, with yaw, pitch, and roll rates (displayed as bar graphs), yaw and pitch errors (yellow-orange lines over the nav ball), basic orbital information, and controls to activate SAS, sync the error needles to a SAS mode, and configure manual FDAI modes.
+
+![MFD2_Navball](https://imageshack.com/a/img922/4369/HG3sY9.jpg)
+
+### Active Soft Keys
+* Left / Right Arrows - change Manual FDAI modes (as displayed in the lower-left corner of the display)
+* SYNC - Sync the error needles to the current SAS mode (such as Prograde).
+* SAS - Toggle SAS.
+
+### Accessible Pages
+* [ORBIT](#orbit) - Overview on-orbit data.
+* [STBY](#standby) - The Standby page.
+
+## Resources
+
+The Resources page can be used to track fuel (propellant), monopropellant, electric charge, and three user-configurable resources.  While the page is open, the up and down arrows can be used to select one of the three user resource gauges, and the left and right arrows can be used to change which resource is displayed.
+
+![MFD2_Resource](https://imageshack.com/a/img922/7678/0yOrit.jpg)
+
+### Active Soft Keys
+* Left / Right Arrows - change selected resource
+* Up / Down Arrows - select user resource 1, 2, or 3.
+
+### Accessible Pages
+* [ORBIT](#orbit) - Overview on-orbit data.
+* [STBY](#standby) - The Standby page.
