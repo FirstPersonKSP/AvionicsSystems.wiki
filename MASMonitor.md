@@ -596,13 +596,13 @@ Boolean Mode.
 
 A Line String nodes draws an arbitrary sequence of connected lines.  It can be used to draw simple line segments using two vertices, or more complex shapes using multiple vertices.  The line string is extremely configurable, allowing variables to alter the start color and line width, end color and line width, and vertex positions along the string.
 
-Because this node generates a line string, it can be used to generate closed polygons (triangles, rectangles, etc.) by duplicating the first vertex as the last vertex.
+Because this node generates a line string, it can be used to generate closed polygons (triangles, rectangles, etc.) by setting 'loop=true'.
 
 Line strings may also use a texture to apply effects, such as a dotted line.  The texture is applied with the U coordinate increasing between vertices, while the V coordinate increases across the width of the line.  MAS adjusts the texture scale to attempt to keep the displayed texture at a 1:1 scale along the U direction (that is, if the texture is 32 pixels long, MAS will try to adjust the texture's scaling so it repeats every 32 pixels of line length).
 
 There is no arbitrary limit to the number of vertices that can be included in a line string.
 
-**NOTE:** KSP 1.3 uses Unity 5.4. The Unity 5.4 LineRenderer object that Line String uses has two bugs that affect the line quality.  First, some segments of the line string have coordinates crossed so the line segment looks like a bowtie (it gets narrow in the middle).  Second, the UV scaling is not perfect if the line segments have different lengths.  It appears that the LineRenderer object divides the texture scaling across the segments of the line string, so the texture repeats the same amount in each segment.
+**NOTE:** KSP 1.3 uses Unity 5.4. The Unity 5.4 LineRenderer object that Line String uses has two bugs that affect the line quality.  First, some segments of the line string have coordinates crossed so the line segment looks like a bowtie (it gets narrow in the middle).  Second, the UV scaling is not perfect if the line segments have different lengths.  It appears that the LineRenderer object divides the texture scaling across the segments of the line string, so the texture repeats the same amount in each segment.  KSP 1.4 updated to Unity 2017.1, so these issues may have been fixed.
 
 ```
 LINE_STRING
@@ -617,6 +617,8 @@ LINE_STRING
 		
 	startWidth = 3.5
 	//endWidth = 4.5
+
+	//loop = false
 		
 	vertex = -62, fc.Remap(fc.PitchSurfacePrograde(), -8, 8, -62, 62)
 	vertex = 62, fc.Remap(fc.PitchSurfacePrograde(), -8, 8, -62, 62)
@@ -636,6 +638,7 @@ LINE_STRING
 * **endColor**: Optional.  Defaults to 'startColor'.  The color of the line string at the last vertex.
 * **startWidth**: Required.  The width of the line string (in pixels) at the first vertex.  The line will smoothly blend from this width to 'endWidth'.
 * **endWidth**: Optional.  Defaults to 'startWidth'.  The width of the line string (in pixels) at the last vertex.
+* **loop**: Optional.  Defaults to false.  When true, the Line String will automatically generate a line segment between the last vertex and the first vertex.  This allows the config maker to avoid having to duplicate the first vertex as the last vertex.
 * **vertex**: Minimum of two required.  More than two, optional.  Provides the (x, y) offset from 'position' for each vertex in the line string.
 * **variable**: Optional.  When present, the variable will control whether this line string
 is rendered or not.
