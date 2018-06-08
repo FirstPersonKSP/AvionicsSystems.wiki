@@ -54,6 +54,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * The [MASFlightComputer](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer) now supports running an optional startup script when it initializes, allowing IVA-specific customization of the MAS state.
 * The [Resource Converter](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#resource-converter-category) category contains functions for interacting with parts that have ModuleResourceConverter.  The IVA creator can register for resource conversions that need to be tracked by using `startupScript` in MASFlightComputer, as mentioned in the previous entry.  Once a resource is registered, these functions to control toggling the tracked resource converters on or off, tracking how much resource they generate, or even whether they were installed.  By default, MAS installs "ElectricCharge" in group 0, which is also used by the Fuel Cell functions in the Power category.  Issue #170.
 * MASMonitor now supports [COMPOUND_TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#compound_text) nodes, which can be used to display checklists that automatically remove completed tasks, or prioritized notification systems.  Issue #6. (yes, it's one of the first issues I opened)
+* `fc.GravityForce()` provides the effect of gravity on the vessel, in kN.
 
 ## Earlier Releases
 
