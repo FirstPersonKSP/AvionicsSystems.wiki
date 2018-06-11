@@ -378,6 +378,18 @@
  returns 0 instead of infinity or throwing a divide-by-zero exception.
  
 
+### fc.SafeModulo(double numerator, double denominator)
+
+* `numerator`: The numerator
+* `denominator`: The denominator
+
+**Returns**: A value between 0 and `denominator`, or 0 if the denominator is zero.
+
+
+ Returns the remainder of `numerator` divided by `denominator`.  If the denominator is zero, this method
+ returns 0 instead of infinity or throwing a divide-by-zero exception.
+ 
+
 ***
 ## Meta Category
 
@@ -1885,5 +1897,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:32 UTC on 4/Jun/2018.*
+*This documentation was automatically generated from source code at 12:57 UTC on 10/Jun/2018.*
 
