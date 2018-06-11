@@ -42,6 +42,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 #### ATTENTION Players
 * MAS uses its own maneuver planner (accessible from the MFD2 PLAN page) as well as its own Maneuver Autopilot (accessible from the MFD2 PLAN and MFD2 MNVR pages).  These may be buggy, but I would like feedback on both.  If you prefer using MechJeb to plan or to execute maneuvers, it is still accessible from the MechJeb control panel (in the lower-central portion of the MRK-DM IVA).
 * MFD2 (the modern MAS MFD design) now has an [operations guide](https://github.com/MOARdV/AvionicsSystems/wiki/MFD2-Operations-Guide) on the wiki.  This is still a work-in-progress.
+* MFD2 now has a page to access some VTOL manager functionality from the WBI VTOL Manager mod (page accessed from the STBY / Standby page, select VTOL).  It also has a configurable Primary Flight Display page for aircraft operations (from the STBY page, select FLIGHT).  This PFD has several panels that can be reconfigured using the left/right and up/down arrows on the MFD.
 
 #### ATTENTION IVA Prop Makers
 * No notices
@@ -49,6 +50,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 #### Fixes
 * `fc.SurfaceHorizontalSpeed()` and `fc.SurfaceForwardSpeed()` now return speed in meters/sec (like the documentation says they should do), instead of values between -1 and +1.
 * Terminal velocity computations for `fc.TerminalVelocity()` are more stable at low speeds, and more accurate in flight.
+* MASCamera no longer throws exceptions when a vessel equipped with MASCamera modules enters physics range.  Issue #173.
 
 #### New Features
 * MAS can interact with the Wild Blue Industries VTOL Manager, as found in the [Flying Saucers](https://forum.kerbalspaceprogram.com/index.php?/topic/173857-14x-pre-release-live-kerbal-flying-saucers-build-flying-saucers-in-ksp/) mod.  Interaction is presently limited to controlling thrust vector direction and hover mode.  Issue #169.
