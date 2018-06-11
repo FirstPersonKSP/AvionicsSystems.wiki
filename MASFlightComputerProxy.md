@@ -239,6 +239,14 @@
  is installed, this variable uses FAR's computation instead.
  
 
+### fc.GravityForce()
+
+**Returns**: Force of gravity in kN.
+
+
+ Returns the force of gravity affecting the vessel.
+ 
+
 ### fc.HasAtmosphere()
 
 **Returns**: 1 if there is an atmosphere, 0 otherwise.
@@ -254,6 +262,15 @@
 
  Returns the lift force on the vessel.  If FAR is installed, this variable uses
  FAR's computation for lift.
+ 
+
+### fc.LiftUpForce()
+
+**Returns**: Lift opposed to gravity in kN.
+
+
+ Returns the force of lift opposed to gravity.  If FAR is installed, this variable uses
+ FAR's computations for lift.
  
 
 ### fc.StaticPressureAtm()
@@ -2016,5 +2033,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:53 UTC on 26/May/2018.*
+*This documentation was automatically generated from source code at 14:49 UTC on 8/Jun/2018.*
 
