@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 740 functions:
+**Master Function Index**, 743 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -302,6 +302,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetVORDeviation(double radioId, double bearing):** `nav.GetVORDeviation(double radioId, double bearing)` Returns the deviation from the d... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetvordeviationdouble-radioid-double-bearing))
 * **GetWaypointIndex():** `nav.GetWaypointIndex()` Get the custom waypoint index of... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetwaypointindex))
 * **GForce():** `fc.GForce()` Returns the magnitude g-forces c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgforce))
+* **GravityForce():** `fc.GravityForce()` Returns the force of gravity aff... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgravityforce))
 * **GroundDistance(double latitude1, double longitude1, double latitude2, double longitude2):** `nav.GroundDistance(double latitude1, double longitude1, double latitude2, double longitude2)` Return the ground distance betwe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgrounddistancedouble-latitude1-double-longitude1-double-latitude2-double-longitude2))
 * **GroundDistanceFromVessel(double latitude, double longitude):** `nav.GroundDistanceFromVessel(double latitude, double longitude)` Return the ground distance betwe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgrounddistancefromvesseldouble-latitude-double-longitude))
 * **HasAtmosphere():** `fc.HasAtmosphere()` Returns 1 if the body the vessel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fchasatmosphere))
@@ -341,6 +342,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Latitude():** `fc.Latitude()` Return the vessel's latitude. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclatitude))
 * **Lift():** `fc.Lift()` Returns the lift force on the ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fclift))
 * **LiftForce():** `far.LiftForce()` Return the total force applied t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farliftforce))
+* **LiftUpForce():** `fc.LiftUpForce()` Returns the force of lift oppose... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcliftupforce))
 * **LightsHasActions():** `fc.LightsHasActions()` Returns 1 if the Lights action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fclightshasactions))
 * **LineOfSight(double altitude):** `nav.LineOfSight(double altitude)` Returns the distance to the hori... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navlineofsightdouble-altitude))
 * **LogMessage(string message):** `fc.LogMessage(string message)` Log messages to the KSP.log.  Me... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclogmessagestring-message))
@@ -501,6 +503,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **RollRate():** `fc.RollRate()` Returns the roll rate of the ves... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrollrate))
 * **RunMonitorStartupScript():** `fc.RunMonitorStartupScript()` Run the  startupScript  on every... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrunmonitorstartupscript))
 * **SafeDivide(double numerator, double denominator):** `fc.SafeDivide(double numerator, double denominator)` Divides  numerator  by  denomina... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsafedividedouble-numerator-double-denominator))
+* **SafeModulo(double numerator, double denominator):** `fc.SafeModulo(double numerator, double denominator)` Returns the remainder of  numera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsafemodulodouble-numerator-double-denominator))
 * **SASHasActions():** `fc.SASHasActions()` Returns 1 if the SAS action grou... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsashasactions))
 * **SASSOff():** `mechjeb.SASSOff()` Returns true if SASS is off ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsassoff))
 * **ScrollingMarquee(string inputString, double maxChars, double scrollRate):** `fc.ScrollingMarquee(string inputString, double maxChars, double scrollRate)` The ScrollingMarquee function ta... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcscrollingmarqueestring-inputstring-double-maxchars-double-scrollrate))
@@ -813,4 +816,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 12:31 UTC on 5/Jun/2018.*
+*This documentation was automatically generated from source code at 12:57 UTC on 10/Jun/2018.*
