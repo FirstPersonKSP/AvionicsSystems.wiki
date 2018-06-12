@@ -202,6 +202,8 @@ COMPOUND_TEXT
   //style = 
   //fontSize = 
   //textColor = 
+  //variable = fc.GetPersistentAsNumber("ShowCompoundText")
+  //range = 0.5, 1.1
 
   TEXT
   {
@@ -213,14 +215,16 @@ COMPOUND_TEXT
 }
 ```
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **position**: Optional.  Default (0, 0).  An offset from the upper-left corner for the text being rendered.  The offset is in units of character columns and rows, not pixels.  The row and column size is based on the 'fontSize' of the MASMonitor, not the optional 'fontSize' specified in the COMPOUND_TEXT node.
+* **maxLines**: Required.  Tells MAS the maximum number of lines to display.
 * **font**: Optional. The name of the font to use for rendering this text.  If this parameter is omitted, the font listed in the MASMonitor config section is used.
 * **style**: Optional.  Default 'Normal'.  The style of font to use, if available.  Valid options are `Normal` (the default), `Bold`, `Italic`, and `BoldAndItalic`.  Note that the use of [[Formatted Rich Text]] tags that change the style will override the `style` field.
 * **fontSize**: Optional.  The width and height of this text as rendered on the
 screen, in pixels.  If it is omitted, the default from MASMonitor is used.
 * **textColor**: Optional.  The default text color for this text.  If the entry is
 omitted, the default found in MASMonitor is used.
-* **position**: Optional.  Default (0, 0).  An offset from the upper-left corner for the text being rendered.  The offset is in units of character columns and rows, not pixels.  The row and column size is based on the 'fontSize' of the MASMonitor, not the optional 'fontSize' specified in the COMPOUND_TEXT node.
-* **maxLines**: Required.  Tells MAS the maximum number of lines to display.
+* **variable**: Optional.  When present, the variable will control whether any of the compound text is rendered or not.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
 
 In addition, each Compound Text node contains child TEXT nodes (possibly many).  These describe the text that is displayed, the conditions to display that text, and the priority of the text (TEXT nodes listed earlier take priority over TEXT nodes listed later).  The 'text' entry for each TEXT node should be a single line of text (no '$$$' line breaks), since MAS can not track line breaks embedded in the 'text' field.  If multiple lines of text are needed, list each one as a separate TEXT node using the same 'variable' and 'range' settings.
 
