@@ -48,7 +48,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * No fixes
 
 #### New Features
-* No new features
+* [COMPOUND_TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#compound_text) supports a master `variable` to control whether all of the child texts appear or not.
 
 ## Earlier Releases
 
