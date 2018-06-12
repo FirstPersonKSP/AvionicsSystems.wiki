@@ -501,6 +501,12 @@ When selecting the `%MAP_ICON%` special texture name to display stock map view i
 * With the exception of the "EVA Kerbal" icon, all icons are uncolored, so `passiveColor` will need to be used to re-tint the icons.
 * The "Plane" icon and "Relay" icon are not part of the %MAP_ICON% atlas, so the "Ship" icon and "Probe" icon are used, instead.
 
+When selecting the `%NAVBALL_ICON%` special texture name to display stock navball icons, there are a few things to know:
+
+* `tiling` must be set to `0.3333, 0.3333` to display a single icon.
+* Icons may be selected using the `fc.NavballU(iconId)` and `fc.NavballV(iconId)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnavballudouble-iconid)) fields for the `uvShift` setting.
+* All icons are uncolored (white), so `passiveColor` and/or `activeColor` will need to be used to re-tint the icons.  To assist in this, `fc.NavballR(iconId)`, `fc.NavballG(iconId)`, and `fc.NavballB(iconId)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnavballrdouble-iconid)) will provide the R, G, and B values for coloring these icons to match stock colors.
+
 ```
 IMAGE
 {
