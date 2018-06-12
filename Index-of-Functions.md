@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 743 functions:
+**Master Function Index**, 756 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -98,6 +98,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ChangeInclination(double newInclination):** `transfer.ChangeInclination(double newInclination)` Change the inclination of the or... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferchangeinclinationdouble-newinclination))
 * **ChangePeriapsis(double newAltitude):** `transfer.ChangePeriapsis(double newAltitude)` Raise or lower the altitude of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferchangeperiapsisdouble-newaltitude))
 * **ChangePeriapsis(double newPe):** `mechjeb.ChangePeriapsis(double newPe)` Change Periapsis to the new alti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebchangeperiapsisdouble-newpe))
+* **ChangeRotation(double changeDegrees):** `vtol.ChangeRotation(double changeDegrees)` Instructs the rotation controlle... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolchangerotationdouble-changedegrees))
 * **ChangeVerticalSpeed(double amount):** `vtol.ChangeVerticalSpeed(double amount)` Increase (positive amount) or de... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolchangeverticalspeeddouble-amount))
 * **CircularizeAltitude(double newAltitude):** `transfer.CircularizeAltitude(double newAltitude)` Circularize the vessel's orbit a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfercircularizealtitudedouble-newaltitude))
 * **CircularizeAt(double newAlt):** `mechjeb.CircularizeAt(double newAlt)` Circularize at the specified alt... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebcircularizeatdouble-newalt))
@@ -256,6 +257,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetParachuteArmed():** `parachute.GetParachuteArmed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutearmed))
 * **GetParachuteArmedOrDeployed():** `parachute.GetParachuteArmedOrDeployed()` Returns 1 is at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutearmedordeployed))
 * **GetParachuteDeployed():** `parachute.GetParachuteDeployed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutedeployed))
+* **GetParked():** `vtol.GetParked()` Returns 1 if the Air Park featur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolgetparked))
 * **GetPersistent(string persistentName):** `fc.GetPersistent(string persistentName)` Return value of the persistent. ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetpersistentstring-persistentname))
 * **GetPersistentAsNumber(string persistentName):** `fc.GetPersistentAsNumber(string persistentName)` Return the value of the persiste... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetpersistentasnumberstring-persistentname))
 * **GetPersistentExists(string persistentName):** `fc.GetPersistentExists(string persistentName)` Returns 1 if the named persisten... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetpersistentexistsstring-persistentname))
@@ -305,8 +307,12 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GravityForce():** `fc.GravityForce()` Returns the force of gravity aff... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgravityforce))
 * **GroundDistance(double latitude1, double longitude1, double latitude2, double longitude2):** `nav.GroundDistance(double latitude1, double longitude1, double latitude2, double longitude2)` Return the ground distance betwe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgrounddistancedouble-latitude1-double-longitude1-double-latitude2-double-longitude2))
 * **GroundDistanceFromVessel(double latitude, double longitude):** `nav.GroundDistanceFromVessel(double latitude, double longitude)` Return the ground distance betwe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgrounddistancefromvesseldouble-latitude-double-longitude))
+* **HasAirPark():** `vtol.HasAirPark()` Returns 1 if the current vessel ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhasairpark))
 * **HasAtmosphere():** `fc.HasAtmosphere()` Returns 1 if the body the vessel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fchasatmosphere))
+* **HasHover():** `vtol.HasHover()` Returns 1 if the current vessel ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhashover))
 * **HasRCS():** `fc.HasRCS()` Returns 1 if there is at least o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fchasrcs))
+* **HasRotationController():** `vtol.HasRotationController()` Returns 1 if at least one WBI Ro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhasrotationcontroller))
+* **HasThrustVector():** `vtol.HasThrustVector()` Returns 1 if the current vessel ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhasthrustvector))
 * **Heading():** `fc.Heading()` Return heading relative to the s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcheading))
 * **HeadingPrograde():** `fc.HeadingPrograde()` Return the heading of the surfac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcheadingprograde))
 * **HeatShieldMaxTemperature(bool useKelvin):** `fc.HeatShieldMaxTemperature(bool useKelvin)` Returns the maximum temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcheatshieldmaxtemperaturebool-usekelvin))
@@ -383,6 +389,11 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **MET():** `fc.MET()` Fetch the current MET (Mission E... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcmet))
 * **Min(double a, double b):** `fc.Min(double a, double b)` Return the smaller value ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmindouble-a-double-b))
 * **MinutesOfHour(double time):** `fc.MinutesOfHour(double time)` Given a standard time in seconds... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcminutesofhourdouble-time))
+* **NavballB(double iconId):** `fc.NavballB(double iconId)` Returns the B color value for th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnavballbdouble-iconid))
+* **NavballG(double iconId):** `fc.NavballG(double iconId)` Returns the G color value for th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnavballgdouble-iconid))
+* **NavballR(double iconId):** `fc.NavballR(double iconId)` Returns the R color value for th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnavballrdouble-iconid))
+* **NavballU(double iconId):** `fc.NavballU(double iconId)` Returns the U texture shift to s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnavballudouble-iconid))
+* **NavballV(double iconId):** `fc.NavballV(double iconId)` Returns the V texture shift to s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnavballvdouble-iconid))
 * **NextBodyName():** `fc.NextBodyName()` Returns the name of the body tha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnextbodyname))
 * **NextSoI():** `fc.NextSoI()` Returns 1 if the next SoI change... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnextsoi))
 * **NormalizeAngle(double angle):** `fc.NormalizeAngle(double angle)` Normalizes an angle to the range... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnormalizeangledouble-angle))
@@ -539,6 +550,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetRCSThrustLimit(double limit):** `fc.SetRCSThrustLimit(double limit)` Set the maximum thrust limit of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcsthrustlimitdouble-limit))
 * **SetRCSTranslate(bool active):** `fc.SetRCSTranslate(bool active)` Enable or disable RCS translatio... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetrcstranslatebool-active))
 * **SetReactionWheelAuthority(double authority):** `fc.SetReactionWheelAuthority(double authority)` Update all active reaction wheel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetreactionwheelauthoritydouble-authority))
+* **SetRotation(double position):** `vtol.SetRotation(double position)` Instructs the rotation controlle... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolsetrotationdouble-position))
 * **SetSAS(bool active):** `fc.SetSAS(bool active)` Set the SAS state to on or off p... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetsasbool-active))
 * **SetSASMode(double mode):** `fc.SetSASMode(double mode)` Set the SAS mode.  Note that whi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetsasmodedouble-mode))
 * **SetSASSMode(double mode):** `mechjeb.SetSASSMode(double mode)` Set the SASS pilot to the specif... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetsassmodedouble-mode))
@@ -654,6 +666,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TimeUntilOberthEjectionAngle():** `transfer.TimeUntilOberthEjectionAngle()` Returns the time until the eject... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertimeuntiloberthejectionangle))
 * **TimeUntilPhaseAngle():** `transfer.TimeUntilPhaseAngle()` Returns the time in seconds unti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertimeuntilphaseangle))
 * **ToggleActionGroup(double groupID):** `fc.ToggleActionGroup(double groupID)` Toggle the action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleactiongroupdouble-groupid))
+* **ToggleAirPark():** `vtol.ToggleAirPark()` Toggle the Air Park feature.  Re... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtoltoggleairpark))
 * **ToggleAntenna():** `fc.ToggleAntenna()` Deploys / undeploys antennae. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleantenna))
 * **ToggleAscentAutopilot():** `mechjeb.ToggleAscentAutopilot()` Toggles the Ascent Autopilot on ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtoggleascentautopilot))
 * **ToggleAttitudePilot():** `fc.ToggleAttitudePilot()` Toggle the MAS attitude pilot.  ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleattitudepilot))
@@ -751,7 +764,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 ***
 
 ### Categories
-**Master Category Index**, 61 categories:
+**Master Category Index**, 66 categories:
 
 * **Abort:** `fc` The Abort action and the GetAbort query belong in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#abort-category))
 * **Action Groups:** `fc` Variables and actions related to player-configured action groups... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#action-groups-category))
@@ -813,7 +826,12 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Time:** `fc` The Time section provides access to the various timers in MAS (a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#time-category))
 * **Unassigned Region:** `fc` Variables that have not been assigned to a different category ar... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#unassigned-region-category))
 * **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info-category))
+* **VTOL Air Park:** `vtol` The VTOL Air Park category provides the interface to toggle and ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-air-park-category))
+* **VTOL Capabilities:** `vtol` The WBI VTOL Manager has several features that it controls.  The... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-capabilities-category))
+* **VTOL Hover:** `vtol` The VTOL Hover category provides the interface for controlling e... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-hover-category))
+* **VTOL Rotation Controller:** `vtol` The VTOL Rotation Controller category provides the interface for... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-rotation-controller-category))
+* **VTOL Thrust Vector:** `vtol` The VTOL Thrust Vector category provides methods to query and se... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-thrust-vector-category))
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 12:57 UTC on 10/Jun/2018.*
+*This documentation was automatically generated from source code at 22:19 UTC on 12/Jun/2018.*
