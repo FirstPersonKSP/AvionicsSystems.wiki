@@ -613,6 +613,126 @@
  such as `1.0.1.12331`.
  
 
+### fc.NavballB(double iconId)
+
+* `iconId`: The icon as explained in the description.
+
+**Returns**: The B value to use in `passiveColor` or `activeColor`.
+
+
+ Returns the B color value for the navball marker icon selected.
+ This function is intended to be used in conjunction with the '%NAVBALL_ICON%' texture in
+ MASMonitor IMAGE nodes.
+
+ * 0 - Prograde
+ * 1 - Retrograde
+ * 2 - Radial Out
+ * 3 - Radial In
+ * 4 - Normal +
+ * 5 - Normal - (anti-normal)
+ * 6 - Maneuver Node
+ * 7 - Target +
+ * 8 - Target - (anti-target)
+
+ If an invalid number is supplied, this function treats is as "Prograde".
+ 
+
+### fc.NavballG(double iconId)
+
+* `iconId`: The icon as explained in the description.
+
+**Returns**: The G value to use in `passiveColor` or `activeColor`.
+
+
+ Returns the G color value for the navball marker icon selected.
+ This function is intended to be used in conjunction with the '%NAVBALL_ICON%' texture in
+ MASMonitor IMAGE nodes.
+
+ * 0 - Prograde
+ * 1 - Retrograde
+ * 2 - Radial Out
+ * 3 - Radial In
+ * 4 - Normal +
+ * 5 - Normal - (anti-normal)
+ * 6 - Maneuver Node
+ * 7 - Target +
+ * 8 - Target - (anti-target)
+
+ If an invalid number is supplied, this function treats is as "Prograde".
+ 
+
+### fc.NavballR(double iconId)
+
+* `iconId`: The icon as explained in the description.
+
+**Returns**: The R value to use in `passiveColor` or `activeColor`.
+
+
+ Returns the R color value for the navball marker icon selected.
+ This function is intended to be used in conjunction with the '%NAVBALL_ICON%' texture in
+ MASMonitor IMAGE nodes.
+
+ * 0 - Prograde
+ * 1 - Retrograde
+ * 2 - Radial Out
+ * 3 - Radial In
+ * 4 - Normal +
+ * 5 - Normal - (anti-normal)
+ * 6 - Maneuver Node
+ * 7 - Target +
+ * 8 - Target - (anti-target)
+
+ If an invalid number is supplied, this function treats is as "Prograde".
+ 
+
+### fc.NavballU(double iconId)
+
+* `iconId`: The icon as explained in the description.
+
+**Returns**: The U value to use in `uvShift`.
+
+
+ Returns the U texture shift to select the navball marker icon as listed below.
+ This function is intended to be used in conjunction with the '%NAVBALL_ICON%' texture in
+ MASMonitor IMAGE nodes.
+
+ * 0 - Prograde
+ * 1 - Retrograde
+ * 2 - Radial Out
+ * 3 - Radial In
+ * 4 - Normal +
+ * 5 - Normal - (anti-normal)
+ * 6 - Maneuver Node
+ * 7 - Target +
+ * 8 - Target - (anti-target)
+
+ If an invalid number is supplied, this function treats is as "Prograde".
+ 
+
+### fc.NavballV(double iconId)
+
+* `iconId`: The icon as explained in the description.
+
+**Returns**: The V value to use in `uvShift`.
+
+
+ Returns the V texture shift to select the navball marker icon as listed below.
+ This function is intended to be used in conjunction with the '%NAVBALL_ICON%' texture in
+ MASMonitor IMAGE nodes.
+
+ * 0 - Prograde
+ * 1 - Retrograde
+ * 2 - Radial Out
+ * 3 - Radial In
+ * 4 - Normal +
+ * 5 - Normal - (anti-normal)
+ * 6 - Maneuver Node
+ * 7 - Target +
+ * 8 - Target - (anti-target)
+
+ If an invalid number is supplied, this function treats is as "Prograde".
+ 
+
 ### fc.PlayAudio(string sound, double volume, bool stopCurrent)
 
 * `sound`: The name (URI) of the sound to play.
@@ -1897,5 +2017,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:57 UTC on 10/Jun/2018.*
+*This documentation was automatically generated from source code at 22:19 UTC on 12/Jun/2018.*
 
