@@ -489,6 +489,19 @@
  Returns the deviation from the desired bearing line on the VOR in degrees.
  
 
+### nav.PlayNavAidIdentifier(double radioId, double volume, bool stopCurrent)
+
+* `radioId`: The id of the radio, any integer value.
+* `volume`: The volume to use for playback, between 0 and 1 (inclusive).
+* `stopCurrent`: If 'true', stops any current audio clip being played.
+
+**Returns**: 1 if a Morse sequence is being played, 0 otherwise.
+
+
+ Plays the Morse code identifier for the selected radio.  If `radioId` is not set to a
+ valid frequency, or no radios are in range, no audio is played.
+ 
+
 ### nav.SetRadioFrequency(double radioId, double frequency)
 
 * `radioId`: The id of the radio, any integer value.
@@ -644,5 +657,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:06 UTC on 24/May/2018.*
+*This documentation was automatically generated from source code at 18:56 UTC on 13/Jun/2018.*
 
