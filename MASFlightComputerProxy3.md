@@ -112,26 +112,45 @@
 
 ### fc.PropellantCurrent()
 
-**Returns**: The current mass of the active propellants in the vessel, in kg.
+**Returns**: The current quantity of the active propellants in the vessel, in U.
 
 
- Reports the total mass, in kg, of resources consumed by all currently-active engines on the vessel.
+ Reports the total quantity in units (U) of resources currently being consumed by all active engines on the vessel.
  
 
 ### fc.PropellantDelta()
 
-**Returns**: The current propellant consumption rate, in kg/s.
+**Returns**: The current propellant consumption rate, in U/s.
 
 
- Reports the propellant consumption rate in kg/s for all active engines on the vessel.
+ Reports the propellant consumption rate in U/s for all active engines on the vessel.
+ 
+
+### fc.PropellantDensity()
+
+**Returns**: Propellant density in kg/U.
+
+
+ Returns the current density of the propellant.  Note that because different propellants for different
+ engines may be consumed at different rates, the density is only valid for the current propellant quantity.
+ It should not be used to determine maximum propellant mass, unless you know in advance that all active
+ propellants load are consumed at the same rate.
+ 
+
+### fc.PropellantMass()
+
+**Returns**: The current propellant mass, in kg.
+
+
+ Reports the current mass of the propellant.
  
 
 ### fc.PropellantMax()
 
-**Returns**: The maximum propellant capacity, in kg.
+**Returns**: The maximum propellant capacity, in U.
 
 
- Reports the maximum amount of propellant, in kg, that may be carried aboard the vessel.
+ Reports the maximum amount of propellant, in units (U), that may be carried aboard the vessel.
  
 
 ### fc.PropellantPercent()
@@ -150,18 +169,18 @@
 
 ### fc.PropellantStageCurrent()
 
-**Returns**: The current mass of propellant accessible by the current stage, in kg.
+**Returns**: The current quantity of propellant accessible by the current stage, in U.
 
 
- Reports the current amount of propellant available, in kg, to active engines on the current stage.
+ Reports the current amount of propellant available, in U, to active engines on the current stage.
  
 
 ### fc.PropellantStageMax()
 
-**Returns**: The maximum mass of propellant accessibly by the current stage, in kg.
+**Returns**: The maximum quantity of propellant accessible by the current stage, in U.
 
 
- Reports the maximum amount of propellant available, in kg, to the active engiens on the
+ Reports the maximum amount of propellant available, in U, to the active engiens on the
  current stage.
  
 
@@ -2095,5 +2114,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:17 UTC on 7/Jun/2018.*
+*This documentation was automatically generated from source code at 16:35 UTC on 13/Jun/2018.*
 
