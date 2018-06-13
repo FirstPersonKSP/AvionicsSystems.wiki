@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 758 functions:
+**Master Function Index**, 760 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -428,6 +428,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **PitchTargetRetrograde():** `fc.PitchTargetRetrograde()` Pitch of the vessel relative to ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcpitchtargetretrograde))
 * **PitchWaypoint():** `fc.PitchWaypoint()` Pitch of the vessel relative to ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcpitchwaypoint))
 * **PlayAudio(string sound, double volume, bool stopCurrent):** `fc.PlayAudio(string sound, double volume, bool stopCurrent)` Play the audio file specified in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcplayaudiostring-sound-double-volume-bool-stopcurrent))
+* **PlayMorseSequence(string sequence, double volume, bool stopCurrent):** `fc.PlayMorseSequence(string sequence, double volume, bool stopCurrent)` Play the sequence of letters as ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcplaymorsesequencestring-sequence-double-volume-bool-stopcurrent))
+* **PlayNavAidIdentifier(double radioId, double volume, bool stopCurrent):** `nav.PlayNavAidIdentifier(double radioId, double volume, bool stopCurrent)` Plays the Morse code identifier ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navplaynavaididentifierdouble-radioid-double-volume-bool-stopcurrent))
 * **PlotTransfer():** `mechjeb.PlotTransfer()` When a target is selected and th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebplottransfer))
 * **PodMaxTemperature(bool useKelvin):** `fc.PodMaxTemperature(bool useKelvin)` Returns the maximum skin tempera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpodmaxtemperaturebool-usekelvin))
 * **PodTemperature(bool useKelvin):** `fc.PodTemperature(bool useKelvin)` Returns the skin temperature of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpodtemperaturebool-usekelvin))
@@ -836,4 +838,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 16:35 UTC on 13/Jun/2018.*
+*This documentation was automatically generated from source code at 18:56 UTC on 13/Jun/2018.*
