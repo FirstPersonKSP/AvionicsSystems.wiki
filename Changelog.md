@@ -51,6 +51,8 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * [COMPOUND_TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#compound_text) supports a master `variable` to control whether all of the child texts appear or not.
 * The [MASIVTOL](github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL) interface can now interact with the Air Park and Rotation Controller features of the WBI VTOL Manager.  Issue #169.
 * [IMAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#image) MASMonitor nodes can specify `%NAVBALL_ICON%` to select icons from the Navball (prograde, retrograde, etc).  The icon can be configured using `fc.NavballU(iconId)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcnavballudouble-iconid)) and its related functions `fc.NavballV(iconId)`, `fc.NavballR(iconId)`, `fc.NavballG(iconId)`, and `fc.NavballB(iconId)`.  Issue #174.
+* `nav.PlayNavAidIdentifier(radioId, volume, stopCurrent)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navplaynavaididentifierdouble-radioid-double-volume-bool-stopcurrent)) will play the three-letter Morse Code sequence identifying the navigation beacon selected by `radioId`.  Issue #87.
+* `fc.PlayMorseSequence(sequence, volume, stopCurrent)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcplaymorsesequencestring-sequence-double-volume-bool-stopcurrent)) will play any arbitrary string of letters and blanks as a Morse Code sequence.  Issue #87.
 
 ## Earlier Releases
 
