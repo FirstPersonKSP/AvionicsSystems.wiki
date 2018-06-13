@@ -747,6 +747,17 @@
  is false, and an audio clip is currently playing, this call to PlayAudio does nothing.
  
 
+### fc.PlayMorseSequence(string sequence, double volume, bool stopCurrent)
+
+* `sequence`: The sequence of letters to play as a Morse Code.
+* `volume`: The volume to use for playback, between 0 and 1 (inclusive).
+* `stopCurrent`: If 'true', stops any current audio clip being played.
+
+
+ Play the sequence of letters as a Morse Code sequence.  Letters play automatically,
+ and a space ' ' inserts a pause in the sequence.  All other characters are skipped.
+ 
+
 ### fc.RecoverVessel()
 
 **Returns**: 1 if the craft can be recovered (although it is also recovered immediately), 0 otherwise.
@@ -2017,5 +2028,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:00 UTC on 13/Jun/2018.*
+*This documentation was automatically generated from source code at 18:30 UTC on 13/Jun/2018.*
 
