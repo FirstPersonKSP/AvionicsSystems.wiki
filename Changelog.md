@@ -42,7 +42,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * MFD2 (the modern MAS MFD design) now has an [operations guide](https://github.com/MOARdV/AvionicsSystems/wiki/MFD2-Operations-Guide) on the wiki.  This is still a work-in-progress.
 
 #### ATTENTION IVA Prop Makers
-* No notices
+* The `fc.Propellant` family of functions has been changed.  Instead of returning propellant in terms of mass, it returns propellant in terms of units, like the generic resource queries.  There is now a `fc.PropellantDensity()` function that can be used to query the current density of remaining propellant, and a `fc.PropellantMass()` to query the current mass.  Issue #171.
 
 #### Fixes
 * No fixes
