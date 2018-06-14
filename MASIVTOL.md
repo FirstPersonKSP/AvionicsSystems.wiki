@@ -31,18 +31,12 @@
 
 
  Returns 1 if the current vessel supports Air Park mode.
-
- **NOTE:** KerbalActuators needs an update to support this feature.  Currently, this function
- always returns 1 if the WBI VTOL Manager mod is installed.
  
 
 ### vtol.HasHover()
 
 
  Returns 1 if the current vessel has WBI Hover controller components.
-
- **NOTE:** KerbalActuators needs an update to support this feature.  Currently, this function
- always returns 1 if the WBI VTOL Manager mod is installed.
  
 
 ### vtol.HasRotationController()
@@ -55,9 +49,6 @@
 
 
  Returns 1 if the current vessel has WBI Thrust Vector components.
-
- **NOTE:** KerbalActuators needs an update to support this feature.  Currently, this function
- always returns 1 if the WBI VTOL Manager mod is installed.
  
 
 ***
@@ -72,9 +63,6 @@
 
 
  Returns 1 if the Air Park feature is active.  Returns 0 if it is inactive or unavailable.
-
- **NOTE:** KerbalActuators will require an update before this feature will return 0 when
- Air Park is unavailable.
  
 
 ### vtol.ToggleAirPark()
@@ -95,6 +83,10 @@
  
 
 ### vtol.ChangeVerticalSpeed(double amount)
+
+* `amount`: The change in vertical speed in m/s.  Positive is up, negative is down.
+
+**Returns**: 1 if a change was commanded, 0 otherwise.
 
 
  Increase (positive amount) or decrease (negative amount) the
@@ -215,5 +207,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:16 UTC on 12/Jun/2018.*
+*This documentation was automatically generated from source code at 12:54 UTC on 14/Jun/2018.*
 
