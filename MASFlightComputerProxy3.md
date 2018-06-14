@@ -1032,6 +1032,16 @@
  Reports the maximum impact speed of the current part, in meters per second.
  
 
+### fc.SuicideBurnTime()
+
+**Returns**: Time in seconds until the burn must start, or 0.
+
+
+ Returns the time (in seconds) until a suicide burn (maximum thrust burn) must
+ start to avoid lithobraking.  If the orbit does not impact the surface, or it
+ is too late to avoid impact, returns 0.
+ 
+
 ***
 ## Target and Rendezvous Category
 
@@ -2114,5 +2124,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:35 UTC on 13/Jun/2018.*
+*This documentation was automatically generated from source code at 21:44 UTC on 13/Jun/2018.*
 
