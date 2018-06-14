@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 760 functions:
+**Master Function Index**, 761 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -603,6 +603,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **StickTrimRoll():** `fc.StickTrimRoll()` Returns the current roll trim se... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsticktrimroll))
 * **StickTrimYaw():** `fc.StickTrimYaw()` Returns the current yaw trim set... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsticktrimyaw))
 * **StickYaw():** `fc.StickYaw()` Returns the current yaw control ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcstickyaw))
+* **SuicideBurnTime():** `fc.SuicideBurnTime()` Returns the time (in seconds) un... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsuicideburntime))
 * **SurfaceForwardSpeed():** `fc.SurfaceForwardSpeed()` Returns the component of surface... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsurfaceforwardspeed))
 * **SurfaceLateralSpeed():** `fc.SurfaceLateralSpeed()` Returns the lateral (right/left)... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsurfacelateralspeed))
 * **SurfaceSpeed():** `fc.SurfaceSpeed()` Return the surface-relative spee... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsurfacespeed))
@@ -838,4 +839,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 18:56 UTC on 13/Jun/2018.*
+*This documentation was automatically generated from source code at 12:54 UTC on 14/Jun/2018.*
