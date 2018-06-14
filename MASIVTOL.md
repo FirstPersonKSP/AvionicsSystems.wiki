@@ -4,6 +4,7 @@
 
 * [VTOL Capabilities](#vtol-capabilities-category)
 * [VTOL Air Park](#vtol-air-park-category)
+* [VTOL Crazy Mode](#vtol-crazy-mode-category)
 * [VTOL Hover](#vtol-hover-category)
 * [VTOL Rotation Controller](#vtol-rotation-controller-category)
 * [VTOL Thrust Vector](#vtol-thrust-vector-category)
@@ -31,6 +32,12 @@
 
 
  Returns 1 if the current vessel supports Air Park mode.
+ 
+
+### vtol.HasCrazyMode()
+
+
+ Returns 1 if the current vessel has WBI Crazy Mode components.
  
 
 ### vtol.HasHover()
@@ -70,6 +77,48 @@
 
  Toggle the Air Park feature.  Returns 1 if Air Park is now active, returns 0
  otherwise (including if Air Park is unavailable).
+ 
+
+***
+## VTOL Crazy Mode Category
+
+
+ The VTOL Crazy Mode category provides the interface with the WBI Flying Saucer mod's
+ Crazy Mode warp features.
+ 
+
+### vtol.GetWarpDirection()
+
+**Returns**: The current crazy mode warp direction, or 0 if crazy mode is unavailable.
+
+
+ Get the Crazy Mode Warp Direction as specified below:
+
+ * 0: Stop
+ * 1: Forward
+ * 2: Back
+ * 3: Left
+ * 4: Right
+ * 5: Up
+ * 6: Down
+ 
+
+### vtol.SetWarpDirection(double direction)
+
+* `direction`: One of the values from the description.
+
+**Returns**: 1 if the mode was set, 0 if it could not be set.
+
+
+ Set the Crazy Mode Warp Direction as specified below:
+
+ * 0: Stop
+ * 1: Forward
+ * 2: Back
+ * 3: Left
+ * 4: Right
+ * 5: Up
+ * 6: Down
  
 
 ***
@@ -207,5 +256,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:54 UTC on 14/Jun/2018.*
+*This documentation was automatically generated from source code at 15:44 UTC on 14/Jun/2018.*
 
