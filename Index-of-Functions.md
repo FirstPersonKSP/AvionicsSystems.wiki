@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 761 functions:
+**Master Function Index**, 764 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -302,6 +302,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetVerticalSpeed():** `vtol.GetVerticalSpeed()` Returns the commanded vertical s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolgetverticalspeed))
 * **GetVORApproach(double radioId, double bearing):** `nav.GetVORApproach(double radioId, double bearing)` Returns a number representing TO... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetvorapproachdouble-radioid-double-bearing))
 * **GetVORDeviation(double radioId, double bearing):** `nav.GetVORDeviation(double radioId, double bearing)` Returns the deviation from the d... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetvordeviationdouble-radioid-double-bearing))
+* **GetWarpDirection():** `vtol.GetWarpDirection()` Get the Crazy Mode Warp Directio... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolgetwarpdirection))
 * **GetWaypointIndex():** `nav.GetWaypointIndex()` Get the custom waypoint index of... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetwaypointindex))
 * **GForce():** `fc.GForce()` Returns the magnitude g-forces c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgforce))
 * **GravityForce():** `fc.GravityForce()` Returns the force of gravity aff... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgravityforce))
@@ -309,6 +310,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GroundDistanceFromVessel(double latitude, double longitude):** `nav.GroundDistanceFromVessel(double latitude, double longitude)` Return the ground distance betwe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgrounddistancefromvesseldouble-latitude-double-longitude))
 * **HasAirPark():** `vtol.HasAirPark()` Returns 1 if the current vessel ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhasairpark))
 * **HasAtmosphere():** `fc.HasAtmosphere()` Returns 1 if the body the vessel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fchasatmosphere))
+* **HasCrazyMode():** `vtol.HasCrazyMode()` Returns 1 if the current vessel ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhascrazymode))
 * **HasHover():** `vtol.HasHover()` Returns 1 if the current vessel ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhashover))
 * **HasRCS():** `fc.HasRCS()` Returns 1 if there is at least o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fchasrcs))
 * **HasRotationController():** `vtol.HasRotationController()` Returns 1 if at least one WBI Ro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhasrotationcontroller))
@@ -569,6 +571,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetTurnRoll(double turnRoll):** `mechjeb.SetTurnRoll(double turnRoll)` Set the ascent autopilot's turn ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetturnrolldouble-turnroll))
 * **SetVerticalRoll(double verticalRoll):** `mechjeb.SetVerticalRoll(double verticalRoll)` Set the ascent autopilot's verti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetverticalrolldouble-verticalroll))
 * **SetWarp(double warpRate, bool instantChange):** `fc.SetWarp(double warpRate, bool instantChange)` Attempt to set time warp rate to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetwarpdouble-warprate-bool-instantchange))
+* **SetWarpDirection(double direction):** `vtol.SetWarpDirection(double direction)` Set the Crazy Mode Warp Directio... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolsetwarpdirectiondouble-direction))
 * **SetWaypoint(double waypointIndex):** `nav.SetWaypoint(double waypointIndex)` Set the stock waypoint system to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navsetwaypointdouble-waypointindex))
 * **Sideslip():** `far.Sideslip()` Returns the sideslip of the vess... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farsideslip))
 * **Sideslip():** `fc.Sideslip()` Returns the vessel's current sid... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsideslip))
@@ -769,7 +772,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 ***
 
 ### Categories
-**Master Category Index**, 66 categories:
+**Master Category Index**, 67 categories:
 
 * **Abort:** `fc` The Abort action and the GetAbort query belong in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#abort-category))
 * **Action Groups:** `fc` Variables and actions related to player-configured action groups... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#action-groups-category))
@@ -833,10 +836,11 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info-category))
 * **VTOL Air Park:** `vtol` The VTOL Air Park category provides the interface to toggle and ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-air-park-category))
 * **VTOL Capabilities:** `vtol` The WBI VTOL Manager has several features that it controls.  The... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-capabilities-category))
+* **VTOL Crazy Mode:** `vtol` The VTOL Crazy Mode category provides the interface with the WBI... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-crazy-mode-category))
 * **VTOL Hover:** `vtol` The VTOL Hover category provides the interface for controlling e... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-hover-category))
 * **VTOL Rotation Controller:** `vtol` The VTOL Rotation Controller category provides the interface for... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-rotation-controller-category))
 * **VTOL Thrust Vector:** `vtol` The VTOL Thrust Vector category provides methods to query and se... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-thrust-vector-category))
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 12:54 UTC on 14/Jun/2018.*
+*This documentation was automatically generated from source code at 15:44 UTC on 14/Jun/2018.*
