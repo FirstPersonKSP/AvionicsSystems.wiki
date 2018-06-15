@@ -54,6 +54,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * `nav.PlayNavAidIdentifier(radioId, volume, stopCurrent)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navplaynavaididentifierdouble-radioid-double-volume-bool-stopcurrent)) will play the three-letter Morse Code sequence identifying the navigation beacon selected by `radioId`.  Issue #87.
 * `fc.PlayMorseSequence(sequence, volume, stopCurrent)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcplaymorsesequencestring-sequence-double-volume-bool-stopcurrent)) will play any arbitrary string of letters and blanks as a Morse Code sequence.  Issue #87.
 * `fc.SuicideBurnTime()` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsuicideburntime)) provides an estimate of how many seconds a vessel can wait before it must start a maximum-thrust burn to kill velocity before lithobraking.  Issue #137.
+* MAS can add Kerbin's ground stations to the KSP custom waypoints table.  This feature can be triggered using the [MAS Settings](https://github.com/MOARdV/AvionicsSystems/wiki/MAS-Settings) dialog from the Space Center scene.  Issue #175.
 
 ## Earlier Releases
 
