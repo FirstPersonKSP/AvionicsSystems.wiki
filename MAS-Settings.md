@@ -1,6 +1,8 @@
-![MAS Settings dialog](https://imageshack.com/a/img921/7902/BwbEWa.jpg)
+![MAS Settings dialog](https://imageshack.com/a/img924/980/3S288B.jpg)
 
 Settings are stored in a KSP Scenario block in the persistent save file, so settings are per-save game, not per-installation.
+
+A couple of options that may be of interest to players - MAS adds many radio navigation beacons, and MAS can add those beacons to the stock Custom Waypoint system.  This allows MAS to select those beacons as standard navigation waypoints.  However, it also adds many waypoints to the Kerbin map.  Another, less intrusive, option is to add Kerbin's ground stations to the waypoint system.  This option adds only a few waypoints, including one at KSC, which can be useful when navigating across Kerbin.
 
 The following settings may be configured through the MAS Settings dialog:
 
@@ -20,13 +22,17 @@ Because Lua script execution can have a large impact on performance and garbage 
 
 Controls the size of the render texture used to draw the camera views.  For lower-spec computers with less video memory, this may help avoid oversubscribing video memory, which will affect performance.  Note that smaller sizes do not significantly impact actual render times.
 
+### Add CommNet Ground Stations as Custom Waypoints
+
+MAS can add CommNet ground stations to the KSP Custom Waypoints system.  Doing so allows selecting one of these ground stations as a navigation waypoint during flight.
+
 ## Radio Navigation
 
 Most of these settings are tied to the [[MASINavigation]] module and [[Radio Navigation]].  They are used to control the propagation of radio navigation signals by modifying the computed distance from a radio beacon to the horizon.
 
 ### Add Nav Beacons as Custom Waypoints
 
-When checked, this option will add all radio navigation beacons as custom waypoints.  Doing so allows these beacons to be selected using the stock waypoint system, but it also means many extra waypoints showing up in the tracking station.  Unchecking this option will remove these beacons.
+When checked, this option will add all radio navigation beacons as custom waypoints.  Doing so allows these beacons to be selected using the stock waypoint system, but it also means many extra waypoints showing up in the tracking station.  Unchecking this option will remove these beacons.  There are over thirty nav beacons, so this option can clutter Kerbin in the Map View.
 
 ### Radio Propagation
 
