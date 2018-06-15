@@ -30,9 +30,11 @@ The quick start guide for [[Installation]] should help you through the manual in
 
 ## Using MAS for Players
 
-MAS allows for immersive IVA play.  Typical IVAs will be much more complex than the stock KSP IVA.  However, since each IVA is unique, each one needs its own guide.
+There are several options available on the [[MAS Settings]] page, which is accessible from the Space Center scene.  Some of these options may help on lower-performance computers, while others can be used to enhance IVA game play (such as adding custom waypoints for MAS radio navigation beacons, or adding custom waypoints for the stock Ground Stations.
 
-However, there is a guide available for the MFD2:  [[MFD2 Operations Guide]]
+MAS allows for immersive IVA play.  Typical IVAs will be much more complex than the stock KSP IVA.  Since each IVA is unique, there aren't a lot of general tips that can be provided here.  Ideally, each IVA would have some sort of "Quick Start Guide".
+
+There is a guide available (still in progress) for the MFD2:  [[MFD2 Operations Guide]]
 
 ## Development Builds
 
