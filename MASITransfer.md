@@ -2,11 +2,11 @@
 
 ## Contents
 
-* [Delta-V](#delta-v-category)
-* [Ejection Angle](#ejection-angle-category)
-* [Maneuver Planning](#maneuver-planning-category)
-* [Oberth Effect](#oberth-effect-category)
-* [Phase Angle](#phase-angle-category)
+* [Transfer Delta-V](#transfer-delta-v-category)
+* [Transfer Ejection Angle](#transfer-ejection-angle-category)
+* [Transfer Maneuver Planning](#transfer-maneuver-planning-category)
+* [Transfer Oberth Effect](#transfer-oberth-effect-category)
+* [Transfer Phase Angle](#transfer-phase-angle-category)
 
 The MASITransfer module does calculations to find phase angles
  and ejection angles for Hohmann transfer orbits.  It provides functionality
@@ -24,7 +24,7 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-## Delta-V Category
+## Transfer Delta-V Category
 
 
  The Delta-V section provides information on the amount of velocity
@@ -90,7 +90,7 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-## Ejection Angle Category
+## Transfer Ejection Angle Category
 
 
  The Ejection Angle region provides information on the ejection angle.  The
@@ -151,7 +151,7 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-## Maneuver Planning Category
+## Transfer Maneuver Planning Category
 
 
  The Maneuver Planning region provides functions that can be used to generate
@@ -256,7 +256,7 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-## Oberth Effect Category
+## Transfer Oberth Effect Category
 
 
  The Oberth Effect region provides information specific to taking advantage
@@ -333,7 +333,7 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-## Phase Angle Category
+## Transfer Phase Angle Category
 
 
  The Phase Angle section provides measurements of the phase angle, the
@@ -391,5 +391,5 @@ The MASITransfer module does calculations to find phase angles
  
 
 ***
-*This documentation was automatically generated from source code at 20:20 UTC on 9/May/2018.*
+*This documentation was automatically generated from source code at 12:51 UTC on 16/Jun/2018.*
 
