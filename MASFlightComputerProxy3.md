@@ -1036,10 +1036,15 @@
 
 **Returns**: Time in seconds until the burn must start, or 0.
 
+**Required Mod(s)**: MechJeb, Kerbal Engineer Redux
+
 
  Returns the time (in seconds) until a suicide burn (maximum thrust burn) must
  start to avoid lithobraking.  If the orbit does not impact the surface, or it
  is too late to avoid impact, returns 0.
+
+ If Kerbal Engineer Redux is installed, MAS will use the KER prediction of time-of-impact.
+ If KER is not installed, MAS uses its own estimate of time-to-impact.
  
 
 ***
@@ -2124,5 +2129,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:44 UTC on 13/Jun/2018.*
+*This documentation was automatically generated from source code at 12:50 UTC on 16/Jun/2018.*
 
