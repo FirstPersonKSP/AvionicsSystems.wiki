@@ -6,7 +6,7 @@ Note that a number of pages are still under development, and they may be incompl
 
 The Standby page is the default starting page for the MFD.  It provides a launching point to access multiple pages.  It also serves as a good page to use for familiarization with several MFD2 features and conventions.
 
-![MFD2_Standby](https://imageshack.com/a/img922/1045/p4TNo4.jpg)
+![MFD2_Standby](https://imageshack.com/a/img921/3861/fu8A7K.jpg)
 
 Soft keys line the top and bottom of the MFD, and a cluster of navigation buttons is in the lower-right corner.
 
@@ -23,9 +23,11 @@ The following pages are accessible from the Standby page:
 * NAV - Navigation Waypoint selection page.
 * [LAUNCH](#pre-launch) - Pre-launch configuration page.
 * [ORBIT](#orbit) - Overview on-orbit data.
+* [FLIGHT](#flight) - Aviation-centric Primary Flight Display.
 * INFO - A text summary of navigating MFDs.
 * TARGET - Target selection.
 * [RSRC](#resources) - Configurable resource display.
+* VTOL - Support for WBI VTOL Manager (when that mod is installed).
 * CAMERA - External camera display.
 
 ## Pre-Launch
@@ -83,6 +85,39 @@ A G meter is on the lower-right of the page.
 * [PRE-](#pre-launch) - The Pre-Launch configuration page.
 * [ORBIT](#orbit) - Overview on-orbit data.
 * [STBY](#standby) - The Standby page.
+
+## Flight
+
+The Flight page provides a configurable Primary Flight Display intended for aircraft and space planes.
+
+![MFD2_Flight](https://imageshack.com/a/img922/1213/GI0Eq2.jpg)
+
+The default configuration approximates a conventional aviation PFD:
+
+* Panel 1 (top row, left) shows indicated air speed and effective air speed, both on a gauge and on digital readouts.
+* Panel 2 (top row, center) shows an attitude indicator.
+* Panel 3 (top row, right) shows an altimeter with digital readouts for altitude and radar altitude (height over terrain).
+* Panel 4 (bottom row, left) shows a throttle indicator with engine and fuel warning lamps, a digital throttle position readout, and a digital thrust readout (showing "0%" in this view).
+* Panel 5 (bottom row, center) shows a heading indicator.
+* Panel 6 (bottom row, right) shows a vertical speed indicator with digital readout.
+
+By pressing the left and right arrow soft keys, you are able to select one of the six panels on the PFD.  While a panel is selected, pressing the up and down arrow soft keys will change the panel.  *Note:* Not all panels have alternate displays at this time.  Some panels may have more than two options.
+
+![MFD2_Flight1](https://imageshack.com/a/img922/1391/9hyliB.jpg)
+
+This image shows an example of an alternative configuration.  Panel 3 shows a vertical speed tape with digital readout.  Panel 5 shows a scrolling map, with an orange needle marking the vessel's current position and heading.  Panel 6 shows a navigation compass.  The green arrow displays the bearing to the currently-selected navigation waypoint.  On the bottom of the panel is the name of the waypoint, its distance, and its bearing.  The NEXT softkey is active, allowing you to select the next custom waypoint.  The light yellow box surrounding Panel 6 indicate that it is the selected panel, so pressing up or down will change what is displayed in Panel 6.  Pressing the right arrow key will turn off the panel selection highlight.
+
+The selected waypoint in this case is the Harvester Massif ground station.  There is an option on the [MAS Settings] page to tell MAS to add the ground stations as custom waypoints.  There is also an option on that page to add all of the MAS Radio Navigation Beacons to the custom waypoints list, as well.
+
+### Active Soft Keys
+* Left / Right Arrows - Select a PFD panel to edit.
+* Up / Down Arrows - Change the selected panel.
+* Other softkeys may be enabled, depending on what panels are active.  There will be a caption next to those buttons when they're enabled.
+
+### Accessible Pages
+* [ORBIT](#orbit) - Overview on-orbit data.
+* [STBY](#standby) - The Standby page.
+
 
 ## Orbit
 
