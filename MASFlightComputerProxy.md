@@ -1717,7 +1717,7 @@
 
 **Returns**: Remaining delta-V in m/s.
 
-**Required Mod(s)**: MechJeb
+**Required Mod(s)**: MechJeb, Kerbal Engineer Redux
 
 
  If MechJeb is installed, returns the total delta-V remaining for the vessel.
@@ -2033,5 +2033,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:49 UTC on 8/Jun/2018.*
+*This documentation was automatically generated from source code at 19:13 UTC on 15/Jun/2018.*
 
