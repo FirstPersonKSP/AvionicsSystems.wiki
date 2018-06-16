@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 764 functions:
+**Master Function Index**, 771 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -153,6 +153,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **DecreaseFlapSetting():** `far.DecreaseFlapSetting()` Reduce flap setting one step, un... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fardecreaseflapsetting))
 * **DeleteAlarm(string alarmID):** `kac.DeleteAlarm(string alarmID)` Attempts to remove the alarm ide... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kacdeletealarmstring-alarmid))
 * **DeltaV():** `fc.DeltaV()` If MechJeb is installed, returns... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdeltav))
+* **DeltaV():** `ke.DeltaV()` Returns the total delta-V availa... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#kedeltav))
 * **DeltaV():** `mechjeb.DeltaV()` Returns the dV remaining for the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebdeltav))
 * **DeltaVFinal():** `transfer.DeltaVFinal()` Returns an estimate of the ΔV re... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferdeltavfinal))
 * **DeltaVFinal(double destinationAltitude):** `transfer.DeltaVFinal(double destinationAltitude)` Returns and estimate of the ΔV r... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferdeltavfinaldouble-destinationaltitude))
@@ -338,14 +339,19 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **KerbinTime():** `fc.KerbinTime()` Returns 1 if the KSP UI is confi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fckerbintime))
 * **KillVerticalSpeed():** `vtol.KillVerticalSpeed()` Set the commanded vertical speed... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolkillverticalspeed))
 * **LandingAltitude():** `fc.LandingAltitude()` Returns the predicted altitude o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclandingaltitude))
+* **LandingAltitude():** `ke.LandingAltitude()` Returns the projected altitude o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#kelandingaltitude))
 * **LandingAltitude():** `mechjeb.LandingAltitude()` When the landing prediction comp... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingaltitude))
 * **LandingAutopilotActive():** `mechjeb.LandingAutopilotActive()` Returns 1 if the MechJeb landing... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingautopilotactive))
 * **LandingComputerActive():** `mechjeb.LandingComputerActive()` Returns 1 if the MechJeb landing... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingcomputeractive))
 * **LandingLatitude():** `fc.LandingLatitude()` Returns the predicted latitude o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclandinglatitude))
+* **LandingLatitude():** `ke.LandingLatitude()` Returns the projected latitude o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#kelandinglatitude))
 * **LandingLatitude():** `mechjeb.LandingLatitude()` When the landing prediction comp... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandinglatitude))
 * **LandingLongitude():** `fc.LandingLongitude()` Returns the predicted longitude ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclandinglongitude))
+* **LandingLongitude():** `ke.LandingLongitude()` Returns the projected longitude ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#kelandinglongitude))
 * **LandingLongitude():** `mechjeb.LandingLongitude()` When the landing prediction comp... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandinglongitude))
 * **LandingPredictorActive():** `fc.LandingPredictorActive()` Returns 1 if landing predictions... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclandingpredictoractive))
+* **LandingTime():** `fc.LandingTime()` Returns the predicted time until... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclandingtime))
+* **LandingTime():** `ke.LandingTime()` Returns the projected time of la... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#kelandingtime))
 * **LandingTime():** `mechjeb.LandingTime()` When the prediction computer is ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingtime))
 * **Latitude():** `fc.Latitude()` Return the vessel's latitude. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclatitude))
 * **Lift():** `fc.Lift()` Returns the lift force on the ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fclift))
@@ -591,6 +597,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SpecFuelConsumption():** `far.SpecFuelConsumption()` Returns the thrust specific fuel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farspecfuelconsumption))
 * **SpeedDisplayMode():** `fc.SpeedDisplayMode()` Returns +1 if the KSP automatic ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcspeeddisplaymode))
 * **Stage():** `fc.Stage()` Activate the next stage. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcstage))
+* **StageDeltaV():** `ke.StageDeltaV()` Returns the total delta-V availa... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#kestagedeltav))
 * **StageDeltaV():** `mechjeb.StageDeltaV()` Returns the dV remaining for the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebstagedeltav))
 * **StageReady():** `fc.StageReady()` Can the vessel stage? ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcstageready))
 * **StallFraction():** `far.StallFraction()` Returns the stall fraction for t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farstallfraction))
@@ -772,14 +779,13 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 ***
 
 ### Categories
-**Master Category Index**, 67 categories:
+**Master Category Index**, 68 categories:
 
 * **Abort:** `fc` The Abort action and the GetAbort query belong in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#abort-category))
 * **Action Groups:** `fc` Variables and actions related to player-configured action groups... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#action-groups-category))
 * **AJE Jet:** `engine` The AJE Jet category provides an interface to engines using Modu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#aje-jet-category))
 * **AJE Propellers:** `engine` The AJE Propellers category provides an interface with engines u... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#aje-propellers-category))
 * **Altitudes:** `fc` Variables relating to the current vessel's altitude are found in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#altitudes-category))
-* **Ascent Autopilot and Guidance:** `mechjeb` The Ascent Autopilot and Guidance methods provide an interface t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#ascent-autopilot-and-guidance-category))
 * **Atmosphere:** `fc` Atmosphere and airflow variables are found in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#atmosphere-category))
 * **Autopilot:** `fc` The Autopilot region provides information about and control over... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#autopilot-category))
 * **Body:** `fc` Information about the Celestial Bodies may be fetched using the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#body-category))
@@ -789,29 +795,28 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **CommNet:** `fc` Variables related to CommNet connectivity are in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#commnet-category))
 * **Control Input State:** `fc` Variables and actions related to the controls (roll / pitch / ya... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#control-input-state-category))
 * **Crew:** `fc` The Crew category provides information about the crew aboard the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#crew-category))
-* **Delta-V:** `transfer` The Delta-V section provides information on the amount of veloci... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#delta-v-category))
 * **Docking:** `fc` Docking control and status are in the Docking category.   Many o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#docking-category))
-* **Ejection Angle:** `transfer` The Ejection Angle region provides information on the ejection a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#ejection-angle-category))
 * **Engine:** `fc` Engine status and control methods are in the Engine category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#engine-category))
 * **Flight Status:** `fc` Flight status variables are in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#flight-status-category))
 * **Gear:** `fc` Variables and control methods for the Gear action group are in t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#gear-category))
-* **General:** `mechjeb` The General category provides some non-specific queries and  act... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#general-category))
 * **General Navigation:** `nav` The General Navigation section contains general-purpose navigati... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#general-navigation-category))
-* **Landing Autopilot and Computer:** `mechjeb` The Landing Autopilot and Computer methods provide an interface ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#landing-autopilot-and-computer-category))
+* **KER Simulation:** `ke` The KER Simulation category reports information from Kerbal Engi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#ker-simulation-category))
 * **Lights:** `fc` The Lights action group can be controlled and queried through th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#lights-category))
 * **Maneuver Node:** `fc` Methods for querying and controlling maneuver nodes are in this ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#maneuver-node-category))
-* **Maneuver Planner and Node Executor:** `mechjeb` The Maneuver Planner and Node Executor section provides access t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#maneuver-planner-and-node-executor-category))
-* **Maneuver Planning:** `transfer` The Maneuver Planning region provides functions that can be used... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#maneuver-planning-category))
 * **Mass:** `fc` Vessel mass may be queried with these methods. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#mass-category))
 * **Math:** `fc` Provides MAS-native methods for common math primitives.  These m... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#math-category))
+* **MechJeb Ascent Autopilot and Guidance:** `mechjeb` The Ascent Autopilot and Guidance methods provide an interface t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-ascent-autopilot-and-guidance-category))
+* **MechJeb General:** `mechjeb` The General category provides some non-specific queries and  act... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-general-category))
+* **MechJeb Landing Autopilot and Computer:** `mechjeb` The Landing Autopilot and Computer methods provide an interface ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-landing-autopilot-and-computer-category))
+* **MechJeb Maneuver Planner and Node Executor:** `mechjeb` The Maneuver Planner and Node Executor section provides access t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-maneuver-planner-and-node-executor-category))
+* **MechJeb Performance:** `mechjeb` The Performance section provides metrics of vessel performance a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-performance-category))
+* **MechJeb Rendezvous Autopilot:** `mechjeb` The Rendezvous Autopilot category contains methods to interact w... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-rendezvous-autopilot-category))
+* **MechJeb SASS:** `mechjeb` MechJeb's SASS attitude control system can be queried and contro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-sass-category))
 * **Meta:** `fc` Meta variables and functions are variables provide information a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#meta-category))
-* **Oberth Effect:** `transfer` The Oberth Effect region provides information specific to taking... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#oberth-effect-category))
 * **Orbit Parameters:** `fc` Information on the vessel's current orbit are available in this ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#orbit-parameters-category))
 * **Orientation:** `fc` Variables related to the vessel's orientation in space, relative... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#orientation-category))
-* **Performance:** `mechjeb` The Performance section provides metrics of vessel performance a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#performance-category))
 * **Periodic Variables:** `fc` Periodic variables change value over time, based on a requested ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#periodic-variables-category))
 * **Persistent Vars:** `fc` Persistent variables are the primary means of data storage in Av... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#persistent-vars-category))
-* **Phase Angle:** `transfer` The Phase Angle section provides measurements of the phase angle... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#phase-angle-category))
 * **Position:** `fc` The Position category provides information about the vessel's po... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#position-category))
 * **Power Production:** `fc` Queries and controls related to power production belong in this ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#power-production-category))
 * **Procedural Fairings:** `fc` This section contains the functions used to interact with the st... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#procedural-fairings-category))
@@ -820,11 +825,9 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Random:** `fc` Random number generators are in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#random-category))
 * **RCS:** `fc` The RCS controls may be accessed in this category along with sta... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#rcs-category))
 * **Reaction Wheels:** `fc` Methods for controlling and reporting information from reaction ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#reaction-wheels-category))
-* **Rendezvous Autopilot:** `mechjeb` The Rendezvous Autopilot category contains methods to interact w... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#rendezvous-autopilot-category))
 * **Resource Converter:** `fc` The Resource Converter category allows an IVA creator to registe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#resource-converter-category))
 * **Resources:** `fc` The resource methods report the availability of various resource... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#resources-category))
 * **SAS:** `fc` The SAS section provides methods to control and query the state ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#sas-category))
-* **SASS:** `mechjeb` MechJeb's SASS attitude control system can be queried and contro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#sass-category))
 * **Speed, Velocity, and Acceleration:** `fc` Variables related to the vessels speed, velocity, and accelerati... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#speed-velocity-and-acceleration-category))
 * **Staging:** `fc` Controls for staging a vessel, and controlling the stage lock, a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#staging-category))
 * **Survival:** `fc` Information related to the survivability of the current pod are ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#survival-category))
@@ -832,6 +835,11 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Thermal:** `fc` The Thermal section contains temperature monitoring values. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#thermal-category))
 * **Thrust Reverser:** `engine` The Thrust Reverser section controls thrust reversers attached t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#thrust-reverser-category))
 * **Time:** `fc` The Time section provides access to the various timers in MAS (a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#time-category))
+* **Transfer Delta-V:** `transfer` The Delta-V section provides information on the amount of veloci... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfer-delta-v-category))
+* **Transfer Ejection Angle:** `transfer` The Ejection Angle region provides information on the ejection a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfer-ejection-angle-category))
+* **Transfer Maneuver Planning:** `transfer` The Maneuver Planning region provides functions that can be used... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfer-maneuver-planning-category))
+* **Transfer Oberth Effect:** `transfer` The Oberth Effect region provides information specific to taking... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfer-oberth-effect-category))
+* **Transfer Phase Angle:** `transfer` The Phase Angle section provides measurements of the phase angle... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfer-phase-angle-category))
 * **Unassigned Region:** `fc` Variables that have not been assigned to a different category ar... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#unassigned-region-category))
 * **Vessel Info:** `fc` The Vessel Info group contains non-flight information about the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#vessel-info-category))
 * **VTOL Air Park:** `vtol` The VTOL Air Park category provides the interface to toggle and ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtol-air-park-category))
@@ -843,4 +851,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 15:44 UTC on 14/Jun/2018.*
+*This documentation was automatically generated from source code at 12:51 UTC on 16/Jun/2018.*
