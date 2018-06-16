@@ -1,7 +1,7 @@
 ## Current Release
 
 ### MAS v0.18.0
-For KSP 1.4.0 - KSP 1.4.3, unreleased.
+For KSP 1.4.0 - KSP 1.4.3, 16 JUN 2018.
 
 #### Known Issues
 * MAS supports localization in the KSP GUI!  If you are able to provide translations, please take a look at [the localization file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).  Currently supported languages are *en-us*.
