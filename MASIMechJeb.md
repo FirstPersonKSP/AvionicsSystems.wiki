@@ -2,19 +2,19 @@
 
 ## Contents
 
-* [General](#general-category)
-* [Ascent Autopilot and Guidance](#ascent-autopilot-and-guidance-category)
-* [Landing Autopilot and Computer](#landing-autopilot-and-computer-category)
-* [Maneuver Planner and Node Executor](#maneuver-planner-and-node-executor-category)
-* [Performance](#performance-category)
-* [Rendezvous Autopilot](#rendezvous-autopilot-category)
-* [SASS](#sass-category)
+* [MechJeb General](#mechjeb-general-category)
+* [MechJeb Ascent Autopilot and Guidance](#mechjeb-ascent-autopilot-and-guidance-category)
+* [MechJeb Landing Autopilot and Computer](#mechjeb-landing-autopilot-and-computer-category)
+* [MechJeb Maneuver Planner and Node Executor](#mechjeb-maneuver-planner-and-node-executor-category)
+* [MechJeb Performance](#mechjeb-performance-category)
+* [MechJeb Rendezvous Autopilot](#mechjeb-rendezvous-autopilot-category)
+* [MechJeb SASS](#mechjeb-sass-category)
 
 MASIMechJeb provides the interface for controlling and querying
  MechJeb from Avionics Systems.
 
 ***
-## General Category
+## MechJeb General Category
 
 
  The General category provides some non-specific queries and
@@ -48,7 +48,7 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-## Ascent Autopilot and Guidance Category
+## MechJeb Ascent Autopilot and Guidance Category
 
 
  The Ascent Autopilot and Guidance methods provide an interface to MechJeb's
@@ -143,7 +143,7 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-## Landing Autopilot and Computer Category
+## MechJeb Landing Autopilot and Computer Category
 
 
  The Landing Autopilot and Computer methods provide an interface to MechJeb's
@@ -224,7 +224,7 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-## Maneuver Planner and Node Executor Category
+## MechJeb Maneuver Planner and Node Executor Category
 
 
  The Maneuver Planner and Node Executor section provides access to the MechJeb autopilot
@@ -304,7 +304,7 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-## Performance Category
+## MechJeb Performance Category
 
 
  The Performance section provides metrics of vessel performance as computed my MechJeb.
@@ -327,7 +327,7 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-## Rendezvous Autopilot Category
+## MechJeb Rendezvous Autopilot Category
 
 
  The Rendezvous Autopilot category contains methods to interact with the Rendezvous
@@ -349,7 +349,7 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-## SASS Category
+## MechJeb SASS Category
 
 
  MechJeb's SASS attitude control system can be queried and controlled using
@@ -455,5 +455,5 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-*This documentation was automatically generated from source code at 12:07 UTC on 18/May/2018.*
+*This documentation was automatically generated from source code at 12:50 UTC on 16/Jun/2018.*
 
