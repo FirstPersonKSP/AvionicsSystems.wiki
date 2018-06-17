@@ -49,7 +49,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * No fixes
 
 #### New Features
-* No features
+* `fc.HeadingRate()` reports the instantaneous heading rate of change.
 
 ## Earlier Releases
 
