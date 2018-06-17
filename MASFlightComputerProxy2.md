@@ -931,6 +931,16 @@
  Return the heading of the surface velocity vector relative to the surface in degrees [0, 360)
  
 
+### fc.HeadingRate()
+
+**Returns**: A value in the range of [-180, 180).
+
+
+ Return the instantaneous rate of change of the vessel heading in degrees per second.
+
+ Note that extreme rates may be misreported.
+ 
+
 ### fc.Pitch()
 
 
@@ -2042,5 +2052,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:43 UTC on 16/Jun/2018.*
+*This documentation was automatically generated from source code at 18:42 UTC on 17/Jun/2018.*
 
