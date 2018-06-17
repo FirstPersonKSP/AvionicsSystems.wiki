@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 771 functions:
+**Master Function Index**, 775 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -318,6 +318,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **HasThrustVector():** `vtol.HasThrustVector()` Returns 1 if the current vessel ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhasthrustvector))
 * **Heading():** `fc.Heading()` Return heading relative to the s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcheading))
 * **HeadingPrograde():** `fc.HeadingPrograde()` Return the heading of the surfac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcheadingprograde))
+* **HeadingRate():** `fc.HeadingRate()` Return the instantaneous rate of... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcheadingrate))
 * **HeatShieldMaxTemperature(bool useKelvin):** `fc.HeatShieldMaxTemperature(bool useKelvin)` Returns the maximum temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcheatshieldmaxtemperaturebool-usekelvin))
 * **HeatShieldTemperature(bool useKelvin):** `fc.HeatShieldTemperature(bool useKelvin)` Returns the current temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcheatshieldtemperaturebool-usekelvin))
 * **HeatShieldTemperatureSign():** `fc.HeatShieldTemperatureSign()` Returns the direction of tempera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcheatshieldtemperaturesign))
@@ -412,6 +413,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **OberthEjectionDeltaV():** `transfer.OberthEjectionDeltaV()` Returns the ΔV in m/s required f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferoberthejectiondeltav))
 * **OrbitPeriod():** `fc.OrbitPeriod()` Returns the orbital period, in s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcorbitperiod))
 * **OrbitSpeed():** `fc.OrbitSpeed()` Return the orbital speed of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcorbitspeed))
+* **ParachuteCount():** `parachute.ParachuteCount()` Returns the total number of para... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachuteparachutecount))
 * **Periapsis():** `fc.Periapsis()` Returns the orbits periapsis (fr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiapsis))
 * **PeriodCount(double period, double countTo):** `fc.PeriodCount(double period, double countTo)` Returns a periodic variable that... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiodcountdouble-period-double-countto))
 * **PeriodSine(double period):** `fc.PeriodSine(double period)` Returns a periodic variable that... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiodsinedouble-period))
@@ -475,10 +477,12 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **RadiatorUtilization():** `fc.RadiatorUtilization()` Returns current radiator utiliza... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcradiatorutilization))
 * **Random():** `fc.Random()` Return a random number in the ra... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrandom))
 * **RandomNormal(double mean, double stdDev):** `fc.RandomNormal(double mean, double stdDev)` Return an approximation of a nor... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrandomnormaldouble-mean-double-stddev))
-* **RcsCurrent():** `fc.RcsCurrent()` Tracks the current total mass of... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcrcscurrent))
+* **RcsCurrent():** `fc.RcsCurrent()` Tracks the current units of all ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcrcscurrent))
 * **RcsDelta():** `fc.RcsDelta()` Tracks the current resource cons... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcrcsdelta))
+* **RcsDensity():** `fc.RcsDensity()` Reports the current density of p... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcrcsdensity))
 * **RCSHasActions():** `fc.RCSHasActions()` Returns 1 if the RCS action grou... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrcshasactions))
-* **RcsMax():** `fc.RcsMax()` Tracks the total mass that can b... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcrcsmax))
+* **RcsMass():** `fc.RcsMass()` Reports the current mass of RCS ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcrcsmass))
+* **RcsMax():** `fc.RcsMax()` Tracks the total units that can ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcrcsmax))
 * **RcsPercent():** `fc.RcsPercent()` Tracks the percentage of total R... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcrcspercent))
 * **RcsStageCurrent():** `fc.RcsStageCurrent()` Reports the current amount of RC... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcrcsstagecurrent))
 * **RcsStageMax():** `fc.RcsStageMax()` Reports the maximum amount of RC... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcrcsstagemax))
@@ -851,4 +855,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 12:51 UTC on 16/Jun/2018.*
+*This documentation was automatically generated from source code at 18:42 UTC on 17/Jun/2018.*
