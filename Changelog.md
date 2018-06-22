@@ -45,7 +45,7 @@ For KSP 1.4.0 - KSP 1.4.3, unreleased.
 * No fixes.
 
 #### New Features
-* No features.
+* The [ROLLING_DIGIT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rolling_digit) can be used to simulate a mechanical odometer on a MASMonitor display.  Very old Issue #3.
 
 ## Earlier Releases
 
