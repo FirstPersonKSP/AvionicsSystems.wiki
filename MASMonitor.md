@@ -784,6 +784,51 @@ POLYGON
 * **variable**: Optional.  When present, the variable will control if the polygon is rendered.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
 
+
+## ROLLING_DIGIT
+
+A Rolling Digit node renders numeric values while emulating a scrolling mechanical odometer for the least significant digit(s).  Many of the configuration options are similar to a Text node.
+
+Rolling Digits consist of two components - the static digits and the rolling digits.  The static digits are the left-most digits.  They update instantly when they change.  The rolling digits are the last 1 or more digits (depending on the configuration).  They simulate rotating, as if they were on a mechanical drum, which can provide a visual representation of the fractional value of the number.
+
+A Rolling Digit will clamp 'value' so that it can not exceed 'maxDigits' character.  For instance, if 'maxDigits' is 3, then the largest number that will be displayed is 999.  The smallest number if -99 (because of the sign).
+
+If 'numRolling' is larger than 1, then the Rolling Digit display will round values - for instance, if 'numRolling' is 2, the rolling digits will be '10', '20', '30', etc.  MAS does not roll the tens column and the ones column separately.
+
+The input 'value' is displayed in units. Fractional values will affect the position of the rolling digits, but they will not be displayed.  If you want to show a fractional value, then 'value' needs to be multiplied by the appropriate amount.  For instance, to display vertical speed including tenths of a m/s, 'value' would be `fc.VerticalSpeed() * 10`.
+
+```
+ROLLING_DIGIT
+{
+  name = Altimeter
+  position = 4, 5
+  maxDigits = 6
+  numRolling = 1
+  padZero = false
+  value = fc.Altitude()
+  //font = 
+  //style = 
+  //fontSize = 
+  textColor = COLOR_MFD2_TEXT_HIGHLIGHT
+  //variable = 1
+  //range = 
+}
+```
+
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **maxDigits**: Required.  The maximum number of digits that will be drawn.  Values that do not fit within this limitation are clamped.
+* **numRolling**: Required, must be at least 1.  The number of digits that should be animated.  See the description above for behavior when the 'numRolling' is 2 or larger.
+* **padZero**: Optional.  Default 'false'.  When true, the static digits will be zero padded (for instance, they will display a '0000' instead of '   0').
+* **value**: Required.  The variable whose value is displayed by the Rolling Digit.
+* **position**: Optional.  Default (0, 0).  An offset from the upper-left corner for the text being rendered.  The offset is in units of character columns and rows, not pixels.  The row and column size is based on the 'fontSize' of the MASMonitor, not the optional 'fontSize' specified in the ROLLING_DIGIT node.
+* **font**: Optional. The name of the font to use for rendering this text.  If this parameter is omitted, the font listed in the MASMonitor config section is used.
+* **style**: Optional.  Default 'Normal'.  The style of font to use, if available.  Valid options are `Normal` (the default), `Bold`, `Italic`, and `BoldAndItalic`.
+* **fontSize**: Optional.  The width and height of this text as rendered on the screen, in pixels.  If it is omitted, the default from MASMonitor is used.
+* **textColor**: Optional.  The default text color for this text.  If the entry is omitted, the default found in MASMonitor is used.
+* **variable**: Optional.  When present, the variable will control whether this text is rendered or not.
+* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
+
+
 ## RPM_MODULE
 
 The RPM Module node provides a way to interact with legacy RasterPropMonitor mod bridge components.  In RPM, a mod can provide a number of methods in a module, and RPM would call those methods to render images or text on one of its own monitors.
