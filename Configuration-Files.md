@@ -22,7 +22,7 @@ The MAS_PAGE node is used to define the layout and contents of a page on a [[MAS
 
 ## MAS_SUB_PAGE
 
-The MAS_SUB_PAGE node allows the IVA creator to group a number of [[MASMonitor]] nodes together in a single place, and use those nodes on multiple pages using a SUB_PAGE node in the MAS_PAGE configuration.  Using a sub page allows an edit in a single location to immediately take effect on all pages that use that sub page. (see)
+The MAS_SUB_PAGE node allows the IVA creator to group a number of [[MASMonitor]] nodes together in a single place, and use those nodes on multiple pages using a SUB_PAGE node in the MAS_PAGE configuration.  Using a sub page allows an edit in a single location to immediately take effect on all pages that use that sub page. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#sub_page))
 
 ## RPM_GLOBALCOLORSETUP
 
