@@ -77,14 +77,9 @@ MAS_PAGE
 }
 ```
 
-Monitor pages are defined in config files using the MAS_PAGE node type.  Each page must have a
-name.  A page may have one or more nodes inside it describing the page layout (text, graphical
-objects, etc).  These nodes are layered during rendering, with the first node listed being
-the farthest from the camera.  If a page has no nodes, it will result in a completely blank
-page.
+Monitor pages are defined in config files using the MAS_PAGE node type.  Each page must have a name.  A page may have one or more nodes inside it describing the page layout (text, graphical objects, etc).  These nodes are layered during rendering, with the first node listed being the farthest from the camera (and thus appearing below other components that are superimposed over them).  If a page has no nodes, it will result in a completely blank page.
 
-Individual nodes may be optionally disabled and enabled by querying a variable, in much the way
-that MASComponent actions use variables.  Page nodes only support the Boolean and Threshold Modes.
+Individual nodes may be optionally disabled and enabled by querying a variable, in much the way that MASComponent actions use variables.  Page nodes only support the Boolean and Threshold Modes.
 
 In addition to the component nodes, a page may have a number of `softkey = ` entries.  Each of these entries map a softkey number to an action, allowing each page on the MFD to have customizable behavior attached to soft keys.
 
@@ -921,6 +916,39 @@ is rendered or not.
 * **range**: Optional.  Ignored if 'variable' is not present.  When present, the
 'variable' operates in Threshold Mode; when absent, the 'variable' operates in
 Boolean Mode.
+
+## SUB_PAGE
+
+A Sub-Page node allows the MASMonitor page designer to create a library of commonly-used MAS_PAGE nodes.  This library can be shared by multiple pages, so that the designer can make edits to the sub-page and have those edits apply to all pages that use that sub-page.
+
+The nodes that are added by a sub-page will be placed in order where the SUB_PAGE node occurs in the page.  That is, any node listed before the SUB_PAGE will be considered "below" the nodes of the sub-page, and any node listed after the SUB_PAGE will be "above" the nodes of the sub-page.
+
+```
+SUB_PAGE
+{
+  name = My SubPage
+  //position = 0, 0
+  //variable = 1
+}
+```
+* **name**: Required.  Unlike other page nodes, a name *must* be included in a SUB_PAGE.  This name must match the name of a MAS_SUB_PAGE node.
+* **position**: Optional.  When present, this field provides an offset in pixels that is applied to all components in the MAS_SUB_PAGE node.  Note that adding a 'position' field to the SUB_PAGE will affect page initialization times when loading the vessel, so you should omit 'position' instead of using 'position = 0, 0'.
+* **variable**: Optional.  When present, this field can be used to control the visibility of all components in the SUB_PAGE.  MAS will apply a logical AND to the variable when the nodes in the MAS_SUB_PAGE already have a variable of their own.
+
+### MAS_SUB_PAGE
+
+The MAS_SUB_PAGE is a top-level config file node, not a part of a MAS_PAGE.  It consists of one or more MASPage component nodes, the same as a monitor page.  These nodes will be inserted into a MAS_PAGE when a SUB_PAGE node with the same name is encountered.
+
+Note that you may not nest sub-pages by including a SUB_PAGE node inside a MAS_SUB_PAGE.  The nested SUB_PAGE will be ignored, and MAS will log an error.
+```
+MAS_SUB_PAGE
+{
+  name = My SubPage
+
+  // One or more MASPage nodes.
+}
+```
+* **name**: Required.  The SUB_PAGE node in a page uses this name to specify the sub-page nodes to insert.
 
 ## TEXT
 
