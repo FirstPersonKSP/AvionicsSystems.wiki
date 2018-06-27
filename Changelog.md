@@ -47,6 +47,8 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 #### New Features
 * The [ROLLING_DIGIT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rolling_digit) can be used to simulate a mechanical odometer on a MASMonitor display.  Very old Issue #3.
 * MAS monitor pages may now use a [SUB_PAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#sub_page) node, which imports a group of nodes into the page.  These sub-pages allow the MFD creator to assemble libraries of commonly-used components that can be updated by editing a single location, instead of editing multiple files.  Issue #180.
+* MAS now has `fc.RoundZero(sourceValue)` to round a value towards zero, as opposed to Floor or Ceiling.
+* `fc.PropellantStageDisplayName(index)` and `fc.ResourceDisplayName(index)` show the display (localized) name of the selected resource, as opposed to the internal resource name.
 
 ## Earlier Releases
 
