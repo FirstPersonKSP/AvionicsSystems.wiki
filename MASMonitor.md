@@ -22,7 +22,6 @@ MODULE
 
   //++ TODO
   //variable = blah
-  //range = blah
   //disabledColor = blah ?
   //-- TODO
 
@@ -85,13 +84,11 @@ In addition to the component nodes, a page may have a number of `softkey = ` ent
 
 Each page may include one or both of the optional `onEntry` and `onExit` entries.  Each of these entries references an action (either a MAS function or a custom script) that is executed when the page becomes active (for `onEntry`) or becomes no longer active (`onExit`).  The `onEntry` action is called for the default page when the craft is first loaded, and for every active page when the craft is reloaded.  The `onExit` action is called when switching to a new page, prior to the new page's `onEntry` call.  This feature could be used, for instance, to allow the new page to know which page was previously active, allowing a "back" feature.
 
-Because fonts are treated as fixed-width, there is the possibility that scaling problems will
-cause unusually-wide characters to be compressed horizontally, which may hinder readability.
-This problem may be worse if the [hw] tag is used with those fonts.
+Because fonts are treated as fixed-width, there is the possibility that scaling problems will cause unusually-wide characters to be compressed horizontally, which may hinder readability.  This problem may be worse if the [hw] tag is used with those fonts.
 
-Pages are selected by setting the persistent identified by `monitorID` to the name (string) of
-the desired page.  In the example config above, for instance, a button on the same prop could use
-`fc.SetPersistent("%AUTOID%", "Orbit_Page")` to select the second page in the list.
+Pages are selected by setting the persistent identified by `monitorID` to the name (string) of the desired page.  In the example config above, for instance, a button on the same prop could use `fc.SetPersistent("%AUTOID%", "Orbit_Page")` to select the second page in the list.
+
+Note that all nodes in a page support the `variable` parameter to control whether the node is visible.  This variable only operates in Boolean Mode - that is, if the variable is greater than zero, the node is visible.  If it is less than or equal to zero, the node is not rendered.  To only make the node visible within a specific range of values, use `fc.Between(variable, range1, range2)`.
 
 ## CAMERA
 
@@ -116,22 +113,15 @@ CAMERA
 	//camera = fc.GetCameraName(0)
 	//camera = fc.GetPersistent("My-Active-Camera-Variable")
 	//variable = fc.GetPersistentAsNumber("ShowCamera")
-	//range = 0.5, 1.1
 	//missingTexture = ""
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
-* **position**: Required.  The location on the monitor where the upper-left
-corner of the camera view will be placed.
+* **position**: Required.  The location on the monitor where the upper-left corner of the camera view will be placed.
 * **size**: Required.  The size of the camera view.
-* **camera**: Required.  Identifies which camera should be rendered.  If an invalid name is provided,
-nothing is rendered.
-* **variable**: Optional.  When present, the variable will control whether the horizon
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **camera**: Required.  Identifies which camera should be rendered.  If an invalid name is provided, nothing is rendered.
+* **variable**: Optional.  When present, the variable will control whether the camera view is rendered or not.
 * **missingTexture**: Optional.  The 'missingTexture' provides the URI to a texture that should be displayed if MAS is unable to find the selected camera.  This "missing camera" texture is also displayed when the active camera is no longer available (for instance, if it is lost due to staging or undocking).
 
 ## COMPOUND_TEXT
@@ -198,7 +188,6 @@ COMPOUND_TEXT
   //fontSize = 
   //textColor = 
   //variable = fc.GetPersistentAsNumber("ShowCompoundText")
-  //range = 0.5, 1.1
 
   TEXT
   {
@@ -219,7 +208,6 @@ screen, in pixels.  If it is omitted, the default from MASMonitor is used.
 * **textColor**: Optional.  The default text color for this text.  If the entry is
 omitted, the default found in MASMonitor is used.
 * **variable**: Optional.  When present, the variable will control whether any of the compound text is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
 
 In addition, each Compound Text node contains child TEXT nodes (possibly many).  These describe the text that is displayed, the conditions to display that text, and the priority of the text (TEXT nodes listed earlier take priority over TEXT nodes listed later).  The 'text' entry for each TEXT node should be a single line of text (no '$$$' line breaks), since MAS can not track line breaks embedded in the 'text' field.  If multiple lines of text are needed, list each one as a separate TEXT node using the same 'variable' and 'range' settings.
 
@@ -264,7 +252,6 @@ ELLIPSE
 	//endAngle = 180 - 270*fc.GetThrottle()
 
 	//variable = 1
-	//range = 0.5, 1.5
 
 	//rotation = fc.GetRoll()
 }
@@ -284,9 +271,6 @@ ELLIPSE
 * **endAngle**: Optional.  Required if `startAngle` is included.  Defaults to 360.  The ending angle, in degrees, of the arc to draw, assuming `rotation` is 0.  An angle of 0 points directly at +X (the right side of the screen).
 * **variable**: Optional.  When present, the variable will control whether this line string
 is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
 * **rotation**: Optional.  When present, the 'rotation' variable will rotate all of the line strings around 'position'.
 
 ## GROUND_TRACK
@@ -319,7 +303,6 @@ GROUND_TRACK
 * **maneuverColor**: Optional.  The color to use to draw the resulting ground track after a scheduled maneuver.  If this field is not present or there is no maneuver, the target orbit is not drawn.
 * **startLongitude**: Optional.  Defaults to -180.  The longitude that represents the left-most edge of the ground track.  Using a variable (such as `fc.Longitude() - 180` for this number allows for scrolling maps.
 * **variable**: Optional.  When present, the variable will control whether the ground track is rendered.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
 
 
 ## HORIZON
@@ -348,30 +331,20 @@ HORIZON
 	rollRange = -180,180
 	displayRollRange = -180,180
 	//variable = fc.GetBrakes()
-	//range = 0.5, 1.1
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
 * **texture**: Required.  The texture that will be used for the horizon.
-* **position**: Required.  The location on the monitor where the center
-of the horizon will be placed.
+* **position**: Required.  The location on the monitor where the center of the horizon will be placed.
 * **size**: Required.  The size of displayed portion of the horizon.
 * **pitch**: Required.  The variable that controls vertical texture movement.
-* **pitchRange**: Required.  The range of values that will affect the horizon
-pitch.  Values outside this range are clamped to this range.
-* **displayPitchRange**: Required.  The pixel offsets from the top of the texture
-that correspond to the first and second 'pitchRange' values.
+* **pitchRange**: Required.  The range of values that will affect the horizon pitch.  Values outside this range are clamped to this range.
+* **displayPitchRange**: Required.  The pixel offsets from the top of the texture that correspond to the first and second 'pitchRange' values.
 * **roll**: Required.  The variable that controls texture roll.
-* **rollRange**: Required.  The range of valid roll values.  Values outside this
-range are clamped to this range.
-* **displayRollRange**: Required.  The range that the texture will be rotated.
-Maximum values should stay between [-180, +180] for a normal horizon.
-* **variable**: Optional.  When present, the variable will control whether the horizon
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **rollRange**: Required.  The range of valid roll values.  Values outside this range are clamped to this range.
+* **displayRollRange**: Required.  The range that the texture will be rotated.  Maximum values should stay between [-180, +180] for a normal horizon.
+* **variable**: Optional.  When present, the variable will control whether the horizon is rendered or not.
 
 
 ## HORIZONTAL_BAR
@@ -396,37 +369,20 @@ HORIZONTAL_BAR
 	borderWidth = 2
 	borderColor = 128, 64, 64,255
 	//variable = fc.GetBrakes()
-	//range = 0.5, 1.1
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
-* **position**: Required.  The location on the monitor where the upper-left corner
-of the bar graph will be placed.
-* **size**: Required.  The size of the graph.
-'source**: Required.  The variable that will be graphed.
+* **position**: Required.  The location on the monitor where the upper-left corner of the bar graph will be placed.
+* **size**: Required.  The size of the graph. 
+* **source**: Required.  The variable that will be graphed.
 * **sourceRange**: Required.  The values for the left and right ends of the bar.
 * **sourceColor**: Optional.  Defaults to white.  The color of the bar graph.
-* **texture**: Optional.  When present, the named texture is drawn so it will fill the
-graphs area.  Color textures may be used - the sourceColor is multiplied by the texture
-color in that case.  If no texture is provided, the graph is treated as a solid color.
-* **anchor**: Optional.  Defaults to 'Left'.  Defines the anchor of the bar graph.  'Left'
-means the left side of the region, in which case the graph grows towards the right.
-'Right' means the opposite: the graph starts on the right and it grows to the left.
-'Middle' mwans the graph starts in the center, and it grows to the left if the source
-value is below 1/2 of the range, or it grows to the right if the source value is above
-1/2 of the range.
-* **borderWidth**: Optional.  Required if 'borderColor' is present.  The width in pixels
-for a border surrounding the graph area.  This border is placed outside the region
-specified by 'position' and 'size'.  In the above example, the border is 2 pixels
-wide, which means it is in x-position 14-16 and 496-498.
-* **borderColor**: Optional.  Required if 'borderWidth' is present.  The color of the
-graph's border.
-* **variable**: Optional.  When present, the variable will control whether this strip
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **texture**: Optional.  When present, the named texture is drawn so it will fill the graphs area.  Color textures may be used - the sourceColor is multiplied by the texture color in that case.  If no texture is provided, the graph is treated as a solid color.
+* **anchor**: Optional.  Defaults to 'Left'.  Defines the anchor of the bar graph.  'Left' means the left side of the region, in which case the graph grows towards the right.  'Right' means the opposite: the graph starts on the right and it grows to the left. 'Middle' mwans the graph starts in the center, and it grows to the left if the source value is below 1/2 of the range, or it grows to the right if the source value is above 1/2 of the range.
+* **borderWidth**: Optional.  Required if 'borderColor' is present.  The width in pixels for a border surrounding the graph area.  This border is placed outside the region specified by 'position' and 'size'.  In the above example, the border is 2 pixels wide, which means it is in x-position 14-16 and 496-498.
+* **borderColor**: Optional.  Required if 'borderWidth' is present.  The color of the graph's border.
+* **variable**: Optional.  When present, the variable will control whether this strip is rendered or not.
 
 
 ## HORIZONTAL_STRIP
@@ -449,40 +405,24 @@ HORIZONTAL_STRIP
 	displayWidth = 128
 	//wrap = false
 	//variable = fc.GetBrakes()
-	//range = 0.5, 1.1
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
 * **texture**: Required.  The texture that will be used for the horizontal strip.
-* **position**: Required.  The location on the monitor where the upper-left corner
-of the strip will be placed.
+* **position**: Required.  The location on the monitor where the upper-left corner of the strip will be placed.
 * **size**: Required.  The size of displayed portion of the strip.
 * **input**: Required.  The variable that will be used to control the strip.
-* **inputRange**: Required.  The range of values that will affect the position of
-the displayed strip.  The result of 'input' is clamped to this range.
-* **displayRange**: Required.  Controls how the 'inputRange' is mapped to texture
-locations.  Lists the position in pixels for the lower and upper bound of
-the displayed image.  For instance, in the above example, when heading is 0,
-the 0 pixel location is in the center of the strip.  When the heading is 180,
-the 512 pixel is visible.
-* **displayWidth**: Required.  The width of the visible portion of 'texture', in
-pixels as measured on the texture.  Eg, if the texture is 512 pixels wide, and
-you want the 25% of it visible, you would use 'displayWidth = 128'.
-* **wrap**: Optional.  Default false.  When true, indicates that the texture is expected to
-wrap around (like a continuous ribbon).  When false, the texture coordinates are
-clamped to the ends of the texture.
-* **variable**: Optional.  When present, the variable will control whether this strip
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **inputRange**: Required.  The range of values that will affect the position of the displayed strip.  The result of 'input' is clamped to this range.
+* **displayRange**: Required.  Controls how the 'inputRange' is mapped to texture locations.  Lists the position in pixels for the lower and upper bound of the displayed image.  For instance, in the above example, when heading is 0, the 0 pixel location is in the center of the strip.  When the heading is 180, the 512 pixel is visible.
+* **displayWidth**: Required.  The width of the visible portion of 'texture', in pixels as measured on the texture.  Eg, if the texture is 512 pixels wide, and you want the 25% of it visible, you would use 'displayWidth = 128'.
+* **wrap**: Optional.  Default false.  When true, indicates that the texture is expected to wrap around (like a continuous ribbon).  When false, the texture coordinates are clamped to the ends of the texture.
+* **variable**: Optional.  When present, the variable will control whether this strip is rendered or not.
 
 
 ## IMAGE
 
-An Image node renders an image.  The image's position and size may be specified, including resizing
-the image from its original.
+An Image node renders an image.  The image's position and size may be specified, including resizing the image from its original.
 
 The color options perform a component-by-component multiplication of the color in the texture with the color specified in the config.  Using a white texture (RGB = 255, A varies for transparency) allows the reuse of a single texture for many different applications by applying color shifts.  There are multiple ways of using the color shift options:
 
@@ -510,7 +450,6 @@ IMAGE
 	//position = 128,256
 	//size = 256,256
 	//variable = fc.GetPersistentAsNumber("ShowImage")
-	//range = 0.5, 1.1
 	//rotation = fc.Roll()
 	//rotationOffset = 64, 0
 	//passiveColor = 255, 255, 255, 255
@@ -526,15 +465,9 @@ IMAGE
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
 * **texture**: Required.  A URI to the texture that will be displayed.  May also be the `%FLAG%` or `%MAP_ICON%` [[Keyword]].
-* **position**: Optional.  Default (0,0).  The pixel offset from the upper-left
-corner of the page.
-* **size**: Optional.  Defaults to the native size of the texture.  Specifies the
-desired pixel width and height of the image.
-* **variable**: Optional.  When present, the variable will control whether this image
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **position**: Optional.  Default (0,0).  The pixel offset from the upper-left corner of the page.
+* **size**: Optional.  Defaults to the native size of the texture.  Specifies the desired pixel width and height of the image.
+* **variable**: Optional.  When present, the variable will control whether this image is rendered or not.
 * **rotation**: Optional.  Applies a rotation to the image in degrees as provided by the variable.  Rotation is anchored around the center of the image (unless moved with 'rotationOffset'), with a clockwise winding.
 * **rotationOffset**: Optional.  Default (0, 0).  Ignored when 'rotation' is not present.  Moves the center of rotation from the middle of the image by the specified distance in pixels (+X is to the right, +Y is down, like other monitor coordinates).
 * **passiveColor**: Optional.  Required if 'colorVariable' is present.  Applies tinting to the image.  Can be used without 'colorVariable' either to apply a constant color, or a variable color, as described above.  May be a named color, constant values, or per-channel variables.
@@ -549,15 +482,9 @@ Boolean Mode.
 
 ## LINE_GRAPH
 
-A Line Graph node is used to visualize numeric data using a line graph.  The
-graph updates regularly, with the x-axis representing time (at one second per
-pixel) and the y-axis representing the data being tracked (with the value per
-pixel defined by the sourceRange and graph size).
+A Line Graph node is used to visualize numeric data using a line graph.  The graph updates regularly, with the x-axis representing time (at one second per pixel) and the y-axis representing the data being tracked (with the value per pixel defined by the sourceRange and graph size).
 
-Note that the width of the graph and the sample rate affect the memory and
-performance of this node: the node tracks a number of samples equal to the
-width divided by the sample rate, and once the graph is full, the older values
-are moved in memory.  Many detailed graphs may cause some lag.
+Note that the width of the graph and the sample rate affect the memory and performance of this node: the node tracks a number of samples equal to the width divided by the sample rate, and once the graph is full, the older values are moved in memory.  Many detailed graphs may cause some lag.
 
 ```
 LINE_GRAPH
@@ -572,30 +499,19 @@ LINE_GRAPH
 	borderWidth = 2
 	borderColor = 0, 80, 91,255
 	//variable = fc.GetBrakes()
-	//range = 0.5, 1.5
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
-* **position**: Required.  The pixel offset from the upper-left
-corner of the page for this graph.
+* **position**: Required.  The pixel offset from the upper-left corner of the page for this graph.
 * **size**: Required.  Specifies the desired pixel width and height of the graph.
 * **source**: Required.  The variable that will be graphed.
 * **sourceRange**: Required.  The values for the bottom and top of the y-axis.
 * **sourceColor**: Required.  The color of the line graph.
-* **sampleRate**: Required.  How frequently the variable will be sampled.  Values
-below 1 will be clamped to 1.
-* **borderWidth**: Optional.  Required if 'borderColor' is present.  The width in pixels
-for a border surrounding the graph area.  This border is placed outside the region
-specified by 'position' and 'size'.  In the above example, the border is 2 pixels
-wide, which means it is in x-position 14-16 and 496-498.
-* **borderColor**: Optional.  Required if 'borderWidth' is present.  The color of the
-graph's border.
-* **variable**: Optional.  When present, the variable will control whether this graph
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **sampleRate**: Required.  How frequently the variable will be sampled.  Values below 1 will be clamped to 1.
+* **borderWidth**: Optional.  Required if 'borderColor' is present.  The width in pixels for a border surrounding the graph area.  This border is placed outside the region specified by 'position' and 'size'.  In the above example, the border is 2 pixels wide, which means it is in x-position 14-16 and 496-498.
+* **borderColor**: Optional.  Required if 'borderWidth' is present.  The color of the graph's border.
+* **variable**: Optional.  When present, the variable will control whether this graph is rendered or not.
 
 ## LINE_STRING
 
@@ -630,7 +546,6 @@ LINE_STRING
 	...
 		
 	//variable = 1
-	//range = 0.5, 1.5
 
 	//rotation = fc.GetRoll()
 }
@@ -645,22 +560,14 @@ LINE_STRING
 * **endWidth**: Optional.  Defaults to 'startWidth'.  The width of the line string (in pixels) at the last vertex.
 * **loop**: Optional.  Defaults to false.  When true, the Line String will automatically generate a line segment between the last vertex and the first vertex.  This allows the config maker to avoid having to duplicate the first vertex as the last vertex.
 * **vertex**: Minimum of two required.  More than two, optional.  Provides the (x, y) offset from 'position' for each vertex in the line string.
-* **variable**: Optional.  When present, the variable will control whether this line string
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **variable**: Optional.  When present, the variable will control whether this line string is rendered or not.
 * **rotation**: Optional.  When present, the 'rotation' variable will rotate all of the line strings around 'position'.
 
 ## NAVBALL
 
-A NavBall node is used to render a navball on the monitor.  This can be used to
-create a primary flight display, or, with the right configuration, a 3D spherical
-HUD navigation aid.
+A NavBall node is used to render a navball on the monitor.  This can be used to create a primary flight display, or, with the right configuration, a 3D spherical HUD navigation aid.
 
-Note that, at present, MAS does not include a NavBall model and texture.  The
-example below assumes that RPM is installed.  The ASET Props pack also includes
-a navball model.
+Note that, at present, MAS does not include a NavBall model and texture.  The example below assumes that RPM is installed.  The ASET Props pack also includes a navball model.
 
 ```
 NAVBALL
@@ -672,26 +579,16 @@ NAVBALL
 	size = 340, 340
 	//opacity = 0.9
 	//variable = fc.GetBrakes()
-	//range = 0.5, 1.5
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
-* **model**: Required.  The URI to the navball model.  While this is typically a
-simple sphere, there is no requirement to use a ball for this component.
+* **model**: Required.  The URI to the navball model.  While this is typically a simple sphere, there is no requirement to use a ball for this component.
 * **texture**: Required.  The texture that is applied to the navball model.
-* **position**: Optional.  Default the middle of the screen.  A displacement to
-move the navball on the screen.  The 'position' is the center of the navball.
-* **size**: Required.  Specifies the pixel width and height of the image.
-Note that the navball is rendered to a square, so using a non-square size here
-will distort the shape of the navball.
-* **opacity**: Optional.  Defaults to 1.0.  Controls the alpha value of the navball.
-Setting this value less than one will make the navball partially transparent.
-* **variable**: Optional.  When present, the variable will control whether the navball
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **position**: Optional.  Default the middle of the screen.  A displacement to move the navball on the screen.  The 'position' is the center of the navball.
+* **size**: Required.  Specifies the pixel width and height of the image. Note that the navball is rendered to a square, so using a non-square size here will distort the shape of the navball.
+* **opacity**: Optional.  Defaults to 1.0.  Controls the alpha value of the navball. Setting this value less than one will make the navball partially transparent.
+* **variable**: Optional.  When present, the variable will control whether the navball is rendered or not.
 
 ## ORBIT_DISPLAY
 
@@ -724,7 +621,6 @@ ORBIT_DISPLAY
   //atmoColor = 255, 255, 255, 255
 
   //variable = MyEnableThis()
-  //range = 0.5, 1.5
 }
 ```
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
@@ -740,7 +636,6 @@ ORBIT_DISPLAY
 * **bodyColor**: Optional, default automatic color.  When present, this color is always used to render the body that the vessel currently orbits.  When it is omitted, MAS automatically selects a color based on the body currently being orbited.
 * **atmoColor**: Optional, default automatic color.  When present, this color is always used to render the edge of the atmosphere (when present) of the body the vessel currently orbits.  When it is omitted, MAS selects a color based on the atmosphere's ambient color.
 * **variable**: Optional.  When present, the variable will control whether the orbit schematic is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
 
 ## POLYGON
 
@@ -768,7 +663,6 @@ POLYGON
   vertex = 0, -32
 
   //variable = MyEnableThis()
-  //range = 0.5, 1.5
 }
 ```
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
@@ -777,7 +671,6 @@ POLYGON
 * **rotation**: Optional.  Default 0.  The variable that controls the rotation of the polygon.  The polygon is rotated around the origin as defined by 'position'.
 * **vertex**: Required, minimum 3.  The vertices of the polygon.  Each vertex position may be a constant or a numeric variable.
 * **variable**: Optional.  When present, the variable will control if the polygon is rendered.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
 
 
 ## ROLLING_DIGIT
@@ -806,7 +699,6 @@ ROLLING_DIGIT
   //fontSize = 
   textColor = COLOR_MFD2_TEXT_HIGHLIGHT
   //variable = 1
-  //range = 
 }
 ```
 
@@ -821,7 +713,6 @@ ROLLING_DIGIT
 * **fontSize**: Optional.  The width and height of this text as rendered on the screen, in pixels.  If it is omitted, the default from MASMonitor is used.
 * **textColor**: Optional.  The default text color for this text.  If the entry is omitted, the default found in MASMonitor is used.
 * **variable**: Optional.  When present, the variable will control whether this text is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the 'variable' operates in Threshold Mode; when absent, the 'variable' operates in Boolean Mode.
 
 
 ## RPM_MODULE
@@ -906,16 +797,10 @@ RPM_MODULE
 * **buttonClickMethod**: Optional.  The 'buttonClickMethod' is used to notify the bridge mod of relevant button clicks.  This field should be copied directly from the `BACKGROUNDHANDLER` node or `PAGEHANDLER` node.
 * **pageActiveMethod**: Optional.  The 'pageActiveMethod' is used to notify the bridge mod when it is being displayed and needs to update itself, or when it is no longer being displayed.  This field should be copied directly from the `BACKGROUNDHANDLER` node or `PAGEHANDLER` node.
 * **texture**: Optional.  A URI to the texture that will be displayed if the module listed in 'moduleName' is not found.  If 'texture' is not provided and the module is not found, the rendered area will be black.
-* **position**: Optional.  Default (0,0).  The pixel offset from the upper-left
-corner of the page.
-* **size**: Optional.  Defaults to the configured size of the monitor.  Specifies the
-desired pixel width and height of the displayed image or text.
+* **position**: Optional.  Default (0,0).  The pixel offset from the upper-left corner of the page.
+* **size**: Optional.  Defaults to the configured size of the monitor.  Specifies the desired pixel width and height of the displayed image or text.
 * **renderSize**: Optional.  Defaults to 'size'.  This is the size of the render texture that the 'renderMethod' will use.  Please read the notes above to understand when and why you would use this field.
-* **variable**: Optional.  When present, the variable will control whether this text
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **variable**: Optional.  When present, the variable will control whether this node is rendered or not.
 
 ## SUB_PAGE
 
@@ -952,15 +837,11 @@ MAS_SUB_PAGE
 
 ## TEXT
 
-A Text node renders text.  This text may be static (unchanging) data, or it may use variables.
-Simple text can be defined in the Text node using a 'text' field, while complex or multi-line
-text residing in a separate file may referenced with a 'textfile' field.  All text supports
-Formatted Rich Text.
+A Text node renders text.  This text may be static (unchanging) data, or it may use variables.  Simple text can be defined in the Text node using a 'text' field, while complex or multi-line text residing in a separate file may referenced with a 'textfile' field.  All text supports Formatted Rich Text.
 
 The Text node may also render text from a RasterPropModule bridge mod, such as the text overlay seen in the DPAI mode.  For this configuration, the bridge mod needs to be configured as described in RPM_MODULE, and the 'method' field needs to be included in a 'textmethod' entry in the Text node.
 
-These text nodes are not as complex as a Text Label - there are no controls for alignment,
-font size, anchors, etc.  However, they still support Formatted Rich Text.
+These text nodes are not as complex as a Text Label - there are no controls for alignment, font size, anchors, etc.  However, they still support Formatted Rich Text.
 
 ```
 TEXT
@@ -975,39 +856,24 @@ TEXT
   //textColor = 0, 255, 0, 255
   //position = 0,0
   //variable = fc.GetRCS()
-  //range = 0.5, 1.5
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
-* **text**: Required if there is not a 'textfile' or a 'textmethod' entry.  Text that is displayed for
-this node, similar to a Text Label action in MASComponent.
-* **textfile**: Required if there is not a 'text' entry or a 'textmethod' entry; ignored if there is a
-'text' field.  Refers to a text file that contains the text that will be rendered.
-* **textmethod**: Required if there is not a 'text' entry or a 'textfile' entry; ignored if either of those entries are present.  Refers to an RPM bridge plugin that can display text on the monitor.  The 'textmethod' is formatted by applying the 'name' field from the RPM `PAGEHANDLER` node, followed be a ':', followed by the 'method' from the `PAGEHANDLER`, such as `textmethod = DPAI_RPM:getPageText`.
-The 'textfile' is usually the better choice for multi-line text.
-* **font**: Optional. The name of the font to use for rendering
-this text.  If this parameter is omitted, the font listed in the MASMonitor config section is used.
+* **text**: Required if there is not a 'textfile' or a 'textmethod' entry.  Text that is displayed for this node, similar to a Text Label action in MASComponent.
+* **textfile**: Required if there is not a 'text' entry or a 'textmethod' entry; ignored if there is a 'text' field.  Refers to a text file that contains the text that will be rendered.
+* **textmethod**: Required if there is not a 'text' entry or a 'textfile' entry; ignored if either of those entries are present.  Refers to an RPM bridge plugin that can display text on the monitor.  The 'textmethod' is formatted by applying the 'name' field from the RPM `PAGEHANDLER` node, followed be a ':', followed by the 'method' from the `PAGEHANDLER`, such as `textmethod = DPAI_RPM:getPageText`.  The 'textfile' is usually the better choice for multi-line text.
+* **font**: Optional. The name of the font to use for rendering this text.  If this parameter is omitted, the font listed in the MASMonitor config section is used.
 * **style**: Optional.  Default 'Normal'.  The style of font to use, if available.  Valid options are `Normal` (the default), `Bold`, `Italic`, and `BoldAndItalic`.  Note that the use of [[Formatted Rich Text]] tags that change the style will override the `style` field.
-* **fontSize**: Optional.  The width and height of this text as rendered on the
-screen, in pixels.  If it is omitted, the default from MASMonitor is used.
-* **textColor**: Optional.  The default text color for this text.  If the entry is
-omitted, the default found in MASMonitor is used.
-* **position**: Optional.  Default (0, 0).  An offset from the upper-left corner for
-the text being rendered.  The offset is in units of character columns and rows,
-not pixels.  The row and column size is based on the 'fontSize' of the MASMonitor, not the optional 'fontSize' specified in the TEXT node.
-* **variable**: Optional.  When present, the variable will control whether this text
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **fontSize**: Optional.  The width and height of this text as rendered on the screen, in pixels.  If it is omitted, the default from MASMonitor is used.
+* **textColor**: Optional.  The default text color for this text.  If the entry is omitted, the default found in MASMonitor is used.
+* **position**: Optional.  Default (0, 0).  An offset from the upper-left corner for the text being rendered.  The offset is in units of character columns and rows, not pixels.  The row and column size is based on the 'fontSize' of the MASMonitor, not the optional 'fontSize' specified in the TEXT node.
+* **variable**: Optional.  When present, the variable will control whether this text is rendered or not.
 
 
 ## VERTICAL_BAR
 
-A Vertical Bar node renders a bar graph that grows or shrinks vertically in
-response to the source variable.  The bar graph may be a solid color, or it may
-use a texture, as described in the Horizontal Bar entry.
+A Vertical Bar node renders a bar graph that grows or shrinks vertically in response to the source variable.  The bar graph may be a solid color, or it may use a texture, as described in the Horizontal Bar entry.
 
 ```
 VERTICAL_BAR
@@ -1023,44 +889,25 @@ VERTICAL_BAR
 	borderWidth = 2.5
 	borderColor = 64, 255, 64,255
 	//variable = fc.GetBrakes()
-	//range = 0.5, 1.1
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
-* **position**: Required.  The location on the monitor where the upper-left corner
-of the bar graph will be placed.
+* **position**: Required.  The location on the monitor where the upper-left corner of the bar graph will be placed.
 * **size**: Required.  The size of the graph.
 * **source**: Required.  The variable that will be graphed.
 * **sourceRange**: Required.  The values for the bottom and top ends of the bar.
 * **sourceColor**: Optional.  Defaults to white.  The color of the bar graph.
-* **texture**: Optional.  When present, the named texture is drawn so it will fill the
-graph's area.  Color textures may be used - the sourceColor is multiplied by the texture
-color in that case.  If no texture is provided, the graph is treated as a solid color.
-* **anchor**: Optional.  Defaults to 'Bottom'.  Defines the anchor of the bar graph.  'Bottom'
-means the bottom side of the region, in which case the graph grows towards the top.
-'Top' means the opposite: the graph starts on the top and it grows to the bottom.
-'Middle' mwans the graph starts in the center, and it grows to the bottom if the source
-value is below 1/2 of the range, or it grows to the top if the source value is above
-1/2 of the range.
-* **borderWidth**: Optional.  Required if 'borderColor' is present.  The width in pixels
-for a border surrounding the graph area.  This border is placed outside the region
-specified by 'position' and 'size'.
-* **borderColor**: Optional.  Required if 'borderWidth' is present.  The color of the
-graph's border.
-* **variable**: Optional.  When present, the variable will control whether this strip
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **texture**: Optional.  When present, the named texture is drawn so it will fill the graph's area.  Color textures may be used - the sourceColor is multiplied by the texture color in that case.  If no texture is provided, the graph is treated as a solid color.
+* **anchor**: Optional.  Defaults to 'Bottom'.  Defines the anchor of the bar graph.  'Bottom' means the bottom side of the region, in which case the graph grows towards the top. 'Top' means the opposite: the graph starts on the top and it grows to the bottom. 'Middle' mwans the graph starts in the center, and it grows to the bottom if the source value is below 1/2 of the range, or it grows to the top if the source value is above 1/2 of the range.
+* **borderWidth**: Optional.  Required if 'borderColor' is present.  The width in pixels for a border surrounding the graph area.  This border is placed outside the region specified by 'position' and 'size'.
+* **borderColor**: Optional.  Required if 'borderWidth' is present.  The color of the graph's border.
+* **variable**: Optional.  When present, the variable will control whether this strip is rendered or not.
 
 
 ## VERTICAL_STRIP
 
-A Vertical Strip node renders part of a texture in response to a variable input.  It can be
-used for a aircraft VSI and altitude strips on a HUD or other applications.  The full width of the source
-texture is always displayed in a vertical strip, but only a portion of the height is visible
-at any given time.
+A Vertical Strip node renders part of a texture in response to a variable input.  It can be used for a aircraft VSI and altitude strips on a HUD or other applications.  The full width of the source texture is always displayed in a vertical strip, but only a portion of the height is visible at any given time.
 
 ```
 VERTICAL_STRIP
@@ -1075,33 +922,19 @@ VERTICAL_STRIP
 	displayWidth = 640
 	//wrap = false
 	//variable = fc.GetBrakes()
-	//range = 0.5, 1.1
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
 * **texture**: Required.  The texture that will be used for the horizontal strip.
-* **position**: Required.  The location on the monitor where the upper-left corner
-of the strip will be placed.
+* **position**: Required.  The location on the monitor where the upper-left corner of the strip will be placed.
 * **size**: Required.  The size of displayed portion of the strip.
 * **input**: Required.  The variable that will be used to control the strip.
-* **inputRange**: Required.  The range of values that will affect the position of
-the displayed strip.  The result of 'input' is clamped to this range.
-* **displayRange**: Required.  Controls how the 'inputRange' is mapped to texture
-locations.  Lists the position in pixels for the lower and upper bound of
-the displayed image.  Pixels count up from the top of the image (the top of the
-image is '0', the bottom is whatever the height of the image is).
-* **displayHeight**: Required.  The height of the visible portion of 'texture', in
-pixels as measured on the texture.  Eg, if the texture is 512 pixels tall, and
-you want the 25% of it visible, you would use 'displayHeight = 128'.
-* **wrap**: Optional.  Default false.  When true, indicates that the texture is expected to
-wrap around (like a continuous ribbon).  When false, the texture coordinates are
-clamped to the ends of the texture.
-* **variable**: Optional.  When present, the variable will control whether this strip
-is rendered or not.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
+* **inputRange**: Required.  The range of values that will affect the position of the displayed strip.  The result of 'input' is clamped to this range.
+* **displayRange**: Required.  Controls how the 'inputRange' is mapped to texture locations.  Lists the position in pixels for the lower and upper bound of the displayed image.  Pixels count up from the top of the image (the top of the image is '0', the bottom is whatever the height of the image is).
+* **displayHeight**: Required.  The height of the visible portion of 'texture', in pixels as measured on the texture.  Eg, if the texture is 512 pixels tall, and you want the 25% of it visible, you would use 'displayHeight = 128'.
+* **wrap**: Optional.  Default false.  When true, indicates that the texture is expected to wrap around (like a continuous ribbon).  When false, the texture coordinates are clamped to the ends of the texture.
+* **variable**: Optional.  When present, the variable will control whether this strip is rendered or not.
 
 ## VIEWPORT
 
@@ -1120,7 +953,6 @@ VIEWPORT
 	color = 128, 128, 0, 255
 		
 	//variable =
-	//range =
 }
 ```
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
@@ -1128,6 +960,3 @@ VIEWPORT
 * **lowerRightCorner**: Required.  Describes the lower-right corner of the viewport.  Note that either or both parameter may be a variable.
 * **color**: Optional.  Defaults to (0, 0, 0, 255).  The color of the viewport mask.  Any channel may be a variable.
 * **variable**: Optional.  When present, the variable will control whether or not the viewport is enabled.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, the
-'variable' operates in Threshold Mode; when absent, the 'variable' operates in
-Boolean Mode.
