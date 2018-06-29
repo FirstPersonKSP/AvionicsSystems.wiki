@@ -41,7 +41,8 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * MFD2 (the modern MAS MFD design) now has an [operations guide](https://github.com/MOARdV/AvionicsSystems/wiki/MFD2-Operations-Guide) on the wiki.  This is still a work-in-progress.
 
 #### ATTENTION IVA Prop Makers
-* No notices.
+* [MASMonitor](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor) page nodes no longer support the `range` parameter.  Issue #181.
+* The kOS Terminal prop has been ported to MAS.  All keys may be used.  To customize your own prop using that model, take a look at the config in MOARdV/MAS_ASET/kOSTerminal.
 
 #### Fixes
 * No fixes.
