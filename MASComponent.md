@@ -34,14 +34,7 @@ a number or string, this means that strings are always treated as 'false'. Numbe
 they are greater than 0 and 'false' if they are equal to or less than zero.  This mode is good for simple animated
 switches and actions (illuminating backlights or signal flags, for instance).
 
-Threshold Mode: In threshold mode, the variable is treated as 'true' when its value falls between the two values
-specified in 'range', and it is treated as 'false' when it is not between those values.  The order of the values in
-'range' does not matter, and either or both value can be a constant number or a Lua script. Eg, to test if an orbit
-will aerobrake, but doesn't yet hit the surface, the range would be '0, fc.GetCurrentBodyAtmTop()'.
-
-Blend Mode: In blend mode, the variable is linearly interpolated between the two values in 'range', with a result ranging
-from 0 to 1 depending on how close to either variable it is.  The order of the range matters in this case,
-since the blended variable will be 0 if it is equal to the first range value, and 1 if it equals the second.
+Blend Mode: In blend mode, the variable is treated as a value between 0 and 1, allowing finer control of the behavior (such as dimmable lights).
 
 There are many MASAction objects:
 
@@ -55,8 +48,7 @@ ANIMATION
 	name = ALT/RANGE tape animation
 	animation = AltRangeScaleAnim
 	//externalAnimation = MyPartAnimation
-	variable = fc.Conditioned(ARRT_Range())
-	range = 0, 5000
+	variable = fc.Conditioned(ARRT_Range() * 0.0002)
 	speed = 1
 }
 ```
@@ -64,8 +56,7 @@ ANIMATION
 * **animation**: Optional.  Required if 'externalAnimation' is not present.  The name of the animation on the prop that is controlled by the variable.
 * **externalAnimation**: Optional.  Ignored if 'animation' is present.  The name of an animation on the part the prop is in that is controlled by the variable.
 * **speed**: Optional.  Default 0.0.  Indicates the maximum amount the animation can change per second.  0.0 indicates instantaneous change.  1.0 means the animation requires one second to play back, 2.0 means 1/2 second, etc.
-* **variable**: Required.  The name of the variable script to evaluate.
-* **range**: Required.  Specifies the beginning and ending range of values that will trigger animation.  The animation playback is interpolated based on the variable's position within the range.
+* **variable**: Required.  The name of the variable script to evaluate.  Values less than 0 are treated as 0, and values greater than 1 are treated as 1.  ANIMATION nodes are always treated as Blend Mode.
 
 ## ANIMATION_PLAYER
 
@@ -80,7 +71,6 @@ ANIMATION_PLAYER
     //externalAnimation = MyPartAnimation
     //speed = 1.0
     variable = fc.GetRCS()
-    //range = 0.5,1.5
 }
 ```
 
@@ -89,8 +79,6 @@ ANIMATION_PLAYER
 * **externalAnimation**: Optional.  Ignored if 'animation' is present.  The name of an animation on the part the prop is in that is controlled by the variable.
 * **speed**: Optional.  Default 1.0.  Used to adjust animation playback rate.
 * **variable**: Required.  The name of the variable script to evaluate.
-* **range**: Optional.  When present, the Animation Player operates in Threshold Mode.  When absent, the player operates
-in Boolean Mode.
 
 
 ## AUDIO_PLAYER
@@ -115,7 +103,6 @@ AUDIO_PLAYER
 	//volume = 1.0
 	trigger = BOTH
 	variable = fc.GetPersistent("Backlight")
-	//range = 0.5, 1.5
 	//mustPlayOnce = false
 	//pitch = fc.AtmosphereDepth()
 }
@@ -128,8 +115,6 @@ AUDIO_PLAYER
 * **trigger**: Required.  The conditions under which the audio is played, as explained
 in the text above.
 * **variable**: Required.  The name of the variable script to evaluate.
-* **range**: Optional.  When present, the Audio Player operates in Threshold Mode.  When absent, the player operates
-in Boolean Mode.
 * **mustPlayOnce**: Optional.  When true, the audio clip will be played completely, even if the controlling variable goes
 out of range.  Not valid with trigger = LOOP.
 * **pitch**: Optional.  Default 1.0.  The pitch for the audio playback.  May be a variable or a constant number.
@@ -137,7 +122,7 @@ out of range.  Not valid with trigger = LOOP.
 
 ## COLLIDER_EVENT
 
-A Collider Event action is used to respond to button presses and releases.  The Collider may use a variable to disable the collider when the controlling variable is out of range.  The variable is optional, and it operates either in Boolean Mode or Range Mode.
+A Collider Event action is used to respond to button presses and releases.  The Collider may use a variable to disable it.
 
 ```
 COLLIDER_EVENT
@@ -150,7 +135,6 @@ COLLIDER_EVENT
 	//sound = 
 	//volume = 
 	//variable = 
-	//range = 
 }
 ```
 
@@ -164,14 +148,13 @@ in the same Collider Event.
 * **sound**: Optional.  Required if 'volume' is present.  When present, plays the specified audio when the click event
 fires.
 * **volume**: Optional.  Required if 'sound' is present.  Adjusts the volume of the click sound.
-* **variable**: Optional.  When a 'variable' is used, the collider is only processed when the variable is in range (either Boolean Mode, or Threshold Mode).  If no 'variable' is defined, the collider always works.
-* **range**: Optional.  Ignored if 'variable' is not present.  When present, causes 'variable' to operate in Range Mode.
+* **variable**: Optional.  When a 'variable' is used, the collider is only processed when the variable is 'true' (greater than 0).  If no 'variable' is defined, the collider always works.
 
 
 ## COLOR_SHIFT
 
 A Color Shift action is used to change the color of part of the prop in response to a controlling variable.  Like
-an animation player, this control can be used in Boolean Mode or Threshold Mode.  However,
+an animation player, this control can be used in Boolean Mode.  However,
 unlike the animation player, the Color Shift can be configured to blend between the two colors using
 Blend Mode, and it supports Static Mode.  In this case, the value is interpolated between the first and second
 values of the range, and the resulting value is used to blend between the two color settings.
@@ -184,7 +167,6 @@ COLOR_SHIFT
     passiveColor = 0,0,0,255
     activeColor = COLOR_MOARdV_BacklightColor
     variable = fc.GetRCS()
-	//range = 0.5, 1.5
 	//blend = true
 	//flashRate = 0.5
 	//colorName = _EmissiveColor
@@ -198,10 +180,7 @@ to use when the variable is out of bounds.
 * **activeColor**: Required.  The RGBA quadruplet or RasterPropMonitor-compatible Named Color
 to use when the variable is in bounds.
 * **variable**: Required.  The name of the variable script to evaluate.
-* **range**: Optional.  When present, the Color Shift operates in threshold mode.  When absent, the shift is done
-in boolean mode.
-* **blend**: Optional. Default false.  Ignored if 'range' is not present.  When true, the color is linearly
-interpolated between passiveColor and activeColor based on where in the range the variable falls.
+* **blend**: Optional. Default false.  When true, the color is linearly interpolated between passiveColor and activeColor.
 * **flashRate**: Optional.  Default 0.0.  Ignored if 'blend' is enabled.  Specifies one-half of the duty
 cycle for a blinking light (in other words, a flashRate of 0.5 means the light is on 0.5 seconds, and then
 off for 0.5 seconds).
@@ -211,7 +190,7 @@ Known working values are '_Color' (diffuse) and '_EmissiveColor'.
 An alternate mode for COLOR_SHIFT is a one-time color change.  If 'variable' is omitted, the 'passiveColor'
 is applied one time at startup, but the component has no further effect.  This is useful for changing the
 color of a component without needing it to change in the future (such as re-tinting a prop).  When used for
-this mode, do not include any optional parameters ('range', 'blend', 'flashRate') or configuration errors
+this mode, do not include any optional parameters ('blend' or 'flashRate') or configuration errors
 will occur.
 
 
@@ -227,7 +206,6 @@ INT_LIGHT
   //color = 255, 255, 255, 255
   //intensity = 1
   variable = fc.GetPersistent("Interior Lights")
-  //range = 0.5, 1.5
 }
 ```
 
@@ -236,8 +214,6 @@ INT_LIGHT
 * **color**: Optional.  When present, the interior light colors are set to this value.  Note that the R, G, B, and A color values may be variable.
 * **intensity**: Optional.  When present, the intensity of the interior light may be changed using a variable for this field.  MAS clamps the values to between 0 and 8 (although 1 is probably a good maximum).
 * **variable**: Required.  The name of the variable script to evaluate.
-* **range**: Optional.  When present, the Int Light operates in threshold mode.  When absent, it operates
-in boolean mode.
 
 
 ## MODEL_SCALE
@@ -253,7 +229,6 @@ MODEL_SCALE
 	startScale = 0, 0, 0
 	endScale = 0, 0, -0.9
 	variable = fc.GetRCS()
-	//range = 0.5, 1.5
 	//blend = true
 }
 ```
@@ -265,10 +240,7 @@ transform's scale when the variable is out of range.
 * **endScale**: Required.  A Vec3 showing how much should be added to the transform's
 scale when the variable is in range.
 * **variable**: Required.  The name of the variable script to evaluate.
-* **range**: Optional.  When present, the Model Scale operates in Threshold Mode.  When absent, it operates
-in Boolean Mode.
-* **blend**: Optional. Default false.  Ignored if 'range' is not present.  When true, the transform is linearly
-interpolated between startScale and endScale based on where in the range the variable falls.
+* **blend**: Optional. Default false.  When true, the transform is linearly interpolated between startScale and endScale based on where in the range the variable falls.
 
 
 ## ROTATION
@@ -367,7 +339,6 @@ TEXT_LABEL
 	emissive = active
 	//emissive = always
 	variable = fc.GetPersistent("MOARdV_Backlight")
-	//range = 0.5, 1.5
 	//blend = true
 	//lineSpacing = 1.0
 	flashRate = 1.0
@@ -398,10 +369,7 @@ specified transform.
 'never', 'flash', or 'passive'.
 * **variable**: Optional.  Required if activeColor is defined.  The variable that controls text color
 and emissive properties.
-* **range**: Optional.  Ignored if 'variable' is not present.  When 'range' is present, the text color
-operates in threshold mode.  When absent, it operates in Boolean Mode.
-* **blend**: Optional.  Default false.  Ignored if 'range' is missing.  Allows the text to blend
-smoothly between 'activeColor' and 'passiveColor'.
+* **blend**: Optional.  Default false.  Allows the text to blend smoothly between 'activeColor' and 'passiveColor'.
 'lineSpacing**: Optional.  Default 1.0.  Scaled line-to-line spacing on multi-line text.
 * **flashRate**: Optional. Default 0.0.  Ignored if 'blend' is true.  Sets the flash rate of the text
 when the controlling variable is in range.  Provides 1/2 of the duty cycle of the flash (so a
@@ -433,7 +401,6 @@ TEXTURE_SHIFT
   //endUV = 1.0, 0.6
   layers = _MainTex _Emissive
   //variable = fc.GetPersistent("Interior Lights")
-  //range = 0.5, 1.5
   //blend = true
 }
 ```
@@ -445,10 +412,7 @@ TEXTURE_SHIFT
 * **layers**: Optional.  Default '_MainTex'.  A space-delimited list of layers where the texture shift should be applied.
 Known valid options are '_MainTex' and '_Emissive'.
 * **variable**: Optional.  The name of the variable script to evaluate.
-* **range**: Optional.  When present, the Texture Shift operates in Threshold Mode.  When absent, it operates
-in Boolean Mode.
-* **blend**: Optional. Default false.  Ignored if 'range' is not present.  When true, the texture is linearly
-interpolated between startUV and endUV based on where in the range the variable falls.
+* **blend**: Optional. Default false.  When true, the texture is linearly interpolated between startUV and endUV based on where in the range the variable falls.
 
 The example above shows a static texture shift.
 
@@ -465,7 +429,6 @@ TRANSLATION
 	startTranslation = 0,0,0
 	endTranslation = 0,0,0.005
 	variable = fc.GetThrottle()
-	range = 0.0, 1.0
 	blend = true
 	//speed = 1.0
 }
@@ -478,12 +441,7 @@ used for Static mode, as well as the other modes for values out of range.
 * **endTranslation**: Required.  The displacement for the final position.  This value may be
 omitted for Static mode.
 * **variable**: Required.  The name of the variable script to evaluate.
-* **range**: Optional.  When present, the Translation operates in Threshold Mode.  When absent, it operates
-in Boolean Mode.
-* **blend**: Optional. Default false.  Ignored if 'range' is not present.  When true, the translation is
-interpolated between startTranslation and endTranslation based on where in the range the variable falls.
-allows for a variable to cycle a rotation repeatedly around a circle without requiring it to animate the
-entire transition (such as looping repeatedly).
+* **blend**: Optional. Default false.  When true, the translation is interpolated between startTranslation and endTranslation based on where in the range the variable falls.
 * **speed**: Optional.  Default 0.0.  Ignored if 'blend' is not true, or if speed is not positive.  The speed
 parameter describes how quickly the animation can go from 'startTranslation' to 'endTranslation', in seconds.
 Thus, numbers larger than one are faster, while smaller numbers are slower.
@@ -491,9 +449,7 @@ Thus, numbers larger than one are faster, while smaller numbers are slower.
 
 ## TRIGGER_EVENT
 
-This action is used to activate an event when a specified variable is true (Boolean Mode) or
-in range (Threshold Mode).  The event may be configured as a repeated event by setting 'autoRepeat' to true,
-which will fire the event every FixedUpdate until the variable is no longer in range.
+This action is used to activate an event when a specified variable is true.  The event may be configured as a repeated event by setting 'autoRepeat' to true, which will fire the event every FixedUpdate until the variable is no longer in range.
 
 Use caution with a Trigger Event: if there are multiple occurrences in a single craft, every single
 trigger event will fire, unless the script it runs was designed to "know" if it's being called multiple
@@ -506,7 +462,6 @@ TRIGGER_EVENT
 	event = MyCoolAction()
 	//exitEvent = MyCoolExitAction()
 	variable = fc.GetPersistent("Interior Lights")
-	//range = 0.5, 1.5
 	//autoRepeat = true
 }
 ```
@@ -515,7 +470,4 @@ TRIGGER_EVENT
 * **event**: Required.  The event that is triggered when the trigger event is active.
 * **exitEvent**: Optional.  An event that is triggered when the trigger event is no longer active.  This event will only be triggered after `event` has fired.
 * **variable**: Required.  The name of the variable script to evaluate.
-* **range**: Optional.  When present, the Trigger Event operates in threshold mode.  When absent, it operates
-in boolean mode.
-* **autoRepeat**: Optional.  Default 'false'.  When set to true, the onClick event
-triggers every FixedUpdate until the button is released.
+* **autoRepeat**: Optional.  Default 'false'.  When set to true, the onClick event triggers every FixedUpdate until the button is released.
