@@ -184,6 +184,17 @@
  current stage.
  
 
+### fc.PropellantStageDisplayName(double index)
+
+* `index`: A number between 0 and `fc.PropellantStageCount()` - 1, inclusive.
+
+**Returns**: The name of the propellant, or an empty string for invalid indices.
+
+
+ Returns the display (localized) name of the active propellant indexed by `index`.  This call is equivalent
+ to `fc.ResourceDisplayName(fc.PropellantStageResourceId(index))`.
+ 
+
 ### fc.PropellantStageName(double index)
 
 * `index`: A number between 0 and `fc.PropellantStageCount()` - 1, inclusive.
@@ -246,26 +257,42 @@
 
 ### fc.RcsCurrent()
 
-**Returns**: Total RCS propellant mass in kg.
+**Returns**: Total RCS propellant quantity in units.
 
 
- Tracks the current total mass of all resources consumed by installed RCS thrusters.
+ Tracks the current units of all resources consumed by installed RCS thrusters.
  
 
 ### fc.RcsDelta()
 
-**Returns**: RCS propellant consumption rate in kg/s.
+**Returns**: RCS propellant consumption rate in units/s.
 
 
  Tracks the current resource consumption rate by installed RCS thrusters.
  
 
+### fc.RcsDensity()
+
+**Returns**: RCS propellant consumption rate in kg/U.
+
+
+ Reports the current density of propellant for all RCS thrusters.
+ 
+
+### fc.RcsMass()
+
+**Returns**: Current RCS propellant mass, in kg.
+
+
+ Reports the current mass of RCS propellant accessible by the current stage.
+ 
+
 ### fc.RcsMax()
 
-**Returns**: Maximum propellant capacity in kg.
+**Returns**: Maximum propellant capacity in units.
 
 
- Tracks the total mass that can be carried in all RCS propellant tanks.
+ Tracks the total units that can be carried in all RCS propellant tanks.
  
 
 ### fc.RcsPercent()
@@ -278,7 +305,7 @@
 
 ### fc.RcsStageCurrent()
 
-**Returns**: Available RCS propellant, in kg.
+**Returns**: Available RCS propellant, in units.
 
 
  Reports the current amount of RCS propellant available to the active stage.
@@ -286,7 +313,7 @@
 
 ### fc.RcsStageMax()
 
-**Returns**: Maximum stage RCS propellant mass, in kg.
+**Returns**: Maximum stage RCS propellant mass, in units.
 
 
  Reports the maximum amount of RCS propellant storage accessible by the current stage.
@@ -407,6 +434,15 @@
 
 
  Returns the maximum quantity of the selected resource.
+ 
+
+### fc.ResourceDisplayName(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+
+
+ Returns the display (localized) name of the selected resource, or an empty string if it doesn't
+ exist.
  
 
 ### fc.ResourceName(object resourceId)
@@ -2129,5 +2165,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:50 UTC on 16/Jun/2018.*
+*This documentation was automatically generated from source code at 12:26 UTC on 29/Jun/2018.*
 
