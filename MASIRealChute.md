@@ -58,6 +58,12 @@
  0 otherwise.
  
 
+### parachute.ParachuteCount()
+
+
+ Returns the total number of parachutes installed on the vessel.
+ 
+
 ### parachute.ToggleParachuteArmed()
 
 **Returns**: 1 if parachutes are armed, 0 otherwise
@@ -67,5 +73,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:18 UTC on 9/May/2018.*
+*This documentation was automatically generated from source code at 14:05 UTC on 17/Jun/2018.*
 
