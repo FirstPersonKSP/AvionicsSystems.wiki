@@ -1,3 +1,30 @@
+
+### MAS v0.19.0
+For KSP 1.4.0 - KSP 1.4.4, 20 JUN 2018.
+
+#### Known Issues
+* MAS supports localization in the KSP GUI!  If you are able to provide translations, please take a look at [the localization file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).  Currently supported languages are *en-us*.
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* KSP 1.4.4 has a bug where aero effects (re-entry flames) can appear inside the IVA.  When these effects are active, colliders (buttons) inside the effects are not clickable.  This is a stock bug.
+
+#### ATTENTION Players
+* MAS uses its own maneuver planner (accessible from the MFD2 PLAN page) as well as its own Maneuver Autopilot (accessible from the MFD2 PLAN and MFD2 MNVR pages).  These may be buggy, but I would like feedback on both.  If you prefer using MechJeb to plan or to execute maneuvers, it is still accessible from the MechJeb control panel in the lower-central portion of the MRK-DM IVA.
+* MFD2 (the modern MAS MFD design) now has an [operations guide](https://github.com/MOARdV/AvionicsSystems/wiki/MFD2-Operations-Guide) on the wiki.  This is still a work-in-progress.
+
+#### ATTENTION IVA Prop Makers
+* The `fc.Rcs` family of functions has changed as well.  Instead of returning RCS fuel in terms of mass, it returns RCS fuel in terms of units, like the generic resource queries.  There is now a `fc.RcsDensity()` function that can be used to query the current density of remaining propellant, and a `fc.RcsMass()` to query the current mass.
+* The ASET Crew Manuals now have MAS equivalents.  The MAS versions of these props use the same name as the original ASET prop, with "MAS_" prefixed to the name.
+* The ASET Advanced RCS control has been ported to MAS.
+* A few other props have been added to MAS.
+
+#### Fixes
+* Misplaced / wrong-sized celestial bodies in MASCamera views have been fixed.  Issue #177.
+
+#### New Features
+* `fc.HeadingRate()` reports the instantaneous heading rate of change.
+
+---
 ### MAS v0.18.0
 For KSP 1.4.0 - KSP 1.4.3, 16 JUN 2018.
 
