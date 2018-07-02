@@ -294,6 +294,22 @@
  Rounds a number down to the next integer.
  
 
+### fc.InverseLerp(double value, double range1, double range2)
+
+* `value`: The value to evaluate.
+* `range1`: The first bound of the range.
+* `range2`: The second bound of the range.
+
+**Returns**: A value in the range [0, 1] as described in the summary.
+
+
+ Provides an "inverse lerp" of value, returning a value between 0 and 1 if
+ the value is between `range1` and range2`.  If `range1` < `range2`,
+ it returns 0 if value < range1, and 1 if value > range2.  If range1 >
+ range2, the out-of-range values are reversed.  If range1 == range2, this
+ function returns 0.
+ 
+
 ### fc.Max(double a, double b)
 
 * `a`: The first value to test.
@@ -364,6 +380,13 @@
    return (1 + Log10(abs(sourceValue))) * Sign(sourceValue);
  end
  ```
+ 
+
+### fc.RoundZero(double sourceValue)
+
+
+ Round the given value towards zero (round down for positive values,
+ round up for negative values).
  
 
 ### fc.SafeDivide(double numerator, double denominator)
@@ -2052,5 +2075,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:42 UTC on 17/Jun/2018.*
+*This documentation was automatically generated from source code at 13:24 UTC on 28/Jun/2018.*
 
