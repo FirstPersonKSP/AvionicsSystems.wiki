@@ -34,7 +34,7 @@
 * `latitude2`: Latitude of position 2 in degrees.  Negative values indicate south, positive is north.
 * `longitude2`: Longitude of position 2 in degrees.  Negative values indicate west, positive is east.
 
-**Returns**: Bearing (heading) in degrees.
+**Returns**: Bearing (heading) in degrees, in the range [0, 360).
 
 
  Returns the great-circle route bearing from (lat1, lon1) to (lat2, lon2).
@@ -45,7 +45,7 @@
 * `latitude`: Latitude of the destination point in degrees.  Negative values indicate south, positive is north.
 * `longitude`: Longitude of destination point in degrees.  Negative values indicate west, positive is east.
 
-**Returns**: Hearing in degrees from the vessel to the destination.
+**Returns**: Hearing in degrees from the vessel to the destination, in the range [0, 360).
 
 
  Returns the great-circle bearing from the vessel to the specified
@@ -231,7 +231,7 @@
 
 * `relative`: If true, bearing is relative to the vessel's current bearing; if false, it is absolute hearing.
 
-**Returns**: Returns the bearing to the target, or 0.
+**Returns**: Returns the bearing to the target in the range [0, 360), or 0.
 
 
  Returns the bearing to the current active target.  If no target is active, returns 0.
@@ -575,7 +575,7 @@
 
 * `waypointIndex`: The waypoint index, or -1 to select the current active waypoint.
 
-**Returns**: The bearing to the waypoint, or -1 if there is no selected waypoint.
+**Returns**: The bearing to the waypoint, in the range [0, 360), or -1 if there is no selected waypoint.
 
 
  Get the absolute bearing to the selected waypoint (bearing relative to North).
@@ -657,5 +657,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:56 UTC on 13/Jun/2018.*
+*This documentation was automatically generated from source code at 16:13 UTC on 20/Jun/2018.*
 
