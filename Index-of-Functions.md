@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 775 functions:
+**Master Function Index**, 779 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -337,6 +337,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **InternalTemperatureSign():** `fc.InternalTemperatureSign()` Returns the direction of the tem... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcinternaltemperaturesign))
 * **IntersectionOfTwoPathsLatitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2):** `nav.IntersectionOfTwoPathsLatitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2)` Return the latitude where two gr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navintersectionoftwopathslatitudedouble-latitude1-double-longitude1-double-bearing1-double-latitude2-double-longitude2-double-bearing2))
 * **IntersectionOfTwoPathsLongitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2):** `nav.IntersectionOfTwoPathsLongitude(double latitude1, double longitude1, double bearing1, double latitude2, double longitude2, double bearing2)` Return the longitude where two g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navintersectionoftwopathslongitudedouble-latitude1-double-longitude1-double-bearing1-double-latitude2-double-longitude2-double-bearing2))
+* **InverseLerp(double value, double range1, double range2):** `fc.InverseLerp(double value, double range1, double range2)` Provides an "inverse lerp" of va... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcinverselerpdouble-value-double-range1-double-range2))
 * **KerbinTime():** `fc.KerbinTime()` Returns 1 if the KSP UI is confi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fckerbintime))
 * **KillVerticalSpeed():** `vtol.KillVerticalSpeed()` Set the commanded vertical speed... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolkillverticalspeed))
 * **LandingAltitude():** `fc.LandingAltitude()` Returns the predicted altitude o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclandingaltitude))
@@ -457,6 +458,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **PropellantPercent():** `fc.PropellantPercent()` Reports the current percentage o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpropellantpercent))
 * **PropellantStageCount():** `fc.PropellantStageCount()` Reports the number of propellant... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpropellantstagecount))
 * **PropellantStageCurrent():** `fc.PropellantStageCurrent()` Reports the current amount of pr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpropellantstagecurrent))
+* **PropellantStageDisplayName(double index):** `fc.PropellantStageDisplayName(double index)` Returns the display (localized) ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpropellantstagedisplaynamedouble-index))
 * **PropellantStageMax():** `fc.PropellantStageMax()` Reports the maximum amount of pr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpropellantstagemax))
 * **PropellantStageName(double index):** `fc.PropellantStageName(double index)` Returns the name of the active p... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpropellantstagenamedouble-index))
 * **PropellantStagePercent():** `fc.PropellantStagePercent()` Reports the percentage of propel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpropellantstagepercent))
@@ -510,6 +512,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ResourceCurrent(object resourceId):** `fc.ResourceCurrent(object resourceId)` Returns the current amount of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcecurrentobject-resourceid))
 * **ResourceDelta(object resourceId):** `fc.ResourceDelta(object resourceId)` Returns the instantaneous change... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcedeltaobject-resourceid))
 * **ResourceDensity(object resourceId):** `fc.ResourceDensity(object resourceId)` Returns the density of the selec... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcedensityobject-resourceid))
+* **ResourceDisplayName(object resourceId):** `fc.ResourceDisplayName(object resourceId)` Returns the display (localized) ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcedisplaynameobject-resourceid))
 * **ResourceExists(object resourceId):** `fc.ResourceExists(object resourceId)` Returns 1 if resourceId is valid... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourceexistsobject-resourceid))
 * **ResourceIsPropellant(object resourceId):** `fc.ResourceIsPropellant(object resourceId)` Returns 1 if the identified reso... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourceispropellantobject-resourceid))
 * **ResourceMass(object resourceId):** `fc.ResourceMass(object resourceId)` Returns the current mass of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcemassobject-resourceid))
@@ -528,6 +531,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Roll():** `fc.Roll()` Return roll relative to the surf... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcroll))
 * **RollDockingAlignment():** `fc.RollDockingAlignment()` Returns the roll angle between t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrolldockingalignment))
 * **RollRate():** `fc.RollRate()` Returns the roll rate of the ves... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrollrate))
+* **RoundZero(double sourceValue):** `fc.RoundZero(double sourceValue)` Round the given value towards ze... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcroundzerodouble-sourcevalue))
 * **RunMonitorStartupScript():** `fc.RunMonitorStartupScript()` Run the  startupScript  on every... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrunmonitorstartupscript))
 * **SafeDivide(double numerator, double denominator):** `fc.SafeDivide(double numerator, double denominator)` Divides  numerator  by  denomina... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsafedividedouble-numerator-double-denominator))
 * **SafeModulo(double numerator, double denominator):** `fc.SafeModulo(double numerator, double denominator)` Returns the remainder of  numera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsafemodulodouble-numerator-double-denominator))
@@ -855,4 +859,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 18:42 UTC on 17/Jun/2018.*
+*This documentation was automatically generated from source code at 13:02 UTC on 29/Jun/2018.*
