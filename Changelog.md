@@ -1,6 +1,6 @@
 ## Current Release
 
-### MAS v0.20.0
+### MAS v0.20.1
 For KSP 1.4.0 - KSP 1.4.4, 2 JUL 2018.
 
 #### Known Issues
@@ -16,6 +16,10 @@ For KSP 1.4.0 - KSP 1.4.4, 2 JUL 2018.
 #### ATTENTION IVA Prop Makers
 * [MASMonitor](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor) page nodes and [MASComponent](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent) no longer support the `range` parameter.  Use `fc.Between(variable, range1, range2)` for threshold mode.  When `blend` is true, use `fc.InverseLerp(variable, range1, range2)` if range1 and range2 are not 0 and 1 respectively (if the range is '0, 1' for blend mode, simple remove the `range` field).  Issue #181.
 * The kOS Terminal prop has been ported to MAS.  All keys are functional.  To customize your own prop using that model, take a look at the config in MOARdV/MAS_ASET/kOSTerminal.
+
+#### Fixes
+* Divide-by-zero errors caused by some variables being used too soon have been fixed.  Issue #182.
+* Issue detecting custom tracked resource converters has been resolved.
 
 #### New Features
 * The [ROLLING_DIGIT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rolling_digit) can be used to simulate a mechanical odometer on a MASMonitor display.  Very old Issue #3.
