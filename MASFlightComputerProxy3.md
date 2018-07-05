@@ -1722,6 +1722,34 @@
  Returns the direction of temperature change of the hottest heat shield.
  
 
+### fc.HottestPartMaxTemperature(bool useKelvin)
+
+* `useKelvin`: When true, returns the temperature in units of Kelvin; when false, Celsius is used.
+
+**Returns**: The current hottest part's maximum temperature, in degrees Celsius or Kelvin.
+
+
+ Returns the maximum temperature of the current hottest part.
+ 
+
+### fc.HottestPartSign()
+
+**Returns**: -1 if the temperature is cooling, +1 if it is increasing, +0 if it is stable.
+
+
+ Returns the direction of temperature change of the hottest part.
+ 
+
+### fc.HottestPartTemperature(bool useKelvin)
+
+* `useKelvin`: When true, returns the temperature in units of Kelvin; when false, Celsius is used.
+
+**Returns**: The current hottest part's temperature, in degrees Celsius or Kelvin.
+
+
+ Returns the hottest part on the vessel (the part closest to its thermal limit).
+ 
+
 ### fc.InternalMaxTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
@@ -2165,5 +2193,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:26 UTC on 29/Jun/2018.*
+*This documentation was automatically generated from source code at 12:29 UTC on 5/Jul/2018.*
 
