@@ -50,7 +50,7 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * No fixes.
 
 #### New Features
-* No features.
+* `fc.HottestPartTemperature(bool useKelvin)`, `fc.HottestPartMaxTemperature(bool useKelvin)`, and `fc.HottestPartSign()` provide information on the hottest part, its maximum temperature, and whether it is heating or cooling.
 
 ## Earlier Releases
 
