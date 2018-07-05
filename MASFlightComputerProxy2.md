@@ -473,7 +473,7 @@
  All values are clamped to the range 0 to 255.
  
 
-### fc.Conditioned(object value)
+### fc.Conditioned(double value)
 
 * `value`: A numeric value or a boolean
 
@@ -2075,5 +2075,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:24 UTC on 28/Jun/2018.*
+*This documentation was automatically generated from source code at 13:01 UTC on 3/Jul/2018.*
 
