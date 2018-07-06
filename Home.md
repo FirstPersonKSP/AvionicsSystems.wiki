@@ -29,6 +29,8 @@ Some features in MAS require other mods in order to function.  If the prerequisi
 
 The quick start guide for [[Installation]] should help you through the manual installation process.  Once you're ready to fly, the [[Yarbrough Quickstart]] will guide you through the basics of going to space.
 
+This mod includes version checking using [MiniAVC](https://forum.kerbalspaceprogram.com/index.php?/topic/173126-141-ksp-avc-add-on-version-checker-plugin-120-miniavc/). If you opt-in, it will use the internet to check whether there is a new version available. Data is only read from the internet and no personal information is sent.  For a more comprehensive version checking experience, please download the [KSP-AVC Plugin](https://forum.kerbalspaceprogram.com/index.php?/topic/172842-141-dev-thread-ksp-avc-add-on-version-checker-plugin-miniavc-ksp-avc/).
+
 ## Using MAS for Players
 
 There are several options available on the [[MAS Settings]] page, which is accessible from the Space Center scene.  Some of these options may help on lower-performance computers, while others can be used to enhance IVA game play (such as adding custom waypoints for MAS radio navigation beacons, or adding custom waypoints for the stock Ground Stations.
