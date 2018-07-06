@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 782 functions:
+**Master Function Index**, 783 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -673,6 +673,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TerminalVelocity():** `far.TerminalVelocity()` Returns an estimate of the termi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farterminalvelocity))
 * **TerminalVelocity():** `fc.TerminalVelocity()` Returns the current terminal vel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcterminalvelocity))
 * **TerrainHeight():** `fc.TerrainHeight()` Returns the terrain height benea... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcterrainheight))
+* **TerrainHeight(double range, double bearing):** `nav.TerrainHeight(double range, double bearing)` Returns the terrain height (dist... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navterrainheightdouble-range-double-bearing))
 * **ThrustReverserCount():** `engine.ThrustReverserCount()` The number of thrust reverser mo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginethrustreversercount))
 * **ThrustReverserPosition():** `engine.ThrustReverserPosition()` Returns the normalized thrust re... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginethrustreverserposition))
 * **TimeOfDay(double time):** `fc.TimeOfDay(double time)` Similar to  fc.HourOfDay() , but... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctimeofdaydouble-time))
@@ -862,4 +863,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 12:29 UTC on 5/Jul/2018.*
+*This documentation was automatically generated from source code at 13:29 UTC on 6/Jul/2018.*
