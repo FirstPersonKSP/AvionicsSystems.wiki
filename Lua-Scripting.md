@@ -1,6 +1,6 @@
 Lua scripting provides a great deal of extensibility to MAS.  Using a Lua script in a collider action or variable makes it possible to do far more than RPM or even basic MAS allows.
 
-Lua scripts themselves should be placed in text files, with an extension of ".lua" by convention.  The Lua functionality is provided via the [MoonSharp](https://github.com/xanathar/moonsharp) C# Lua interpreter.  For MAS, MoonSharp is configured in "Hard Sandbox" mode, meaning that the only Lua standard libraries that are enabled are the Strings library, the Math library, global constants, and tables and table iterators.
+Lua scripts themselves should be placed in text files, with an extension of ".lua" by convention.  The Lua functionality is provided via the [MoonSharp](https://github.com/xanathar/moonsharp) C# Lua interpreter.  For MAS, MoonSharp is configured in "Hard Sandbox" mode with the "LoadMethods" extension, meaning that the only Lua standard libraries that are enabled are the Strings library, the Math library, global constants, and tables and table iterators.  In addition, the "LoadMethods" capability allows functions to be compiled in Lua from text, permitting runtime creation of new functions.
 
 To allow MAS to load these Lua scripts into the MAS script environment, a config node must be included somewhere in a config file that tells MAS about these Lua scripts, such as (from MOARdV/Scripts/MAS_Scripts.cfg):
 
@@ -39,3 +39,24 @@ end
 ```
 
 There are no MAS-imposed restrictions on how many functions go in a single script, but it's a good rule-of-thumb to organize each script file around a common theme.  For instance, MAS_Clock.lua has the functions relevant to the Clock / Time panel.
+
+When using the `load()` feature to create functions on the fly, be aware that such functions can not be called directly from variables or other locations outside of the script in which they were created.  If you wish to access those functions externally, you will need to use a wrapper function, such as:
+
+```Lua
+function myDynamicFunction()
+  return 0
+end
+
+function DynamicFunctionWrapper()
+  return myDynamicFunction()
+end
+
+function MakeNewDynamicFunction()
+  local newFn, error = load(...)
+  if newFn ~= nil then
+    myDynamicFunction = newFn
+  end
+end
+```
+
+In the above example, if a variable in a config file is set to `myDynamicFunction()`, it will *always* return 0, even if `MakeNewDynamicFunction()` replaces it.  However, `DynamicFunctionWrapper()` will reflect changes when `MakeNewDynamicFunction()` changes it.
