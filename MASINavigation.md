@@ -245,6 +245,27 @@
  Returns the ground distance in meters to the target, or 0 if there is no target.
  
 
+### nav.TerrainHeight(double range, double bearing)
+
+* `range`: Distance to travel along the bearing, in meters.
+* `bearing`: Bearing in degrees to travel.
+
+**Returns**: Terrain height relative to the datum (sea-level) in meters.
+
+
+ Returns the terrain height (distance above or below the datum / sea-level) at the
+ specified distance and bearing from the current vessel.  This method is an optimized
+ way of doing the following, without recomputing most of the same values twice in the
+ nav.Destination methods, and paying the cost of looking up the current body in TerrainHeight.
+
+ ```
+ local lat = nav.DestinationLatitudeFromVessel(range, bearing)
+ local lon = nav.DestinationLongitudeFromVessel(range, bearing)
+
+ return fc.BodyTerrainHeight(-1, lat, lon)
+ ```
+ 
+
 ***
 ## Radio Navigation Category
 
@@ -657,5 +678,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:13 UTC on 20/Jun/2018.*
+*This documentation was automatically generated from source code at 13:29 UTC on 6/Jul/2018.*
 
