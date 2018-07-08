@@ -563,6 +563,103 @@ LINE_STRING
 * **variable**: Optional.  When present, the variable will control whether this line string is rendered or not.
 * **rotation**: Optional.  When present, the 'rotation' variable will rotate all of the line strings around 'position'.
 
+## MENU
+
+A Menu node is used to create interactive text consisting of one or more menu items.  Cursor keys can be designated to change which item is currently selected, and an 'enter' key can be designated to trigger an action based on the current selection.  Menus could be used to toggle action groups or select targets.  They may also be used to provide a hierarchical series of nested menus.
+
+Menus may be configured in one of two ways - either as a static menu or as a dynamic menu.  A static menu is a menu that consists of one or more `ITEM` nodes.  The total number of entries in the menu is determined by the number of `ITEM` nodes in the menu's configuration.  A dynamic menu is one whose size is not pre-determined.  Instead, the `itemCount` variable tells MAS how many menu items there are in the menu, and there is a single `ITEM` node.  `itemCount` may change during play, so it can be used for target selection menus.  A dynamic menu may also be used to design a more compact action groups menu or Celestial Body target menu.
+
+```
+MENU
+{
+  name = Action Group menu
+
+  position = 0, 5
+  //variable = fc.GetSAS()
+  maxLines = 10
+
+  upSoftkey = 25
+  downSoftkey = 26
+  enterSoftkey = 22
+  homeSoftkey = 101
+  endSoftkey = 102
+
+  cursorPersistentName = %AUTOID%-StandbyMenu
+  cursor = >
+  cursorColor = COLOR_MFD2_TEXT_HIGHLIGHT
+		
+  itemPositionShift = 2
+  //itemCount = fc.Variable()
+
+  ITEM
+  {
+    ...
+  }
+
+  ...
+}
+```
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **font**: Optional. The name of the font to use for rendering this menu.  If this parameter is omitted, the font listed in the MASMonitor config section is used.
+* **style**: Optional.  Default 'Normal'.  The style of font to use, if available.  Valid options are `Normal` (the default), `Bold`, `Italic`, and `BoldAndItalic`.  Note that the use of [[Formatted Rich Text]] tags that change the style will override the `style` field.
+* **fontSize**: Optional.  The width and height of the menu's text as rendered on the screen, in pixels.  If it is omitted, the default from MASMonitor is used.
+* **position**: Optional.  Default (0, 0).  An offset from the upper-left corner for the menu.  The offset is in units of character columns and rows, not pixels.  The row and column size is based on the 'fontSize' of the MASMonitor, not the optional 'fontSize' specified in the MENU node.
+* **variable**: Optional.  When present, the variable will control whether this menu is rendered or not.
+* **maxLines**: Required.  Indicates the maximum number of menu items that will be displayed.  Additional menu items may be accessed using the up/down/home/end keys.  If there are fewer menu items than 'maxLines' allows, the MENU will treat the number of menu items as maxLines.
+* **upSoftkey**: Optional.  When present, identifies the softkey used to move the cursor up one menu item.  Note that the cursor 'wraps around', so if the cursor is on the first menu item and the up key is pressed, the cursor moves to the last item.
+* **downSoftkey**: Optional.  When present, identifies the softkey used to move the cursor down one menu item.  The note about wrapping around mentioned in 'upSoftkey' applies to the down movement, as well.
+* **homeSoftkey**: Optional.  When present, identifies the softkey used to move the cursor to the very first menu item.
+* **endSoftkey**: Optional.  When present, identifies the softkey used to move the cursor to the very last menu item.
+* **enterSoftkey**: Optional.  When present, identifies the softkey used to trigger actions on the selected menu item.
+* **cursorPersistentName**: Required.  Tells the MENU which persistent value is used to keep track of the cursor position.  A persistent is used to allow the menu selection to persist between game sessions.
+* **cursor**: Optional.  Designates a text string that is used to show the current cursor location.  Note that the cursor may be any sort of text, including using variables.
+* **cursorColor**: Optional.  Defaults to the monitor's default text color.  Selects the color of the cursor text.
+* **itemPositionShift**: Optional.  Defaults to 0.  Tells the MENU how far to offset the ITEM text from the left-most position.  This shift is used so that a cursor is not drawn on top of the item text.
+* **itemCount**: Optional.  When present, the MENU is configured as a dynamic menu instead of a static menu.
+
+### Menu ITEM
+
+A Menu includes one or more ITEM nodes (a dynamic menu must include exactly one ITEM).  These Item nodes control what text is displayed in the menu, and they control what actions are taken when the menu is selected.
+
+A menu item has three different states it can be in.  'Active' is the default state.  'Passive' is the state when the optional 'activeVariable' is false.  'Disabled' is the state when the optional 'enabledVariable' is false.  When a menu item is disabled, the 'selectEvent' is ignored.
+
+If there is no 'enabledVariable', then the menu item is never disabled, and it will always display either the 'activeText' or 'passiveText'.
+
+If there is no 'activeVariable', then the menu item is always active (although it may still be disabled if there is an 'enabledVariable').
+
+The keyword %ITEMID% may be used in ITEM variables.  This ID is always a number from 0 to 'itemCount' - 1 (or, if 'itemCount' is not present, from 0 to the number of ITEM nodes in the menu, - 1).  This keyword may be used for various things, such as using `activeVariable = fc.GetPersistentAsNumber("%AUTOID%-StandbyMenu") == %ITEMID%` to highlight the text of the active item.  Or, `selectEvent = fc.ToggleActionGroup(%ITEMID%)` could be used to toggle the action group corresponding to the current item.
+
+```
+ITEM
+{
+  name = AG 1
+
+  activeText = <=0=> $&$ fc.ActionGroupActiveMemo(1)
+  activeColor = COLOR_MFD2_TEXT_HIGHLIGHT
+  activeVariable = fc.GetActionGroup(1)
+
+  //passiveText = Passive Text
+  passiveColor = COLOR_MFD2_TEXT
+
+  disabledText = No Action Group 1
+  disabledColor = 128, 128, 128, 255
+
+  enabledVariable = fc.ActionGroupHasActions(1)
+
+  selectEvent = fc.ToggleActionGroup(1)
+}
+```
+* **name**: Optional.  Default '(anonymous)'.  A name for the node.
+* **activeText**: Required.  The text displayed when the node is active.
+* **activeColor**: Optional.  Defaults to the default monitor color.  The color used when the menu is active.
+* **activeVariable**: Optional.  When present, controls when the menu item switches between active and passive mode.
+* **passiveText**: Optional.  Defaults to 'activeText'.  The text displayed when the node is passive.
+* **passiveColor**: Optional.  Defaults to the default monitor color.  The color used when the menu is passive.
+* **enabledVariable**: Optional.  When present, controls when the menu is enabled (active or passive) instead of disabled.
+* **disabledText**: Optional.  Defaults to 'activeText' or 'passiveText'.  Text displayed when the node is disabled.
+* **disabledColor**: Optional.  Ignored if 'disabledText' is not present.  Defaults to the default monitor color.  The color of 'disabledText'.
+* **selectEvent**: Optional.  The event that is executed when the 'enterSoftkey' is pressed while the item is selected.  The 'selectEvent' field may be omitted to display informational fields in a menu.
+
 ## NAVBALL
 
 A NavBall node is used to render a navball on the monitor.  This can be used to create a primary flight display, or, with the right configuration, a 3D spherical HUD navigation aid.
