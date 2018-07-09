@@ -45,6 +45,7 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 
 #### ATTENTION IVA Prop Makers
 * Removed `fc.BodyNumMoons(id)`.  It duplicated `fc.BodyMoonCount(id)`.
+* The `fc.Body` functions no longer accept the special `id` values of -1 and -2.  To get the index of the current body, use `fc.CurrentBodyIndex()`.  To get the index of the current target (when it is a body), use `fc.TargetBodyIndex()`.
 
 #### Fixes
 * No fixes.
@@ -56,6 +57,7 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * MAS allows the use of `load()` in Lua to create functions dynamically from text.  NOTE: Functions generated using this feature can not be called directly from MAS.  They must be called through a wrapper function in the Lua script file.  Issue #184.
 * The [MENU](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#menu) node of a MASPage can be used to create interactive menus from either a static list of ITEM elements, or a dynamically-sized list.  Issue #30.
 * `fc.BodyMoonId(id, moonIndex)` provides the body ID for moon number 'moonIndex' orbiting body 'id'.  This allows querying that moon's information directly.
+* `fc.CurrentBodyIndex()` and `fc.TargetBodyIndex()` replace the special indices '-1' and '-2' in the fc.Body functions.  This change allows some performance optimizations.
 
 ## Earlier Releases
 
