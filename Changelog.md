@@ -44,7 +44,7 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * MFD2 (the modern MAS MFD design) has an [operations guide](https://github.com/MOARdV/AvionicsSystems/wiki/MFD2-Operations-Guide) on the wiki.  This is still a work-in-progress.
 
 #### ATTENTION IVA Prop Makers
-* Removed `fc.BodyMoonCount(id)`.  It duplicated `fc.BodyNumMoons(id)`.
+* Removed `fc.BodyNumMoons(id)`.  It duplicated `fc.BodyMoonCount(id)`.
 
 #### Fixes
 * No fixes.
