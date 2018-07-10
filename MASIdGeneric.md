@@ -10,11 +10,22 @@ MASIdGeneric should not be used directly in part module configuration.  Instead,
 
 MASIdEngine is used to identify specific engines, allowing props to control engines or query them individually.  All functions that can use MASIdEngine are part of [[MASIEngine]].
 
-At present, MASIdEngine only works with Advanced Jet Engine propeller engines (parts equipped with ModuleEnginesAJEPropeller).
+At present, MASIdEngine only works with Advanced Jet Engine engines.
 
 ```
 MODULE
 {
   name = MASIdEngine
+}
+```
+
+# MASIdEngineGroup
+
+MASIdEngineGroup is used to group multiple engines together, allowing them to be switched on or off separately from other engines.  The functions that use MASIdEngineGroup are in [[MASIEngine]].
+
+```
+MODULE
+{
+  name = MASIdEngineGroup
 }
 ```
