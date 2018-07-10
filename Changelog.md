@@ -59,6 +59,7 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * `fc.BodyMoonId(id, moonIndex)` provides the body ID for moon number 'moonIndex' orbiting body 'id'.  This allows querying that moon's information directly.
 * `fc.CurrentBodyIndex()` and `fc.TargetBodyIndex()` replace the special indices '-1' and '-2' in the fc.Body functions.  This change allows some performance optimizations.
 * `fc.BodyCount()` returns the total number of celestial bodies in the database.
+* The [COLLIDER_EVENT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_event) node supports mouse drag inputs (click the mouse, drag left/right, up/down, or both).  Issue #113.
 
 ## Earlier Releases
 
