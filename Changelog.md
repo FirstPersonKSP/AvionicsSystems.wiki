@@ -17,9 +17,6 @@ For KSP 1.4.0 - KSP 1.4.4, 10 JUL 2018.
 * Removed `fc.BodyNumMoons(id)`.  It duplicated `fc.BodyMoonCount(id)`.
 * The `fc.Body` functions no longer accept the special `id` values of -1 and -2.  To get the index of the current body, use `fc.CurrentBodyIndex()`.  To get the index of the current target (when it is a body), use `fc.TargetBodyIndex()`.
 
-#### Fixes
-* No fixes.
-
 #### New Features
 * `fc.HottestPartTemperature(useKelvin)`, `fc.HottestPartMaxTemperature(useKelvin)`, and `fc.HottestPartSign()` provide information on the hottest part, its maximum temperature, and whether it is heating or cooling.
 * `nav.TerrainHeight(range, bearing)` returns the height of the terrain (relative to datum) relative to the current vessel.
