@@ -477,14 +477,7 @@
  it (eg, `fc.BodyMass("Jool")`).  However, since strings are
  slightly slower than numbers for lookups, these methods will
  accept numbers.  The number for a world can be fetched using
- `fc.BodyIndex`, or one of two special values may be used:
-
- * -1: Return information about the body the vessel is currently
- orbiting.
- * -2: Return information about the body currently being targeted.
-
- Obviously, if no body is being targted, no data will be returned
- when -2 is used.
+ `fc.BodyIndex()`, `fc.CurrentBodyIndex()`, or `fc.TargetBodyIndex()`.
  
 
 ### fc.BodyArea(object id)
@@ -519,6 +512,12 @@
 
 
  Returns the name of the biome at the given location on the selected body.
+ 
+
+### fc.BodyCount()
+
+
+ The number of Celestial Bodies in the database.
  
 
 ### fc.BodyEscapeVelocity(object id)
@@ -619,10 +618,24 @@
 
 * `id`: The name or index of the body of interest.
 
-**Returns**: The number of moons, or 0.
+**Returns**: The number of moons, or 0 if an invalid value was provided.
 
 
- Returns the number of natural satellites (moons) orbiting the selected body.
+ Returns the number of worlds orbiting the selected body.  If the body
+ is a planet, this is the number of moons.  If the body is the Sun, this
+ number is the number of planets.
+ 
+
+### fc.BodyMoonId(object id, double moonIndex)
+
+* `id`: The name or index of the body of interest.
+* `moonIndex`: The index of the moon to select, between 0 and 'fc.BodyMoonCount(id)' - 1.
+
+**Returns**: Returns an index 0 or greater, or -1 for an invalid combination of 'id' and 'moonIndex'.
+
+
+ Returns the numeric ID of the moon selected by moonIndex that orbits the body
+ selected by 'id'.  If 'id' is the Sun, moonIndex selects the planet.
  
 
 ### fc.BodyName(object id)
@@ -634,18 +647,6 @@
 
  Returns the name of the requested body.  While this method can be used
  with a name for its parameter, that is kind of pointless.
- 
-
-### fc.BodyNumMoons(object id)
-
-* `id`: The name or index of the body of interest.
-
-**Returns**: The number of moons, or 0 if an invalid value was provided.
-
-
- Returns the number of worlds orbiting the selected body.  If the body
- is a planet, this is the number of moons.  If the body is the Sun, this
- number is the number of planets.
  
 
 ### fc.BodyRadius(object id)
@@ -763,6 +764,14 @@
  Values near the poles may be very inaccurate.
  
 
+### fc.CurrentBodyIndex()
+
+**Returns**: The index of the current body, used as the 'id' parameter in other body query functions.
+
+
+ Returns the index of the body currently being orbited, for use as an input for other body query functions..
+ 
+
 ### fc.SetBodyTarget(object id)
 
 * `id`: The name or index of the body of interest.
@@ -771,6 +780,15 @@
 
 
  Set the vessel's target to the selected body.
+ 
+
+### fc.BodyTargetIndex()
+
+**Returns**: The index of the targeted body, or -1.
+
+
+ Returns the body index of the current target, provided the target is a celestial body.
+ If there is no target, or the current target is not a body, returns -1.
  
 
 ***
@@ -1783,6 +1801,13 @@
  Returns 1 if at least one active gimbal is locked.
  
 
+### fc.GetMultiModeEngineMode()
+
+
+ Returns 1 if any multi-mode engine is in secondary mode, 0 if no engines are,
+ or there are no multi-mode engines.
+ 
+
 ### fc.GetThrottle()
 
 
@@ -1871,6 +1896,14 @@
 
 
  Toggles gimbal lock on/off for the current stage.
+ 
+
+### fc.ToggleMultiModeEngineMode()
+
+**Returns**: 1 if any engines were toggled, 0 if no multi-mode engines are installed.
+
+
+ Toggles the mode for any multi-mode engines.
  
 
 ***
@@ -2033,5 +2066,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:34 UTC on 3/Jul/2018.*
+*This documentation was automatically generated from source code at 18:33 UTC on 10/Jul/2018.*
 
