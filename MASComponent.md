@@ -124,27 +124,43 @@ out of range.  Not valid with trigger = LOOP.
 
 A Collider Event action is used to respond to button presses and releases.  The Collider may use a variable to disable it.
 
+Each Collider must include one of 'onClick', 'onRelease', 'onDragX', or 'onDragY'.  It may include any combination of these event handlers (it may even include all four).
+
+'onClick' is triggered when the player clicks on the collider.  If 'autoRepeat' is included, the 'onClick' event is triggered every time the 'autoRepeat' timer expires, until the mouse button is released.
+
+'onRelease' is triggered when the player releases the mouse button after clicking on the collider.  When used with the 'onClick' event to control an animation, the two events can be used to simulate a momentary-contact button or switch.
+
+'onDragX' is triggered when the mouse is moved to the left or right after the collider has been clicked.  It stops executing when the mouse button is released.
+
+'onDragY' works like 'onDragX', but it tracks the vertical motion of the mouse, instead.
+
+Both 'onDragX' and 'onDragY' may use the keyword `%DRAG%`.  This keyword reports the amount that the mouse has moved on the selected axis.  This amount is always between -1 and +1.  'onDragX' reports positive values when the mouse moves right, and 'onDragY' reports positive values when the mouse moves up.  For example, 'onDragX' in the example below will cause the "Backlight" persistent to increase when the mouse is dragged to the right, and decrease when it is dragged left.
+
 ```
 COLLIDER_EVENT
 {
-	name = Toggle switch
-	collider = SwitchColider
-	onClick = fc.ToggleRCS()
-	//onRelease = fc.ToggleRCS()
-	//autoRepeat = 0.1
-	//sound = 
-	//volume = 
-	//variable = 
+  name = Toggle switch
+  collider = SwitchColider
+  onClick = fc.ToggleRCS()
+  //onRelease = fc.ToggleRCS()
+  //autoRepeat = 0.1
+  //onDragX = fc.AddPersistentClamped("Backlight", %DRAG%, 0, 1)
+  //onDragY = 
+  //dragSensitivity =
+  //sound = 
+  //volume = 
+  //variable = 
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
 * **transform**: Required.  The transform in the prop that contains a collider.
-* **onClick**, **onRelease**: One or the other is required; both may be present.  A Lua Action to trigger when the prop's
-transform is clicked or released.  If both are present, the switch may be used for momentary events.
-* **autoRepeat**: Optional.  Default 0.0.  When set to a positive number, the 'onClick' event
-triggers every 'autoRepeat' seconds until the button is released.  It is possible to use autoRepeat, onClick, and onRelease
-in the same Collider Event.
+* **onClick**: Optional.  Function that is triggered when the collider is clicked.
+* **onRelease**: Optional.  Function that is triggered when the collider is released.
+* **onDragX**: Optional. Function that is called when the collider is clicked and the mouse is moved to the left or right.
+* **onDragY**: Optional.  Function that is called when the collider is clicked and the mouse is moved up or down.
+* **autoRepeat**: Optional.  Default 0.0.  When set to a positive number, the 'onClick' event triggers every 'autoRepeat' seconds until the button is released.  Ignored if 'onClick' is not present.
+* **dragSensitivity**: Optional.  Default 1.0.  Controls the magnitude of the update value in the drag event callbacks.  Ignored if neither 'onDragX' nor 'onDragY' is present.
 * **sound**: Optional.  Required if 'volume' is present.  When present, plays the specified audio when the click event
 fires.
 * **volume**: Optional.  Required if 'sound' is present.  Adjusts the volume of the click sound.
