@@ -8,7 +8,7 @@ Take a look at the first parts of the [[Introduction]] to get a quick sketch of 
 
 Most prop config files in the MAS_ASET directory require alexustas' [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/).  Some prop config files in the MAS_ASET directory require alexustas's [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/) props pack.
 
-The core MOARdV's Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVA requires installation of the command pod from the appropriate mod (see the [readme](https://github.com/MOARdV/AvionicsSystems/blob/master/README.md)).  KSP 1.3.0 or later is required; x64 version very strongly recommended.
+The core MOARdV's Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVA requires installation of the command pod from the appropriate mod (see the [readme](https://github.com/MOARdV/AvionicsSystems/blob/master/README.md)).  KSP 1.4.0 or later is required; x64 version very strongly recommended.
 
 Many / most IVAs using MAS require **Module Manager**, which is not included in the MAS distribution.  Visit [Module Manager](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-130-module-manager-281-june-29th-2017-with-n-cats-physics/) on the KSP forum to get your copy.
 
@@ -22,26 +22,26 @@ Some features in MAS require other mods in order to function.  If the prerequisi
 * **Kerbal Actuators**: Required for the `vtol.` features.  Visit [Kerbal Flying Saucer](https://forum.kerbalspaceprogram.com/index.php?/topic/173857-14x-pre-release-live-kerbal-flying-saucers-build-flying-saucers-in-ksp/) on the KSP forum or one of the other WBI mods that include VTOL components.
 * **Kerbal Alarm Clock**: Required for the `kac.` features.  Visit [KAC](https://forum.kerbalspaceprogram.com/index.php?/topic/22809-13x-kerbal-alarm-clock-v3850-may-30/) on the KSP forum.
 * **Kerbal Engineer Redux**: Optional for some of the core features.  Visit [Kerbal Engineer Redux](https://forum.kerbalspaceprogram.com/index.php?/topic/17833-130-kerbal-engineer-redux-1130-2017-05-28/) on the forum or the [jrbudda branch](https://github.com/jrbudda/KerbalEngineer/releases) of KER on GitHub.
-* **MechJeb**: Required for delta-V computations and all of the `mechjeb.` functionality.  Visit [MechJeb](https://forum.kerbalspaceprogram.com/index.php?/topic/154834-130-anatid-robotics-mumech-mechjeb-autopilot-261-27-may-2017/) on the KSP forum.
-* **RealChute**: Required for some `realchute.` features.  Visit [RealChute](https://forum.kerbalspaceprogram.com/index.php?/topic/52931-13-realchute-parachute-systems-v144-010617/) on the KSP forum.
+* **MechJeb**: Required the `mechjeb.` functionality, optional for some core features.  Visit [MechJeb](https://forum.kerbalspaceprogram.com/index.php?/topic/154834-130-anatid-robotics-mumech-mechjeb-autopilot-261-27-may-2017/) on the KSP forum.
+* **RealChute**: Required for some `parachute.` features.  Visit [RealChute](https://forum.kerbalspaceprogram.com/index.php?/topic/52931-13-realchute-parachute-systems-v144-010617/) on the KSP forum.
 
 ## Installation Quick Start
 
 The quick start guide for [[Installation]] should help you through the manual installation process.  Once you're ready to fly, the [[Yarbrough Quickstart]] will guide you through the basics of going to space.
 
-This mod includes version checking using [MiniAVC](https://forum.kerbalspaceprogram.com/index.php?/topic/173126-141-ksp-avc-add-on-version-checker-plugin-120-miniavc/). If you opt-in, it will use the internet to check whether there is a new version available. Data is only read from the internet and no personal information is sent.  For a more comprehensive version checking experience, please download the [KSP-AVC Plugin](https://forum.kerbalspaceprogram.com/index.php?/topic/172842-141-dev-thread-ksp-avc-add-on-version-checker-plugin-miniavc-ksp-avc/).
+This mod includes version checking using [MiniAVC](https://forum.kerbalspaceprogram.com/index.php?/topic/173126-141-ksp-avc-add-on-version-checker-plugin-120-miniavc/). If you opt-in, it will use the internet to check whether there is a new version available. Data is only read from the internet and no personal information is sent.
 
 ## Using MAS for Players
 
-There are several options available on the [[MAS Settings]] page, which is accessible from the Space Center scene.  Some of these options may help on lower-performance computers, while others can be used to enhance IVA game play (such as adding custom waypoints for MAS radio navigation beacons, or adding custom waypoints for the stock Ground Stations.
+There are several options available on the [[MAS Settings]] page, which is accessible from the Space Center scene.  Some of these options may help on lower-performance computers, while others can be used to enhance IVA game play (such as adding custom waypoints for MAS radio navigation beacons, or adding custom waypoints for the stock Ground Stations).
 
 MAS allows for immersive IVA play.  Typical IVAs will be much more complex than the stock KSP IVA.  Since each IVA is unique, there aren't a lot of general tips that can be provided here.  Ideally, each IVA would have some sort of "Quick Start Guide".
 
-There is a guide available (still in progress) for the MFD2:  [[MFD2 Operations Guide]]
+There are guides available (still in progress) for the modern MFDs included in MAS:  [[MFD2 Operations Guide]] and [[kOS Terminal Operations Guide]]
 
 ## Development Builds
 
-Dev builds are available occasionally on [DropBox](https://www.dropbox.com/s/qo4a5yxz3qa6065/AvionicsSystems-0.21.0b1.zip?dl=0).  Development builds are released haphazardly in various issues when fixes or features are implemented.  Be aware that older dev builds disappear without warning, and I overwrite dev builds with updates using the same version names.  These are not formal releases, and they do not follow any formal release process.  Dev builds are geared more towards IVA developers and testers than players.
+Dev builds are available occasionally on [DropBox](https://www.dropbox.com/s/qo4a5yxz3qa6065/AvionicsSystems-0.21.0b1.zip?dl=0).  Development builds are released haphazardly when fixes or features are implemented.  Be aware that older dev builds disappear without warning, and I overwrite dev builds when updating them.  These are not formal releases.  Dev builds are geared towards IVA developers and testers looking into new features or bug fixes.
 
 ## Frequently Asked Questions
 
@@ -50,6 +50,24 @@ The [[FAQ]] will (hopefully) answer common questions.
 Want to request a feature?  Want to report a bug?  Please visit the [Issues](https://github.com/MOARdV/AvionicsSystems/issues) page and create a new issue.
 
 Review the [[Changelog]] for updates and a list of known issues.  Releases are on the [Releases](https://github.com/MOARdV/AvionicsSystems/releases) page.
+
+## Getting Started for IVA Makers
+
+While most of the gameplay experience with MAS takes place in the IVA, there are many part modules available.  Some of these modules are used to enable features within the IVA, such as the MASIdEngine and MASIdEngineGroup.  Some modules enhance gameplay even without using MAS IVAs, such as MASRadar.
+
+### Avionics Systems Part Modules
+
+* [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences, such as support for multiple modes and shaders.
+* [MASCameraMount](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#mascameramount) - This part module rotates the part around specified axes in response to pan and tilt commands so that the part can visibly show where the camera is aimed.
+* [[MASContextMenu]] - This part module allows a MAS action to be accessed from the context menu of a part.  It may only be placed on a part that has a MASFlightComputer.
+* [MASIdEngine](https://github.com/MOARdV/AvionicsSystems/wiki/MASIdGeneric#masidengine) - Used to provide unique identifiers for engines; primarily for use with the AJE mod interface.
+* [MASIdEngineGroup](https://github.com/MOARdV/AvionicsSystems/wiki/MASIdGeneric#masidenginegroup) - Used to group engines together, allowing them to be switched on or off independently of the master engine controls.
+* [[MASIdGeneric]] - The basis for the MAS Identification part modules.  It should not be used directly.
+* [MASDeployableCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#masdeployablecamera) - This part module allows a MASCamera to be on an extendable boom or other animated part.  Deployable cameras are subject to damage from excessive aerodynamic forces.
+* [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
+* [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
+* [[MASThrustReverser]] - This part module is a simple module used to help MAS identify animations that behave as thrust reversers on engines that use them.
+
 
 ## Getting Started for Prop Makers
 
@@ -67,20 +85,6 @@ If you're suffering from insomnia, you can always peruse the [[Introduction]] fo
 
 The [[Prop Config]] tool is a Windows executable written in C#.  It is designed to automate most of the copy/paste/edit tedium of generating MAS-compatible prop configurations for the ASET prop packs.
 
-### Avionics Systems Part Modules
-
-The following modules may be added to parts to enhance the IVA experience, or, in the case of [[MASRadar]] and [[MASContextMenu]], to enhance gameplay experience in general.
-
-* [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences.
-* [MASCameraMount](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#mascameramount) - This part module rotates the part around specified axes in response to pan and tilt commands so that the part can visibly show where the camera is aimed.
-* [[MASContextMenu]] - This part module allows a MAS action to be accessed from the context menu of a part.  It may only be placed on a part that has a MASFlightComputer.
-* [MASIdEngine](https://github.com/MOARdV/AvionicsSystems/wiki/MASIdGeneric#masidengine) - Used to provide unique identifiers for supported engine props.
-* [[MASIdGeneric]] - The basis for the MAS Identification part modules.  It should not be used directly.
-* [MASDeployableCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#masdeployablecamera) - This part module allows a MASCamera to be on an extendable boom or other animated part.  Deployable cameras are subject to damage from excessive aerodynamic forces.
-* [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
-* [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
-* [[MASThrustReverser]] - This part module is a simple module used to help MAS identify animations that behave as thrust reversers on engines that use them.
-
 ### Avionics Systems Prop Modules
 
 MAS uses two prop modules to provide functionality in IVA, and one to extend stock behavior.  The first two modules can contain multiple components.  The modules are:
@@ -89,9 +93,9 @@ MAS uses two prop modules to provide functionality in IVA, and one to extend sto
 * [[MASMonitor]] - The prop module for MFDs and other "monitor" style displays.
 * [[MASNavBall]] - A drop-in enhancement for the stock InternalNavBall module that allows the navball to be switched off, and provides an option to limit the max navball spin rate to simulate mechanical limitations.
 
-### Avionics Systems Variable Documentation
+### Avionics Systems Function Documentation
 
-This documentation is automatically generated from the source code.  In addition to the detailed listing below, there is the [[Index of Functions]] that lists all functions / methods / variables available in MAS in a single, alphabetized index (over 650 functions as of late January 2018). Generally, I update the wiki documentation at about the same time that I update the source code.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
+This documentation is automatically generated from the source code.  In addition to the detailed listing below, there is the [[Index of Functions]] that lists all functions / methods / variables available in MAS in a single, alphabetized index (close to 800 functions as of July 2018). Generally, I update the wiki documentation at about the same time that I update the source code.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
 
 * [[MASFlightComputerProxy]], [[MASFlightComputerProxy2]], and [[MASFlightComputerProxy3]] - `fc` - The interface with the core Flight Computer module.  The module is split across three pages, grouped by category.
 * [[MASIChatterer]] - `chatterer` - The interface with the Chatterer mod.
@@ -114,7 +118,7 @@ Available fonts (for use on [[MASMonitor]] displays, and for [[MASComponent]] TE
 
 ## Credits
 
-MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  MOARdV thanks Alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS a much better mod.  MOARdV also wishes to thank DeputyLOL and theonegalen for their feedback during this mod's development.
+MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  MOARdV thanks Alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS a much better mod.  MOARdV also thanks DeputyLOL and theonegalen for their feedback during this mod's development.
 
 ## Configuring Avionics Systems
 
