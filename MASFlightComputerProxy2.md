@@ -504,21 +504,14 @@
  as 0.
  
 
-### fc.SIFormatValue(double value, double totalLength, double minDecimal, string delimiter, bool forceSign, bool showPrefix)
+### fc.GetThrottleKeyPressed()
 
-* `value`: The number to format.
-* `totalLength`: The total length of the string.
-* `minDecimal`: The minimum decimal precision of the string.
-* `delimiter`: A custom delimiter, or an empty string "" to indicate no delimiter
-* `forceSign`: Require a space for the sign, even if the value is positive
-* `showPrefix`: Whether the SI prefix should be appended to the string.
-
-**Returns**: The formatted string.
+**Returns**: 1 if any throttle keys are being pressed, 0 otherwise.
 
 
- Provides a custom SI formatter with more control than the basic SIP format.
-
- **NOT IMPLEMENTED:** Custom delimiter.
+ Returns 1 if any of the throttle keys (full throttle, cut throttle, throttle up, throttle down)
+ were pressed on the keyboard since the last Fixed Update, or if any of those keys are still
+ being pressed.
  
 
 ### fc.HoursPerDay()
@@ -829,6 +822,23 @@
  supported rates, the rate selected may not match the rate
  requested.  Warp rates are not changed when physics warp is enabled
  (such as while flying in the atmosphere).
+ 
+
+### fc.SIFormatValue(double value, double totalLength, double minDecimal, string delimiter, bool forceSign, bool showPrefix)
+
+* `value`: The number to format.
+* `totalLength`: The total length of the string.
+* `minDecimal`: The minimum decimal precision of the string.
+* `delimiter`: A custom delimiter, or an empty string "" to indicate no delimiter
+* `forceSign`: Require a space for the sign, even if the value is positive
+* `showPrefix`: Whether the SI prefix should be appended to the string.
+
+**Returns**: The formatted string.
+
+
+ Provides a custom SI formatter with more control than the basic SIP format.
+
+ **NOT IMPLEMENTED:** Custom delimiter.
  
 
 ### fc.VesselRecoverable()
@@ -2075,5 +2085,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:20 UTC on 9/Jul/2018.*
+*This documentation was automatically generated from source code at 19:53 UTC on 14/Jul/2018.*
 
