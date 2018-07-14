@@ -40,11 +40,10 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * KSP 1.4.4 has a bug where aero effects (re-entry flames) can appear inside the IVA.  When these effects are active, colliders (buttons) inside the effects may not be clickable.  This is a stock bug.
 
 #### ATTENTION Players
-* MAS uses its own maneuver planner (accessible from the MFD2 PLAN page) as well as its own Maneuver Autopilot (accessible from the MFD2 PLAN and MFD2 MNVR pages).  These *are* buggy, but I would like feedback on both.  If you prefer using MechJeb to plan or to execute maneuvers, it is still accessible from the MechJeb control panel in the lower-central portion of the MRK-DM IVA.
-* MFD2 (the modern MAS MFD design) has an [operations guide](https://github.com/MOARdV/AvionicsSystems/wiki/MFD2-Operations-Guide) on the wiki.  This is still a work-in-progress.
+* MAS includes an IVA for the stock Mk1 pod.  This IVA is minimal, as is appropriate for an early barely-orbital pod.
 
 #### ATTENTION IVA Prop Makers
-* No notices.
+* A number of early NASA-styled switches and buttons have been added.  The ASET DSKY has been imported, although it has not been completed.
 
 #### Fixes
 * MFD fonts have been improved (particularly, the Digital-7 font family).  Issue #186.
