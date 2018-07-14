@@ -134,6 +134,8 @@ Each Collider must include one of 'onClick', 'onRelease', 'onDragX', or 'onDragY
 
 'onDragY' works like 'onDragX', but it tracks the vertical motion of the mouse, instead.
 
+When both 'onDragX' and 'onDragY' are present and the 'singleAxisDrag' parameter is present, only one of the drag events will be generated when the mouse moves.  If the mouse drag initially moves horizontally more than vertically, only 'onDragX' will be reported.  If the mouse drag moves more vertically, only 'onDragY' will be reported.  Which event is generated is reset each time the mouse clicks on the collider.
+
 Both 'onDragX' and 'onDragY' may use the keyword `%DRAG%`.  This keyword reports the amount that the mouse has moved on the selected axis.  This amount is always between -1 and +1.  'onDragX' reports positive values when the mouse moves right, and 'onDragY' reports positive values when the mouse moves up.  For example, 'onDragX' in the example below will cause the "Backlight" persistent to increase when the mouse is dragged to the right, and decrease when it is dragged left.
 
 ```
@@ -147,6 +149,7 @@ COLLIDER_EVENT
   //onDragX = fc.AddPersistentClamped("Backlight", %DRAG%, 0, 1)
   //onDragY = 
   //dragSensitivity =
+  //singleAxisDrag =
   //sound = 
   //volume = 
   //variable = 
@@ -161,6 +164,7 @@ COLLIDER_EVENT
 * **onDragY**: Optional.  Function that is called when the collider is clicked and the mouse is moved up or down.
 * **autoRepeat**: Optional.  Default 0.0.  When set to a positive number, the 'onClick' event triggers every 'autoRepeat' seconds until the button is released.  Ignored if 'onClick' is not present.
 * **dragSensitivity**: Optional.  Default 1.0.  Controls the magnitude of the update value in the drag event callbacks.  Ignored if neither 'onDragX' nor 'onDragY' is present.
+* **singleAxisDrag**: Optional.  Default false.  Ignored if either 'onDragX' or 'onDragY' is missing.  When 'true', only one of onDragX or onDragY will execute while the mouse is being dragged.
 * **sound**: Optional.  Required if 'volume' is present.  When present, plays the specified audio when the click event
 fires.
 * **volume**: Optional.  Required if 'sound' is present.  Adjusts the volume of the click sound.
