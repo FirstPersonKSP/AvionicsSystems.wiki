@@ -1,7 +1,7 @@
 ## Current Release
 
-### MAS v0.21.0
-For KSP 1.4.0 - KSP 1.4.4, 10 JUL 2018.
+### MAS v0.21.1
+For KSP 1.4.0 - KSP 1.4.4, 14 JUL 2018.
 
 #### Known Issues
 * **TRANSLATORS WANTED** MAS supports localization in the KSP GUI.  If you are able to provide translations, please take a look at [the localization file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).
@@ -10,12 +10,15 @@ For KSP 1.4.0 - KSP 1.4.4, 10 JUL 2018.
 * KSP 1.4.4 has a bug where aero effects (re-entry flames) can appear inside the IVA.  When these effects are active, colliders (buttons) inside the effects are not clickable.  This is a stock bug.
 
 #### ATTENTION Players
-* MAS uses its own maneuver planner (accessible from the MFD2 PLAN page) as well as its own Maneuver Autopilot (accessible from the MFD2 PLAN and MFD2 MNVR pages).  These *are* buggy, but I would like feedback on both.  If you prefer using MechJeb to plan or to execute maneuvers, it is still accessible from the MechJeb control panel in the lower-central portion of the MRK-DM IVA.
-* MFD2 (the modern MAS MFD design) has an [operations guide](https://github.com/MOARdV/AvionicsSystems/wiki/MFD2-Operations-Guide) on the wiki.  This is still a work-in-progress.
+* MAS includes an IVA for the stock Mk1 pod.  This IVA is minimal, as is appropriate for an early barely-orbital pod.
 
 #### ATTENTION IVA Prop Makers
 * Removed `fc.BodyNumMoons(id)`.  It duplicated `fc.BodyMoonCount(id)`.
 * The `fc.Body` functions no longer accept the special `id` values of -1 and -2.  To get the index of the current body, use `fc.CurrentBodyIndex()`.  To get the index of the current target (when it is a body), use `fc.TargetBodyIndex()`.
+* A number of early NASA-styled switches and buttons have been added.  The ASET DSKY has been imported, although it has not been completed.
+
+#### Fixes
+* MFD fonts have been improved (particularly, the Digital-7 font family).  Issue #186.
 
 #### New Features
 * `fc.HottestPartTemperature(useKelvin)`, `fc.HottestPartMaxTemperature(useKelvin)`, and `fc.HottestPartSign()` provide information on the hottest part, its maximum temperature, and whether it is heating or cooling.
@@ -27,6 +30,7 @@ For KSP 1.4.0 - KSP 1.4.4, 10 JUL 2018.
 * `fc.CurrentBodyIndex()` and `fc.TargetBodyIndex()` replace the special indices '-1' and '-2' in the fc.Body functions.  This change allows some performance optimizations.
 * `fc.BodyCount()` returns the total number of celestial bodies in the database.
 * The [COLLIDER_EVENT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_event) node supports mouse drag inputs (click the mouse, drag left/right, up/down, or both).  Issue #113.
+* `fc.GetThrottleKeyPressed()` will return 1 if the player is pressing any of the keys associated with throttle control (full throttle, cut throttle, throttle up, or throttle down).  Issue #188.
 
 ## Under Development
 
@@ -43,13 +47,13 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * MAS includes an IVA for the stock Mk1 pod.  This IVA is minimal, as is appropriate for an early barely-orbital pod.
 
 #### ATTENTION IVA Prop Makers
-* A number of early NASA-styled switches and buttons have been added.  The ASET DSKY has been imported, although it has not been completed.
+* No notices.
 
 #### Fixes
-* MFD fonts have been improved (particularly, the Digital-7 font family).  Issue #186.
+* No fixes.
 
 #### New Features
-* `fc.GetThrottleKeyPressed()` will return 1 if the player is pressing any of the keys associated with throttle control (full throttle, cut throttle, throttle up, or throttle down).  Issue #188.
+* No features.
 
 ## Earlier Releases
 
