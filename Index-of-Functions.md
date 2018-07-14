@@ -302,6 +302,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetStageLocked():** `fc.GetStageLocked()` Returns 1 if staging is locked, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetstagelocked))
 * **GetTargetFilter(double vesselType):** `fc.GetTargetFilter(double vesselType)` Indicates whether the specified ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgettargetfilterdouble-vesseltype))
 * **GetThrottle():** `fc.GetThrottle()` Returns the current main throttl... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetthrottle))
+* **GetThrottleKeyPressed():** `fc.GetThrottleKeyPressed()` Returns 1 if any of the throttle... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetthrottlekeypressed))
 * **GetThrottleLimit():** `fc.GetThrottleLimit()` Returns the average of the throt... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetthrottlelimit))
 * **GetThrustMode():** `vtol.GetThrustMode()` Returns the current thrust mode ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolgetthrustmode))
 * **GetTilt(double index):** `fc.GetTilt(double index)` Retrieve the tilt setting on the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgettiltdouble-index))
@@ -743,7 +744,6 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TransferOberthEjectionAngle():** `transfer.TransferOberthEjectionAngle()` Returns the ejection angle requi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertransferoberthejectionangle))
 * **TransferPhaseAngle():** `transfer.TransferPhaseAngle()` Returns the phase angle required... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertransferphaseangle))
 * **Transmitting():** `chatterer.Transmitting()` Reports whether or not the vesse... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIChatterer#chatterertransmitting))
-* **TrySetSASMode(VesselAutopilot.AutopilotMode mode):** `fc.TrySetSASMode(VesselAutopilot.AutopilotMode mode)` Internal method to set SAS mode ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctrysetsasmodevesselautopilotautopilotmode-mode))
 * **Undock():** `fc.Undock()` Undock / detach (if pre-attached... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcundock))
 * **UT():** `fc.UT()` Fetch the current UT (universal ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcut))
 * **VerticalSpeed():** `fc.VerticalSpeed()` Returns the vertical speed of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcverticalspeed))
@@ -873,4 +873,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 19:49 UTC on 10/Jul/2018.*
+*This documentation was automatically generated from source code at 19:53 UTC on 14/Jul/2018.*
