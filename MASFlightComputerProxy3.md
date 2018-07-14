@@ -752,16 +752,6 @@
  Toggles the SAS speed mode.
  
 
-### fc.TrySetSASMode(VesselAutopilot.AutopilotMode mode)
-
-* `mode`: Mode to set
-
-
- Internal method to set SAS mode and update the UI.
- TODO: Radial Out / Radial In may be backwards (either in the display,
- or in the enums).
- 
-
 ***
 ## Speed, Velocity, and Acceleration Category
 
@@ -2193,5 +2183,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:29 UTC on 5/Jul/2018.*
+*This documentation was automatically generated from source code at 21:11 UTC on 11/Jul/2018.*
 
