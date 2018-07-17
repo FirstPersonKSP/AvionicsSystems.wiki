@@ -53,7 +53,7 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * No fixes.
 
 #### New Features
-* No features.
+* `fc.Conditioned(value, defaultValue)` allows a non-zero result for fc.Conditioned failure conditions.
 
 ## Earlier Releases
 
