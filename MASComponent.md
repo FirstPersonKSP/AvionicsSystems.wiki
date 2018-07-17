@@ -490,4 +490,4 @@ TRIGGER_EVENT
 * **event**: Required.  The event that is triggered when the trigger event is active.
 * **exitEvent**: Optional.  An event that is triggered when the trigger event is no longer active.  This event will only be triggered after `event` has fired.
 * **variable**: Required.  The name of the variable script to evaluate.
-* **autoRepeat**: Optional.  Default 'false'.  When set to true, the onClick event triggers every FixedUpdate until the button is released.
+* **autoRepeat**: Optional.  Default 'false'.  When set to true, the event triggers every FixedUpdate until the button is released.
