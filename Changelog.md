@@ -50,7 +50,7 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * No notices.
 
 #### Fixes
-* No fixes.
+* TRIGGER_EVENT 'autoRepeat' now works correctly.
 
 #### New Features
 * `fc.Conditioned(value, defaultValue)` allows a non-zero result for fc.Conditioned failure conditions.
