@@ -37,7 +37,11 @@ There are several options available on the [[MAS Settings]] page, which is acces
 
 MAS allows for immersive IVA play.  Typical IVAs will be much more complex than the stock KSP IVA.  Since each IVA is unique, there aren't a lot of general tips that can be provided here.  Ideally, each IVA would have some sort of "Quick Start Guide".
 
-There are guides available (still in progress) for the modern MFDs included in MAS:  [[MFD2 Operations Guide]] and [[kOS Terminal Operations Guide]]
+There are guides available (still in progress) for the modern MFDs included in MAS:  
+
+* [[MFD2 Operations Guide]]
+* [[kOS Terminal Operations Guide]]
+* [[Operations Manual FDAI]]
 
 ## Development Builds
 
