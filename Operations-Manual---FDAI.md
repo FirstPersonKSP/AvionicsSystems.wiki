@@ -1,3 +1,5 @@
+*Note: The images below are from an old version of the prop and its controls, but the concepts presented are still valid.*
+
 The FDAI (Flight Director / Attitude Indicator) is a replacement for the NavBall created by alexustas that is part of the [ASET Props Pack](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/).
 It provides more information than the stock NavBall, and it provides options to configure it for a particular task.  There are three components to the FDAI: The FDAI instrument itself, the FDAI GUID mode control panel, and the scale selector switches.  Each are described below.
 
