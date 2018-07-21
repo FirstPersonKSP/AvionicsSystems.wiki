@@ -55,6 +55,7 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 
 #### New Features
 * `fc.Conditioned(value, defaultValue)` allows a non-zero result for fc.Conditioned failure conditions.  This is ideally suited for animations / rotations / translations where the neutral positions is not the zero position.
+* IVA camera pan and pitch limits may be set in MASFlightComputer.  Issue #189.
 
 ## Earlier Releases
 
