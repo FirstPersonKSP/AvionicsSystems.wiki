@@ -11,6 +11,10 @@ MODULE
   powerOnVariable = ""
   startupScript = ""
 
+  maxRot = 80.0
+  minPitch = -80.0
+  maxPitch = 45.0
+
   PERSISTENT_VARIABLES
   {
     MAS_IMP_Mode_Select = 1
@@ -33,12 +37,18 @@ MODULE
 * **requiresPower** - Indicates whether the craft running out of ElectricCharge (or whatever the power resource is in the MAS config file) can disrupt instruments. Setting this to `true` can cause instrumentation to black out if batteries are depleted.
 * **powerOnVariable** - An optional variable that is evaluated to control power disruption. See below for more information on this feature.
 * **startupScript** - An optional function that is run once when the MASFlightComputer initializes.  This function is executed prior to loading and configuring props.
+* **maxRot** - An optional variable that controls how far the IVA camera may pan (to either direction), in degrees.
+* **minPitch** - An optional variable that controls how far *up* the IVA camera may pitch, in degrees.
+* **maxPitch** - An optional variable that controls how far *down* the IVA camera may pitch, in degrees.
 
 ### PERSISTENT_VARIABLES
 This is an optional node that may be used to pre-configure some persistent variables in the pod. Each persistent variable is listed on its own line, and it is assigned its initial value (either a number or a string). In the above example, the pod pre-configures the persistent variable `MAS_IMP_Mode_Select` to 1. If no persistent variables need configured, this node may be omitted.
 
 ### RPM_COLOROVERRIDE
 This is an optional node that may be used to override or define named color definitions. Each override uses the standardized `COLORDEFINITION` node, as shown. If a specific override color was not previously defined, it is added to the local color definition table.
+
+## IVA Camera Overrides
+By default, the IVA camera allows the player to pan 80 degrees to either side, 80 degrees up, and 45 degrees down.  MAS can override these values in an IVA by adding these values to the MASFlightComputer config.  Care must be taken when using values significantly different than the defaults, however.  If the player switches from a MAS IVA to a non-MAS IVA within the same vessel, the default IVA settings are *not* restored.  However, switching from a MAS IVA to the external flight view, and then selecting the non-MAS IVA from the crew portraits will reset the IVA cameras to their defaults.
 
 ## Power Disruption
 As mentioned above, the MASFlightComputer can be affected by high g-loads and/or lack of power. This capability allows for a more realistic experience during IVA flight.
