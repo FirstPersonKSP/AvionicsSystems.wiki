@@ -44,6 +44,7 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 
 #### New Features
 * [TEXTURE_SCALE](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_scale) allows the UV texture scaling of a transform to be changed.  Issue #193.
+* Added the [Press Start K](https://www.1001fonts.com/press-start-font.html) retro-bitmap style font to the included font list for those old-school CRT monitors.
 
 ## Earlier Releases
 
