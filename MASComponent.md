@@ -402,6 +402,39 @@ the color of the text when 'variable' is defined and it is out of range.
 
 If 'variable' and 'activeColor' are omitted, the Text Label operates in Static Mode.
 
+## TEXTURE_SCALE
+
+This action is used to change the texture scale values attached to a specified Transform in the prop object.
+
+The texture scale may be controlled in several ways.  When only `startUV` is specified, the texture scale may be a constant scaling.  It may also be a variable-controlled shift, since `startUV` may contain variables.  In addition, texture scale supports Boolean mode, Threshold mode, and Blend mode.
+
+Both `startUV` and `endUV` support variables for their values, so it is possible to create very complex scaling involving variable `startUV` and `endUV` values blended with `variable`.
+
+
+```
+TEXTURE_SCALE
+{
+  name = Arrow
+  transform = LabelObj
+  startUV = 0.5, 0.6
+  //endUV = 1.0, 0.6
+  layers = _MainTex _Emissive
+  //variable = fc.GetPersistent("Interior Lights")
+  //blend = true
+}
+```
+
+* **name**: Optional.  Default '(anonymous)'.  A name for the action.
+* **transform**: Required.  The transform in the prop where you want to scaling the texture UVs.
+* **startUV**: Required.  The initial (u,v) scale for the texture.
+* **endUV**: Optional, required if `variable` is present.  The (u,v) scale for the texture when the variable is in range.
+* **layers**: Optional.  Default '_MainTex'.  A space-delimited list of layers where the texture scale should be applied.
+Known valid options are '_MainTex' and '_Emissive'.
+* **variable**: Optional.  The name of the variable script to evaluate.
+* **blend**: Optional. Default false.  When true, the texture scale is linearly interpolated between startUV and endUV based on where in the range the variable falls.
+
+The example above shows a static texture scale.
+
 
 ## TEXTURE_SHIFT
 
