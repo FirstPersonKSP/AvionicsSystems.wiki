@@ -7,6 +7,7 @@ To provide consistent fonts across platforms, MAS packages several fonts in its 
 * `Digital-7 Mono` - A fixed-advance version of the Digital-7 typeface.  Available in `Regular` and `Italic` font styles.  For LED/LCD displays numeric, this is a good font to use.
 * `InconsolataGo` - a fixed-width font intended to be easier to read on-screen ([see](http://levien.com/type/myfonts/inconsolata.html)).  Available in `Regular` and `Bold` font styles.
 * `Liberation Sans` - the Liberation Sans serif font, which is a font that typographically fits the footprint of the Arial font found on Windows.  When a requested system is not found, MAS will fall back to using the Liberation Sans regular ([see](https://pagure.io/liberation-fonts)).  Available in `Regular`, `Bold`, `Italic`, and `BoldAndItalic`.
+* `Press Start K` - the Press Start font emulates retro-style bitmap CRT fonts ([see](https://www.1001fonts.com/press-start-font.html)).
 * `Repetition Scrolling` - the Repetition Scrolling font emulates a dot-matrix LCD display ([see](http://www.1001fonts.com/repetition-scrolling-font.html?text=198.36%20m&size=66&fg=ffffff&bg=000000)).
 
 In addition, legacy RasterPropMonitor bitmap fonts may be added to the MAS font system using the following import config node:
