@@ -37,7 +37,7 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * No Player notices.
 
 #### ATTENTION IVA Prop Makers
-* No IVA Prop Maker notices.
+* More props, including the ASET CRT monitor.
 
 #### Fixes
 * No fixes.
