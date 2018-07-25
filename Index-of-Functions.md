@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 792 functions:
+**Master Function Index**, 794 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -126,6 +126,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **CommNetSignalStrength():** `fc.CommNetSignalStrength()` Returns the signal strength of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetsignalstrength))
 * **ComputerActive():** `mechjeb.ComputerActive()` Returns 1 if any managed autopil... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebcomputeractive))
 * **Conditioned(double value):** `fc.Conditioned(double value)` Applies some "realism" condition... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcconditioneddouble-value))
+* **Conditioned(double value, double defaultValue):** `fc.Conditioned(double value, double defaultValue)` Applies some "realism" condition... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcconditioneddouble-value-double-defaultvalue))
 * **ControlNeutral():** `fc.ControlNeutral()` Returns 1 when roll/translation ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccontrolneutral))
 * **CreateAlarm(string name, double UT):** `kac.CreateAlarm(string name, double UT)` Create a Raw alarm at the time s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kaccreatealarmstring-name-double-ut))
 * **CrewBadS(double seatNumber):** `fc.CrewBadS(double seatNumber)` Returns 1 if the crew in  seatNu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccrewbadsdouble-seatnumber))
@@ -148,7 +149,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **CurrentPhaseAngle():** `transfer.CurrentPhaseAngle()` Returns the current phase angle ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfercurrentphaseangle))
 * **CurrentRCSThrust():** `fc.CurrentRCSThrust()` Returns the current thrust perce... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccurrentrcsthrust))
 * **CurrentSpeedModeSpeed():** `fc.CurrentSpeedModeSpeed()` Returns the speed selected by th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccurrentspeedmodespeed))
-* **CurrentStage():** `fc.CurrentStage()` Returns the current stage. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccurrentstage))
+* **CurrentStage():** `fc.CurrentStage()` Returns the current stage.  Befo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccurrentstage))
 * **CurrentThrust(bool useThrottleLimits):** `fc.CurrentThrust(bool useThrottleLimits)` Returns the current thrust outpu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrentthrustbool-usethrottlelimits))
 * **CurrentThrustkN():** `fc.CurrentThrustkN()` Returns the current thrust in ki... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrentthrustkn))
 * **CurrentTWR():** `fc.CurrentTWR()` Returns the current thrust-to-we... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrenttwr))
@@ -619,6 +620,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **StageDeltaV():** `ke.StageDeltaV()` Returns the total delta-V availa... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#kestagedeltav))
 * **StageDeltaV():** `mechjeb.StageDeltaV()` Returns the dV remaining for the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebstagedeltav))
 * **StageReady():** `fc.StageReady()` Can the vessel stage? ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcstageready))
+* **StageValid():** `fc.StageValid()` The staging manager sets the 'cu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcstagevalid))
 * **StallFraction():** `far.StallFraction()` Returns the stall fraction for t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farstallfraction))
 * **StartTalking():** `chatterer.StartTalking()` If the comm channel is idle, sta... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIChatterer#chattererstarttalking))
 * **StaticPressureAtm():** `fc.StaticPressureAtm()` Returns the static atmospheric p... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcstaticpressureatm))
@@ -873,4 +875,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 19:53 UTC on 14/Jul/2018.*
+*This documentation was automatically generated from source code at 17:50 UTC on 25/Jul/2018.*
