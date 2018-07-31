@@ -34,10 +34,15 @@ For KSP 1.4.0 - KSP 1.4.4, unreleased.
 * KSP 1.4.4 has a bug where aero effects (re-entry flames) may appear inside the IVA.  When these effects are active, colliders (buttons) inside the effects may not be clickable.  This is a stock bug.
 
 #### ATTENTION Players
-* No Player notices.
+* The Action Group NASA-style switches in the Mk1 and Mk1-3 pod can show custom captions.  To configure these captions, add lines to your ship's description in the VAB such as:
+```
+AG1=Retro
+AG2=Something
+```
+(Use AG0, not AG10, for the tenth action group).  Keep the descriptions short, or they will overlap.
 
 #### ATTENTION IVA Prop Makers
-* More props, including the ASET CRT monitor.
+* Many more props, including the ASET CRT monitor.
 
 #### Fixes
 * No fixes.
