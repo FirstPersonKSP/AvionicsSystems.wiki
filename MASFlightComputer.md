@@ -29,6 +29,22 @@ MODULE
       color =  213, 213, 213, 255
     }
   }
+
+  MAS_ACTION_GROUP
+  {
+    name = EVA Floodlight
+    id = 10
+
+    ACTION
+    {
+      name = Light
+      part = bluedog_Apollo_Block2_DockingLight
+      module = ModuleLight
+      action = toggle
+    }
+    // Additional ACTION if needed
+  }
+  // Additional MAS_ACTION_GROUP if needed
 }
 ```
 
@@ -44,8 +60,68 @@ MODULE
 ### PERSISTENT_VARIABLES
 This is an optional node that may be used to pre-configure some persistent variables in the pod. Each persistent variable is listed on its own line, and it is assigned its initial value (either a number or a string). In the above example, the pod pre-configures the persistent variable `MAS_IMP_Mode_Select` to 1. If no persistent variables need configured, this node may be omitted.
 
+```
+  PERSISTENT_VARIABLES
+  {
+    MAS_IMP_Mode_Select = 1
+  }
+```
+
 ### RPM_COLOROVERRIDE
 This is an optional node that may be used to override or define named color definitions. Each override uses the standardized `COLORDEFINITION` node, as shown. If a specific override color was not previously defined, it is added to the local color definition table.
+
+```
+  RPM_COLOROVERRIDE
+  {
+    COLORDEFINITION
+    {
+      // 'white' label unlit color
+      name = ASET_SWITCHER_NAME_ZEROCOLOR
+      color =  213, 213, 213, 255
+    }
+  }
+```
+
+### MAS_ACTION_GROUP
+
+MAS Action Groups provide a way to create customized IVA experiences tuned to a particular set of parts.  These special action groups are not identical to the stock KSP action groups, although props will interact with them using the same way (eg, `fc.GetActionGroup(10)`).
+
+A MAS Action Group identifies one or more parts (by name) and the module on those parts that will be controlled.  If more than one part with a given name is found on the vessel, all of those parts will be controlled.  If a given part has more than one instance of a module (eg, more than one ModuleAnimateGeneric on a part), all of them will be controlled.
+
+A MAS Action Group consists of an `id`, which must be 10 or larger, and one or more `ACTION` nodes (explained below).  When multiple ACTION nodes are used, only the first ACTION is used to determine the state of the MAS Action Group.  For instance, in the example below, even if there were other actions in the group, only the first ModuleLight would be checked to decide if the action group is on or off.
+
+```
+  MAS_ACTION_GROUP
+  {
+    name = EVA Floodlight
+    id = 10
+
+    ACTION
+    {
+      name = Light
+      part = bluedog_Apollo_Block2_DockingLight
+      module = ModuleLight
+      action = toggle
+    }
+    ...
+  }
+```
+
+There are two fields in a MAS_ACTION_GROUP:
+* **name**: Optional.  Defaults to "anonymous".  A name for the action group in case of configuration errors.
+* **id**: Required.  Any integer value of 10 or larger.  AG numbers do not need to be sequential.  Duplicate 'id' numbers are ignored - only the first MAS AG sharing the same 'id will be created.
+
+There are four fields in an ACTION:
+* **name**: Optional.  Defaults to "anonymous".  A name for the action in case of configuration errors.
+* **part**: Required.  Identifies the part that this action affects.
+* **module**: Required.  Identifies the module on 'part' that will be affected.
+* **action**: Required.  One of `toggle`, `on`, or `off`.  The behavior of each is described below.
+
+A `toggle` action will toggle an action when `fc.ToggleActionGroup(id)` is called.  It will switch on an action if `fc.SetActionGroup(id, true)` is called and the action is currently 'off'.  It will switch off an action in `fc.SetActionGroup(id, false)` is called and the action is currently 'on'.
+
+An 'on' action will turn on an action if it is off and either `fc.ToggleActionGroup(id)` or `fc.SetActionGroup(id, true)` is called.  The 'off' action will turn off an action if it is on and either `fc.ToggleActionGroup(id)` or `fc.SetActionGroup(id, false)` is called.
+
+Note that the 'action' field is applied per-ACTION, as is the determination whether the action is on or off.  It is possible to mix different 'action' settings in a single MAS AG.
 
 ## IVA Camera Overrides
 By default, the IVA camera allows the player to pan 80 degrees to either side, 80 degrees up, and 45 degrees down.  MAS can override these values in an IVA by adding these values to the MASFlightComputer config.  Care must be taken when using values significantly different than the defaults, however.  If the player switches from a MAS IVA to a non-MAS IVA within the same vessel, the default IVA settings are *not* restored.  However, switching from a MAS IVA to the external flight view, and then selecting the non-MAS IVA from the crew portraits will reset the IVA cameras to their defaults.
