@@ -1,7 +1,7 @@
 ## Current Release
 
 ### MAS v0.21.2
-For KSP 1.4.0 - KSP 1.4.4, 21 July 2018.
+For KSP 1.4.0 - KSP 1.4.5, 21 July 2018.
 
 #### Known Issues
 * **TRANSLATORS WANTED** MAS supports localization in the KSP GUI.  If you are able to provide translations, please take a look at [the localization file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).
@@ -50,6 +50,7 @@ AG2=Something
 #### New Features
 * [TEXTURE_SCALE](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_scale) allows the UV texture scaling of a transform to be changed.  Issue #193.
 * Added the [Press Start K](https://www.1001fonts.com/press-start-font.html) retro-bitmap style font to the included font list for those old-school CRT monitors.
+* The [MAS Settings](https://github.com/MOARdV/AvionicsSystems/wiki/MAS-Settings) App Button may be hidden so that it is not visible in the Space Center view.  This is an advanced feature that requires editing the persistent file for your save game.  Issue #199.
 
 ## Earlier Releases
 
