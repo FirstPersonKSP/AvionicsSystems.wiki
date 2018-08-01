@@ -45,3 +45,9 @@ These sliders are multipliers to the individual radio navigation transmitter cat
 ### Reset Nav Beacon Waypoints
 
 This is a checkbox that will force all Radio Nav beacons to be re-registered with the stock KSP custom waypoint mechanism.  Normally, the only time you need to check this is if you have added, remove, or changed settings in a mod that resizes the planet (a mod such as Kopernicus) without abandoning the previous game.
+
+## Advanced Option
+
+**WARNING:** This option requires editing your save game's persistent.sfs file.  If you don't know what that is, or where it is, you should *not* be changing it.  Mistakes editing the save file can corrupt it, preventing you from loading that save.  This option is intended only for advanced players who are familiar with editing KSP files.  I will not provide support for anyone who loses their saved game due to a mistake manually editing the persistent file.
+
+If you have configured MAS to your liking, and you want to hide the MAS App Launcher Button, you may edit your persistent file (save file) to instruct MAS to never show the App Launcher button again.  Exit KSP first!  In your persistent file, search for the SCENARIO node named 'MASConfig'.  Change the `HideGui` field from `False` to `True`.  The MAS Settings app launcher can be restored by changing this field back to `False`.  Note that MAS Settings are per-game, so if you have multiple saves where you want to hide the app launcher, you will have to edit multiple files.
