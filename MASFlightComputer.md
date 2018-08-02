@@ -57,7 +57,7 @@ MODULE
 * **minPitch** - An optional variable that controls how far *up* the IVA camera may pitch, in degrees.
 * **maxPitch** - An optional variable that controls how far *down* the IVA camera may pitch, in degrees.
 
-### PERSISTENT_VARIABLES
+## PERSISTENT_VARIABLES
 This is an optional node that may be used to pre-configure some persistent variables in the pod. Each persistent variable is listed on its own line, and it is assigned its initial value (either a number or a string). In the above example, the pod pre-configures the persistent variable `MAS_IMP_Mode_Select` to 1. If no persistent variables need configured, this node may be omitted.
 
 ```
@@ -67,7 +67,7 @@ This is an optional node that may be used to pre-configure some persistent varia
   }
 ```
 
-### RPM_COLOROVERRIDE
+## RPM_COLOROVERRIDE
 This is an optional node that may be used to override or define named color definitions. Each override uses the standardized `COLORDEFINITION` node, as shown. If a specific override color was not previously defined, it is added to the local color definition table.
 
 ```
@@ -82,13 +82,23 @@ This is an optional node that may be used to override or define named color defi
   }
 ```
 
-### MAS_ACTION_GROUP
+## MAS_ACTION_GROUP
 
 MAS Action Groups provide a way to create customized IVA experiences tuned to a particular set of parts.  These special action groups are not identical to the stock KSP action groups, although props will interact with them using the same way (eg, `fc.GetActionGroup(10)`).
 
 A MAS Action Group identifies one or more parts (by name) and the module on those parts that will be controlled.  If more than one part with a given name is found on the vessel, all of those parts will be controlled.  If a given part has more than one instance of a module (eg, more than one ModuleAnimateGeneric on a part), all of them will be controlled.
 
 A MAS Action Group consists of an `id`, which must be 10 or larger, and one or more `ACTION` nodes (explained below).  When multiple ACTION nodes are used, only the first ACTION is used to determine the state of the MAS Action Group.  For instance, in the example below, even if there were other actions in the group, only the first ModuleLight would be checked to decide if the action group is on or off.
+
+### Supported Modules
+
+The following KSP modules can be used in an ACTION node:
+
+**ModuleAnimateGeneric**: When the animation is in its 'off' state, or it is moving towards its 'off' state, MAS will report its state as '0'.  When the animation is 'on' or it is transitioning to 'on', MAS reports '1'.
+
+**ModuleLight**: If the light is on, MAS reports 1.  If it is off, MAS reports 0.
+
+**ModuleRCS**: If the RCS module is disabled, MAS reports 0.  If it is enabled, MAS reports 1.
 
 ```
   MAS_ACTION_GROUP
@@ -114,7 +124,7 @@ There are two fields in a MAS_ACTION_GROUP:
 There are four fields in an ACTION:
 * **name**: Optional.  Defaults to "anonymous".  A name for the action in case of configuration errors.
 * **part**: Required.  Identifies the part that this action affects.
-* **module**: Required.  Identifies the module on 'part' that will be affected.
+* **module**: Required.  Identifies the module on 'part' that will be affected, as previously described.
 * **action**: Required.  One of `toggle`, `on`, or `off`.  The behavior of each is described below.
 
 A `toggle` action will toggle an action when `fc.ToggleActionGroup(id)` is called.  It will switch on an action if `fc.SetActionGroup(id, true)` is called and the action is currently 'off'.  It will switch off an action in `fc.SetActionGroup(id, false)` is called and the action is currently 'on'.
