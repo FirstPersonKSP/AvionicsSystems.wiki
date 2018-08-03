@@ -96,9 +96,15 @@ The following KSP modules can be used in an ACTION node:
 
 **ModuleAnimateGeneric**: When the animation is in its 'off' state, or it is moving towards its 'off' state, MAS will report its state as '0'.  When the animation is 'on' or it is transitioning to 'on', MAS reports '1'.
 
+**ModuleDecouple**: Returns 1 if the decoupler has decoupled, 0 otherwise.  *CAUTION:* ModuleDecouple takes place instantly when it is fired.  It should be the last action listed in a MAS AG, especially if any of the other actions affect parts that are removed by the decoupler.
+
+**ModuleEngines**: Returns 1 if the engine is on, 0 if it is off.
+
 **ModuleLight**: If the light is on, MAS reports 1.  If it is off, MAS reports 0.
 
 **ModuleRCS**: If the RCS module is disabled, MAS reports 0.  If it is enabled, MAS reports 1.
+
+In addition, a MAS AG action can contain any module and function from any mod.  The module must be listed as 'ModuleName.Method', eg `ModuleBdbLesController.DoJettison`.  There are restrictions to using a generic feature in an AG.  The state will always be reported as 'false'.  The function (such as 'DoJettison' in this example) must take no parameters.  'on' and 'off' are always treated as 'toggle'.
 
 ```
   MAS_ACTION_GROUP
