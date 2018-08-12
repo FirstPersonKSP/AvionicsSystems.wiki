@@ -103,17 +103,22 @@ number, but MAS makes no guarantees on the ordering of those cameras.
 For the most efficient use of memory, the size of the camera should be a power-of-2 (64, 128, 256,
 512).  It does not have to be square. For instance, a 512 x 256 size is okay.
 
+The CAMERA node may use post-processing [shaders](https://github.com/MOARdV/AvionicsSystems/wiki/Shaders).  These shaders are applied after any shaders used by the active camera's current mode.  This feature is intended to allow non-color monitors (black-and-white, green-screen, or amber-screen) to process the image from a MASCamera before it is displayed.
+
 ```
 CAMERA
 {
-	name = ActionCam
-	position = 0,0
-	size = 256, 256
-	camera = "MyActionCam"
-	//camera = fc.GetCameraName(0)
-	//camera = fc.GetPersistent("My-Active-Camera-Variable")
-	//variable = fc.GetPersistentAsNumber("ShowCamera")
-	//missingTexture = ""
+  name = ActionCam
+  position = 0,0
+  size = 256, 256
+  camera = "MyActionCam"
+  //camera = fc.GetCameraName(0)
+  //camera = fc.GetPersistent("My-Active-Camera-Variable")
+  //variable = fc.GetPersistentAsNumber("ShowCamera")
+  //missingTexture = ""
+  //shader = MOARdV/MonochromeNoise
+  //properties = _ChannelG:1;_ChannelR:0.118;_ChannelB:0.118
+  //texture = ASET/ASET_Props/MFDs/ScreenPlates/noise
 }
 ```
 
@@ -123,6 +128,9 @@ CAMERA
 * **camera**: Required.  Identifies which camera should be rendered.  If an invalid name is provided, nothing is rendered.
 * **variable**: Optional.  When present, the variable will control whether the camera view is rendered or not.
 * **missingTexture**: Optional.  The 'missingTexture' provides the URI to a texture that should be displayed if MAS is unable to find the selected camera.  This "missing camera" texture is also displayed when the active camera is no longer available (for instance, if it is lost due to staging or undocking).
+* **shader**: Optional. If present, and set to one of the included Shaders, this Camera node will apply a post-processing shader effect to the image MASCamera provides before showing it. If the 'shader' is not included, the camera mode will display the MASCamera image with no additional effects applied.
+* **properties:** Optional. Ignored if 'shader' is absent. The 'properties' field is a semi-colon (;) separated list of name:value pairs that controls various tunable parameters in the shader. Refer to the Shaders page for more information.
+* **texture:** Optional. Ignored if 'shader' is absent. The texture field provides the name of a texture that is used in the shader (where applicable, such as the noise shaders).
 
 ## COMPOUND_TEXT
 
