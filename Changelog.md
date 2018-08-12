@@ -52,6 +52,7 @@ AG2=Something
 * Added the [Press Start K](https://www.1001fonts.com/press-start-font.html) retro-bitmap style font to the included font list for those old-school CRT monitors.
 * The [MAS Settings](https://github.com/MOARdV/AvionicsSystems/wiki/MAS-Settings) App Button may be hidden so that it is not visible in the Space Center view.  This is an advanced feature that requires editing the persistent file for your save game.  Issue #199.
 * The [MAS_ACTION_GROUP](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer#mas_action_group) can further enhance IVAs by allowing custom props to control specific parts on the vessel.  For instance, a MAS_ACTION_GROUP can be configured to activate and deactivate the RCS thrusters on a command pod.  Or, a MAS AG can be used to activate the animation on a specific part.  These MAS AGs are in addition to the ten stock KSP action groups.  Issue #197.
+* The [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) node of a MASPage definition supports post-processing shaders.  This feature is primarily intended to allow retro-style monochrome displays without having to customize the source cameras.
 
 ## Earlier Releases
 
