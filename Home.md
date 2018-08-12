@@ -72,6 +72,7 @@ While most of the gameplay experience with MAS takes place in the IVA, there are
 * [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
 * [[MASThrustReverser]] - This part module is a simple module used to help MAS identify animations that behave as thrust reversers on engines that use them.
 
+A key feature in MAS is the [MAS Action Group](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer#mas_action_group) (MAS AG).  The MAS AG allows an IVA maker to create a highly customized gameplay experience for a particular IVA when used with a mod's parts.  For instance, the MAS Apollo IVA is designed specifically for use with the Bluedog Design Bureau's Apollo/Saturn (Kane/Sarnus) parts.  The IVA has bespoke switches that connect to specific parts in the mod, giving the player a much more detailed immersive gameplay environment.  The MAS AG allows the IVA and prop creator to design an IVA around a specific set of parts, and tie control of those parts to specific switches, without requiring the player to configure his or her vessel correctly.
 
 ## Getting Started for Prop Makers
 
@@ -82,6 +83,8 @@ Some general discussion for prop makers can be found in the notes for [[Porting 
 [[Named Colors]] allow for a consistent look-and-feel in a set of props, and they allow the IVA creator to change those colors by editing only one file, instead of hundreds of prop configurations.  In addition, all of the colors from the [XKCD color table](https://xkcd.com/color/rgb/), as well as some KSP custom colors are available through the Named Color system.
 
 [[Lua Scripting]] is a key enhancement for Avionics Systems.  Basic MAS has a lot of capability, but you can do much, much more with a little bit of scripting.
+
+Make sure to look at the paragraph in the preceding section about MAS Action Groups.  While a general-purpose IVA can be a lot of fun, designing an IVA and controls specific to a particular set of parts can make for compelling gameplay.
 
 If you're suffering from insomnia, you can always peruse the [[Introduction]] for some background information and rationale for this mod.  If that doesn't put you to sleep, there's also a lengthy look [[Under the Hood]].
 
