@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 794 functions:
+**Master Function Index**, 795 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -57,6 +57,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Available():** `chatterer.Available()` Reports whether the Chatterer mo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIChatterer#chattereravailable))
 * **Available():** `far.Available()` Returns 1 if FAR is installed an... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#faravailable))
 * **Available():** `kac.Available()` Returns 1 if Kerbal Alarm Clock ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kacavailable))
+* **Available():** `ke.Available()` Returns 1 if Kerbal Engineer Red... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#keavailable))
 * **Available():** `mechjeb.Available()` Returns 1 if MechJeb is installe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebavailable))
 * **Available():** `vtol.Available()` Indicates whether the Wild Blue ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolavailable))
 * **Bearing(double latitude1, double longitude1, double latitude2, double longitude2):** `nav.Bearing(double latitude1, double longitude1, double latitude2, double longitude2)` Returns the great-circle route b... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navbearingdouble-latitude1-double-longitude1-double-latitude2-double-longitude2))
@@ -702,7 +703,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TimeUntilEjection():** `transfer.TimeUntilEjection()` Provides the time until the vess... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertimeuntilejection))
 * **TimeUntilOberthEjectionAngle():** `transfer.TimeUntilOberthEjectionAngle()` Returns the time until the eject... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertimeuntiloberthejectionangle))
 * **TimeUntilPhaseAngle():** `transfer.TimeUntilPhaseAngle()` Returns the time in seconds unti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfertimeuntilphaseangle))
-* **ToggleActionGroup(double groupID):** `fc.ToggleActionGroup(double groupID)` Toggle the action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleactiongroupdouble-groupid))
+* **ToggleActionGroup(double groupID):** `fc.ToggleActionGroup(double groupID)` Toggle the selected action group... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleactiongroupdouble-groupid))
 * **ToggleAirPark():** `vtol.ToggleAirPark()` Toggle the Air Park feature.  Re... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtoltoggleairpark))
 * **ToggleAntenna():** `fc.ToggleAntenna()` Deploys / undeploys antennae. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleantenna))
 * **ToggleAscentAutopilot():** `mechjeb.ToggleAscentAutopilot()` Toggles the Ascent Autopilot on ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtoggleascentautopilot))
@@ -802,7 +803,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 ***
 
 ### Categories
-**Master Category Index**, 69 categories:
+**Master Category Index**, 70 categories:
 
 * **Abort:** `fc` The Abort action and the GetAbort query belong in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#abort-category))
 * **Action Groups:** `fc` Variables and actions related to player-configured action groups... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#action-groups-category))
@@ -825,6 +826,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Gear:** `fc` Variables and control methods for the Gear action group are in t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#gear-category))
 * **General Navigation:** `nav` The General Navigation section contains general-purpose navigati... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#general-navigation-category))
 * **KER Simulation:** `ke` The KER Simulation category reports information from Kerbal Engi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#ker-simulation-category))
+* **Kerbal Alarm:** `kac` The functions for interacting with the Kerbal Alarm Clock are li... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kerbal-alarm-category))
 * **Lights:** `fc` The Lights action group can be controlled and queried through th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#lights-category))
 * **Maneuver Node:** `fc` Methods for querying and controlling maneuver nodes are in this ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#maneuver-node-category))
 * **Mass:** `fc` Vessel mass may be queried with these methods. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#mass-category))
@@ -875,4 +877,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 17:50 UTC on 25/Jul/2018.*
+*This documentation was automatically generated from source code at 12:50 UTC on 14/Aug/2018.*
