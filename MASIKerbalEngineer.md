@@ -11,6 +11,12 @@
  The KER Simulation category reports information from Kerbal Enginner Redux.
  
 
+### ke.Available()
+
+
+ Returns 1 if Kerbal Engineer Redux is installed and available.
+ 
+
 ### ke.DeltaV()
 
 
@@ -48,5 +54,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:35 UTC on 24/Jun/2018.*
+*This documentation was automatically generated from source code at 17:02 UTC on 12/Aug/2018.*
 
