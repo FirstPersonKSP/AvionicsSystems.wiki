@@ -69,7 +69,7 @@
 
 ### fc.ActionGroupHasActions(double groupID)
 
-* `groupID`: A number between 0 and 9 (inclusive).
+* `groupID`: A number between 0 and 9 (inclusive) for stock action groups, 10 or larger for MAS action groups.
 
 **Returns**: 1 if there are actions for this action group, 0 otherwise.
 
@@ -80,7 +80,7 @@
 
 ### fc.ActionGroupActiveMemo(double groupID)
 
-* `groupID`: A number between 0 and 9 (inclusive)
+* `groupID`: A number between 0 and 9 (inclusive).  Note that MAS action groups do not have an AG Memo.
 
 **Returns**: The memo for the requested group, or an empty string.
 
@@ -94,7 +94,7 @@
 
 ### fc.ActionGroupMemo(double groupID, bool active)
 
-* `groupID`: A number between 0 and 9 (inclusive)
+* `groupID`: A number between 0 and 9 (inclusive).  Note that MAS action groups do not have an AG Memo.
 * `active`: Whether the memo is for the active (true) or inactive (false) setting.
 
 **Returns**: The memo for the requested group and state, or an empty string.
@@ -110,7 +110,7 @@
 
 ### fc.GetActionGroup(double groupID)
 
-* `groupID`: A number between 0 and 9 (inclusive)
+* `groupID`: A number between 0 and 9 (inclusive) for stock action groups, 10 or larger for MAS action groups.
 
 **Returns**: 1 if active, 0 if inactive
 
@@ -120,8 +120,10 @@
 
 ### fc.SetActionGroup(double groupID, bool active)
 
-* `groupID`: A number between 0 and 9 (inclusive)
+* `groupID`: A number between 0 and 9 (inclusive) for stock action groups, 10 or larger for MAS action groups.
 * `active`: true or false to set the state.
+
+**Returns**: 1 if the action group ID was valid, 0 otherwise.
 
 
  Set the specified action group to the requested state.
@@ -129,10 +131,12 @@
 
 ### fc.ToggleActionGroup(double groupID)
 
-* `groupID`: A number between 0 and 9 (inclusive)
+* `groupID`: A number between 0 and 9 (inclusive) for stock action groups, 10 or larger for MAS action groups.
+
+**Returns**: 1 if the action group ID was valid, 0 otherwise.
 
 
- Toggle the action group.
+ Toggle the selected action group or MAS action group.
  
 
 ***
@@ -2066,5 +2070,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:33 UTC on 10/Jul/2018.*
+*This documentation was automatically generated from source code at 16:20 UTC on 3/Aug/2018.*
 
