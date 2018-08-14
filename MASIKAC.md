@@ -4,6 +4,13 @@
  The MASIKAC object encapsulates the interface with Kerbal Alarm Clock.
  
 
+***
+## Kerbal Alarm Category
+
+
+ The functions for interacting with the Kerbal Alarm Clock are listed in this category.
+ 
+
 ### kac.AlarmCount()
 
 **Returns**: Count of alarms for this vessel; 0 or more.
@@ -67,5 +74,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:14 UTC on 13/Oct/2017.*
+*This documentation was automatically generated from source code at 12:50 UTC on 14/Aug/2018.*
 
