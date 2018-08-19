@@ -18,6 +18,7 @@ Some features in MAS require other mods in order to function.  If the prerequisi
 
 * **Advanced Jet Engine**: Required for some `engine.` features.  Visit [AJE](https://forum.kerbalspaceprogram.com/index.php?/topic/139868-131-advanced-jet-engine-v2100-january-13/) on the KSP forum.
 * **Chatterer**: Required for the `chatterer.` features.  Visit [Chatterer](https://forum.kerbalspaceprogram.com/index.php?/topic/83290-13x-chatterer-v0993-whos-talked-about-words-27-may-2017/) on the KSP forum.
+* **Docking Port Alignment Indicator**: Optional.  MAS can display the DPAI name for docking ports.  Visit [DPAI](https://forum.kerbalspaceprogram.com/index.php?/topic/40423-143-docking-port-alignment-indicator-version-682-updated-033118/) on the KSP forum.
 * **Ferram Aerospace Research**: Required for the `far.` features.  Visit [FAR](https://forum.kerbalspaceprogram.com/index.php?/topic/19321-130-ferram-aerospace-research-v0159-liebe-82117/) on the KSP forum.
 * **Kerbal Actuators**: Required for the `vtol.` features.  Visit [Kerbal Flying Saucer](https://forum.kerbalspaceprogram.com/index.php?/topic/173857-14x-pre-release-live-kerbal-flying-saucers-build-flying-saucers-in-ksp/) on the KSP forum or one of the other WBI mods that include VTOL components.
 * **Kerbal Alarm Clock**: Required for the `kac.` features.  Visit [KAC](https://forum.kerbalspaceprogram.com/index.php?/topic/22809-13x-kerbal-alarm-clock-v3850-may-30/) on the KSP forum.
