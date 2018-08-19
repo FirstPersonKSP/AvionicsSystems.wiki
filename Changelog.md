@@ -26,7 +26,7 @@ For KSP 1.4.0 - KSP 1.4.5, 21 July 2018.
 ## Under Development
 
 ### MAS v1.0.0
-For KSP 1.4.0 - KSP 1.4.4, unreleased.
+For KSP 1.4.0 - KSP 1.4.5, unreleased.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
@@ -42,7 +42,8 @@ AG2=Something
 (Use AG0, not AG10, for the tenth action group).  Keep the descriptions short, or they will overlap.
 
 #### ATTENTION IVA Prop Makers
-* Many more props, including the ASET CRT monitor.
+* Many more props, including the ASET CRT (green-screen) monitor.
+* The function `fc.TargetAvailableDockingPorts()`, which returns the number of valid docking ports on the target vessel, has been renamed `fc.TargetDockCount()`.  Functions to target the next valid docking port on the target, or to select the docking port directly, have been added to the [Docking](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#docking-category) category.  Issue #198.
 
 #### Fixes
 * No fixes.
