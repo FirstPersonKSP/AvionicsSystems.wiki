@@ -1234,26 +1234,6 @@
  Returns the target's apoapsis.
  
 
-### fc.TargetAvailableDockingPorts()
-
-**Returns**: Number of available compatible docking ports, or total available docking ports, or 0.
-
-
- Returns the number of available docking ports found on the target vessel when the following
- conditions are met:
-
- 1) There are docking ports on the target vessel compatible with the designated
- docking port on the current vessel.  The designated docking port is either the
- only docking port on the current vessel, or it is one of the docking ports selected
- arbitrarily.
-
- 2) There are no docking ports on the current vessel.  In this case, all docking
- ports on the target vessel are counted.
-
- Note that if the target is unloaded, this method will return 0.  If the target is
- not a vessel, it also returns 0.
- 
-
 ### fc.TargetBodyName()
 
 
@@ -2203,5 +2183,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:50 UTC on 25/Jul/2018.*
+*This documentation was automatically generated from source code at 18:47 UTC on 19/Aug/2018.*
 
