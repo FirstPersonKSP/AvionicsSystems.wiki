@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 795 functions:
+**Master Function Index**, 799 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -302,6 +302,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetSASSpeedMode():** `fc.GetSASSpeedMode()` Return the current speed display... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsasspeedmode))
 * **GetSpoilerSetting():** `far.GetSpoilerSetting()` Returns 1 if spoilers are deploy... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fargetspoilersetting))
 * **GetStageLocked():** `fc.GetStageLocked()` Returns 1 if staging is locked, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetstagelocked))
+* **GetTargetDockIndex():** `fc.GetTargetDockIndex()` Returns the index of the docking... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgettargetdockindex))
 * **GetTargetFilter(double vesselType):** `fc.GetTargetFilter(double vesselType)` Indicates whether the specified ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgettargetfilterdouble-vesseltype))
 * **GetThrottle():** `fc.GetThrottle()` Returns the current main throttl... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetthrottle))
 * **GetThrottleKeyPressed():** `fc.GetThrottleKeyPressed()` Returns 1 if any of the throttle... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetthrottlekeypressed))
@@ -589,6 +590,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetSASSMode(double mode):** `mechjeb.SetSASSMode(double mode)` Set the SASS pilot to the specif... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetsassmodedouble-mode))
 * **SetSpoilers(bool newState):** `far.SetSpoilers(bool newState)` Deploy or retract spoilers. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farsetspoilersbool-newstate))
 * **SetStageLocked(bool locked):** `fc.SetStageLocked(bool locked)` Sets stage locking to the specif... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetstagelockedbool-locked))
+* **SetTargetDock(double idx):** `fc.SetTargetDock(double idx)` Targets the docking port on the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsettargetdockdouble-idx))
 * **SetTargetFilter(double vesselType):** `fc.SetTargetFilter(double vesselType)` Adds the specified vesselType to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsettargetfilterdouble-vesseltype))
 * **SetTargetVessel(double id):** `fc.SetTargetVessel(double id)` Set the active target to the ves... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsettargetvesseldouble-id))
 * **SetThrottle(double throttlePercentage):** `fc.SetThrottle(double throttlePercentage)` Set the throttle.  May be set to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetthrottledouble-throttlepercentage))
@@ -642,7 +644,6 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TargetAltitude():** `fc.TargetAltitude()` Returns the altitude of the targ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetaltitude))
 * **TargetAngle():** `fc.TargetAngle()` Returns the raw angle between th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetangle))
 * **TargetApoapsis():** `fc.TargetApoapsis()` Returns the target's apoapsis. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetapoapsis))
-* **TargetAvailableDockingPorts():** `fc.TargetAvailableDockingPorts()` Returns the number of available ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetavailabledockingports))
 * **TargetBearing(bool relative):** `nav.TargetBearing(bool relative)` Returns the bearing to the curre... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navtargetbearingbool-relative))
 * **TargetBodyName():** `fc.TargetBodyName()` Returns the name of the body tha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetbodyname))
 * **TargetClosestApproachDistance():** `fc.TargetClosestApproachDistance()` Returns the distance of the clos... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetclosestapproachdistance))
@@ -652,6 +653,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TargetDistanceX():** `fc.TargetDistanceX()` Returns the displacement between... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetdistancex))
 * **TargetDistanceY():** `fc.TargetDistanceY()` Returns the displacement between... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetdistancey))
 * **TargetDistanceZ():** `fc.TargetDistanceZ()` Returns the displacement between... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetdistancez))
+* **TargetDockCount():** `fc.TargetDockCount()` Returns the number of available ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctargetdockcount))
+* **TargetDockName(double idx):** `fc.TargetDockName(double idx)` Returns the name of the target d... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctargetdocknamedouble-idx))
 * **TargetEccentricity():** `fc.TargetEccentricity()` Returns the eccentricity of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargeteccentricity))
 * **TargetGroundDistance():** `nav.TargetGroundDistance()` Returns the ground distance in m... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navtargetgrounddistance))
 * **TargetHeadingPrograde():** `fc.TargetHeadingPrograde()` Returns the heading of the targe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetheadingprograde))
@@ -661,6 +664,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TargetLatLonValid():** `fc.TargetLatLonValid()` Returns whether the latitude / l... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetlatlonvalid))
 * **TargetLongitude():** `fc.TargetLongitude()` Returns the target longitude for... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetlongitude))
 * **TargetName():** `fc.TargetName()` Get the name of the current targ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetname))
+* **TargetNextDock():** `fc.TargetNextDock()` Targets the next valid docking p... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctargetnextdock))
 * **TargetNextMoon():** `fc.TargetNextMoon()` Sets the target to the next moon... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetnextmoon))
 * **TargetNextVessel():** `fc.TargetNextVessel()` Sets the target to the nearest v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetnextvessel))
 * **TargetOrbitSpeed():** `fc.TargetOrbitSpeed()` Returns the orbital speed of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetorbitspeed))
@@ -877,4 +881,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 12:50 UTC on 14/Aug/2018.*
+*This documentation was automatically generated from source code at 22:08 UTC on 19/Aug/2018.*
