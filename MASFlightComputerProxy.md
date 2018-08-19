@@ -1665,6 +1665,16 @@
  Returns 1 if the current IVA pod is the reference transform.  Returns 0 otherwise.
  
 
+### fc.GetTargetDockIndex()
+
+**Returns**: For a valid docking port, a number between 0 and 'fc.TargetDockCount()' - 1.  Otherwise, -1.
+
+
+ Returns the index of the docking port currently tracked by the vessel.
+
+ If no port is being tracked, returns -1.
+ 
+
 ### fc.SetDockToReference()
 
 
@@ -1675,6 +1685,62 @@
 
 
  Set the current IVA pod to be the reference transform.
+ 
+
+### fc.SetTargetDock(double idx)
+
+* `idx`: A value between 0 and `fc.TargetDockCount()` - 1.
+
+**Returns**: 1 the dock could be targeted, 0 otherwise.
+
+
+ Targets the docking port on the target vessel identified by 'idx'.
+
+ Note that KSP only allows targeting docking ports within a certain range (typically
+ 200 meters).
+ 
+
+### fc.TargetDockCount()
+
+**Returns**: Number of available compatible docking ports, or total available docking ports, or 0.
+
+
+ Returns the number of available docking ports found on the target vessel when the following
+ conditions are met:
+
+ 1) There are docking ports on the target vessel compatible with the designated
+ docking port on the current vessel.  The designated docking port is either the
+ only docking port on the current vessel, or it is one of the docking ports selected
+ arbitrarily.
+
+ 2) There are no docking ports on the current vessel.  In this case, all docking
+ ports on the target vessel are counted.
+
+ Note that if the target is unloaded, this method will return 0.  If the target is
+ not a vessel, it also returns 0.
+
+ This function is identical to `fc.TargetAvailableDockingPorts()`.
+ 
+
+### fc.TargetDockName(double idx)
+
+**Returns**: The name of the selected dock, or an empty string.
+
+
+ Returns the name of the target dock selected by 'idx'.  If the Docking Port Alignment
+ Indicator mod is installed, the name given to the dock from that mod is returned.  Otherwise,
+ only the part's name is returned.
+ 
+
+### fc.TargetNextDock()
+
+**Returns**: 1 if a dock could be targeted, 0 otherwise.
+
+
+ Targets the next valid docking port on the target vessel.
+
+ Note that KSP only allows targeting docking ports within a certain range (typically
+ 200 meters).
  
 
 ### fc.Undock()
@@ -2070,5 +2136,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:20 UTC on 3/Aug/2018.*
+*This documentation was automatically generated from source code at 22:08 UTC on 19/Aug/2018.*
 
