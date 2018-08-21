@@ -600,6 +600,16 @@
  Returns the current output of installed fuel cells.
  
 
+### fc.SetResourceConverterActive(double id, bool newState)
+
+* `id`: The id number of the resource converter group to query.  Must be an integer 0 or larger.
+
+**Returns**: 1 if resource converters are now active, 0 if they're off or they could not be toggled.
+
+
+ Sets the resource converter group selected by `id` on or off.
+ 
+
 ### fc.ToggleResourceConverterActive(double id)
 
 * `id`: The id number of the resource converter group to query.  Must be an integer 0 or larger.
@@ -698,6 +708,16 @@
 
 
  Returns 1 if the SAS action group has actions assigned to it.
+ 
+
+### fc.SetPrecisionMode(bool state)
+
+* `state`: 'true' to enable precision control, 'false' to disable it.
+
+**Returns**: 1 if precision mode is now on, 0 if it is now off.
+
+
+ Activates or deactivates precision control mode.
  
 
 ### fc.SetSAS(bool active)
@@ -894,7 +914,21 @@
 **Returns**: Current instantaneous force in Gs.
 
 
- Returns the magnitude g-forces currently affecting the craft, in gees.
+ Returns the magnitude of g-forces currently affecting the craft, in gees.
+ 
+
+### fc.GForceVertical()
+
+**Returns**: The number of Gs towards the head or feet of the crew.
+
+
+ Returns the magnitude of g-forces perpendicular to the front of the craft
+ aligned with the normal seating configuration of the crew.  For aircraft and
+ most spacecraft, positive values indicates forces towards the feet of the crew,
+ while negative values indicate forces towards the heads of the crew.
+
+ Excessive positive values could cause blackouts, while excessive negative values
+ may cause redouts.
  
 
 ### fc.HorizontalSpeed()
@@ -1882,6 +1916,16 @@
  radiators.
  
 
+### fc.SetRadiator(bool deploy)
+
+* `deploy`: 'true' to deploy radiators, 'false' to undeploy radiators.
+
+**Returns**: 1 if any radiators are now deploying or retracting.
+
+
+ Deploys deployable radiators, or retracts retractable radiators.
+ 
+
 ### fc.SkinTemperature(bool useKelvin)
 
 * `useKelvin`: If true, the temperature is returned in Kelvin; if false, the temperature is in Celsius.
@@ -1893,6 +1937,8 @@
  
 
 ### fc.ToggleRadiator()
+
+**Returns**: 1 if any deployable radiators are installed.  0 otherwise.
 
 
  Deploys deployable radiators, or retracts retractable radiators.
@@ -2183,5 +2229,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:47 UTC on 19/Aug/2018.*
+*This documentation was automatically generated from source code at 20:10 UTC on 21/Aug/2018.*
 
