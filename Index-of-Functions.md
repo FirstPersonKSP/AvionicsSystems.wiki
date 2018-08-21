@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 799 functions:
+**Master Function Index**, 800 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -542,8 +542,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ResourceStageThreshold(object resourceId, double firstBound, double secondBound):** `fc.ResourceStageThreshold(object resourceId, double firstBound, double secondBound)` Reports whether the named resour... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagethresholdobject-resourceid-double-firstbound-double-secondbound))
 * **ResourceThreshold(object resourceId, double firstBound, double secondBound):** `fc.ResourceThreshold(object resourceId, double firstBound, double secondBound)` Reports whether the vessel's tot... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcethresholdobject-resourceid-double-firstbound-double-secondbound))
 * **ReturnFromMoon(double newAltitude):** `transfer.ReturnFromMoon(double newAltitude)` Return from a moon with a result... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferreturnfrommoondouble-newaltitude))
-* **Roll():** `fc.Roll()` Return roll relative to the surf... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcroll))
-* **RollDockingAlignment():** `fc.RollDockingAlignment()` Returns the roll angle between t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrolldockingalignment))
+* **Roll():** `fc.Roll()` Returns roll relative to the sur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcroll))
+* **RollDockingAlignment():** `fc.RollDockingAlignment()` Returns the roll angle in degree... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrolldockingalignment))
 * **RollRate():** `fc.RollRate()` Returns the roll rate of the ves... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrollrate))
 * **RoundZero(double sourceValue):** `fc.RoundZero(double sourceValue)` Round the given value towards ze... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcroundzerodouble-sourcevalue))
 * **RunMonitorStartupScript():** `fc.RunMonitorStartupScript()` Run the  startupScript  on every... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcrunmonitorstartupscript))
@@ -654,6 +654,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TargetDistanceY():** `fc.TargetDistanceY()` Returns the displacement between... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetdistancey))
 * **TargetDistanceZ():** `fc.TargetDistanceZ()` Returns the displacement between... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetdistancez))
 * **TargetDockCount():** `fc.TargetDockCount()` Returns the number of available ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctargetdockcount))
+* **TargetDockError():** `fc.TargetDockError()` Returns the angle in degrees tha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctargetdockerror))
 * **TargetDockName(double idx):** `fc.TargetDockName(double idx)` Returns the name of the target d... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctargetdocknamedouble-idx))
 * **TargetEccentricity():** `fc.TargetEccentricity()` Returns the eccentricity of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargeteccentricity))
 * **TargetGroundDistance():** `nav.TargetGroundDistance()` Returns the ground distance in m... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navtargetgrounddistance))
@@ -881,4 +882,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 22:08 UTC on 19/Aug/2018.*
+*This documentation was automatically generated from source code at 16:19 UTC on 21/Aug/2018.*
