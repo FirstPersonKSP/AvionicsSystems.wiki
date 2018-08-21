@@ -1722,6 +1722,18 @@
  This function is identical to `fc.TargetAvailableDockingPorts()`.
  
 
+### fc.TargetDockError()
+
+**Returns**: The roll required to align docking ports, or 0.
+
+
+ Returns the angle in degrees that the vessel must roll in order to align with the
+ currently-targeted docking port.
+
+ If no dock is targeted, there are no alignment requirements, or a compatible docking port
+ is not the reference part, this function returns 0.
+ 
+
 ### fc.TargetDockName(double idx)
 
 **Returns**: The name of the selected dock, or an empty string.
@@ -2136,5 +2148,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:08 UTC on 19/Aug/2018.*
+*This documentation was automatically generated from source code at 16:19 UTC on 21/Aug/2018.*
 
