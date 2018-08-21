@@ -1035,6 +1035,18 @@
  Retrieve the tilt setting on the selected camera.
  
 
+### fc.SetCameraDeployment(double index, bool deploy)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+* `deploy`: true to deploy the camera, false to retract it.
+
+**Returns**: 1 if the camera deploys / undeploys, 0 otherwise.
+
+
+ Extends or retracts a deployable camera.  Has
+ no effect on non-deployable cameras.
+ 
+
 ### fc.SetCameraMode(double index, double mode)
 
 * `index`: A number between 0 and `fc.CameraCount()` - 1.
@@ -1073,6 +1085,8 @@
 ### fc.ToggleCameraDeployment(double index)
 
 * `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: 1 if the camera deploys / undeploys, 0 otherwise.
 
 
  Toggles a deployable camera (retracts it if extended, extends it if retracted).  Has
@@ -1113,6 +1127,15 @@
  * 1 - At least one cargo bay is closed.
  * 2 - At least cargo bay is moving (opening or closing).
  * 3 - All cargo bays are open.
+ 
+
+### fc.SetCargoBay(bool open)
+
+**Returns**: 1 if at least one cargo bay is now opening or closing, 0 otherwise.
+
+
+ Open or close cargo bays.
+ Will not affect any cargo bays that are already in motion.
  
 
 ### fc.ToggleCargoBay()
@@ -1288,6 +1311,16 @@
 
 
  Returns the signal strength of the CommNet signal.
+ 
+
+### fc.SetAntenna(bool deploy)
+
+* `deploy`: Whether the function should deploy the antennae or undeploy them.
+
+**Returns**: 1 if any antenna changes, 0 if all are already in the specified state.
+
+
+ Deploys antennae (when 'deployed' is true) or undeploys antennae (when 'deployed' is false).
  
 
 ### fc.ToggleAntenna()
@@ -1935,6 +1968,14 @@
  Returns the maximum thrust-to-weight ratio.
  
 
+### fc.SetEnginesEnabled(bool enable)
+
+**Returns**: 1 if engines are now enabled, 0 if they are disabled.
+
+
+ Turns on/off engines for the current stage.
+ 
+
 ### fc.SetGimbalLimit(double newLimit)
 
 * `newLimit`: The new gimbal limit, between 0 and 1.
@@ -1944,6 +1985,24 @@
 
  Change the gimbal limit for active gimbals.  Values less than 0 or greater than 1 are
  clamped to that range.
+ 
+
+### fc.SetGimbalLock(bool locked)
+
+**Returns**: 1 if any gimbals changed, 0 if none changed.
+
+
+ Locks or unlocks engine gimbals for the current stage.
+ 
+
+### fc.SetMultiModeEngineMode(bool runPrimary)
+
+* `runPrimary`: Selects the primary mode when true, the secondary mode when false.
+
+**Returns**: 1 if any engines were toggled, 0 if no multi-mode engines are installed.
+
+
+ Selects the primary or secondary mode for multi-mode engines.
  
 
 ### fc.SetThrottle(double throttlePercentage)
@@ -2148,5 +2207,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:19 UTC on 21/Aug/2018.*
+*This documentation was automatically generated from source code at 19:47 UTC on 21/Aug/2018.*
 
