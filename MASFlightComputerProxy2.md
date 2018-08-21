@@ -1137,14 +1137,17 @@
 ### fc.Roll()
 
 
- Return roll relative to the surface. [-180, 180]
+ Returns roll relative to the surface, in degrees. [-180, 180]
  
 
 ### fc.RollDockingAlignment()
 
+**Returns**: The relative roll between the vessel and the currently-targeted docking port, or 0.
 
- Returns the roll angle between the vessel's reference transform and a targeted docking port.
- If the target is not a docking port, returns 0;
+
+ Returns the roll angle in degrees between the vessel's reference transform and a targeted docking port.
+ If the target is not a docking port, returns 0.  Some docks have alignment requirements.  To
+ determine whether these docks are suitably aligned for docking, use `fc.TargetDockError()`.
  
 
 ### fc.RollRate()
@@ -2114,5 +2117,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:01 UTC on 17/Jul/2018.*
+*This documentation was automatically generated from source code at 13:35 UTC on 21/Aug/2018.*
 
