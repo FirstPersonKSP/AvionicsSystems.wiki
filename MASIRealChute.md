@@ -64,14 +64,25 @@
  Returns the total number of parachutes installed on the vessel.
  
 
+### parachute.SetParachuteArmed(bool arm)
+
+* `arm`: If 'true', parachutes will auto-deploy when their criteria are met.  If 'false',
+ auto-deployment is disabled.
+
+**Returns**: 1 if parachutes are armed, 0 otherwise
+
+
+ Arms or disarms parachutes for auto-deployment.
+ 
+
 ### parachute.ToggleParachuteArmed()
 
 **Returns**: 1 if parachutes are armed, 0 otherwise
 
 
- Toggles the armed state of any RealChute parachutes.
+ Toggles the armed state of any RealChute or stock parachutes.
  
 
 ***
-*This documentation was automatically generated from source code at 14:05 UTC on 17/Jun/2018.*
+*This documentation was automatically generated from source code at 18:48 UTC on 21/Aug/2018.*
 
