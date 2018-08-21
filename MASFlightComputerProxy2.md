@@ -1688,6 +1688,25 @@
  Returns 1 if at least one fuel cell is enabled; 0 otherwise.
  
 
+### fc.SetFuelCellActive(bool active)
+
+**Returns**: 1 if fuel cells are now active, 0 if they're off or they could not be toggled.
+
+
+ Sets the fuel cells on or off per the 'active' parameter.  Fuel cells that can
+ not be manually controlled are not changed.
+ 
+
+### fc.SetSolarPanelDeploy(bool deploy)
+
+* `deploy`: 'true' to extend solar panels, 'false' to retract them (when possible).
+
+**Returns**: 1 if at least one panel is moving; 0 otherwise.
+
+
+ Deploys / undeploys solar panels.
+ 
+
 ### fc.SolarPanelCount()
 
 **Returns**: The number of solar panel modules on the vessel.
@@ -1839,7 +1858,19 @@
  Returns the number of radar modules available on the vessel.
  
 
+### fc.SetRadarActive(bool active)
+
+* `active`: 'true' to enable docking radars, false otherwise.
+
+**Returns**: 1 if radars are now active, 0 otherwise.
+
+
+ Activate or deactivate docking radars.
+ 
+
 ### fc.ToggleRadar()
+
+**Returns**: 1 if radars are now active, 0 otherwise.
 
 
  Toggle any installed radar from active to inactive.
@@ -2098,6 +2129,16 @@
  opposite directions, this value will cancel out and reprot 0.
  
 
+### fc.SetReactionWheelActive(bool active)
+
+* `active`: If true, reaction wheels are activated.  If false, they are deactivated.
+
+**Returns**: 1 if any reaction wheels are installed, otherwise 0.
+
+
+ Enable or disable reaction wheels.
+ 
+
 ### fc.SetReactionWheelAuthority(double authority)
 
 * `authority`: The new authority percentage, between 0 and 1.  Value is clamped if it is outside that range.
@@ -2117,5 +2158,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:35 UTC on 21/Aug/2018.*
+*This documentation was automatically generated from source code at 18:42 UTC on 21/Aug/2018.*
 
