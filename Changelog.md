@@ -46,7 +46,7 @@ AG2=Something
 * The function `fc.TargetAvailableDockingPorts()`, which returns the number of valid docking ports on the target vessel, has been renamed `fc.TargetDockCount()`.  Functions to target the next valid docking port on the target, or to select the docking port directly, have been added to the [Docking](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#docking-category) category.  Issue #198.
 
 #### Fixes
-* No fixes.
+* MAS can now activate the MechJeb Ascent Autopilot without the player needing to open the MJ Ascent Guidance GUI first.  Issue #202.
 
 #### New Features
 * [TEXTURE_SCALE](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_scale) allows the UV texture scaling of a transform to be changed.  Issue #193.
