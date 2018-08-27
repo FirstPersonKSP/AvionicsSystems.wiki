@@ -58,6 +58,7 @@ AG2=Something
 * `fc.TargetDockError()` will provide information for aligning docking ports that have orientation restrictions using the 'snapOffset' field of the ModuleDockingNode.  Issue #198.
 * The Named Docking Node name for a docking port will be provided when the Docking Port Alignment Indicator mod is installed.
 * `fc.GForceVertical()` provides the acceleration, in Gs, along the head-foot direction of seated Kerbals in typical vessel configurations.  Issue #198.
+* MAS includes Module Manager patches to support the Hullcam VDS cameras.  Issue #201.
 
 ## Earlier Releases
 
