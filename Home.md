@@ -46,7 +46,7 @@ There are guides available (still in progress) for the modern MFDs included in M
 
 ## Development Builds
 
-Dev builds are available occasionally on [DropBox](https://www.dropbox.com/s/sapygr4c1a4j8f7/AvionicsSystems-0.21.1b1.zip?dl=0).  Development builds are released haphazardly when fixes or features are implemented.  Be aware that older dev builds disappear without warning, and I overwrite dev builds when updating them.  These are not formal releases.  Dev builds are geared towards IVA developers and testers looking into new features or bug fixes.
+Dev builds are available occasionally on [DropBox](https://www.dropbox.com/s/xays19et7546c97/AvionicsSystems-1.0.0b1.zip?dl=0).  Development builds are released haphazardly when fixes or features are implemented.  Be aware that older dev builds disappear without warning, and I overwrite dev builds when updating them.  These are not formal releases.  Dev builds are geared towards IVA developers and testers looking into new features or bug fixes.
 
 ## Frequently Asked Questions
 
