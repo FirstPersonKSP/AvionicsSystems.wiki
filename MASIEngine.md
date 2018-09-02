@@ -283,6 +283,26 @@
  that have a MASIdEngineGroup part module.
  
 
+### engine.CurrentFuelFlow(double groupId)
+
+* `groupId`: A number from 1 to 31 (inclusive) to select a specific group, or 0 to select all groups.
+
+**Returns**: Current fuel flow in g/s.
+
+
+ Returns the current fuel flow in grams/second for the selected group.
+ 
+
+### engine.CurrentThrustkN(double groupId)
+
+* `groupId`: A number from 1 to 31 (inclusive) to select a specific group, or 0 to select all groups.
+
+**Returns**: Current thrust in kN.
+
+
+ Returns the current thrust in kiloNewtons for the selected group.
+ 
+
 ### engine.EngineGroupValid(double groupId)
 
 * `groupId`: A number from 1 to 31 (inclusive) to select a specific group, or 0 to select all groups.
@@ -310,7 +330,52 @@
  Returns the number of unique engine group IDs found on the vessel.
  
 
-### engine.ToggleEngineGroup(double groupId)
+### engine.GetThrottleLimit(double groupId)
+
+* `groupId`: A number from 1 to 31 (inclusive) to select a specific group, or 0 to select all groups.
+
+**Returns**: A number from 0 (no thrust or no engines) to 1 (maximum thrust).
+
+
+ Returns the average of the throttle limit for the selected engine group,
+ ranging from 0 (no thrust) to 1 (maximum thrust).
+ 
+
+### engine.MaxThrustkN(double groupId)
+
+* `groupId`: A number from 1 to 31 (inclusive) to select a specific group, or 0 to select all groups.
+
+**Returns**: Max thrust in kN.
+
+
+ Returns the maximum thrust in kiloNewtons for the selected group.
+ 
+
+### engine.SetEnginesEnabled(double groupId, bool newState)
+
+* `groupId`: A number from 1 to 31 (inclusive) to select a specific group, or 0 to select all groups.
+* `newState`: When true, activates engines in the group.  When false, deactivates them.
+
+**Returns**: 1 if any engines were toggled, 0 otherwise.
+
+
+ Toggles all of the engines in the selected group that can be toggled
+ (activates them if they're deactivated, shuts them off if they're active).
+ 
+
+### engine.SetThrottleLimit(double groupId, double newLimit)
+
+* `groupId`: A number from 1 to 31 (inclusive) to select a specific group, or 0 to select all groups.
+* `newLimit`: The new throttle limit, between 0 and 1 (inclusive).
+
+**Returns**: 1 if the throttle limit was updated, 0 otherwise.
+
+
+ Set the throttle limit for all of the engines in the selected group.  May be set to any value between 0 and 1.  Values outside
+ that range are clamped to [0, 1].
+ 
+
+### engine.ToggleEnginesEnabled(double groupId)
 
 * `groupId`: A number from 1 to 31 (inclusive) to select a specific group, or 0 to select all groups.
 
@@ -344,9 +409,19 @@
  Returns the normalized thrust reverser position, or 0 if there are none.
  
 
+### engine.SetThrustReverser(bool active)
+
+* `active`: If true, deploy the thrust reversers.  If false, stow the thrust reversers.
+
+**Returns**: 1 if any thrust reversers changed; 0 otherwise.
+
+
+ Sets the state of thrust reversers.  Only affects thrust reversers that are not actively moving.
+ 
+
 ### engine.ToggleThrustReverser()
 
-**Returns**: 1 if reversers were toggle, 0 if there are no thrust reversers.
+**Returns**: 1 if reversers were toggled, 0 if there are no thrust reversers.
 
 
  Toggles installed thrust reversers (deploys them if they are not deployed,
@@ -354,5 +429,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:49 UTC on 10/Jul/2018.*
+*This documentation was automatically generated from source code at 21:11 UTC on 27/Aug/2018.*
 
