@@ -44,6 +44,7 @@ AG2=Something
 #### ATTENTION IVA Prop Makers
 * Many more props, including the ASET CRT (green-screen) monitor.
 * The function `fc.TargetAvailableDockingPorts()`, which returns the number of valid docking ports on the target vessel, has been renamed `fc.TargetDockCount()`.  Functions to target the next valid docking port on the target, or to select the docking port directly, have been added to the [Docking](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#docking-category) category.  Issue #198.
+* `fc.Docked()` now returns 1 only if the vessel was docked to a compatible docking port during flight.  To detect if the docking port was connected to something while in the VAB, use `fc.DockConnected()`.
 
 #### Fixes
 * MAS can now activate the MechJeb Ascent Autopilot without the player needing to open the MJ Ascent Guidance GUI first.  Issue #202.
