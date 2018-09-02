@@ -1670,11 +1670,23 @@
  not space stations or large craft with many docks.
  
 
+### fc.DockConnected()
+
+
+ Return 1 if the dock is attached to something (this includes parts that
+ are not compatible to the docking port, such as boost protective covers or
+ launch escape systems that are attached in the VAB).
+
+ To determine if the dock is connected to a compatible docking port, use fc.Docked().
+ 
+
 ### fc.Docked()
 
 
- Return 1 if the dock is attached to something (either in-flight
- docking or attached in the VAB); return 0 otherwise.
+ Return 1 if the dock is attached to a compatible dock; return 0 otherwise.
+
+ Note that this function will return 0 if the compatible dock was connected in the
+ VAB.  fc.Docked() only detects docking events that take place during Flight.
  
 
 ### fc.DockReady()
@@ -2207,5 +2219,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:47 UTC on 21/Aug/2018.*
+*This documentation was automatically generated from source code at 18:04 UTC on 2/Sep/2018.*
 
