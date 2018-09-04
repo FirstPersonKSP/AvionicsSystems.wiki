@@ -32,12 +32,11 @@ packs, this mod is geared primarily towards modders who want to create advanced 
 
 ## Localization support?
 
-Currently, MAS does not support the KSP 1.3.0 localization features.  Since the MAS-embedded fonts do not all support a full range of characters, it is not yet clear how MAS will incorporate L10N capability.
+MAS supports the KSP 1.3.0 localization features for user interface features (right-click context menus, the MAS configuration page).  I have not had any offers for translations yet, so these UI features only support en-us.  I do not expect to extend localization to the prop labels, MFDs, and so forth.  The effort required to implement it and support it do not seem to be worth the payoff.  For the MFDs, for instance, it would require someone to re-create all of the pages, and adjust layout, for each language.
 
 ## How to Get Support?
 
-Please follow these basic troubleshooting steps before asking for help on the
-forum:
+Please follow these basic troubleshooting steps before asking for help on the forum:
 
 1) Are you on the current version of Kerbal Space Program?  Are you using the latest version of Avionics Systems?  Are your other plugin mods up to date?  Incorrect mod versions cause problems that are not always obvious in-game.  I do not support prior versions of KSP, nor do I provide support for prior versions of Avionics Systems.
 
@@ -51,6 +50,12 @@ forum:
 
 I do not plan on maintaining CKAN metadata.  Any CKAN metadata for this mod was submitted by a third party. I do not guarantee the correctness or completeness of that data.  Any problems with a CKAN installation must go to the CKAN forum thread.
 
+## Will you add support for Mod X?
+
+This is most commonly asked in association with BD Armory.  Short answer, probably not.  If it is not a mod I use, I really do not want to spend my time learning how to use it, and then figuring out how to write an interface with it, and then coming up with an IVA I can use for testing (much less to demonstrate that support).
+
+MAS allows for interfaces with mods using the same mechanism as RasterPropMonitor.  If someone truly wants to incorporate mod support that works with MAS, I am willing to provide advice on how best to accomplish that.
+
 ## What about RasterPropMonitor?
 
 As explained in the [[Introduction]] to MAS, the design of RPM placed limitations on what it could do.  I had a choice to bolt on more functionality to that mod, or make a clean break with backwards compatibility and streamline the mod.  Instead of outright breaking RPM for everyone, I started a new mod.
@@ -63,7 +68,7 @@ RPM is GPL, so another author could fork the repo and keep adding features to it
 
 They still work with RPM.
 
-Part of my plan for Avionics Systems is to roll out a tool that can process prop config files and convert existing RasterPropMonitor configs to Avionics Systems configs.  The details of that tool (standalone / DLL for KSP) have not been finalized, and it may not happen.
+I've released a tool that reduces the effort required to generate MAS props, and I've been converting props as I need them.
 
 ## Why Lua?  Why MoonSharp?
 
