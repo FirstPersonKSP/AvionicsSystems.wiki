@@ -25,13 +25,14 @@ For KSP 1.4.0 - KSP 1.4.5, 21 July 2018.
 
 ## Under Development
 
-### MAS v1.0.0
-For KSP 1.4.0 - KSP 1.4.5, unreleased.
+### MAS v0.90.0
+For KSP 1.5.0, unreleased.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * KSP 1.4.4 has a bug where aero effects (re-entry flames) may appear inside the IVA.  When these effects are active, colliders (buttons) inside the effects may not be clickable.  This is a stock bug.
+* The fan-made FAR for 1.4.x causes exceptions when MAS tries to connect with it, and there was not official FAR for 1.4.x.  Until an official FAR release becomes available, **FAR is no longer supported in MAS**.  The existing functions in the `far` group will simply return 0, the same as if FAR was not installed.
 
 #### ATTENTION Players
 * The Action Group NASA-style switches in the Mk1 and Mk1-3 pod can show custom captions.  To configure these captions, add lines to your ship's description in the VAB such as:
@@ -48,6 +49,7 @@ AG2=Something
 
 #### Fixes
 * MAS can now activate the MechJeb Ascent Autopilot without the player needing to open the MJ Ascent Guidance GUI first.  Issue #202.
+* Minor tweaks for KSP 1.5.0.
 
 #### New Features
 * [TEXTURE_SCALE](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_scale) allows the UV texture scaling of a transform to be changed.  Issue #193.
