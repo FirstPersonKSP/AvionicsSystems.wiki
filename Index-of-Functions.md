@@ -905,4 +905,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 18:04 UTC on 2/Sep/2018.*
+*This documentation was automatically generated from source code at 16:25 UTC on 18/Oct/2018.*
