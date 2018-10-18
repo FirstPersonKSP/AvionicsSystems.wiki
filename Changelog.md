@@ -1,38 +1,12 @@
 ## Current Release
 
-### MAS v0.21.2
-For KSP 1.4.0 - KSP 1.4.5, 21 July 2018.
-
-#### Known Issues
-* **TRANSLATORS WANTED** MAS supports localization in the KSP GUI.  If you are able to provide translations, please take a look at [the localization file](https://github.com/MOARdV/AvionicsSystems/blob/master/GameData/MOARdV/AvionicsSystems/Localization/en-us.cfg).
-* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
-* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
-* KSP 1.4.4 has a bug where aero effects (re-entry flames) may appear inside the IVA.  When these effects are active, colliders (buttons) inside the effects may not be clickable.  This is a stock bug.
-
-#### ATTENTION Players
-* MAS also includes an IVA for the stock Mk1-3 "Apollo-ish" pod.  This IVA updates the center seat's controls.
-* The Yarbrough08 Mk1-1A2 pod has been removed.
-
-#### ATTENTION IVA Prop Makers
-* More retro (1960's NASA) props have been added.
-
-#### Fixes
-* TRIGGER_EVENT 'autoRepeat' now works correctly.
-
-#### New Features
-* `fc.Conditioned(value, defaultValue)` allows a non-zero result for fc.Conditioned failure conditions.  This is ideally suited for animations / rotations / translations where the neutral positions is not the zero position.
-* IVA camera pan and pitch limits may be set in MASFlightComputer.  Issue #189.
-
-## Under Development
-
 ### MAS v0.90.0
-For KSP 1.5.0, unreleased.
+For KSP 1.5.0, 18 October 2018.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
-* KSP 1.4.4 has a bug where aero effects (re-entry flames) may appear inside the IVA.  When these effects are active, colliders (buttons) inside the effects may not be clickable.  This is a stock bug.
-* The fan-made FAR for 1.4.x causes exceptions when MAS tries to connect with it, and there was not official FAR for 1.4.x.  Until an official FAR release becomes available, **FAR is no longer supported in MAS**.  The existing functions in the `far` group will simply return 0, the same as if FAR was not installed.
+* Until an official FAR release becomes available, **FAR is no longer supported in MAS**.  The existing functions in the `far` group will simply return 0, the same as if FAR was not installed.
 
 #### ATTENTION Players
 * The Action Group NASA-style switches in the Mk1 and Mk1-3 pod can show custom captions.  To configure these captions, add lines to your ship's description in the VAB such as:
@@ -62,6 +36,22 @@ AG2=Something
 * The Named Docking Node name for a docking port will be provided when the Docking Port Alignment Indicator mod is installed.
 * `fc.GForceVertical()` provides the acceleration, in Gs, along the head-foot direction of seated Kerbals in typical vessel configurations.  Issue #198.
 * MAS includes Module Manager patches to support the Hullcam VDS cameras.  Issue #201.
+
+## Under Development
+
+### MAS v1.0.0
+For KSP 1.5.0, unreleased.
+
+#### Known Issues
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* Until there is an official release of FAR, **FAR is no longer supported in MAS**.  The existing functions in the `far` group will simply return 0, the same as if FAR was not installed.
+
+#### Fixes
+* TBD
+
+#### New Features
+* TBD
 
 ## Earlier Releases
 
