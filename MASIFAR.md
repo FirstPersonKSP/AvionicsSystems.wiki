@@ -2,6 +2,10 @@
 
 
  MASIFAR is the AvionicsSystems interface with Ferram Aerospace Research (FAR).
+
+ **NOTE:** As of KSP 1.5.0 / MAS v0.90.0, FAR is not supported.  Until an official
+ FAR release is made available so that MAS can verify its interface with FAR,
+ the MASIFAR module will always behave like FAR is not installed.
  
 
 ### far.AngleOfAttack()
@@ -134,5 +138,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:18 UTC on 9/May/2018.*
+*This documentation was automatically generated from source code at 16:44 UTC on 17/Oct/2018.*
 
