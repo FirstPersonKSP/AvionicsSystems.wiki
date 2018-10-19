@@ -48,7 +48,7 @@ For KSP 1.5.0, unreleased.
 * Until there is an official release of FAR, **FAR is no longer supported in MAS**.  The existing functions in the `far` group will simply return 0, the same as if FAR was not installed.
 
 #### Fixes
-* TBD
+* Updated MiniAVC.dll to 1.2.0.4 (although the DLL still reports 1.0.3.2).
 
 #### New Features
 * TBD
