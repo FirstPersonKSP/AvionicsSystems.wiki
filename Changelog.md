@@ -49,6 +49,7 @@ For KSP 1.5.0, unreleased.
 
 #### Fixes
 * Updated MiniAVC.dll to 1.2.0.4 (although the DLL still reports 1.0.3.2).
+* Module Manager warnings from malformed patches for DPAI_RPM and SCANsat were fixed, courtesy JohnnyOThan.
 
 #### New Features
 * TBD
