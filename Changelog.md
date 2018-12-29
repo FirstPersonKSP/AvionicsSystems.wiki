@@ -39,8 +39,8 @@ AG2=Something
 
 ## Under Development
 
-### MAS v1.0.0
-For KSP 1.5.0, unreleased.
+### MAS v0.91.0
+For KSP 1.6.0, unreleased.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
@@ -52,7 +52,7 @@ For KSP 1.5.0, unreleased.
 * Module Manager warnings from malformed patches for DPAI_RPM and SCANsat were fixed, courtesy JohnnyOThan.
 
 #### New Features
-* TBD
+* Updated MoonSharp Lua interpreter to v2.0.0.
 
 ## Earlier Releases
 
