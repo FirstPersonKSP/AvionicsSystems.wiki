@@ -53,8 +53,10 @@ For KSP 1.6.0, unreleased.
 
 #### New Features
 * Updated MoonSharp Lua interpreter to v2.0.0.
+* Reordered the IMP/Globus selector switch to place VESSEL in the center position.
 
 ## Earlier Releases
 
+* [Releases for KSP 1.5.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.5.x)
 * [Releases for KSP 1.4.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.4.x)
 * [Releases for KSP 1.3.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.3.x-and-older)
