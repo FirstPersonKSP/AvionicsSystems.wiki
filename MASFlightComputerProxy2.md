@@ -1720,7 +1720,7 @@
 **Returns**: 1 is all solar panels are damaged; 0 otherwise.
 
 
- Returns 1 if all solar panels are damaged.
+ Returns 1 if any solar panels are damaged.
  
 
 ### fc.SolarPanelDeployable()
@@ -1760,19 +1760,16 @@
 
 ### fc.SolarPanelPosition()
 
-**Returns**: Panel Position (a number between 0 and 4); 1 if no panels are installed.
+**Returns**: Panel Position (a number between 0 and 1).
 
 
- Returns a number representing deployable solar panel position:
+ Returns a number representing the average position of undamaged deployable solar panels.
 
- * 0 = Broken
- * 1 = Retracted
- * 2 = Retracting
- * 3 = Extending
- * 4 = Extended
+ * 0 - No solar panels, no undamaged solar panels, or all undamaged solar panels are retracted.
+ * 1 - All deployable solar panels extended.
 
- If there are multiple panels, the first non-broken panel's state
- is reported; if all panels are broken, the state will be 0.
+ If the solar panels are moving, a number between 0 and 1 is returned.  Note that unretractable
+ panels will always return 1 once they have deployed.
  
 
 ### fc.SolarPanelRetractable()
@@ -2003,6 +2000,8 @@
 
 * `active`: `true` to enable RCS, `false` to disable RCS.
 
+**Returns**: 1 if the RCS group is enabled, 0 otherwise.
+
 
  Set the state of RCS.
  
@@ -2031,11 +2030,15 @@
 
 * `limit`: A value between 0 (no thrust) and 1 (full thrust).
 
+**Returns**: The RCS thrust limit, clamped to [0, 1].
+
 
  Set the maximum thrust limit of the RCS thrusters.
  
 
 ### fc.ToggleRCS()
+
+**Returns**: 1 if the RCS group is enabled, 0 otherwise.
 
 
  Toggle RCS off-to-on or vice versa.
@@ -2158,5 +2161,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:42 UTC on 21/Aug/2018.*
+*This documentation was automatically generated from source code at 22:10 UTC on 2/Jan/2019.*
 
