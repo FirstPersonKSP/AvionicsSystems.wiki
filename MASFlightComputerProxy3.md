@@ -11,6 +11,7 @@
 * [Target and Rendezvous](#target-and-rendezvous-category)
 * [Thermal](#thermal-category)
 * [Time](#time-category)
+* [Trim](#trim-category)
 * [Unassigned Region](#unassigned-region-category)
 * [Vessel Info](#vessel-info-category)
 
@@ -722,6 +723,8 @@
 
 ### fc.SetSAS(bool active)
 
+**Returns**: 1 if the SAS action group is on, 0 otherwise.
+
 
  Set the SAS state to on or off per the parameter.
  
@@ -1048,6 +1051,8 @@
 ### fc.SetStageLocked(bool locked)
 
 * `locked`: `true` to lock staging, `false` to unlock staging.
+
+**Returns**: 1 if staging is locked, 0 otherwise.
 
 
  Sets stage locking to the specified setting (true or false).
@@ -1849,7 +1854,7 @@
 ### fc.RadiatorDamaged()
 
 
- Returns 1 if the deployable radiators are damaged.
+ Returns 1 if any deployable radiators are damaged.
  
 
 ### fc.RadiatorDeployable()
@@ -1881,19 +1886,15 @@
 
 ### fc.RadiatorPosition()
 
-**Returns**: Radiator Position (a number between 0 and 4); 1 if no radiators are installed.
+**Returns**: A number between 0 and 1 as described in the summary.
 
 
- Returns a number representing deployable radiator position:
+ Returns a number representing the average position of undamaged deployable radiators.
 
- * 0 = Broken
- * 1 = Retracted
- * 2 = Retracting
- * 3 = Extending
- * 4 = Extended
+ * 0 - No radiators, no undamaged radiators, or all undamaged radiators are retracted.
+ * 1 - All deployable radiators extended.
 
- If there are multiple radiators, the first non-broken radiator's state
- is reported; if all radiators are broken, the state will be 0.
+ If the radiators are moving, a number between 0 and 1 is returned.
  
 
 ### fc.RadiatorRetractable()
@@ -2131,6 +2132,79 @@
  
 
 ***
+## Trim Category
+
+
+ The Trim section provides control over aircraft trim settings.
+ 
+
+### fc.GetPitchTrim()
+
+**Returns**: Current pitch trim, in the range [-1, 1].
+
+
+ Returns the current pitch trim.
+ 
+
+### fc.GetRollTrim()
+
+**Returns**: Current roll trim, in the range [-1, 1].
+
+
+ Returns the current roll trim.
+ 
+
+### fc.GetYawTrim()
+
+**Returns**: Current yaw trim, in the range [-1, 1].
+
+
+ Returns the current yaw trim.
+ 
+
+### fc.SetPitchTrim(double pitchTrim)
+
+* `pitchTrim`: The new pitch trim, in the range [-1, 1]
+
+**Returns**: Updated pitch trim, in the range [-1, 1].
+
+
+ Returns the current pitch trim.
+ 
+
+### fc.SetRollTrim(double rollTrim)
+
+* `rollTrim`: The new roll trim, in the range [-1, 1]
+
+**Returns**: Updated roll trim, in the range [-1, 1].
+
+
+ Returns the current roll trim.
+ 
+
+### fc.SetYawTrim(double yawTrim)
+
+* `yawTrim`: The new yaw trim, in the range [-1, 1]
+
+**Returns**: Updated yaw trim, in the range [-1, 1].
+
+
+ Returns the current yaw trim.
+ 
+
+### fc.SetTrim(double yawTrim, double pitchTrim, double rollTrim)
+
+* `yawTrim`: The new yaw trim, in the range [-1, 1]
+* `pitchTrim`: The new pitch trim, in the range [-1, 1]
+* `rollTrim`: The new roll trim, in the range [-1, 1]
+
+**Returns**: Always returns 1.
+
+
+ Update all trim settings at once.
+ 
+
+***
 ## Unassigned Region Category
 
 
@@ -2161,14 +2235,39 @@
 * `trueValue`: The value returned when `condition` is true.
 * `falseValue`: The value returned when `condition` is false.
 
+**Returns**: One of `trueValue` or `falseValue`.
+
 
  Returns `trueValue` when `condition` is true, otherwise returns `falseValue`.
 
  `trueValue` and `falseValue` may be numbers or strings.  They do not *have* to
- both be numbers or both be strings.
+ be the same type.
 
  `condition` must be a boolean value.  For example, `fc.GetActionGroup(0)` returns
  a number.  To make it a boolean, you would need to use `fc.GetActionGroup(0) == 1`.
+ 
+
+### fc.Select(double condition, object negativeValue, object zeroValue, object positiveValue)
+
+* `condition`: A numeric value that selects the response.
+* `negativeValue`: The value returned when `condition` is less than zero.
+* `zeroValue`: The value returned when `condition` is exactly zero.
+* `positiveValue`: The value returned when `condition` is greater than zero.
+
+**Returns**: One of `negativeValue`, `zeroValue`, or `positiveValue`.
+
+
+ Select one of three values, depending on the value of `condition`.
+
+ If `condition` is less than zero, `negativeValue` is returned.  If `condition` is
+ exactly zero, `zeroValue` is returned.  If `condition` is positive, `positiveValue`
+ is returned.
+
+ `negativeValue`, `zeroValue`, and `positiveValue` may be numbers or strings.  They do not *have* to
+ be all numbers or all strings.
+
+ Remember that numeric precision may may it difficult for equations to return exactly
+ zero.
  
 
 ### fc.SendSoftkey(string monitorName, double softkeyNumber)
@@ -2229,5 +2328,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:10 UTC on 21/Aug/2018.*
+*This documentation was automatically generated from source code at 22:17 UTC on 2/Jan/2019.*
 
