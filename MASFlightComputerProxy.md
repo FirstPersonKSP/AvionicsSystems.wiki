@@ -808,22 +808,48 @@
  Returns 1 if the brakes action group has at least one action assigned to it.
  
 
+### fc.GetBrakeForce()
+
+**Returns**: The brake force as a percentage of maximum, in the range of [0, 2].
+
+
+ Returns the average brake force setting of all wheel brakes installed on the vessel.
+ 
+
 ### fc.GetBrakes()
+
+**Returns**: 1 if the brake action group is active, 0 otherwise.
 
 
  Returns the current state of the Brakes action group
  
 
+### fc.SetBrakeForce(double force)
+
+* `force`: The new brake force setting, in the range of 0 to 2.
+
+**Returns**: The brake force as a percentage of maximum, in the range of [0, 2].
+
+
+ Sets the brake force setting of all wheel brakes installed on the vessel.
+ 
+
 ### fc.SetBrakes(bool active)
 
+* `active`: Sets the state of the brakes
 
- Set the brakes to the specified state.
+**Returns**: 1 if the brake action group is active, 0 otherwise.
+
+
+ Set the brake action group to the specified state.
  
 
 ### fc.ToggleBrakes()
 
+**Returns**: 1 if the brake action group is active, 0 otherwise.
 
- Toggle the state of the brakes.
+
+ Toggle the state of the brake action group.
  
 
 ***
@@ -1116,17 +1142,25 @@
  Returns a count of the number of controllable cargo bays on the vessel.
  
 
+### fc.CargoBayMoving()
+
+**Returns**: 1 if a cargo bay is opening or closing, 0 otherwise (or if there are no cargo bays).
+
+
+ Returns 1 if any cargo bay doors are opening or closing.
+ 
+
 ### fc.CargoBayPosition()
 
-**Returns**: 0, 1, 2, or 3.
+**Returns**: A number between 0 and 1 as described in the summary.
 
 
- Provides the status of cargo bay doors.
+ Returns a number representing the average position of cargo bay doors.
 
- * 0 - No cargo bays on the vessel.
- * 1 - At least one cargo bay is closed.
- * 2 - At least cargo bay is moving (opening or closing).
- * 3 - All cargo bays are open.
+ * 0 - No cargo bays, or all cargo bays are closed.
+ * 1 - All cargo bays open.
+
+ If the cargo bays are moving, a number between 0 and 1 is returned.
  
 
 ### fc.SetCargoBay(bool open)
@@ -1167,7 +1201,7 @@
 **Returns**: 1 if all antennae are damaged; 0 otherwise.
 
 
- Returns 1 if all antennae are damaged.
+ Returns 1 if any antennae are damaged.
  
 
 ### fc.AntennaDeployable()
@@ -1188,19 +1222,15 @@
 
 ### fc.AntennaPosition()
 
-**Returns**: Antenna Position (a number between 0 and 4); 1 if no antennae are installed.
+**Returns**: A number between 0 and 1 as described in the summary.
 
 
- Returns a number representing deployable antenna position:
+ Returns a number representing the average position of undamaged deployable antennae.
 
- * 0 = Broken
- * 1 = Retracted
- * 2 = Retracting
- * 3 = Extending
- * 4 = Extended
+ * 0 - No antennae, no undamaged antennae, or all undamaged antennae are retracted.
+ * 1 - All deployable antennae extended.
 
- If there are multiple antennae, the first non-broken antenna's state
- is reported; if all antennae are broken, the state will be 0.
+ If the antennae are moving, a number between 0 and 1 is returned.
  
 
 ### fc.AntennaRetractable()
@@ -1722,11 +1752,15 @@
 
 ### fc.SetDockToReference()
 
+**Returns**: 1 if the reference was changed, 0 otherwise.
+
 
  Set the primary docking port to be the reference transform.
  
 
 ### fc.SetPodToReference()
+
+**Returns**: 1 if the reference was changed.
 
 
  Set the current IVA pod to be the reference transform.
@@ -1865,9 +1899,10 @@
 **Required Mod(s)**: MechJeb, Kerbal Engineer Redux
 
 
- If MechJeb is installed, returns the total delta-V remaining for the vessel.
+ Returns the total delta-V remaining for the vessel based on its current
+ altitude.
 
- Otherwise, 0 is returned.
+ If Kerbal Engineer or MechJeb is installed, those mods are used for the computation.
  
 
 ### fc.DeltaVStage()
@@ -2142,18 +2177,15 @@
 
 ### fc.GearPosition()
 
-**Returns**: An integer between 0 and 3 as described in the summary.
+**Returns**: An number between 0 and 1 as described in the summary.
 
 
- Returns a number representing the position of deployable landing gear or wheels, as follows:
+ Returns a number representing the average position of undamaged deployable landing gear or wheels.
 
- * 0 - No deployable gear.
- * 1 - Gear retracted.
- * 2 - Gear moving (retracting or extending).
- * 3 - Gear extended.
+ * 0 - No deployable gear, no undamaged gear, or all undamaged gear are retracted.
+ * 1 - All deployable gear extended.
 
- Note that due to limitations in the wheel deployment module, determining which direction gear
- are moving is difficult.
+ If the gear are moving, a number between 0 and 1 is returned.
  
 
 ### fc.GearStress()
@@ -2202,11 +2234,15 @@
 
 ### fc.GetLights()
 
+**Returns**: 1 if the lights action group is active, 0 otherwise.
+
 
  Returns 1 if the Lights action group is active.
  
 
 ### fc.SetLights(bool active)
+
+**Returns**: 1 if the lights action group is active, 0 otherwise.
 
 
  Set the state of the lights action group.
@@ -2214,10 +2250,12 @@
 
 ### fc.ToggleLights()
 
+**Returns**: 1 if the lights action group is active, 0 otherwise.
+
 
  Toggle the lights action group.
  
 
 ***
-*This documentation was automatically generated from source code at 16:25 UTC on 18/Oct/2018.*
+*This documentation was automatically generated from source code at 22:00 UTC on 2/Jan/2019.*
 
