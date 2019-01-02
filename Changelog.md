@@ -49,7 +49,7 @@ For KSP 1.6.0, unreleased.
 
 #### ATTENTION IVA Prop Makers
 
-The following methods have changed return values: `fc.GearPosition()`.
+The following methods have changed return values: `fc.AntennaPosition()`, `fc.GearPosition()`.
 
 These methods now return a normalized position (a value between 0 and 1) indicating position.  0 indicates fully retracted (or not movable).  1 indicates fully extended.  Values between 0 and 1 provide the average location of the tracked object.  If you only care about whether a given component is moving, but not its position, use the related "Moving" functions (eg, `fc.GearMoving()`).
 
