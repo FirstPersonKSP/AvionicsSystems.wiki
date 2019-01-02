@@ -26,7 +26,7 @@ These methods now return a normalized position (a value between 0 and 1) indicat
 
 ## Under Development
 
-### MAS v0.91.0
+### MAS v0.92.0
 For KSP 1.6.0, unreleased.
 
 #### Known Issues
