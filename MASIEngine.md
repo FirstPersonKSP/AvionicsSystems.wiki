@@ -361,6 +361,9 @@
 
  Toggles all of the engines in the selected group that can be toggled
  (activates them if they're deactivated, shuts them off if they're active).
+
+ Note that, unlike the core `fc` version of this method, it is possible
+ to activate engines that are not in the current stage using this method.
  
 
 ### engine.SetThrottleLimit(double groupId, double newLimit)
@@ -384,6 +387,9 @@
 
  Toggles all of the engines in the selected group that can be toggled
  (activates them if they're deactivated, shuts them off if they're active).
+
+ Note that, unlike the core `fc` version of this method, it is possible
+ to activate engines that are not in the current stage using this method.
  
 
 ***
@@ -429,5 +435,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:11 UTC on 27/Aug/2018.*
+*This documentation was automatically generated from source code at 23:00 UTC on 2/Jan/2019.*
 
