@@ -34,6 +34,9 @@ For KSP 1.6.0, unreleased.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * Until there is an official release of FAR, **FAR is no longer supported in MAS**.  The existing functions in the `far` group will simply return 0, the same as if FAR was not installed.
 
+#### New Features
+* New MAS Mk1 Lander Can IVA based on the ASET Mk1 Lander Can, courtesy @snakeru.  PR #218.
+
 ## Earlier Releases
 
 * [Releases for KSP 1.5.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.5.x)
