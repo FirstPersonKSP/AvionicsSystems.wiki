@@ -5,6 +5,7 @@
 * [AJE Jet](#aje-jet-category)
 * [AJE Propellers](#aje-propellers-category)
 * [Engine Group Management](#engine-group-management-category)
+* [Air Intakes](#air-intakes-category)
 * [Thrust Reverser](#thrust-reverser-category)
 
 
@@ -393,6 +394,48 @@
  
 
 ***
+## Air Intakes Category
+
+
+ The Air Intakes region allows management of air intakes aboard the vessel.  Air intakes
+ are defined as a part containing a ModuleResourceIntakes with a `resourceName` of `IntakeAir`.
+ 
+
+### engine.GetAirIntakesCount()
+
+**Returns**: The number of intakes.
+
+
+ Returns the number of air intakes on the vessel.
+ 
+
+### engine.GetAirIntakesOpen()
+
+**Returns**: 1 if an intake is open.
+
+
+ Returns 1 if any air intake is open.  Returns 0 otherwise.
+ 
+
+### engine.SetAirIntakesOpen(bool open)
+
+* `open`: If true, intakes will be opened.  If false, intakes will be closed.
+
+**Returns**: 1 if any intakes changed, 0 if all intakes were already set to the requested position.
+
+
+ Sets the state of all air intakes aboard the vessel per the `open` parameter.
+ 
+
+### engine.ToggleAirIntakes()
+
+**Returns**: 1 if any intakes were toggled, 0 if none were.
+
+
+ Toggles air intakes (opens them if they are closed, closes them if they are open).
+ 
+
+***
 ## Thrust Reverser Category
 
 
@@ -435,5 +478,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 23:00 UTC on 2/Jan/2019.*
+*This documentation was automatically generated from source code at 13:47 UTC on 4/Jan/2019.*
 
