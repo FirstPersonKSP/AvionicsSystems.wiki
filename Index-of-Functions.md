@@ -41,7 +41,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **AntennaCount():** `fc.AntennaCount()` Returns the number of antennae o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcantennacount))
 * **AntennaDamaged():** `fc.AntennaDamaged()` Returns 1 if any antennae are da... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcantennadamaged))
 * **AntennaDeployable():** `fc.AntennaDeployable()` Returns 1 if at least one antenn... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcantennadeployable))
-* **AntennaMoving():** `fc.AntennaMoving()` Returns 1 if at least one antenn... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcantennamoving))
+* **AntennaMoving():** `fc.AntennaMoving()` Returns -1 if an antenna is retr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcantennamoving))
 * **AntennaPosition():** `fc.AntennaPosition()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcantennaposition))
 * **AntennaRetractable():** `fc.AntennaRetractable()` Returns 1 if at least one antenn... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcantennaretractable))
 * **AnyRCSDisabled():** `fc.AnyRCSDisabled()` Returns 1 if any RCS ports are d... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcanyrcsdisabled))
@@ -94,7 +94,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **CameraCount():** `fc.CameraCount()` Returns a count of the valid MAS... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccameracount))
 * **CancelTimeWarp(bool instantCancel):** `fc.CancelTimeWarp(bool instantCancel)` Cancel time warp. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarpbool-instantcancel))
 * **CargoBayCount():** `fc.CargoBayCount()` Returns a count of the number of... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccargobaycount))
-* **CargoBayMoving():** `fc.CargoBayMoving()` Returns 1 if any cargo bay doors... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccargobaymoving))
+* **CargoBayMoving():** `fc.CargoBayMoving()` Returns -1 if any cargo bay door... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccargobaymoving))
 * **CargoBayPosition():** `fc.CargoBayPosition()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccargobayposition))
 * **Ceiling(double value):** `fc.Ceiling(double value)` Rounds a number up to the next i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcceilingdouble-value))
 * **ChangeApoapsis(double newAltitude):** `transfer.ChangeApoapsis(double newAltitude)` Raise or lower the altitude of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferchangeapoapsisdouble-newaltitude))
@@ -201,7 +201,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GearBrokenCount():** `fc.GearBrokenCount()` Returns the number of landing ge... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearbrokencount))
 * **GearCount():** `fc.GearCount()` Returns the number of wheels / l... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearcount))
 * **GearHasActions():** `fc.GearHasActions()` Returns 1 if there are actions a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearhasactions))
-* **GearMoving():** `fc.GearMoving()` Returns 1 if any deployable land... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearmoving))
+* **GearMoving():** `fc.GearMoving()` Returns -1 if any deployable lan... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearmoving))
 * **GearPosition():** `fc.GearPosition()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearposition))
 * **GearStress():** `fc.GearStress()` Returns the highest stress perce... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearstress))
 * **GeneratorCount():** `fc.GeneratorCount()` Returns the number of generators... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgeneratorcount))
@@ -502,7 +502,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **RadiatorDamaged():** `fc.RadiatorDamaged()` Returns 1 if any deployable radi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcradiatordamaged))
 * **RadiatorDeployable():** `fc.RadiatorDeployable()` Returns 1 if at least one radiat... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcradiatordeployable))
 * **RadiatorInactive():** `fc.RadiatorInactive()` Returns 1 if there is at least o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcradiatorinactive))
-* **RadiatorMoving():** `fc.RadiatorMoving()` Returns 1 if at least one radiat... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcradiatormoving))
+* **RadiatorMoving():** `fc.RadiatorMoving()` Returns -1 if a deployable radia... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcradiatormoving))
 * **RadiatorPosition():** `fc.RadiatorPosition()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcradiatorposition))
 * **RadiatorRetractable():** `fc.RadiatorRetractable()` Returns 1 if at least one radiat... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcradiatorretractable))
 * **RadiatorUtilization():** `fc.RadiatorUtilization()` Returns current radiator utiliza... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcradiatorutilization))
@@ -653,7 +653,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SolarPanelDamaged():** `fc.SolarPanelDamaged()` Returns 1 if any solar panels ar... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpaneldamaged))
 * **SolarPanelDeployable():** `fc.SolarPanelDeployable()` Returns 1 if at least one solar ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpaneldeployable))
 * **SolarPanelEfficiency():** `fc.SolarPanelEfficiency()` Returns the net efficiency of so... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpanelefficiency))
-* **SolarPanelMoving():** `fc.SolarPanelMoving()` Returns 1 if at least one solar ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpanelmoving))
+* **SolarPanelMoving():** `fc.SolarPanelMoving()` Returns -1 if a solar panel is r... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpanelmoving))
 * **SolarPanelOutput():** `fc.SolarPanelOutput()` Returns the current output of in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpaneloutput))
 * **SolarPanelPosition():** `fc.SolarPanelPosition()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpanelposition))
 * **SolarPanelRetractable():** `fc.SolarPanelRetractable()` Returns 1 if at least one solar ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsolarpanelretractable))
@@ -925,4 +925,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 14:04 UTC on 4/Jan/2019.*
+*This documentation was automatically generated from source code at 21:43 UTC on 4/Jan/2019.*
