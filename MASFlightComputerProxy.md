@@ -1144,10 +1144,11 @@
 
 ### fc.CargoBayMoving()
 
-**Returns**: 1 if a cargo bay is opening or closing, 0 otherwise (or if there are no cargo bays).
+**Returns**: -1, 0, or +1.
 
 
- Returns 1 if any cargo bay doors are opening or closing.
+ Returns -1 if any cargo bay doors are closing, +1 if any are opening, or
+ 0 if none are moving.
  
 
 ### fc.CargoBayPosition()
@@ -1214,10 +1215,11 @@
 
 ### fc.AntennaMoving()
 
-**Returns**: 1 if any antenna is moving (deploying or retracting).
+**Returns**: -1, 0, or +1.
 
 
- Returns 1 if at least one antenna is moving.
+ Returns -1 if an antenna is retracting, +1 if an antenna is extending, or 0 if no
+ antennas are moving.
  
 
 ### fc.AntennaPosition()
@@ -2185,11 +2187,11 @@
 
 ### fc.GearMoving()
 
-**Returns**: 1 if any landing gear are moving, 0 otherwise.
+**Returns**: -1, 0, or +1.
 
 
- Returns 1 if any deployable landing gear or wheels are moving; otherwise
- returns 0.
+ Returns -1 if any deployable landing gear or wheels are retracting,
+ +1 if they are extending. Otherwise returns 0.
  
 
 ### fc.GearPosition()
@@ -2274,5 +2276,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:42 UTC on 4/Jan/2019.*
+*This documentation was automatically generated from source code at 21:43 UTC on 4/Jan/2019.*
 
