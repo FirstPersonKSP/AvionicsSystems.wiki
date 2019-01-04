@@ -1894,11 +1894,11 @@
 
 ### fc.RadiatorMoving()
 
-**Returns**: 1 if a deployable radiator is moving, or 0 if none are moving.
+**Returns**: -1, 0, or +1.
 
 
- Returns 1 if at least one radiator on the vessel is deploying or
- retracting.
+ Returns -1 if a deployable radiator is retracting, +1 if a deployable radiator is extending, or 0 if
+ no deployable radiators are moving.
  
 
 ### fc.RadiatorPosition()
@@ -2345,5 +2345,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:04 UTC on 4/Jan/2019.*
+*This documentation was automatically generated from source code at 21:43 UTC on 4/Jan/2019.*
 
