@@ -1028,7 +1028,8 @@
 
 
  Controls for staging a vessel, and controlling the stage lock, and information
- related to both staging and stage locks are all in the Staging category.
+ related to both staging and stage locks are all in the Staging category.  Launch
+ clamp info is also grouped under Staging.
  
 
 ### fc.CurrentStage()
@@ -1040,12 +1041,28 @@
  be larger than the total number of stages on the vessel.
  
 
+### fc.GetLaunchClampCount()
+
+**Returns**: A whole number 0 or larger.
+
+
+ Returns the number of launch clamps currently attached to the vessel.
+ 
+
 ### fc.GetStageLocked()
 
 **Returns**: 1 if staging is locked, 0 if staging is unlocked.
 
 
  Returns 1 if staging is locked, 0 otherwise.
+ 
+
+### fc.ReleaseLaunchClamps()
+
+**Returns**: 1 if any launch clamps released, 0 otherwise.
+
+
+ Release all launch clamps holding the vessel.
  
 
 ### fc.SetStageLocked(bool locked)
@@ -2328,5 +2345,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:17 UTC on 2/Jan/2019.*
+*This documentation was automatically generated from source code at 14:04 UTC on 4/Jan/2019.*
 
