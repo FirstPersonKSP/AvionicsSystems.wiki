@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 839 functions:
+**Master Function Index**, 841 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -258,6 +258,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetILSGlideSlopeValid(double radioId, double glideSlope):** `nav.GetILSGlideSlopeValid(double radioId, double glideSlope)` Returns whether the glide slope ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilsglideslopevaliddouble-radioid-double-glideslope))
 * **GetILSLocalizerError(double radioId):** `nav.GetILSLocalizerError(double radioId)` Returns the horizontal error fro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilslocalizererrordouble-radioid))
 * **GetILSLocalizerValid(double radioId):** `nav.GetILSLocalizerValid(double radioId)` Returns 1 if the localizer signa... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilslocalizervaliddouble-radioid))
+* **GetLaunchClampCount():** `fc.GetLaunchClampCount()` Returns the number of launch cla... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetlaunchclampcount))
 * **GetLights():** `fc.GetLights()` Returns 1 if the Lights action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetlights))
 * **GetManeuverPilotActive():** `fc.GetManeuverPilotActive()` Returns 1 if the maneuver autopi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetmaneuverpilotactive))
 * **GetMaxJetTemperature(double engineId, bool useKelvin):** `engine.GetMaxJetTemperature(double engineId, bool useKelvin)` Returns the maximum temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetmaxjettemperaturedouble-engineid-bool-usekelvin))
@@ -531,6 +532,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **RelativeEjectionAngle():** `transfer.RelativeEjectionAngle()` Reports the difference between t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferrelativeejectionangle))
 * **RelativeOberthEjectionAngle():** `transfer.RelativeOberthEjectionAngle()` Returns the relative ejection an... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferrelativeoberthejectionangle))
 * **RelativePhaseAngle():** `transfer.RelativePhaseAngle()` Returns the difference (in degre... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferrelativephaseangle))
+* **ReleaseLaunchClamps():** `fc.ReleaseLaunchClamps()` Release all launch clamps holdin... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcreleaselaunchclamps))
 * **Remap(double value, double bound1, double bound2, double map1, double map2):** `fc.Remap(double value, double bound1, double bound2, double map1, double map2)` Remaps  value  from the range [ ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcremapdouble-value-double-bound1-double-bound2-double-map1-double-map2))
 * **RendezvousAutopilotActive():** `mechjeb.RendezvousAutopilotActive()` Returns 1 if the rendezvous auto... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebrendezvousautopilotactive))
 * **Reset():** `mechjeb.Reset()` Resets / disables all auto pilot... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebreset))
@@ -923,4 +925,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 13:47 UTC on 4/Jan/2019.*
+*This documentation was automatically generated from source code at 14:04 UTC on 4/Jan/2019.*
