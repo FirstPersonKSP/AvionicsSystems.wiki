@@ -1474,6 +1474,23 @@
  not possess the 'BadS' trait.
  
 
+### fc.CrewEva(double seatNumber)
+
+* `seatNumber`: A negative number, or a number in the range [0, fc.NumberSeats()-1].
+
+**Returns**: 1 if a Kerbal is ejected, 0 if no Kerbal was ejected.
+
+
+ Ejects ... or sends ... the selected Kerbal to EVA.
+
+ If `seatNumber` is a negative value, the Kerbal who is currently viewing the
+ control will go on EVA.  If `seatNumber` is between 0 and `fc.NumberSeats()`,
+ and the seat is currently occupied, the selected Kerbal goes on EVA.
+
+ In all cases, the camera shifts to EVA view if a Kerbal is successfully expelled
+ from the command pod.
+ 
+
 ### fc.CrewExperience(double seatNumber)
 
 * `seatNumber`: The index of the seat to check.  Indices start at 0.
@@ -1560,7 +1577,7 @@
 
 ### fc.NumberSeats()
 
-**Returns**: The selected number of seats (1 or more).
+**Returns**: The number of seats in the current IVA (1 or more).
 
 
  Returns the number of seats in the current IVA pod.
@@ -2257,5 +2274,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:00 UTC on 2/Jan/2019.*
+*This documentation was automatically generated from source code at 13:42 UTC on 4/Jan/2019.*
 
