@@ -37,6 +37,7 @@ For KSP 1.6.0, unreleased.
 #### New Features
 * New MAS Mk1 Lander Can IVA based on the ASET Mk1 Lander Can, courtesy @snakeru.  PR #218.
 * `fc.CrewEva(double seatNumber)` allows crew to be kicked out of the command pod ... or willingly go on EVA.
+* The Engine category now contains methods for controlling [Air Intakes](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#air-intakes-category).
 
 ## Earlier Releases
 
