@@ -1744,10 +1744,11 @@
 
 ### fc.SolarPanelMoving()
 
-**Returns**: 1 if any solar panels are moving (deploying or retracting).
+**Returns**: -1, 0, or +1.
 
 
- Returns 1 if at least one solar panel is moving.
+ Returns -1 if a solar panel is retracting, +1 if a solar panel is extending, or 0
+ if no solar panels are moving.
  
 
 ### fc.SolarPanelOutput()
@@ -2161,5 +2162,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:10 UTC on 2/Jan/2019.*
+*This documentation was automatically generated from source code at 21:43 UTC on 4/Jan/2019.*
 
