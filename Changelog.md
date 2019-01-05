@@ -46,6 +46,7 @@ For KSP 1.6.0, unreleased.
 * The Engine category now contains methods for controlling [Air Intakes](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#air-intakes-category).
 * Launch clamps may now be triggered using `fc.ReleaseLaunchClamps()`.  The number of launch clamps may be queried using `fc.GetLaunchClampCount()`.  Issue #220.
 * There is now a [three-state](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcselectdouble-condition-object-negativevalue-object-zerovalue-object-positivevalue) version of `fc.Select()`.
+* `fc.SetBits(persistentName, bits)` and `fc.ClearBits(persistentName, bits)` treat the specified persistent variable as a 32 bit bitfield, allowing bits to be set and cleared.
 
 ## Earlier Releases
 
