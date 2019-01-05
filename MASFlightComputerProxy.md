@@ -1022,8 +1022,11 @@
 
 * `index`: A number between 0 and `fc.CameraCount()` - 1.
 
+**Returns**: -1, 0, or +1.
 
- Returns 1 if the selected camera is moving, 0 otherwise.  Only deployable cameras move.
+
+ Returns -1 if the selected camera is retracting, +1 if it is extending,
+ or 0 for any other situation (including non-deployable cameras).
  
 
 ### fc.GetCameraName(double index)
@@ -2276,5 +2279,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:43 UTC on 4/Jan/2019.*
+*This documentation was automatically generated from source code at 14:26 UTC on 5/Jan/2019.*
 
