@@ -47,6 +47,7 @@ For KSP 1.6.0, unreleased.
 * Launch clamps may now be triggered using `fc.ReleaseLaunchClamps()`.  The number of launch clamps may be queried using `fc.GetLaunchClampCount()`.  Issue #220.
 * There is now a [three-state](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcselectdouble-condition-object-negativevalue-object-zerovalue-object-positivevalue) version of `fc.Select()`.
 * `fc.SetBits(persistentName, bits)` and `fc.ClearBits(persistentName, bits)` treat the specified persistent variable as a 32 bit bitfield, allowing bits to be set and cleared.
+* The [Math Category](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#math-category) includes bitwise operators (AND, OR, XOR, negation).
 
 ## Earlier Releases
 
