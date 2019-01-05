@@ -265,6 +265,53 @@
  * Otherwise, reutrn 0.
  
 
+### fc.BitwiseAnd(double value1, double value2)
+
+* `value1`: An integer value.
+* `value2`: An integer value.
+
+**Returns**: value1 AND value2
+
+
+ Converts `value1` and `value2` to 32 bit integers and applies a bitwise-AND
+ operation.
+ 
+
+### fc.BitwiseOr(double value1, double value2)
+
+* `value1`: An integer value.
+* `value2`: An integer value.
+
+**Returns**: value1 OR value2
+
+
+ Converts `value1` and `value2` to 32 bit integers and applies a bitwise-OR
+ operation.
+ 
+
+### fc.BitwiseNegate(double value)
+
+* `value`: An integer value.
+
+**Returns**: ~value
+
+
+ Converts `value` to a 32 bit value and applies a bitwise-negation
+ operation.
+ 
+
+### fc.BitwiseXor(double value1, double value2)
+
+* `value1`: An integer value.
+* `value2`: An integer value.
+
+**Returns**: value1 XOR value2
+
+
+ Converts `value1` and `value2` to 32 bit integers and applies a bitwise-XOR
+ operation.
+ 
+
 ### fc.Ceiling(double value)
 
 * `value`: The value to round
@@ -1437,6 +1484,25 @@
  it is converted to a string, and then `addon` is added.
  
 
+### fc.ClearBits(string persistentName, double bits)
+
+* `persistentName`: The name of the persistent variable to change.
+* `bits`: An integer representing the bits to clear.
+
+**Returns**: Result of the bit-wise AND.
+
+
+ Clears 0 or more bits in the number stored in `persistentName`.
+
+ The value in `persistentName` is converted to a 32 bit integer,
+ as is `bits`.  `bits` is converted to its bitwise negation, and
+ A bit-wise AND is applied, and the resulting value
+ is stored in `persistentName`.
+
+ If `persistentName` does not exist yet, or it is a string that cannot
+ be converted to an integer, it is set to 0 before the AND.
+ 
+
 ### fc.GetPersistent(string persistentName)
 
 * `persistentName`: The name of the persistent variable to query.
@@ -1471,6 +1537,24 @@
 
  Returns 1 if the named persistent variable has been initialized.  Returns 0
  if the variable does not exist yet.
+ 
+
+### fc.SetBits(string persistentName, double bits)
+
+* `persistentName`: The name of the persistent variable to change.
+* `bits`: An integer representing the bits to set.
+
+**Returns**: Result of the bit-wise OR.
+
+
+ Sets 0 or more bits in the number stored in `persistentName`.
+
+ The value in `persistentName` is converted to a 32 bit integer,
+ as is `bits`.  A bit-wise OR is applied, and the resulting value
+ is stored in `persistentName`.
+
+ If `persistentName` does not exist yet, or it is a string that cannot
+ be converted to an integer, it is set to 0 before the OR.
  
 
 ### fc.SetPersistent(string persistentName, object value)
@@ -2162,5 +2246,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:43 UTC on 4/Jan/2019.*
+*This documentation was automatically generated from source code at 14:33 UTC on 5/Jan/2019.*
 
