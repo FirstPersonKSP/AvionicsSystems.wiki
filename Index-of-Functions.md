@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 841 functions:
+**Master Function Index**, 847 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -63,6 +63,10 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Bearing(double latitude1, double longitude1, double latitude2, double longitude2):** `nav.Bearing(double latitude1, double longitude1, double latitude2, double longitude2)` Returns the great-circle route b... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navbearingdouble-latitude1-double-longitude1-double-latitude2-double-longitude2))
 * **BearingFromVessel(double latitude, double longitude):** `nav.BearingFromVessel(double latitude, double longitude)` Returns the great-circle bearing... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navbearingfromvesseldouble-latitude-double-longitude))
 * **Between(double value, double lowerBound, double upperBound):** `fc.Between(double value, double lowerBound, double upperBound)` Returns 1 if  value  is at least... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcbetweendouble-value-double-lowerbound-double-upperbound))
+* **BitwiseAnd(double value1, double value2):** `fc.BitwiseAnd(double value1, double value2)` Converts  value1  and  value2  t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcbitwiseanddouble-value1-double-value2))
+* **BitwiseNegate(double value):** `fc.BitwiseNegate(double value)` Converts  value  to a 32 bit val... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcbitwisenegatedouble-value))
+* **BitwiseOr(double value1, double value2):** `fc.BitwiseOr(double value1, double value2)` Converts  value1  and  value2  t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcbitwiseordouble-value1-double-value2))
+* **BitwiseXor(double value1, double value2):** `fc.BitwiseXor(double value1, double value2)` Converts  value1  and  value2  t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcbitwisexordouble-value1-double-value2))
 * **BodyArea(object id):** `fc.BodyArea(object id)` Returns the surface area of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyareaobject-id))
 * **BodyAtmosphereTop(object id):** `fc.BodyAtmosphereTop(object id)` Returns the altitude of the top ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyatmospheretopobject-id))
 * **BodyBiome(object id, double latitude, double longitude):** `fc.BodyBiome(object id, double latitude, double longitude)` Returns the name of the biome at... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodybiomeobject-id-double-latitude-double-longitude))
@@ -107,6 +111,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **CircularizeAltitude(double newAltitude):** `transfer.CircularizeAltitude(double newAltitude)` Circularize the vessel's orbit a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfercircularizealtitudedouble-newaltitude))
 * **CircularizeAt(double newAlt):** `mechjeb.CircularizeAt(double newAlt)` Circularize at the specified alt... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebcircularizeatdouble-newalt))
 * **Clamp(double value, double a, double b):** `fc.Clamp(double value, double a, double b)` Clamps  value  to stay within th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcclampdouble-value-double-a-double-b))
+* **ClearBits(string persistentName, double bits):** `fc.ClearBits(string persistentName, double bits)` Clears 0 or more bits in the num... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcclearbitsstring-persistentname-double-bits))
 * **ClearManeuverNode():** `fc.ClearManeuverNode()` Clear all scheduled maneuver nod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcclearmaneuvernode))
 * **ClearTarget():** `fc.ClearTarget()` Clears any targets being tracked... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccleartarget))
 * **ClearTargetFilter(double vesselType):** `fc.ClearTargetFilter(double vesselType)` Removes the specified vesselType... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccleartargetfilterdouble-vesseltype))
@@ -231,7 +236,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetCameraMode(double index):** `fc.GetCameraMode(double index)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodedouble-index))
 * **GetCameraModeCount(double index):** `fc.GetCameraModeCount(double index)` Returns the number of modes avai... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodecountdouble-index))
 * **GetCameraModeName(double index, double mode):** `fc.GetCameraModeName(double index, double mode)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodenamedouble-index-double-mode))
-* **GetCameraMoving(double index):** `fc.GetCameraMoving(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramovingdouble-index))
+* **GetCameraMoving(double index):** `fc.GetCameraMoving(double index)` Returns -1 if the selected camer... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramovingdouble-index))
 * **GetCameraName(double index):** `fc.GetCameraName(double index)` Returns the name of the camera s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameranamedouble-index))
 * **GetCoreThrottle(double engineId):** `engine.GetCoreThrottle(double engineId)` Returns the core (non-afterburni... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetcorethrottledouble-engineid))
 * **GetCurrentJetTemperature(double engineId, bool useKelvin):** `engine.GetCurrentJetTemperature(double engineId, bool useKelvin)` Returns the current temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetcurrentjettemperaturedouble-engineid-bool-usekelvin))
@@ -578,6 +583,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetAirIntakesOpen(bool open):** `engine.SetAirIntakesOpen(bool open)` Sets the state of all air intake... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginesetairintakesopenbool-open))
 * **SetAntenna(bool deploy):** `fc.SetAntenna(bool deploy)` Deploys antennae (when 'deployed... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetantennabool-deploy))
 * **SetAttitudePilotActive(bool active):** `fc.SetAttitudePilotActive(bool active)` Set the attitude pilot to the se... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetattitudepilotactivebool-active))
+* **SetBits(string persistentName, double bits):** `fc.SetBits(string persistentName, double bits)` Sets 0 or more bits in the numbe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetbitsstring-persistentname-double-bits))
 * **SetBodyTarget(object id):** `fc.SetBodyTarget(object id)` Set the vessel's target to the s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetbodytargetobject-id))
 * **SetBrakeForce(double force):** `fc.SetBrakeForce(double force)` Sets the brake force setting of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetbrakeforcedouble-force))
 * **SetBrakes(bool active):** `fc.SetBrakes(bool active)` Set the brake action group to th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetbrakesbool-active))
@@ -925,4 +931,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 21:43 UTC on 4/Jan/2019.*
+*This documentation was automatically generated from source code at 14:33 UTC on 5/Jan/2019.*
