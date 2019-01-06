@@ -25,9 +25,16 @@ For KSP 1.6.0, 5 January 2019.
 
 ## Under Development
 
-### MAS v0.92.1
+### MAS v0.92.2
 For KSP 1.6.0, unreleased.
 
+#### Fixes
+* `fc.ReleaseLaunchClamps()` and `fc.GetLaunchClampCount()` actually work now, courtesy @snakeru.
+
+#### New Features
+* `fc.DeltaVStageMax()` returns the maximum delta-V for the current stage, assuming current atmospheric conditions.
+* `fc.MaxRatedThrustkN()` returns the maximum thrust of all active engines, assuming a throttle limit of 100% and maximum ISP.
+* `fc.CurrentRatedThrust()` returns the current thrust of active engines as a percentage of maximum possible thrust.
 
 ## Earlier Releases
 
