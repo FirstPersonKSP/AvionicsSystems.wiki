@@ -35,6 +35,8 @@ For KSP 1.6.0, unreleased.
 * `fc.DeltaVStageMax()` returns the maximum delta-V for the current stage, assuming current atmospheric conditions.
 * `fc.MaxRatedThrustkN()` returns the maximum thrust of all active engines, assuming a throttle limit of 100% and maximum ISP.
 * `fc.CurrentRatedThrust()` returns the current thrust of active engines as a percentage of maximum possible thrust.
+* The Engine [Intakes](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#intakes-category) category has been changed to support any intake types, not just Intake Air.
+
 
 ## Earlier Releases
 
