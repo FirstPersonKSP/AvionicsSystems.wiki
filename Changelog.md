@@ -30,6 +30,7 @@ For KSP 1.6.0, unreleased.
 
 #### Fixes
 * `fc.ReleaseLaunchClamps()` and `fc.GetLaunchClampCount()` actually work now, courtesy @snakeru.
+* Trim control / management functions now work.
 
 #### New Features
 * `fc.DeltaVStageMax()` returns the maximum delta-V for the current stage, assuming current atmospheric conditions.
