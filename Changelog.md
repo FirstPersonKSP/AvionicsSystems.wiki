@@ -37,6 +37,8 @@ For KSP 1.6.0, unreleased.
 * `fc.MaxRatedThrustkN()` returns the maximum thrust of all active engines, assuming a throttle limit of 100% and maximum ISP.
 * `fc.CurrentRatedThrust()` returns the current thrust of active engines as a percentage of maximum possible thrust.
 * The Engine [Intakes](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#intakes-category) category has been changed to support any intake types, not just Intake Air.
+* `nav.SetWaypointToLaunchSite()` sets the waypoint manager to point at the vessel's launch site (provided the launch site and vessel are in the same SoI).
+* New Circular Indicator props and 5-digit LED displays for the common stock resources (power, monoprop, LF, O).
 
 
 ## Earlier Releases
