@@ -1,7 +1,7 @@
 ## Current Release
 
 ### MAS v0.92.1
-For KSP 1.6.0, 5 January 2019.
+For KSP 1.6.0-1.6.1, 5 January 2019.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
@@ -25,8 +25,8 @@ For KSP 1.6.0, 5 January 2019.
 
 ## Under Development
 
-### MAS v0.92.2
-For KSP 1.6.0, unreleased.
+### MAS v0.93.0
+For KSP 1.6.0-1.6.1, unreleased.
 
 #### Fixes
 * `fc.ReleaseLaunchClamps()` and `fc.GetLaunchClampCount()` actually work now, courtesy @snakeru.
@@ -42,6 +42,7 @@ For KSP 1.6.0, unreleased.
 * New Circular Indicator props and 5-digit LED displays for the common stock resources (power, monoprop, LF, O).
 * Finer-grained gimbal control: `fc.GetGimbalPitch()` reports if any active, unlocked gimbals provide pitch control.  `fc.SetGimbalPitch(enable)` can be used to enable or disable pitch control on active, unlocked gimbals.  `fc.ToggleGimbalPitch()` can be used to toggle pitch control.  Equivalent functions for `Yaw` and `Roll` were added.
 * More detailed gimbal deflection info: `fc.GetGimbalDeflectionX()` and `fc.GetGimbalDeflectionY()` report the average normalized deflection (in the range -1 to +1) of active, unlocked gimbals.  Note that rotated engines may cancel each other out.
+* `fc.IncreasePowerDraw(rateChange)` can be used to increase the amount of power the MASFlightComputer uses each second.  `fc.GetPowerDraw()` returns the current power demand of the MASFlightComputer.
 
 ## Earlier Releases
 
