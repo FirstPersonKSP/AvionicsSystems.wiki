@@ -10,11 +10,11 @@ For IVA makers, MAS provides a look similar to RPM, since it uses the same ASET 
 
 ## Requirements
 
-Most prop config files in the MAS_ASET directory require alexustas' [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/).  Some prop config files in the MAS_ASET directory require alexustas's [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/) props pack.
+The following mods are required.  They are not included in the MAS distribution.
 
-The core MOARdV's Avionics Systems DLL has no external requirements (the only dependency is the MoonSharp DLL bundled with MAS).  The demo IVA requires installation of the command pod from the appropriate mod (see the [readme](https://github.com/MOARdV/AvionicsSystems/blob/master/README.md)).  KSP 1.4.0 or later is required; x64 version very strongly recommended.
-
-Many / most IVAs using MAS require **Module Manager**, which is not included in the MAS distribution.  Visit [Module Manager](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-130-module-manager-281-june-29th-2017-with-n-cats-physics/) on the KSP forum to get your copy.
+* **ASET Props**: Required for most of the prop configs included in MAS.  Visit [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/) on the KSP forum.
+* **ASET Avionics**: Required for the rest of the prop configs included in MAS. Visit [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/) on the KSP forum.
+* **Module Manager**: Required to apply MM patches that enable MAS IVAs in existing command pods.  Visit [Module Manager](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-130-module-manager-281-june-29th-2017-with-n-cats-physics/) on the KSP forum.
 
 ### Optional Features
 
@@ -32,15 +32,13 @@ Some features in MAS require other mods in order to function.  If the prerequisi
 
 ## Installation Quick Start
 
-The quick start guide for [[Installation]] should help you through the manual installation process.  Once you're ready to fly, the [[Yarbrough Quickstart]] will guide you through the basics of going to space.
+The quick start guide for [[Installation]] should help you through the manual installation process.  Once you're ready to fly, the [[Yarbrough Quickstart]] will guide you through the basics of going to space.  Note that the Yarbrough pod is no longer included in MAS, but the guide is still useful for basic navigation of IVA tasks.
 
 This mod includes version checking using [MiniAVC](https://forum.kerbalspaceprogram.com/index.php?/topic/173126-141-ksp-avc-add-on-version-checker-plugin-120-miniavc/). If you opt-in, it will use the internet to check whether there is a new version available. Data is only read from the internet and no personal information is sent.
 
 ## Using MAS for Players
 
 There are several options available on the [[MAS Settings]] page, which is accessible from the Space Center scene.  Some of these options may help on lower-performance computers, while others can be used to enhance IVA game play (such as adding custom waypoints for MAS radio navigation beacons, or adding custom waypoints for the stock Ground Stations).
-
-MAS allows for immersive IVA play.  Typical IVAs will be much more complex than the stock KSP IVA.  Since each IVA is unique, there aren't a lot of general tips that can be provided here.  Ideally, each IVA would have some sort of "Quick Start Guide".
 
 There are guides available (still in progress) for the modern MFDs included in MAS:  
 
@@ -50,7 +48,7 @@ There are guides available (still in progress) for the modern MFDs included in M
 
 ## Development Builds
 
-Dev builds are available occasionally on [DropBox](https://www.dropbox.com/s/xays19et7546c97/AvionicsSystems-1.0.0b1.zip?dl=0).  Development builds are released haphazardly when fixes or features are implemented.  Be aware that older dev builds disappear without warning, and I overwrite dev builds when updating them.  These are not formal releases.  Dev builds are geared towards IVA developers and testers looking into new features or bug fixes.
+Dev builds are available occasionally on [DropBox](https://www.dropbox.com/s/xays19et7546c97/AvionicsSystems-1.0.0b1.zip?dl=0).  Development builds are released haphazardly when fixes or features are implemented.  Be aware that older dev builds disappear without warning, and I may overwrite dev builds when updating them.  These are not formal releases.  Dev builds are geared towards IVA developers and testers testing new features or bug fixes.
 
 ## Frequently Asked Questions
 
@@ -69,11 +67,11 @@ While most of the gameplay experience with MAS takes place in the IVA, there are
 * [[MASCamera]] - This part module allows MFDs to show external camera views.  It is similar to JSIExternalCameraSelector, but it has some key differences, such as support for multiple modes and shaders.
 * [MASCameraMount](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#mascameramount) - This part module rotates the part around specified axes in response to pan and tilt commands so that the part can visibly show where the camera is aimed.
 * [[MASContextMenu]] - This part module allows a MAS action to be accessed from the context menu of a part.  It may only be placed on a part that has a MASFlightComputer.
-* [MASIdEngine](https://github.com/MOARdV/AvionicsSystems/wiki/MASIdGeneric#masidengine) - Used to provide unique identifiers for engines; primarily for use with the AJE mod interface.
+* [MASIdEngine](https://github.com/MOARdV/AvionicsSystems/wiki/MASIdGeneric#masidengine) - Used to provide unique identifiers for engines; primarily for use with the `engine` Category.
 * [MASIdEngineGroup](https://github.com/MOARdV/AvionicsSystems/wiki/MASIdGeneric#masidenginegroup) - Used to group engines together, allowing them to be switched on or off independently of the master engine controls.
 * [[MASIdGeneric]] - The basis for the MAS Identification part modules.  It should not be used directly.
 * [MASDeployableCamera](https://github.com/MOARdV/AvionicsSystems/wiki/MASCamera#masdeployablecamera) - This part module allows a MASCamera to be on an extendable boom or other animated part.  Deployable cameras are subject to damage from excessive aerodynamic forces.
-* [[MASFlightComputer]] - This part module is *required* on all pods that will use MAS-enabled IVAs.
+* [[MASFlightComputer]] - This part module is *required* on all pods that use MAS-enabled IVAs.
 * [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
 * [[MASThrustReverser]] - This part module is a simple module used to help MAS identify animations that behave as thrust reversers on engines that use them.
 
@@ -81,7 +79,7 @@ A key feature in MAS is the [MAS Action Group](https://github.com/MOARdV/Avionic
 
 ## Getting Started for Prop Makers
 
-For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Tutorial 1 Throttle]].  For an interactive prop, look at [[Tutorial 2 Action Group Button]].  A more involved example is [[Tutorial 3 RPM Modules]], which shows suggested values for using external modules designed to interact with RasterPropMonitor.  [[Tutorial 4 JSIActionGroupSwitch]] shows how to use MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.  [[Tutorial 5 RasterPropMonitor]] shows a rudimentary start to configuring an MFD, although you're better off looking at MOARdV/MAS_ASET/ALCORMFD60x30 and MOARdV/MFD in the installation.  Another description of converting a prop to MAS is available on the [KSP Forum](https://forum.kerbalspaceprogram.com/index.php?/topic/173879-wip-real-ivas-for-bdb/&tab=comments#comment-3356741).  It's primarily geared towards converting an ASET toggle switch to MAS.
+For a first look at a MAS config file, with an explanation of the what's and why's, look at [[Tutorial 1 Throttle]].  For an interactive prop, look at [[Tutorial 2 Action Group Button]].  A more involved example is [[Tutorial 3 RPM Modules]], which shows suggested values for using external modules designed to interact with RasterPropMonitor.  [[Tutorial 4 JSIActionGroupSwitch]] shows how to use MASComponent to duplicate JSIActionGroupSwitch, JSILabel, and JSICallbackAnimator.  Another description of converting a prop to MAS is available on the [KSP Forum](https://forum.kerbalspaceprogram.com/index.php?/topic/173879-wip-real-ivas-for-bdb/&tab=comments#comment-3356741).  It's primarily geared towards converting an ASET toggle switch to MAS.
 
 Some general discussion for prop makers can be found in the notes for [[Porting from RPM]].  There are some examples listed below, but perusing the props in MOARdV/MAS_ASET and MOARdV/Props will give you concrete examples.  [[Tips and Tricks]] provides some guidelines on how to take advantage of MAS.  There are a few [[Keyword]] values that may be useful when configuring props.  Familiarity with [[Persistent Variables]] is a must for immersive IVA development.  The [[Formatted Rich Text]] used in MAS is very similar to that used in RasterPropMonitor.
 
