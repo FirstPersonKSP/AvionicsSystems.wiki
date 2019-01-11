@@ -42,7 +42,8 @@ For KSP 1.6.0-1.6.1, unreleased.
 * New Circular Indicator props and 5-digit LED displays for the common stock resources (power, monoprop, LF, O).
 * Finer-grained gimbal control: `fc.GetGimbalPitch()` reports if any active, unlocked gimbals provide pitch control.  `fc.SetGimbalPitch(enable)` can be used to enable or disable pitch control on active, unlocked gimbals.  `fc.ToggleGimbalPitch()` can be used to toggle pitch control.  Equivalent functions for `Yaw` and `Roll` were added.
 * More detailed gimbal deflection info: `fc.GetGimbalDeflectionX()` and `fc.GetGimbalDeflectionY()` report the average normalized deflection (in the range -1 to +1) of active, unlocked gimbals.  Note that rotated engines may cancel each other out.
-* `fc.IncreasePowerDraw(rateChange)` can be used to increase the amount of power the MASFlightComputer uses each second.  `fc.GetPowerDraw()` returns the current power demand of the MASFlightComputer.
+* `fc.ChangePowerDraw(rateChange)` can be used to increase the amount of power the MASFlightComputer uses each second.  `fc.GetPowerDraw()` returns the current power demand of the MASFlightComputer.  This feature only works when `requiresPower` is true.
+* The MASFlightComputer can now be configured to draw power by setting a `rate` in the MASFlightComputer MODULE field.  This value only applies when `requiresPower` is true.
 
 ## Earlier Releases
 
