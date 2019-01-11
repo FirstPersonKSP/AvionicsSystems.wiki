@@ -36,6 +36,12 @@ The quick start guide for [[Installation]] should help you through the manual in
 
 This mod includes version checking using [MiniAVC](https://forum.kerbalspaceprogram.com/index.php?/topic/173126-141-ksp-avc-add-on-version-checker-plugin-120-miniavc/). If you opt-in, it will use the internet to check whether there is a new version available. Data is only read from the internet and no personal information is sent.
 
+![MAS Settings Button](http://imageshack.com/a/img922/2494/6U07SR.png)
+
+Avionics Systems may be configured using the Application Launcher button from the Space Center scene.  Take a look at [[MAS Settings]] for more detail.
+
+Additionally, custom radio navigation beacons may be added using `MAS_NAVAID` config files, as described under [[Radio Navigation]].
+
 ## Using MAS for Players
 
 There are several options available on the [[MAS Settings]] page, which is accessible from the Space Center scene.  Some of these options may help on lower-performance computers, while others can be used to enhance IVA game play (such as adding custom waypoints for MAS radio navigation beacons, or adding custom waypoints for the stock Ground Stations).
@@ -128,12 +134,4 @@ Available fonts (for use on [[MASMonitor]] displays, and for [[MASComponent]] TE
 
 ## Credits
 
-MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  MOARdV thanks Alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS a much better mod.  MOARdV also thanks DeputyLOL and theonegalen for their feedback during this mod's development.
-
-## Configuring Avionics Systems
-
-![MAS Settings Button](http://imageshack.com/a/img922/2494/6U07SR.png)
-
-Avionics Systems may be configured using the Application Launcher button from the Space Center scene.  Take a look at [[MAS Settings]] for more detail.
-
-Additionally, custom radio navigation beacons may be added using `MAS_NAVAID` config files, as described under [[Radio Navigation]].
+MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  MOARdV thanks Alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS a much better mod.  MOARdV also thanks DeputyLOL, theonegalen, dragon01, and snakeru for feedback during this mod's development.
