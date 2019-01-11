@@ -1,17 +1,3 @@
-## For Players
-
-MOARdV's Avionics Systems (MAS) is a plugin for KSP that greatly enhances the IVA experience in-game.  It makes it possible (and hopefully fun) to fly entire missions from the perspective of Kerbals inside the spacecraft.  MAS is a intended to replace RasterPropMonitor (RPM), which has been the go-to mod for IVA activity for years.
-
-From a player's perspective, MAS brings a couple of advantages over RPM:
-
-First, it will feel much, much more responsive.  Many of the props in RPM, including the MFDs, are configured so they do not update every FixedUpdate.  This was done in an attempt to reduce the CPU overhead of RPM, since every prop is polled on every FixedUpdate (and possibly every Update).  The downside of not updating frequently is that the displays and props feel laggy.  MAS props respond immediately to changes.
-
-Second, it will allow much more immersive (and complex) IVA designs.  MFDs, in particular, will benefit greatly from the capabilities MAS brings.
-
-## For Prop Creators
-
-For the prop creator (including people who like to modify existing props), MAS is a vastly different environment.  The ability to create much more capable MFDs and customize their behaviors using scripting means that features that were impossible in RPM will be possible.  There may be a challenge getting used to MAS, but that should become easier as more props are converted - there are already enough configured props in the MAS distribution to populate an IVA fully.
-
 ## Background
 
 RasterPropMonitor has been around since the fall of
