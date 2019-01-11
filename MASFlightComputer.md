@@ -8,6 +8,7 @@ MODULE
   gLimit = (a ridiculously large number)
   baseDisruptionChance = 0.0
   requiresPower = false
+  rate = 0.0
   powerOnVariable = ""
   startupScript = ""
 
@@ -51,6 +52,7 @@ MODULE
 * **gLimit** - The maximum number of gees that MASFlightComputer can sustain before there is a risk of power disruption. See below for more information on this feature.
 * **baseDisruptionChance** - A number between 0 (never) and 1 (always) that controls the likelihood each FixedUpdate of g forces in excess of the gLimit causing a power disruption. See below for more information on this feature.
 * **requiresPower** - Indicates whether the craft running out of ElectricCharge (or whatever the power resource is in the MAS config file) can disrupt instruments. Setting this to `true` can cause instrumentation to black out if batteries are depleted.
+* **rate** - Indicates the minimum power draw in EC/s that the MASFlightComputer will require every second.  Ignored if `requiresPower` is false.
 * **powerOnVariable** - An optional variable that is evaluated to control power disruption. See below for more information on this feature.
 * **startupScript** - An optional function that is run once when the MASFlightComputer initializes.  This function is executed prior to loading and configuring props.
 * **maxRot** - An optional variable that controls how far the IVA camera may pan (to either direction), in degrees.
@@ -143,7 +145,7 @@ Note that the 'action' field is applied per-ACTION, as is the determination whet
 By default, the IVA camera allows the player to pan 80 degrees to either side, 80 degrees up, and 45 degrees down.  MAS can override these values in an IVA by adding these values to the MASFlightComputer config.  Care must be taken when using values significantly different than the defaults, however.  If the player switches from a MAS IVA to a non-MAS IVA within the same vessel, the default IVA settings are *not* restored.  However, switching from a MAS IVA to the external flight view, and then selecting the non-MAS IVA from the crew portraits will reset the IVA cameras to their defaults.
 
 ## Power Disruption
-As mentioned above, the MASFlightComputer can be affected by high g-loads and/or lack of power. This capability allows for a more realistic experience during IVA flight.
+As mentioned above, the MASFlightComputer can be affected by high g-loads and/or lack of power. This capability allows for a more immersive experience during IVA flight.
 
 There are two components to using power disruption:
 
