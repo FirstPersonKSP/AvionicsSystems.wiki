@@ -58,9 +58,9 @@ MAS allows for interfaces with mods using the same mechanism as RasterPropMonito
 
 ## What about RasterPropMonitor?
 
-As explained in the [[Introduction]] to MAS, the design of RPM placed limitations on what it could do.  I had a choice to bolt on more functionality to that mod, or make a clean break with backwards compatibility and streamline the mod.  Instead of outright breaking RPM for everyone, I started a new mod.
+The design of RPM placed limitations on what it could do.  I had a choice to bolt on more functionality to that mod, or make a clean break with backwards compatibility and streamline the mod.  Instead of outright breaking RPM for everyone, I started a new mod.
 
-At present, I consider RasterPropMonitor to be in maintenance mode, with no new features being added and only critical bugs being fixed.  I plan to make sure RPM remains functional with KSP updates for the foreseeable future.
+I have stopped all development work on RPM.  I do not intend to continue releasing updates for it.
 
 RPM is GPL, so another author could fork the repo and keep adding features to it if desired.  I am also willing to accept pull requests for additional RPM features, but I don't plan on expending a great deal of effort to support such new features going forward - any work beyond basic maintenance will be the responsibility of those authors.
 
