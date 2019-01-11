@@ -95,7 +95,7 @@ Some general discussion for prop makers can be found in the notes for [[Porting 
 
 Make sure to look at the paragraph in the preceding section about MAS Action Groups.  While a general-purpose IVA can be a lot of fun, designing an IVA and controls specific to a particular set of parts can make for compelling gameplay.
 
-If you're suffering from insomnia, you can always peruse the [[Introduction]] for some background information and rationale for this mod.  If that doesn't put you to sleep, there's also a lengthy look [[Under the Hood]].
+If you're suffering from insomnia, you can always peruse a lengthy look [[Under the Hood]].
 
 ### Prop Generation Tool
 
