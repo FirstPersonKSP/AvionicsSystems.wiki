@@ -45,6 +45,8 @@ For KSP 1.6.0-1.6.1, unreleased.
 * `fc.ChangePowerDraw(rateChange)` can be used to increase the amount of power the MASFlightComputer uses each second.  `fc.GetPowerDraw()` returns the current power demand of the MASFlightComputer.  This feature only works when `requiresPower` is true.
 * The MASFlightComputer can now be configured to draw power by setting a `rate` in the MASFlightComputer MODULE field.  This value only applies when `requiresPower` is true.
 * `fc.InitializePersistent(persistentName, value)` can be used to set a persistent variable to a specific value if the persistent does not already exist.  If the persistent exists, this function does nothing.
+* `fc.CrewConscious(seatIdx)` returns 1 if the selected crew member is conscious.  It returns 0 if the Kerbal has blacked out due to g-forces.  Issue #225.
+* A COLLIDER_EVENT will stop functioning if the current crew member is unconscious.  Issue #225.
 
 ## Earlier Releases
 
