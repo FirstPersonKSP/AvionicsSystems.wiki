@@ -230,7 +230,7 @@ INT_LIGHT
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
-* **lightName**: Required.  The name of the lights to control.
+* **lightName**: Required.  The name or names of the lights to control.  Multiple lights may be listed, as long as they are separated by commas (eg, `lightName = Point light, PointLight, SpotLight`).
 * **color**: Optional.  When present, the interior light colors are set to this value.  Note that the R, G, B, and A color values may be variable.
 * **intensity**: Optional.  When present, the intensity of the interior light may be changed using a variable for this field.  MAS clamps the values to between 0 and 8 (although 1 is probably a good maximum).
 * **variable**: Required.  The name of the variable script to evaluate.
