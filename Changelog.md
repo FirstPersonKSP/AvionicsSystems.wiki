@@ -6,6 +6,7 @@ For KSP 1.6.0-1.6.1, 5 January 2019.
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* KCT appears to interfere with MAS functionality.  Issue #221.
 
 #### ATTENTION IVA Prop Makers
 * The 'Moving' functions, such as `fc.GearMoving()`, now return -1, 0, or +1 so that they can indicate which direction the component in question is moving.
@@ -27,6 +28,11 @@ For KSP 1.6.0-1.6.1, 5 January 2019.
 
 ### MAS v0.93.0
 For KSP 1.6.0-1.6.1, unreleased.
+
+#### Known Issues
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* KCT appears to interfere with MAS functionality.  Issue #221.
 
 #### Fixes
 * `fc.ReleaseLaunchClamps()` and `fc.GetLaunchClampCount()` actually work now, courtesy @snakeru.
