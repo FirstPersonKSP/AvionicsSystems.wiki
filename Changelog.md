@@ -47,6 +47,8 @@ For KSP 1.6.0-1.6.1, unreleased.
 * `fc.InitializePersistent(persistentName, value)` can be used to set a persistent variable to a specific value if the persistent does not already exist.  If the persistent exists, this function does nothing.
 * `fc.CrewConscious(seatIdx)` returns 1 if the selected crew member is conscious.  It returns 0 if the Kerbal has blacked out due to g-forces.  Issue #225.
 * A COLLIDER_EVENT will stop functioning if the current crew member is unconscious.  Issue #225.
+* INT_LIGHT accepts a comma-delimited list of light names, allowing one prop to control multiple interior lights with different names.
+* More props.
 
 ## Earlier Releases
 
