@@ -44,6 +44,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 #### Fixes
 
 #### New Features
+* `fc.CircularOrbitSpeed(altitude)` returns the orbital speed in m/s to have a circular orbit at the specified altitude.
 
 ## Earlier Releases
 
