@@ -5,6 +5,7 @@
 * [Resources](#resources-category)
 * [Resource Converter](#resource-converter-category)
 * [SAS](#sas-category)
+* [Science](#science-category)
 * [Speed, Velocity, and Acceleration](#speed-velocity-and-acceleration-category)
 * [Staging](#staging-category)
 * [Survival](#survival-category)
@@ -63,6 +64,34 @@
 
  'Resource' methods that take a string parameter return the named resource.  The name
  must match the `name` field of a `RESOURCE_DEFINITION` config node, or 0 will be returned.
+ 
+
+### fc.GetPowerDraw()
+
+**Returns**: The current power draw of the flight computer, in EC/sec.
+
+
+ Returns the amount of power this MASFlightComputer requires.
+ 
+
+### fc.ChangePowerDraw(double rateChange)
+
+* `rateChange`: The amount of additional EC/sec required to operate the IVA (positive to increase, negative to decrease).
+
+**Returns**: The current power draw of the flight computer, in EC/sec.
+
+
+ Increase or decrease the amount of power the MASFlightComputer requires.
+
+ This feature can be used to simulate subcomponents of the IVA being switched on
+ or off.  The minimum power draw of the MASFlightComputer is defined by its `rate` field
+ in the configuration file.  ChangePowerDraw can not be used to reduce the total
+ power demand below `rate`.
+
+ **NOTE:** Additional power draw above `rate` is not persistent.  This function is best used by creating
+ a TRIGGER_EVENT in the appropriate prop that uses `fc.ChangePowerDraw()` with
+ a positive value as the `event`, and `fc.ChangePowerDraw()` with a
+ negative values as the `exitEvent`.
  
 
 ### fc.PowerCurrent()
@@ -413,6 +442,17 @@
  Returns 1 if the identified resource is currently marked as a propellant.
  
 
+### fc.ResourceLocked(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.  Use -1 to query if any resource is locked.
+
+
+ Returns 1 if the selected resource is locked (can not transfer resources) anywhere
+ on the vessel.  Returns 0 if the part is unlocked, or if it is not present.
+
+ Use -1 to query if any resource is locked.
+ 
+
 ### fc.ResourceMass(object resourceId)
 
 * `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
@@ -534,6 +574,31 @@
 
  If there is no resource capacity onboard, returns 0.  Doing so makes this
  function useful for alerts, for example.
+ 
+
+### fc.SetAllResourcesUnlocked()
+
+**Returns**: 1 if any resources were unlocked, 0 if all resources were already available.
+
+
+ Sets all resources aboard the vessel as available.
+ 
+
+### fc.SetResourceLock(object resourceId, bool lockResource)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+* `lockResource`: When true, prevents that resource from being consumed.  When false, allows that resource to be consumed.
+
+**Returns**: 1 if the resource is present on the vessel, 0 otherwise.
+
+
+ Controls whether `resourceId` can be consumed.
+
+ When `lockResource` is true, all remaining resources of
+ that type on the vessel are locked (unavailable).  When
+ `lockResource` is false, resources may be consumed.
+
+ Note that this will toggle *all* resource containers on the vessel.
  
 
 ### fc.VesselPowered()
@@ -773,6 +838,49 @@
 
 
  Toggles the SAS speed mode.
+ 
+
+***
+## Science Category
+
+
+ The Science category provides interaction with both science experiments and categories of science.
+
+ **NOTE:** This feature is under development.  It is not feature complete.
+ 
+
+### fc.ExperimentStatus(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: -1, 0, or +1.
+
+
+ Returns the status of the selected `experimentId`.
+
+ * +1: Experiment has run, results are available.
+ *  0: Experiment has not run, or invalid `experimentId`
+ * -1: Experiment has run, results have been transmitted. *Not yet implemented*
+ 
+
+### fc.ExperimentType(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: The name of the experiment type, or an empty string.
+
+
+ Returns the type of experiment the experiment `experimentId` contains.
+
+ Returns an empty string if `experimentId` is invalid.
+ 
+
+### fc.ExperimentTotal()
+
+**Returns**: An integer 0 or larger.
+
+
+ Returns the total number of science experiments aboard the vessel.
  
 
 ***
@@ -2345,5 +2453,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:43 UTC on 4/Jan/2019.*
+*This documentation was automatically generated from source code at 15:50 UTC on 13/Jan/2019.*
 
