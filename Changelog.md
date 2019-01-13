@@ -38,6 +38,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 * `fc.ReleaseLaunchClamps()` and `fc.GetLaunchClampCount()` actually work now, courtesy @snakeru.
 * Trim control / management functions now work.
 * The ASET DSKY instrument is now fully implemented.  Issue #222.
+* Fixed conflict between the MAS Mk1 lander can and the [ASET Mk1 lander can](https://forum.kerbalspaceprogram.com/index.php?/topic/156131-mk1-lander-can-iva-replacement-by-aset11/).  If the ASET version is installed, it will be enabled.  To use the MAS version, the ASET version needs to be uninstalled.  Issue #228.
 
 #### New Features
 * `fc.DeltaVStageMax()` returns the maximum delta-V for the current stage, assuming current atmospheric conditions.
