@@ -5,7 +5,7 @@
 * [AJE Jet](#aje-jet-category)
 * [AJE Propellers](#aje-propellers-category)
 * [Engine Group Management](#engine-group-management-category)
-* [Air Intakes](#air-intakes-category)
+* [Intakes](#intakes-category)
 * [Thrust Reverser](#thrust-reverser-category)
 
 
@@ -394,45 +394,45 @@
  
 
 ***
-## Air Intakes Category
+## Intakes Category
 
 
- The Air Intakes region allows management of air intakes aboard the vessel.  Air intakes
- are defined as a part containing a ModuleResourceIntakes with a `resourceName` of `IntakeAir`.
+ The Intakes region allows management of resource intakes aboard the vessel (such as air intakes,
+ water scoops, etc).
  
 
-### engine.GetAirIntakesCount()
+### engine.GetIntakesCount()
 
 **Returns**: The number of intakes.
 
 
- Returns the number of air intakes on the vessel.
+ Returns the number of intakes on the vessel.
  
 
-### engine.GetAirIntakesOpen()
+### engine.GetIntakesOpen()
 
 **Returns**: 1 if an intake is open.
 
 
- Returns 1 if any air intake is open.  Returns 0 otherwise.
+ Returns 1 if any intake is open.  Returns 0 otherwise.
  
 
-### engine.SetAirIntakesOpen(bool open)
+### engine.SetIntakesOpen(bool open)
 
 * `open`: If true, intakes will be opened.  If false, intakes will be closed.
 
 **Returns**: 1 if any intakes changed, 0 if all intakes were already set to the requested position.
 
 
- Sets the state of all air intakes aboard the vessel per the `open` parameter.
+ Sets the state of all intakes aboard the vessel per the `open` parameter.
  
 
-### engine.ToggleAirIntakes()
+### engine.ToggleIntakes()
 
 **Returns**: 1 if any intakes were toggled, 0 if none were.
 
 
- Toggles air intakes (opens them if they are closed, closes them if they are open).
+ Toggles intakes (opens them if they are closed, closes them if they are open).
  
 
 ***
@@ -478,5 +478,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:47 UTC on 4/Jan/2019.*
+*This documentation was automatically generated from source code at 14:24 UTC on 8/Jan/2019.*
 
