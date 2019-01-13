@@ -13,8 +13,7 @@
  from the vessel to a particular lat/lon location on the planet, and the
  distance between two arbitrary points on a planet.
 
- All methods use the current vessel's
- parent body as the body for calculations.
+ All methods use the current vessel's parent body as the body for calculations.
 
  Equations adapted from http://www.movable-type.co.uk/scripts/latlong.html.
  
@@ -573,6 +572,17 @@
  will clear the current waypoint.
  
 
+### nav.SetWaypointToLaunchSite()
+
+**Returns**: 1 if the launch site was selected, 0 if it could not be selected.
+
+
+ Sets the waypoint manager to target the vessel's launch site.
+
+ Requires the vessel to be in the sphere of influence of the launch
+ site's world.
+ 
+
 ### nav.WaypointActive()
 
 **Returns**: 1 if a waypoint is active, 0 otherwise.
@@ -678,5 +688,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:29 UTC on 6/Jul/2018.*
+*This documentation was automatically generated from source code at 18:38 UTC on 9/Jan/2019.*
 
