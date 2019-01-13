@@ -13,6 +13,7 @@
 * [Cargo Bay](#cargo-bay-category)
 * [CommNet](#commnet-category)
 * [Control Input State](#control-input-state-category)
+* [Control Point](#control-point-category)
 * [Crew](#crew-category)
 * [Docking](#docking-category)
 * [Engine](#engine-category)
@@ -1450,6 +1451,58 @@
  
 
 ***
+## Control Point Category
+
+
+ This category allows the current IVA's control point to be changed, and it provides
+ information about the available control points on this part.
+
+ Note that control points must be defined in ModuleCommand.  If the current part
+ is not a command pod (no ModuleCommand), then the control point cannot be updated.
+ 
+
+### fc.GetCurrentControlPoint()
+
+**Returns**: An integer between 0 and `fc.GetNumControlPoints()` - 1.
+
+
+ Returns the index of the current control point, or 0 if there are no control points.
+ 
+
+### fc.GetControlPointName(double controlPoint)
+
+* `controlPoint`: An integer between 0 and `fc.GetNumControlPoints()` - 1, or -1.
+
+**Returns**: The name of the control point, or an empty string.
+
+
+ Get the name for the selected control point.  If there are no control points,
+ or an invalid `controlPoint` is specified, returns an empty string.
+
+ If `controlPoint` is -1, the current control point's name is returned.
+ 
+
+### fc.GetNumControlPoints()
+
+**Returns**: 0, or the number of available control points.
+
+
+ Returns the number of control points on the current part.  If there is no ModuleCommand on
+ the part, returns 0.
+ 
+
+### fc.SetCurrentControlPoint(double newControlPoint)
+
+* `newControlPoint`: An integer between 0 and `fc.GetNumControlPoints()` - 1.
+
+**Returns**: 1 if the control point was updated, 0 otherwise.
+
+
+ Set the control point to the index selected by `newControlPoint`.  If `newControlPoint`
+ is not valid, or there is no ModuleCommand, nothing happens.
+ 
+
+***
 ## Crew Category
 
 
@@ -1477,6 +1530,16 @@
  Returns 1 if the crew in `seatNumber` has the 'BadS' trait.  Returns 0 if
  `seatNumber` is invalid or there is no crew in that seat, or the crew does
  not possess the 'BadS' trait.
+ 
+
+### fc.CrewConscious(double seatNumber)
+
+* `seatNumber`: The index of the seat to check.  Indices start at 0.  Use -1 to check the kerbal in the current seat.
+
+**Returns**: 1 if the crew member is conscious, 0 if the crew member is unconscious.
+
+
+ Returns 1 if the crew in `seatNumber` has passed out due to G-forces.
  
 
 ### fc.CrewEva(double seatNumber)
@@ -1894,6 +1957,15 @@
  Return the current specific impulse in seconds.
  
 
+### fc.CurrentRatedThrust()
+
+**Returns**: Thrust output, ranging from 0 to 1.
+
+
+ Returns the current thrust output relative to the
+ current stage's max rated thrust, from 0.0 to 1.0.
+ 
+
 ### fc.CurrentThrust(bool useThrottleLimits)
 
 **Returns**: Thrust output, ranging from 0 to 1.
@@ -1932,7 +2004,17 @@
 **Returns**: Remaining delta-V for this stage in m/s.
 
 
- Returns an estimate of the delta-V remaining for the current stage.
+ Returns an estimate of the delta-V remaining for the current stage.  This computation uses
+ the current ISP.
+ 
+
+### fc.DeltaVStageMax()
+
+**Returns**: Maximum delta-V for this stage in m/s.
+
+
+ Returns an estimate of the maximum delta-V for the current stage.  This computation uses
+ the current ISP.
  
 
 ### fc.EngineCountActive()
@@ -1966,11 +2048,62 @@
  Returns 1 if any currently-active engines have gimbals.  Returns 0 if no active engine has a gimbal.
  
 
+### fc.GetGimbalDeflectionX()
+
+**Returns**: A value in the range [-1, 1].
+
+
+ Returns the normalized (-1 to +1) gimbal deflection of unlocked gimbals along their local
+ X axis.
+
+ Note that if two engines are deflected in opposite directions during a roll
+ maneuver, this value could be zero.
+ 
+
+### fc.GetGimbalDeflectionY()
+
+**Returns**: A value in the range [-1, 1].
+
+
+ Returns the normalized (-1 to +1) gimbal deflection of unlocked gimbals along their local
+ Y axis.
+
+ Note that if two engines are deflected in opposite directions during a roll
+ maneuver, this value could be zero.
+ 
+
 ### fc.GetGimbalLimit()
 
 
  Returns the currently-configured limit of active gimbals, as set in the right-click part menus.
  This value ranges between 0 (no gimbal) and 1 (100% gimbal).
+ 
+
+### fc.GetGimbalPitch()
+
+**Returns**: 1 if active gimbals support pitch, 0 otherwise.
+
+
+ Returns 1 if any active, unlocked gimbals are configured to provide pitch control.
+ Returns 0 otherwise.
+ 
+
+### fc.GetGimbalRoll()
+
+**Returns**: 1 if active gimbals support roll, 0 otherwise.
+
+
+ Returns 1 if any active, unlocked gimbals are configured to provide roll control.
+ Returns 0 otherwise.
+ 
+
+### fc.GetGimbalYaw()
+
+**Returns**: 1 if active gimbals support yaw, 0 otherwise.
+
+
+ Returns 1 if any active, unlocked gimbals are configured to provide yaw control.
+ Returns 0 otherwise.
  
 
 ### fc.GetGimbalsActive()
@@ -2015,6 +2148,14 @@
 
 
  Returns the maximum specific impulse in seconds.
+ 
+
+### fc.MaxRatedThrustkN()
+
+**Returns**: Maximum thrust in kN
+
+
+ Returns the maximum rated thrust in kN for the active engines.
  
 
 ### fc.MaxThrustkN(bool useThrottleLimits)
@@ -2064,6 +2205,36 @@
  Locks or unlocks engine gimbals for the current stage.
  
 
+### fc.SetGimbalPitch(bool enable)
+
+* `enable`: If true, enables gimbal pitch control.  If false, disables gimbal pitch control.
+
+**Returns**: 1 if any gimbal pitch control changed, 0 otherwise.
+
+
+ Controls whether active, unlocked gimbals provide pitch control.
+ 
+
+### fc.SetGimbalRoll(bool enable)
+
+* `enable`: If true, enables gimbal roll control.  If false, disables gimbal roll control.
+
+**Returns**: 1 if any gimbal roll control changed, 0 otherwise.
+
+
+ Controls whether active, unlocked gimbals provide roll control.
+ 
+
+### fc.SetGimbalYaw(bool enable)
+
+* `enable`: If true, enables gimbal yaw control.  If false, disables gimbal yaw control.
+
+**Returns**: 1 if any gimbal yaw control changed, 0 otherwise.
+
+
+ Controls whether active, unlocked gimbals provide yaw control.
+ 
+
 ### fc.SetMultiModeEngineMode(bool runPrimary)
 
 * `runPrimary`: Selects the primary mode when true, the secondary mode when false.
@@ -2106,6 +2277,30 @@
 
 
  Toggles gimbal lock on/off for the current stage.
+ 
+
+### fc.ToggleGimbalPitch()
+
+**Returns**: 1 if any gimbal pitch control changed, 0 otherwise.
+
+
+ Toggles pitch control for active, unlocked gimbals.
+ 
+
+### fc.ToggleGimbalRoll()
+
+**Returns**: 1 if any gimbal roll control changed, 0 otherwise.
+
+
+ Toggles roll control for active, unlocked gimbals.
+ 
+
+### fc.ToggleGimbalYaw()
+
+**Returns**: 1 if any gimbal yaw control changed, 0 otherwise.
+
+
+ Toggles yaw control for active, unlocked gimbals.
  
 
 ### fc.ToggleMultiModeEngineMode()
@@ -2279,5 +2474,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:26 UTC on 5/Jan/2019.*
+*This documentation was automatically generated from source code at 21:23 UTC on 11/Jan/2019.*
 
