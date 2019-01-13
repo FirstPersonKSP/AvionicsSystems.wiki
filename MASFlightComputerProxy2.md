@@ -1539,6 +1539,29 @@
  if the variable does not exist yet.
  
 
+### fc.InitializePersistent(string persistentName, object value)
+
+* `persistentName`: The name of the persistent variable to initialize.
+* `value`: The new number or text string to use for this persistent.
+
+**Returns**: 1 if the persistent value was created, 0 if it already exists.
+
+
+ Set the persistent value in `persistentName` to `value`, but
+ only if the persistent value does not already exist.  If the
+ persistent already exists, this function does nothing.
+
+ This function can be used to replace a script construct like
+
+ ```Lua
+ if GetPersistentExists("MyPersistent") == 0 then
+   SetPersistent("MyPersistent", 42)
+ endif
+ ```
+
+ with a single initialization call.
+ 
+
 ### fc.SetBits(string persistentName, double bits)
 
 * `persistentName`: The name of the persistent variable to change.
@@ -2246,5 +2269,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:33 UTC on 5/Jan/2019.*
+*This documentation was automatically generated from source code at 16:09 UTC on 11/Jan/2019.*
 
