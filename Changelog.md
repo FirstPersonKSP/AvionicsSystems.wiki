@@ -60,5 +60,4 @@ For KSP 1.6.0-1.6.1, unreleased.
 ## Earlier Releases
 
 * [Releases for KSP 1.6.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.6.x)
-* [Releases for KSP 1.5.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.5.x)
-* [Releases for KSP 1.4.x and earlier](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.4.x-and-older)
+* [Releases for KSP 1.5.x and earlier](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.5.x-and-older)
