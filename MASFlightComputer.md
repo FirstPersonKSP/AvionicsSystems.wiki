@@ -127,7 +127,7 @@ In addition, a MAS AG action can contain any module and function from any mod.  
 
 There are two fields in a MAS_ACTION_GROUP:
 * **name**: Optional.  Defaults to "anonymous".  A name for the action group in case of configuration errors.
-* **id**: Required.  Any integer value of 10 or larger.  AG numbers do not need to be sequential.  Duplicate 'id' numbers are ignored - only the first MAS AG sharing the same 'id will be created.
+* **id**: Required.  Any integer value of 10 or larger (it is a 31 bit value, so the upper limit is in excess of 2000000000).  AG numbers do not need to be sequential.  Duplicate `id` numbers are ignored - only the first MAS AG sharing the same `id` will be created.
 
 There are four fields in an ACTION:
 * **name**: Optional.  Defaults to "anonymous".  A name for the action in case of configuration errors.
