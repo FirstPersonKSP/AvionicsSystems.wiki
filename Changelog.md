@@ -42,9 +42,11 @@ For KSP 1.6.0-1.6.1, unreleased.
 * KCT appears to interfere with MAS functionality.  Issue #221.
 
 #### Fixes
+* The GROUND_TRACK monitor feature works again.
 
 #### New Features
 * `fc.CircularOrbitSpeed(altitude)` returns the orbital speed in m/s to have a circular orbit at the specified altitude.
+* The Launch Site category provides information about the vessel's launch site.
 
 ## Earlier Releases
 
