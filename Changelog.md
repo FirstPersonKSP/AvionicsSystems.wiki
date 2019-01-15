@@ -44,6 +44,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 #### Fixes
 * The GROUND_TRACK monitor feature works again.
 * `engine.SetEnginesEnabled(engineId, true)` now works for `engineId` > 0.  Issue #229.
+* `fc.GForcesVertical()` has been changed again.  Maybe this time it's right.  Issue #229.
 
 #### New Features
 * `fc.CircularOrbitSpeed(altitude)` returns the orbital speed in m/s to have a circular orbit at the specified altitude.
