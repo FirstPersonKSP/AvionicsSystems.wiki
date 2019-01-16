@@ -41,6 +41,9 @@ For KSP 1.6.0-1.6.1, unreleased.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * KCT appears to interfere with MAS functionality.  Issue #221.
 
+#### Attention IVA Makers
+* MAS_swRotary_GenericIntLight now controls every interior light in an IVA.  It is no longer required to make custom switches for IVAs that use different light names, unless you want to have separate control over each light.
+
 #### Fixes
 * The GROUND_TRACK monitor feature works again.
 * `engine.SetEnginesEnabled(engineId, true)` now works for `engineId` > 0.  Issue #229.
@@ -49,6 +52,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 #### New Features
 * `fc.CircularOrbitSpeed(altitude)` returns the orbital speed in m/s to have a circular orbit at the specified altitude.
 * The Launch Site category provides information about the vessel's launch site.
+* `lightName` in INT_LIGHT is now optional.  When omitted, the prop will control every interior light.
 
 ## Earlier Releases
 
