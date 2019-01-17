@@ -33,7 +33,7 @@ For KSP 1.6.0-1.6.1, 13 January 2019.
 
 ## Under Development
 
-### MAS v0.94.0
+### MAS v0.93.1
 For KSP 1.6.0-1.6.1, unreleased.
 
 #### Known Issues
@@ -42,7 +42,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 * KCT appears to interfere with MAS functionality.  Issue #221.
 
 #### Attention IVA Makers
-* MAS_swRotary_GenericIntLight now controls every interior light in an IVA.  It is no longer required to make custom switches for IVAs that use different light names, unless you want to have separate control over each light.
+* MAS_swRotary_GenericIntLight now controls every interior light in an IVA.  It is no longer *required* to make custom switches for IVAs that use different light names, unless you want to have separate control over each light.  Use MAS_swRotary_PointLight_IntLight to control only the "Point light" interior light transforms (which is the previous behavior of GenericIntLight).
 
 #### Fixes
 * The GROUND_TRACK monitor feature works again.
