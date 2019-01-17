@@ -909,7 +909,7 @@ RPM_MODULE
 
 ## SUB_PAGE
 
-A Sub-Page node allows the MASMonitor page designer to create a library of commonly-used MAS_PAGE nodes.  This library can be shared by multiple pages, so that the designer can make edits to the sub-page and have those edits apply to all pages that use that sub-page.
+A Sub-Page node allows the MASMonitor page designer to create a library of commonly-used MAS_PAGE nodes.  This library can be shared by multiple pages, so that the designer can make edits to the sub-page and have those edits apply to all pages that use that sub-page.  A second benefit of a sub-page is that it allows an entire group of nodes to be moved by editing a single `position` field.  For an example, look at 'Orbit Map 640x320' in MOARdV/MFD/SubPage_Common.cfg.  There are 21 components in that sub-page, so repositioning the orbit map on a page requires a significant amount of editing if they're not contained in the sub-page.  Using the sub-page allows that entire component to be moved by editing a single `position`.
 
 The nodes that are added by a sub-page will be placed in order where the SUB_PAGE node occurs in the page.  That is, any node listed before the SUB_PAGE will be considered "below" the nodes of the sub-page, and any node listed after the SUB_PAGE will be "above" the nodes of the sub-page.
 
