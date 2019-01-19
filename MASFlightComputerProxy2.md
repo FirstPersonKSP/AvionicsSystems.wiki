@@ -949,6 +949,16 @@
  Returns the orbit's apoapsis (from datum) in meters.
  
 
+### fc.CircularOrbitSpeed(double altitude)
+
+* `altitude`: Altitude in meters
+
+**Returns**: The orbital speed in m/s needed for a circular orbit.
+
+
+ Returns the speed in m/s required to have a circular orbit at the provided altitude.
+ 
+
 ### fc.Eccentricity()
 
 
@@ -1482,6 +1492,27 @@
  only up to the specified maximum length.  If the persistent does not exist,
  it is created and initialized to `addon`.  If the persistent is a numeric value,
  it is converted to a string, and then `addon` is added.
+ 
+
+### fc.AppendPersistentDigit(string persistentName, double digit, double maxLength)
+
+* `persistentName`: The name of the persistent variable to change.
+* `digit`: An integer in the range [0, 9].
+* `maxLength`: The maximum number of digits that `persistentName` may contain.
+
+**Returns**: The new value.  If the number was not updated, the old value is returned.
+
+
+ Treat the persistent value `persistentName` as a number.  The integer `digit` is
+ appended to the end of the number, but only if the resulting string length remains
+ less than or equal to `maxLength`.
+
+ This behiavor mimics the effect of typing a number on a calculator or other numeric
+ input.  `digit` must be an integer between 0 and 9 (inclusive), or this function
+ has no effect.
+
+ This method does not support adding a decimal point.  The conventional `fc.AppendPersistent()`
+ must be used for that capability.
  
 
 ### fc.ClearBits(string persistentName, double bits)
@@ -2269,5 +2300,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:09 UTC on 11/Jan/2019.*
+*This documentation was automatically generated from source code at 13:49 UTC on 18/Jan/2019.*
 
