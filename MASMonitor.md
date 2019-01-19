@@ -682,6 +682,7 @@ NAVBALL
 	texture = JSI/RasterPropMonitor/Library/Components/NavBall/NavBall000
 	//position = 256, 256
 	size = 340, 340
+	//iconScale = 1.0
 	//opacity = 0.9
 	//variable = fc.GetBrakes()
 }
@@ -692,6 +693,7 @@ NAVBALL
 * **texture**: Required.  The texture that is applied to the navball model.
 * **position**: Optional.  Default the middle of the screen.  A displacement to move the navball on the screen.  The 'position' is the center of the navball.
 * **size**: Required.  Specifies the pixel width and height of the image. Note that the navball is rendered to a square, so using a non-square size here will distort the shape of the navball.
+* **iconScale**: Optional.  Default 1.0.  Controls the relative size of the icons on the navball.  An `iconScale` of 1.0 is approximately 1/6 the size of the navball.
 * **opacity**: Optional.  Defaults to 1.0.  Controls the alpha value of the navball. Setting this value less than one will make the navball partially transparent.
 * **variable**: Optional.  When present, the variable will control whether the navball is rendered or not.
 
