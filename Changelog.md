@@ -56,6 +56,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 * `lightName` in INT_LIGHT is now optional.  When omitted, the prop will control every interior light.
 * `fc.AppendPersistentDigit(persistentName, digit, maxLength)` allows a persistent to be treated as a numeric input.
 * `fc.ToggleResource(resourceId)` toggles the availability of resource containers holding a particular resource.
+* The [SUB_PAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#sub_page) MAS_PAGE node now supports nested `SUB_PAGE` entries.
 
 ## Earlier Releases
 
