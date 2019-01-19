@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 882 functions:
+**Master Function Index**, 885 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -409,6 +409,9 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **LandingTime():** `ke.LandingTime()` Returns the projected time of la... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#kelandingtime))
 * **LandingTime():** `mechjeb.LandingTime()` When the prediction computer is ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingtime))
 * **Latitude():** `fc.Latitude()` Return the vessel's latitude. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclatitude))
+* **LaunchSiteLatitude():** `nav.LaunchSiteLatitude()` The latitude of the vessel's lau... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navlaunchsitelatitude))
+* **LaunchSiteLongitude():** `nav.LaunchSiteLongitude()` The longitude of the vessel's la... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navlaunchsitelongitude))
+* **LaunchSiteName():** `nav.LaunchSiteName()` The name of the vessel's launch ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navlaunchsitename))
 * **Lift():** `fc.Lift()` Returns the lift force on the ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fclift))
 * **LiftForce():** `far.LiftForce()` Return the total force applied t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farliftforce))
 * **LiftUpForce():** `fc.LiftUpForce()` Returns the force of lift oppose... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcliftupforce))
@@ -969,4 +972,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 14:13 UTC on 19/Jan/2019.*
+*This documentation was automatically generated from source code at 19:44 UTC on 19/Jan/2019.*
