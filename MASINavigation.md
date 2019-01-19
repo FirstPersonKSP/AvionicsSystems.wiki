@@ -273,6 +273,24 @@
  The Launch Site category contains information about the vessel's launch site.
  
 
+### nav.LaunchSiteLatitude()
+
+
+ The latitude of the vessel's launch site.
+ 
+
+### nav.LaunchSiteLongitude()
+
+
+ The longitude of the vessel's launch site.
+ 
+
+### nav.LaunchSiteName()
+
+
+ The name of the vessel's launch site.
+ 
+
 ***
 ## Radio Navigation Category
 
@@ -696,5 +714,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:01 UTC on 13/Jan/2019.*
+*This documentation was automatically generated from source code at 19:44 UTC on 19/Jan/2019.*
 
