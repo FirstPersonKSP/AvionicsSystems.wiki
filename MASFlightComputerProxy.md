@@ -383,10 +383,16 @@
  detailed explanation of the attitude references.
  
 
+### fc.GetAscentPilotActive()
+
+
+ Returns 1 if the MAS ascent autopilot is active, 0 if it is idle.
+ 
+
 ### fc.GetManeuverPilotActive()
 
 
- Returns 1 if the maneuver autopilot is active, 0 if it is idle.
+ Returns 1 if the MAS maneuver autopilot is active, 0 if it is idle.
  
 
 ### fc.GetPilotActive()
@@ -2474,5 +2480,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 21:23 UTC on 11/Jan/2019.*
+*This documentation was automatically generated from source code at 14:40 UTC on 16/Jan/2019.*
 
