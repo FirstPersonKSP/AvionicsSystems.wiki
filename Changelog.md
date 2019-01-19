@@ -55,6 +55,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 * The Launch Site category provides information about the vessel's launch site.
 * `lightName` in INT_LIGHT is now optional.  When omitted, the prop will control every interior light.
 * `fc.AppendPersistentDigit(persistentName, digit, maxLength)` allows a persistent to be treated as a numeric input.
+* `fc.ToggleResource(resourceId)` toggles the availability of resource containers holding a particular resource.
 
 ## Earlier Releases
 
