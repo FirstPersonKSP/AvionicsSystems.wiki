@@ -52,7 +52,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 
 #### New Features
 * `fc.CircularOrbitSpeed(altitude)` returns the orbital speed in m/s to have a circular orbit at the specified altitude.
-* The Launch Site category provides information about the vessel's launch site.
+* The [Launch Site](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#launch-site-category) category provides information about the vessel's launch site.
 * `lightName` in INT_LIGHT is now optional.  When omitted, the prop will control every interior light.
 * `fc.AppendPersistentDigit(persistentName, digit, maxLength)` allows a persistent to be treated as a numeric input.
 * `fc.ToggleResource(resourceId)` toggles the availability of resource containers holding a particular resource.
