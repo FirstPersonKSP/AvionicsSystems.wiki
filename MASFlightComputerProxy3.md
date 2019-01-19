@@ -601,6 +601,17 @@
  Note that this will toggle *all* resource containers on the vessel.
  
 
+### fc.ToggleResourceLock(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+
+**Returns**: 1 if the resource is present on the vessel, 0 otherwise.
+
+
+ Toggles the lock / unlock state of each resource container for `resourceId`.
+ Locked resources are unlocked, unlocked resources are locked.
+ 
+
 ### fc.VesselPowered()
 
 **Returns**: 1 if there is ElectricCharge, 0 otherwise.
@@ -844,7 +855,10 @@
 ## Science Category
 
 
- The Science category provides interaction with both science experiments and categories of science.
+ The Science category provides interaction with both science experiments and categories of science experiments.
+
+ The `Experiment` functions interact with individual experiments on the vessel, such as a Crew Report in the
+ Command Pod.  The `ScienceType` functions interact with categories of experiments.
 
  **NOTE:** This feature is under development.  It is not feature complete.
  
@@ -860,7 +874,7 @@
 
  * +1: Experiment has run, results are available.
  *  0: Experiment has not run, or invalid `experimentId`
- * -1: Experiment has run, results have been transmitted. *Not yet implemented*
+ * -1: Experiment has run, results have been transmitted.
  
 
 ### fc.ExperimentType(double experimentId)
@@ -881,6 +895,26 @@
 
 
  Returns the total number of science experiments aboard the vessel.
+ 
+
+### fc.ScienceType(double scienceTypeId)
+
+* `scienceTypeId`: An integer between 0 and `fc.ScienceTypeTotal()` - 1.
+
+**Returns**: The name of the experiment type, or an empty string.
+
+
+ Returns the type of experiment recorded as category `scienceTypeId`.
+
+ Returns an empty string if `scienceTypeId` does not refer to a valid category.
+ 
+
+### fc.ScienceTypeTotal()
+
+**Returns**: An integer 0 or larger.
+
+
+ Returns the total number of categories of science experiments aboard the vessel.
  
 
 ***
@@ -2453,5 +2487,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:50 UTC on 13/Jan/2019.*
+*This documentation was automatically generated from source code at 14:13 UTC on 19/Jan/2019.*
 
