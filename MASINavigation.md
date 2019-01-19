@@ -3,6 +3,7 @@
 ## Contents
 
 * [General Navigation](#general-navigation-category)
+* [Launch Site](#launch-site-category)
 * [Radio Navigation](#radio-navigation-category)
 * [Waypoint Navigation](#waypoint-navigation-category)
 
@@ -263,6 +264,13 @@
 
  return fc.BodyTerrainHeight(-1, lat, lon)
  ```
+ 
+
+***
+## Launch Site Category
+
+
+ The Launch Site category contains information about the vessel's launch site.
  
 
 ***
@@ -688,5 +696,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:38 UTC on 9/Jan/2019.*
+*This documentation was automatically generated from source code at 22:01 UTC on 13/Jan/2019.*
 
