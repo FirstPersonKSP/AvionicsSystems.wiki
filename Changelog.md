@@ -30,6 +30,11 @@ For KSP 1.6.0-1.6.1, 19 January 2019.
 ### MAS v0.93.2
 For KSP 1.6.0-1.6.1, unreleased.
 
+#### New Features
+* `fc.Select(condition, trueValue, falseValue)` accepts numeric values for 'condition' as well as boolean values.
+* `fc.BoolToNumber(condition)` returns 1 if 'condition' is true, 0 otherwise.  Issue #237.
+* More props, including the initial pages for a new integrated MFD system (it's not complete).
+
 ## Earlier Releases
 
 * [Releases for KSP 1.6.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.6.x)
