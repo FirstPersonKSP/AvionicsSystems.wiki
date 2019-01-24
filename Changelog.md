@@ -7,6 +7,7 @@ For KSP 1.6.0-1.6.1, 19 January 2019.
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * KCT appears to interfere with MAS functionality.  Issue #221.
+* MAS Autopilot has a tendency to overshoot.  It needs tuning.  Issue #234.
 
 #### Attention IVA Makers
 * MAS_swRotary_GenericIntLight now controls every interior light in an IVA.  It is no longer *required* to make custom switches for IVAs that use different light names, unless you want to have separate control over each light.  Use MAS_swRotary_PointLight_IntLight to control only the "Point light" interior light transforms (which is the previous behavior of GenericIntLight).
@@ -29,6 +30,12 @@ For KSP 1.6.0-1.6.1, 19 January 2019.
 
 ### MAS v0.93.2
 For KSP 1.6.0-1.6.1, unreleased.
+
+#### Known Issues
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* KCT appears to interfere with MAS functionality.  Issue #221.
+* MAS Autopilot has a tendency to overshoot.  It needs tuning.  Issue #234.
 
 #### New Features
 * `fc.Select(condition, trueValue, falseValue)` accepts numeric values for 'condition' as well as boolean values.
