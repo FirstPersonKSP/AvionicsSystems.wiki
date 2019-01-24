@@ -40,10 +40,14 @@ For KSP 1.6.0-1.6.1, unreleased.
 #### ATTENTION
 * The MAS feature that adds optional custom waypoints for ground stations and radio navigation beacons will be removed in v0.94.0.  If you have activated either of these features, you should deactivate them before installing v0.94.0.  MAS v0.94.0 will include new functions to target ground stations or nav beacons without cluttering the custom waypoints database.
 
+#### Fixes
+* Missing first menu entry, and NREs with 0-sized menus, have been fixed.  Issue #235.
+
 #### New Features
 * `fc.Select(condition, trueValue, falseValue)` accepts numeric values for 'condition' as well as boolean values.
 * `fc.BoolToNumber(condition)` returns 1 if 'condition' is true, 0 otherwise.  Issue #237.
 * More props, including the initial pages for a new integrated MFD system (it's not complete).
+* `fc.TargetAxialDistance()`, `fc.TargetAxialVelocity()`, and `fc.TargetAxialAngle()` provide another representation of target-relative position.  Issue #233.
 
 ## Earlier Releases
 
