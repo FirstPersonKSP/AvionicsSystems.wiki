@@ -48,6 +48,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 * `fc.BoolToNumber(condition)` returns 1 if 'condition' is true, 0 otherwise.  Issue #237.
 * More props, including the initial pages for a new integrated MFD system (it's not complete).
 * `fc.TargetAxialDistance()`, `fc.TargetAxialVelocity()`, and `fc.TargetAxialAngle()` provide another representation of target-relative position.  Issue #233.
+* `fc.FlightPathAngle(altitude)` returns the angle between the horizon and the orbital vector at the provided altitude.  Issue #233.
 
 ## Earlier Releases
 
