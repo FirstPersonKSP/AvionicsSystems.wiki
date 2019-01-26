@@ -8,7 +8,7 @@ For KSP 1.6.0-1.6.1, 26 January 2019.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * KCT appears to interfere with MAS functionality.  Issue #221.
 * MAS Autopilot heading control has a tendency to overshoot.  It needs tuning.  Issue #234.
-* KSP resets the reference transform when switching seats in IVA.  Issue #241.
+* KSP resets the reference transform when switching seats in IVA.  Issue #243.
 
 #### ATTENTION
 * The MAS feature that adds optional custom waypoints for ground stations and radio navigation beacons **will be removed** in v0.94.0.  If you have activated either of these features, you should deactivate them before installing v0.94.0.  MAS v0.94.0 will include new functions to target ground stations or nav beacons without cluttering the custom waypoints database.
@@ -38,7 +38,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * KCT appears to interfere with MAS functionality.  Issue #221.
 * MAS Autopilot heading control has a tendency to overshoot.  It needs tuning.  Issue #234.
-* KSP resets the reference transform when switching seats in IVA.  Issue #241.
+* KSP resets the reference transform when switching seats in IVA.  Issue #243.
 
 ## Earlier Releases
 
