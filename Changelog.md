@@ -33,6 +33,9 @@ For KSP 1.6.0-1.6.1, 26 January 2019.
 ### MAS v0.94.0
 For KSP 1.6.0-1.6.1, unreleased.
 
+#### ATTENTION PROP MAKERS
+* `fc.SetHeading(reference, heading, pitch, roll)` is deprecated.  It will be removed in a future update.  Instead, please use `fc.EngageAttitudePilot(reference, heading, pitch, roll)`.
+
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
