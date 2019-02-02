@@ -85,7 +85,7 @@
 **Returns**: ΔV in m/s, or 0 if no node is scheduled.
 
 
- Delta-V of the next scheduled node.
+ Delta-V remaining for the next scheduled node.
  
 
 ### fc.ManeuverNodeDVNormal()
@@ -210,6 +210,15 @@
 
  Returns the time to the next SoI transition in the scheduled maneuver, in seconds.  If the planned orbit does not change
  SoI, or no node is scheduled, returns 0.
+ 
+
+### fc.ManeuverNodeTotalDV()
+
+**Returns**: ΔV in m/s, or 0 if no node is scheduled.
+
+
+ Total Delta-V required for the next scheduled node.  This value does not account for any
+ maneuvering.
  
 
 ***
@@ -499,7 +508,7 @@
 
 
  Converts the supplied RGB value into a MAS text color tag
- (eg, `fc.HexColor(255, 255, 0)` returns "[#ffff00]").
+ (eg, `fc.ColorTag(255, 255, 0)` returns "[#ffff00]").
  This value is slightly more efficient if you do not need to
  change the alpha channel.
 
@@ -515,7 +524,7 @@
 
 
  Converts the supplied RGBA value into a MAS text color tag
- (eg, `fc.HexColor(255, 255, 0, 255)` returns "[#ffff00ff]").
+ (eg, `fc.ColorTag(255, 255, 0, 255)` returns "[#ffff00ff]").
 
  All values are clamped to the range 0 to 255.
  
@@ -1036,6 +1045,22 @@
 
  Returns the angle of attack of the vessel.  If FAR is installed,
  FAR's results are used.
+ 
+
+### fc.FlightPathAngle(double altitude)
+
+* `altitude`: The altitude above datum / sea level, in meters, at which the angle will be computed.
+
+**Returns**: The flight path angle, in degrees, or 0.
+
+
+ Returns the angle between the prograde vector of the orbit and the horizon when
+ the vessel crosses the specified altitude.  If an invalid altitude is specified,
+ returns 0.
+
+ This computation is based on unpowered flight, and it does not account for any effects
+ caused by atmospheric lift.  It also does not account for surface-relative motion, so it
+ is not a good indicator for impact angle.
  
 
 ### fc.Heading()
@@ -2300,5 +2325,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:49 UTC on 18/Jan/2019.*
+*This documentation was automatically generated from source code at 15:08 UTC on 2/Feb/2019.*
 
