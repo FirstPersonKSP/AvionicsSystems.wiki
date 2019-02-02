@@ -44,13 +44,15 @@ Additionally, custom radio navigation beacons may be added using `MAS_NAVAID` co
 
 ## Using MAS for Players
 
-There are several options available on the [[MAS Settings]] page, which is accessible from the Space Center scene.  Some of these options may help on lower-performance computers, while others can be used to enhance IVA game play (such as adding custom waypoints for MAS radio navigation beacons, or adding custom waypoints for the stock Ground Stations).
+There are several options available on the [[MAS Settings]] page, which is accessible from the Space Center scene.  Some of these options may help on lower-performance computers.
 
 There are guides available (still in progress) for the modern MFDs included in MAS:  
 
 * [[MFD2 Operations Guide]]
 * [[kOS Terminal Operations Guide]]
 * [[Operations Manual FDAI]]
+
+Another good introduction to gameplay using a MAS IVA can be found at the [MOARdVPlus Wiki](https://github.com/MOARdV/MOARdVPlus/wiki).
 
 ## Development Builds
 
@@ -81,7 +83,7 @@ While most of the gameplay experience with MAS takes place in the IVA, there are
 * [[MASRadar]] - This part module provides a simple automatic target selection feature.  It has context menu controls, allowing it to be used without being in IVA.
 * [[MASThrustReverser]] - This part module is a simple module used to help MAS identify animations that behave as thrust reversers on engines that use them.
 
-A key feature in MAS is the [MAS Action Group](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer#mas_action_group) (MAS AG).  The MAS AG allows an IVA maker to create a highly customized gameplay experience for a particular IVA when used with a mod's parts.  For instance, the MAS Apollo IVA is designed specifically for use with the Bluedog Design Bureau's Apollo/Saturn (Kane/Sarnus) parts.  The IVA has bespoke switches that connect to specific parts in the mod, giving the player a much more detailed immersive gameplay environment.  The MAS AG allows the IVA and prop creator to design an IVA around a specific set of parts, and tie control of those parts to specific switches, without requiring the player to configure his or her vessel correctly.
+A key feature in MAS is the [MAS Action Group](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer#mas_action_group) (MAS AG).  The MAS AG allows an IVA maker to create a highly customized gameplay experience for a particular IVA when used with a mod's parts.  For instance, the [MAS Apollo IVA](https://github.com/MOARdV/MOARdVPlus) is designed specifically for use with the Bluedog Design Bureau's Apollo/Saturn (Kane/Sarnus) parts.  The IVA has bespoke switches that connect to specific parts in the mod, giving the player a much more detailed immersive gameplay environment.  The MAS AG allows the IVA and prop creator to design an IVA around a specific set of parts, and tie control of those parts to specific switches, without requiring the player to configure his or her vessel correctly.
 
 ## Getting Started for Prop Makers
 
@@ -111,7 +113,7 @@ MAS uses two prop modules to provide functionality in IVA, and one to extend sto
 
 ### Avionics Systems Function Documentation
 
-This documentation is automatically generated from the source code.  In addition to the detailed listing below, there is the [[Index of Functions]] that lists all functions / methods / variables available in MAS in a single, alphabetized index (close to 800 functions as of July 2018). Generally, I update the wiki documentation at about the same time that I update the source code.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
+This documentation is automatically generated from the source code.  In addition to the detailed listing below, there is the [[Index of Functions]] that lists all functions / methods / variables available in MAS in a single, alphabetized index (surpassing 900 functions in January 2019). Generally, I update the wiki documentation at about the same time that I release an update.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
 
 * [[MASFlightComputerProxy]], [[MASFlightComputerProxy2]], and [[MASFlightComputerProxy3]] - `fc` - The interface with the core Flight Computer module.  The module is split across three pages, grouped by category.
 * [[MASIChatterer]] - `chatterer` - The interface with the Chatterer mod.
@@ -134,4 +136,4 @@ Available fonts (for use on [[MASMonitor]] displays, and for [[MASComponent]] TE
 
 ## Credits
 
-MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  MOARdV thanks Alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS a much better mod.  MOARdV also thanks DeputyLOL, theonegalen, dragon01, and snakeru for feedback during this mod's development.
+MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  The prop documentation in the Documents folder are also the work of alexustas.  MOARdV thanks alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS a much better mod.  MOARdV also thanks DeputyLOL, theonegalen, dragon01, and snakeru for feedback during this mod's development.
