@@ -582,7 +582,7 @@
 
 
  Get the custom waypoint index of the current waypoint.  If there is no active
- waypoint, or the current waypoint is not a custom waypoint, return -1.
+ waypoint, or the current waypoint is not in the custom waypoint database, return -1.
  
 
 ### nav.SetWaypoint(double waypointIndex)
@@ -592,10 +592,38 @@
 **Returns**: 1 if a waypoint was selected, 0 otherwise.
 
 
- Set the stock waypoint system to the waypoint number selected.
+ Set the stock waypoint system to the custom waypoint selected by `waypointIndex`.
 
  A negative value, or a value equal to or greater than `nav.GetWaypointCount()`
  will clear the current waypoint.
+ 
+
+### nav.SetWaypointToGroundStation(double dsnIndex)
+
+* `dsnIndex`: A value between 0 and `fc.GroundStationCount()` - 1.
+
+**Returns**: 1 if the waypoint was updated, 0 otherwise.
+
+
+ Select the ground station identified by `dsnIndex` as the current
+ navigation waypoint.
+
+ If `dsnIndex` is not a valid ground station, the waypoint system is
+ not updated.
+ 
+
+### nav.SetWaypointToLandingSite(double siteIndex)
+
+* `siteIndex`: A value between 0 and `mechjeb.GetLandingSiteCount()` - 1.
+
+**Returns**: 1 if the waypoint was updated, 0 otherwise.
+
+
+ Select the MechJeb landing site identified by `siteIndex` as the current
+ navigation waypoint.
+
+ If `siteIndex` is not a valid landing site, the waypoint system is
+ not updated.
  
 
 ### nav.SetWaypointToLaunchSite()
@@ -614,7 +642,8 @@
 **Returns**: 1 if a waypoint is active, 0 otherwise.
 
 
- Returns 1 if there is a waypoint active.
+ Returns 1 if there is a waypoint active.  If the waypoint is a custom waypoint, its index can
+ be queried using `fc.GetWaypointIndex()`.
  
 
 ### nav.WaypointAltitude(double waypointIndex)
@@ -703,7 +732,7 @@
 
 * `waypointIndex`: The waypoint to name, or -1 to select the current active waypoint.
 
-**Returns**: The name of the waypoint, or an empty string.
+**Returns**: The name of the waypoint, or an empty string, or "Unknown".
 
 
  Returns the name of waypoint identified by waypointIndex.
@@ -711,8 +740,11 @@
  If waypointIndex is -1, returns the name of the active waypoint.
  If waypointIndex is between 0 and `nav.GetWaypointCount()`, returns that
  waypoint's name.  Otherwise, returns an empty string.
+
+ If the waypoint was selected by another mod, and it is not in the stock
+ waypoint database, this function may return "Unknown".
  
 
 ***
-*This documentation was automatically generated from source code at 19:44 UTC on 19/Jan/2019.*
+*This documentation was automatically generated from source code at 19:16 UTC on 28/Jan/2019.*
 
