@@ -322,6 +322,58 @@
  the attitude control pilot is disengaged, the other autopilot is also disengaged.
  
 
+### fc.EngageAttitudePilot(double reference)
+
+* `reference`: Reference vector, as described in the summary.
+
+**Returns**: 1 if the pilot was engaged, otherwise 0.
+
+
+ Engage the MAS Attitude Control Pilot to hold the vessel's heading towards
+ the reference direction vector.  The `reference` field must be one of:
+
+ * 0 - Inertial Frame
+ * 1 - Orbital Prograde
+ * 2 - Orbital Prograde Horizontal
+ * 3 - Surface Prograde
+ * 4 - Surface Prograde Horizontal
+ * 5 - Surface North
+ * 6 - Target
+ * 7 - Target Prograde
+ * 8 - Target Orientation
+ * 9 - Maneuver Node
+ * 10 - Sun
+
+ This version does not care about the specific vessel orientation.
+ 
+
+### fc.EngageAttitudePilot(double reference, double heading, double pitch, double roll)
+
+* `reference`: Reference attitude, as described in the summary.
+* `heading`: Heading (yaw) relative to the reference attitude.
+* `pitch`: Pitch relative to the reference attitude.
+* `roll`: Roll relative to the reference attitude.
+
+**Returns**: 1 if the SetHeading command succeeded, 0 otherwise.
+
+
+ Engages SAS and sets the vessel's heading based on the reference attitude, heading, pitch, and roll.
+ The reference attitude is one of the following:
+
+ * 0 - Inertial Frame - the universe's inertial frame of reference, relative to no bodies or vessels.
+ * 1 - Orbital Prograde - The orbital prograde direction with Radial Out up.
+ * 2 - Orbital Prograde Horizontal - The orbital prograde direction with a surface-relative up.
+ * 3 - Surface Prograde - The surface prograde direction with Radial Out up.
+ * 4 - Surface Prograde Horizontal - The surface prograde direction with a surface-relative up.
+ * 5 - Surface North - Local planetary north with a surface-relative up.
+ * 6 - Target - Pointed towards the target with an up direction based on Radial Out.
+ * 7 - Target Relative Prograde - Target-relative prograde with an up direction based on Radial Out.
+ * 8 - Target Orientation - target's "forward" and "up" directions (for celestial bodies, this
+ is an arbitrary direction).
+ * 9 - Maneuver Node - towards the maneuver node, with up based on Radial Out.
+ * 10 - Sun - towards the Sun, with an inertial reference frame "up".
+ 
+
 ### fc.GetAttitudePilotActive()
 
 **Returns**: 1 if the attitude control pilot is active, 0 otherwise.
@@ -464,8 +516,8 @@
  the attitude pilot (such as the launch pilot), switching off the attitude
  pilot will disengage the other pilot as well.
 
- **CAUTION:** If the attitude system has not been initialized, it defaults to an inertial reference
- attitude, which will cause problems during launch or reentry.
+ **CAUTION:** If the attitude system has not been initialized, it defaults to a orbital
+ prograde, which may not be desired.
  
 
 ### fc.ToggleManeuverPilot()
@@ -806,13 +858,34 @@
 ## Brakes Category
 
 
- Variables related to a vessel's brakes are in this category.
+ Variables related to a vessel's brakes and air brakes are in this category.
  
 
 ### fc.BrakesHasActions()
 
 
  Returns 1 if the brakes action group has at least one action assigned to it.
+ 
+
+### fc.GetAirBrakeCount()
+
+**Returns**: 0 or more.
+
+
+ Returns the number of air brakes installed on the vessel.
+
+ Air brakes are defined as parts that have ModuleAeroSurface installed.
+ 
+
+### fc.GetAirBrakes()
+
+**Returns**: 1 for air brakes deployed, 0 for no air brakes deployed, or no air brakes.
+
+
+ Returns 1 if any air brakes are deployed.  Returns 0 if no air brakes are deployed.
+
+ A future update *may* return a number between 0 and 1 to report the amount of
+ brake deployment.
  
 
 ### fc.GetBrakeForce()
@@ -841,6 +914,14 @@
  Sets the brake force setting of all wheel brakes installed on the vessel.
  
 
+### fc.SetAirBrakes(bool active)
+
+**Returns**: 1 if air brakes are now deployed, 0 if they are now retracted or if there are no air brakes.
+
+
+ Set the state of the air brakes.
+ 
+
 ### fc.SetBrakes(bool active)
 
 * `active`: Sets the state of the brakes
@@ -849,6 +930,14 @@
 
 
  Set the brake action group to the specified state.
+ 
+
+### fc.ToggleAirBrakes()
+
+**Returns**: 1 if air brakes are now deployed, 0 if they are now retracted or if there are no air brakes.
+
+
+ Toggle the state of the air brakes.
  
 
 ### fc.ToggleBrakes()
@@ -876,6 +965,16 @@
  Returns the name of the camera (if any) attached to the current reference docking port.
  If the reference transform is not a docking port, or there is no camera on the reference
  docking port, an empty string is returned.
+ 
+
+### fc.ActiveDockingPortCameraIndex()
+
+**Returns**: The index between 0 and `fc.CameraCount()` - 1, or -1 if there is no camera on the current docking port, or a docking port camera is not active.
+
+
+ Returns the index of the camera (if any) attached to the current reference docking port.
+ If the reference transform is not a docking port, or there is no camera on the reference
+ docking port, -1 is returned.
  
 
 ### fc.AddFoV(double index, double deltaFoV)
@@ -1196,7 +1295,8 @@
 ## CommNet Category
 
 
- Variables related to CommNet connectivity are in this category.
+ Functions related to CommNet connectivity are in this category, as are functions
+ related to the Kerbal Deep Space Network ground stations.
  
 
 ### fc.AntennaCount()
@@ -1353,6 +1453,52 @@
 
 
  Returns the signal strength of the CommNet signal.
+ 
+
+### fc.GroundStationAltitude(double dsnIndex)
+
+* `dsnIndex`: A value between 0 and `fc.GroundStationCount()` - 1.
+
+**Returns**: The altitude of the station, or 0 if an invalid station index was specified.
+
+
+ Returns the altitude of the selected ground station.
+ 
+
+### fc.GroundStationCount()
+
+
+ Returns the number of ground stations in the Kerbal deep space network.
+ 
+
+### fc.GroundStationLatitude(double dsnIndex)
+
+* `dsnIndex`: A value between 0 and `fc.GroundStationCount()` - 1.
+
+**Returns**: The latitude of the station, or 0 if an invalid station index was specified.
+
+
+ Returns the latitude of the selected ground station.
+ 
+
+### fc.GroundStationLongitude(double dsnIndex)
+
+* `dsnIndex`: A value between 0 and `fc.GroundStationCount()` - 1.
+
+**Returns**: The longitude of the station, or 0 if an invalid station index was specified.
+
+
+ Returns the longitude of the selected ground station.
+ 
+
+### fc.GroundStationName(double dsnIndex)
+
+* `dsnIndex`: A value between 0 and `fc.GroundStationCount()` - 1.
+
+**Returns**: The name of the station, or an empty string if an invalid station index was specified.
+
+
+ Returns the name of the selected ground station.
  
 
 ### fc.SetAntenna(bool deploy)
@@ -2365,6 +2511,15 @@
  and wheels may be simply called "landing gear" in the descriptions.
  
 
+### fc.DeployableGearCount()
+
+**Returns**: Number of deployable gear, or 0.
+
+
+ Returns the number of deployable landing gear on the craft.
+ this function only counts the parts using ModuleWheelDeployment.
+ 
+
 ### fc.GearBrokenCount()
 
 **Returns**: The number of landing gear that are broken.
@@ -2379,7 +2534,7 @@
 **Returns**: Number of gear, or 0.
 
 
- Returns the number of wheels / landing gear installed on the craft.  This counts all
+ Returns the number of wheels / landing gear installed on the craft.  This function counts all
  landing gear and wheels, including those that do not deploy.
  
 
@@ -2480,5 +2635,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:40 UTC on 16/Jan/2019.*
+*This documentation was automatically generated from source code at 16:44 UTC on 2/Feb/2019.*
 
