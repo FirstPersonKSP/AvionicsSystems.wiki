@@ -863,6 +863,59 @@
  **NOTE:** This feature is under development.  It is not feature complete.
  
 
+### fc.ExperimentBiome(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: The name of the biome, or an empty string.
+
+
+ Returns the name of the biome where the experiment `experimentId` was conducted.
+
+ If `experimentId` does not refer to a valid experiment, or if the selected experiment
+ has not been run, or a biome does not apply (such as when in orbit), an empty string is returned.
+ 
+
+### fc.ExperimentDataSize(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: The data size of the experiment, in Mits, or 0.
+
+
+ Returns the size of the data for experiment `experimentId`.
+
+ If `experimentId` is an invalid experiment id, or the experiment has not run,
+ returns 0.
+ 
+
+### fc.ExperimentScienceValue(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: The science value of the experiment, or 0.
+
+
+ Returns the science value of the experiment selected by `experimentId`.
+
+ If `experimentId` is not a valid experiment, or the experiment has not been run,
+ returns 0.  It will also return 0 if the stored experiment has no science value,
+ of course.
+ 
+
+### fc.ExperimentSituation(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: The name of the biome, or an empty string.
+
+
+ Returns the name of the situation where the experiment `experimentId` was conducted.
+
+ If `experimentId` does not refer to a valid experiment, or if the selected experiment
+ has not been run, or a situaion does not apply, an empty string is returned.
+ 
+
 ### fc.ExperimentStatus(double experimentId)
 
 * `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
@@ -875,6 +928,16 @@
  * +1: Experiment has run, results are available.
  *  0: Experiment has not run, or invalid `experimentId`
  * -1: Experiment has run, results have been transmitted.
+ 
+
+### fc.ExperimentTransmissionScalar(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: The data transmission scalar, or 0 if an invalid `experimentid` is supplied.
+
+
+ Returns the data transmission scalar for the experiment `experimentId`.
  
 
 ### fc.ExperimentType(double experimentId)
@@ -895,6 +958,41 @@
 
 
  Returns the total number of science experiments aboard the vessel.
+ 
+
+### fc.ReviewExperiment(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: 1 if the experiment review dialog was launched, 0 otherwise.
+
+
+ Trigger the stock "Review Science" dialog for the given experiment.
+
+ If the experiment has not been run, or `experimentId` selects an
+ invalid experiment, nothing happens.
+ 
+
+### fc.RunExperiment(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: 1 if the experiment was run, 0 if it was not.
+
+
+ Run the selected experiment.
+
+ If the experiment has already been run, this function has no effect.
+
+ Note that the science dialog is displayed after running an experiment.
+ 
+
+### fc.ScienceContainerCount()
+
+**Returns**: The number of science containers.
+
+
+ Returns the number of science containers (ModuleScienceContainer) on the vessel.
  
 
 ### fc.ScienceType(double scienceTypeId)
@@ -1422,6 +1520,42 @@
 
  Returns the raw angle between the target and the nose of the vessel,
  or 0 if there is no target.
+ 
+
+### fc.TargetAxialAngle()
+
+**Returns**: Axial angle in degrees, or 0 if there is no target.
+
+
+ Returns the geometric angle of the target's position when projected onto the vessel's
+ X/Y plane.
+
+ Combined with `fc.TargetAxialDistance()`, this angle can be used to determine where the
+ target is relative to the vessel's nose.  The angle and distance can also be used to
+ compute `fc.TargetDistanceX()` and `fc.TargetDistanceY()`.
+
+ An angle of 0 indicates the target lies directly along the +X axis.  An angle of
+ 90 indicates it lies on the +Y axis.
+ 
+
+### fc.TargetAxialDistance()
+
+**Returns**: Axial displacement in meters, or 0 if there is no target.
+
+
+ Returns the axial displacement of the target relative to the nose of the vessel.
+
+ The axial displacement
+ indicates how far away the target is from a line extending directly from the front of the vessel
+ (or from the current reference part / docking port).
+ 
+
+### fc.TargetAxialVelocity()
+
+**Returns**: Axial velocity in m/s, or 0 if there is no target.
+
+
+ Returns the relative axial velocity of the target relative to the nose of the vessel.
  
 
 ### fc.TargetApoapsis()
@@ -2371,6 +2505,16 @@
  dumped in this region until I figured out where to put them.
  
 
+### fc.BoolToNumber(bool condition)
+
+* `condition`: The condition to test
+
+**Returns**: 1 if `condition` is true, 0 if it is false.
+
+
+ Returns 1 if `condition` is true, 0 if it is false.
+ 
+
 ### fc.Remap(double value, double bound1, double bound2, double map1, double map2)
 
 * `value`: An input number
@@ -2402,8 +2546,9 @@
  `trueValue` and `falseValue` may be numbers or strings.  They do not *have* to
  be the same type.
 
- `condition` must be a boolean value.  For example, `fc.GetActionGroup(0)` returns
- a number.  To make it a boolean, you would need to use `fc.GetActionGroup(0) == 1`.
+ `condition` may be either a boolean value or a number.  If it a a number, then
+ `trueValue` is returned if `condition` is greater than zero.  `falseValue` is
+ returned if `condition` is equal to or less than zero.
  
 
 ### fc.Select(double condition, object negativeValue, object zeroValue, object positiveValue)
@@ -2487,5 +2632,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:13 UTC on 19/Jan/2019.*
+*This documentation was automatically generated from source code at 22:38 UTC on 30/Jan/2019.*
 
