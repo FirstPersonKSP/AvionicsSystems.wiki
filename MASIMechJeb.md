@@ -5,6 +5,7 @@
 * [MechJeb General](#mechjeb-general-category)
 * [MechJeb Ascent Autopilot and Guidance](#mechjeb-ascent-autopilot-and-guidance-category)
 * [MechJeb Landing Autopilot and Computer](#mechjeb-landing-autopilot-and-computer-category)
+* [MechJeb Landing Sites](#mechjeb-landing-sites-category)
 * [MechJeb Maneuver Planner and Node Executor](#mechjeb-maneuver-planner-and-node-executor-category)
 * [MechJeb Performance](#mechjeb-performance-category)
 * [MechJeb Rendezvous Autopilot](#mechjeb-rendezvous-autopilot-category)
@@ -221,6 +222,68 @@ MASIMechJeb provides the interface for controlling and querying
 
  Toggles the MechJeb landing prediction computer on/off independently
  of the landing autopilot.
+ 
+
+***
+## MechJeb Landing Sites Category
+
+
+ The Landing Sites category provides a way to access landing sites registered with
+ MechJeb.
+
+ The functions in this category do not require MechJeb to be fully installed - only
+ the MechJeb LandingSites.cfg file needs to be installed.  If any other config files
+ contain MechJeb2Landing nodes, those sites will also be added to this database.
+
+ **NOTE:** At present, only Kerbin sites are included.
+ 
+
+### mechjeb.GetLandingSiteCount()
+
+**Returns**: The number of known landing sites.
+
+
+ Returns the number of landing sites registered with MechJeb.
+ 
+
+### mechjeb.LandingSiteAltitude(double siteIndex)
+
+* `siteIndex`: A value between 0 and `mechjeb.GetLandingSiteCount()` - 1.
+
+**Returns**: The altitude of the site, or 0 if an invalid site index was specified.
+
+
+ Returns the altitude of the selected landing site.
+ 
+
+### mechjeb.LandingSiteLatitude(double siteIndex)
+
+* `siteIndex`: A value between 0 and `mechjeb.GetLandingSiteCount()` - 1.
+
+**Returns**: The latitude of the site, or 0 if an invalid site index was specified.
+
+
+ Returns the latitude of the selected landing site.
+ 
+
+### mechjeb.LandingSiteLongitude(double siteIndex)
+
+* `siteIndex`: A value between 0 and `mechjeb.GetLandingSiteCount()` - 1.
+
+**Returns**: The longitude of the site, or 0 if an invalid site index was specified.
+
+
+ Returns the longitude of the selected landing site.
+ 
+
+### mechjeb.LandingSiteName(double siteIndex)
+
+* `siteIndex`: A value between 0 and `mechjeb.GetLandingSiteCount()` - 1.
+
+**Returns**: The name of the site, or an empty string if an invalid site index was specified.
+
+
+ Returns the name of the selected landing site.
  
 
 ***
@@ -455,5 +518,5 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-*This documentation was automatically generated from source code at 14:41 UTC on 26/Aug/2018.*
+*This documentation was automatically generated from source code at 19:09 UTC on 28/Jan/2019.*
 
