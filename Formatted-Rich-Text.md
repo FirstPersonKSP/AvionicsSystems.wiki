@@ -191,7 +191,7 @@ zero pad that field (for Year 1, 'YYYY' will be '0001').
 
 * '+': Insert a '+' if the date is positive, or a '-' if it is negative.
 * '-': Insert a '-' if the date is negative, or do nothing if it is positive.
-'Y', 'y': Insert the year.
+* 'Y', 'y': Insert the year.
 * 'D': Insert the number of days, ignoring years (so 400 in Earth days will be 400, not 35).
 * 'd': Insert the number of days, accounting for years.
 * 'H': Insert the number of hours, ignoring days and years.
