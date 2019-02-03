@@ -36,6 +36,9 @@ For KSP 1.6.0-1.6.1, unreleased.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
 
+#### ATTENTION PROP MAKERS
+* `fc.SetHeading(reference, heading, pitch, roll)` was removed.  Please use `fc.EngageAttitudePilot(reference, heading, pitch, roll)`.
+
 ## Earlier Releases
 
 * [Releases for KSP 1.6.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.6.x)
