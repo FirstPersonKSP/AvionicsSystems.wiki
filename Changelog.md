@@ -17,7 +17,7 @@ For KSP 1.6.0-1.6.1, 2 February 2019.
 * `fc.RollDockingAlignment()` has been fixed.  Issue #244.
 
 #### New Features
-* `fc.DeplyableGearCount()` reports the total number of deployable landing gear.  Issue #233.
+* `fc.DeployableGearCount()` reports the total number of deployable landing gear.  Issue #233.
 * `fc.ManeuverNodeTotalDV()` reports the total delta V required for the next maneuver node.  Issue #236.
 * `fc.EngageAttitudePilot(reference, heading, pitch, roll)` replaces `fc.SetHeading()`.  `fc.EngageAttitudePilot(reference)` will point the vessel at the specified reference without locking roll.  Issue #234.
 * More [Science](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#science-category) features.
