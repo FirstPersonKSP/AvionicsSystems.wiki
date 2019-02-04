@@ -7,6 +7,7 @@ For KSP 1.6.0-1.6.1, 2 February 2019.
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
+* Not compatible with MechJeb 2.8.2.  Issue #202.
 
 #### ATTENTION PROP MAKERS
 * MAS no longer adds custom waypoints for ground stations and radio navigation beacons.  Issue #239.
