@@ -41,6 +41,9 @@ For KSP 1.6.0-1.6.1, unreleased.
 #### ATTENTION PROP MAKERS
 * `fc.SetHeading(reference, heading, pitch, roll)` was removed.  Please use `fc.EngageAttitudePilot(reference, heading, pitch, roll)`.
 
+#### New Features
+* `fc.FormatString(format, arg0)` formats a single argument using C# string formatting.  This allows the format string to be a variable.
+
 ## Earlier Releases
 
 * [Releases for KSP 1.6.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.6.x)
