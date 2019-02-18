@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 919 functions:
+**Master Function Index**, 923 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -171,6 +171,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **CurrentThrustkN(double groupId):** `engine.CurrentThrustkN(double groupId)` Returns the current thrust in ki... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginecurrentthrustkndouble-groupid))
 * **CurrentTWR():** `fc.CurrentTWR()` Returns the current thrust-to-we... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccurrenttwr))
 * **CutParachute():** `parachute.CutParachute()` Cut all deployed parachutes (Rea... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutecutparachute))
+* **DebugValue(double index):** `fc.DebugValue(double index)` Returns the value of a debug 're... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcdebugvaluedouble-index))
 * **DecreaseFlapSetting():** `far.DecreaseFlapSetting()` Reduce flap setting one step, un... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fardecreaseflapsetting))
 * **DeleteAlarm(string alarmID):** `kac.DeleteAlarm(string alarmID)` Attempts to remove the alarm ide... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kacdeletealarmstring-alarmid))
 * **DeltaV():** `fc.DeltaV()` Returns the total delta-V remain... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdeltav))
@@ -190,6 +191,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **DestinationLatitudeFromVessel(double range, double bearing):** `nav.DestinationLatitudeFromVessel(double range, double bearing)` Returns the latitude found at th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navdestinationlatitudefromvesseldouble-range-double-bearing))
 * **DestinationLongitude(double latitude, double longitude, double range, double bearing):** `nav.DestinationLongitude(double latitude, double longitude, double range, double bearing)` Returns the longitude found at t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navdestinationlongitudedouble-latitude-double-longitude-double-range-double-bearing))
 * **DestinationLongitudeFromVessel(double range, double bearing):** `nav.DestinationLongitudeFromVessel(double range, double bearing)` Returns the longitude found at t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navdestinationlongitudefromvesseldouble-range-double-bearing))
+* **DisengageAscentPilot():** `fc.DisengageAscentPilot()` Disengage the Ascent Control Pil... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdisengageascentpilot))
 * **DockConnected():** `fc.DockConnected()` Return 1 if the dock is attached... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdockconnected))
 * **Docked():** `fc.Docked()` Return 1 if the dock is attached... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdocked))
 * **DockReady():** `fc.DockReady()` Return 1 if the dock is ready; r... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdockready))
@@ -201,7 +203,9 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Eccentricity():** `fc.Eccentricity()` Return the eccentricity of the o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fceccentricity))
 * **EjectionVelocity():** `transfer.EjectionVelocity()` The ΔV required to reach the cor... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transferejectionvelocity))
 * **EnableAllRCS():** `fc.EnableAllRCS()` Enables any RCS ports that have ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcenableallrcs))
+* **EngageAscentPilot(double apoapsis, double periapsis, double inclination, double roll):** `fc.EngageAscentPilot(double apoapsis, double periapsis, double inclination, double roll)` Engage the Ascent Control Pilot.... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcengageascentpilotdouble-apoapsis-double-periapsis-double-inclination-double-roll))
 * **EngageAttitudePilot(double reference):** `fc.EngageAttitudePilot(double reference)` Engage the MAS Attitude Control ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcengageattitudepilotdouble-reference))
+* **EngageAttitudePilot(double reference, double heading, double pitch):** `fc.EngageAttitudePilot(double reference, double heading, double pitch)` Engage the MAS Attitude Control ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcengageattitudepilotdouble-reference-double-heading-double-pitch))
 * **EngageAttitudePilot(double reference, double heading, double pitch, double roll):** `fc.EngageAttitudePilot(double reference, double heading, double pitch, double roll)` Engages SAS and sets the vessel'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcengageattitudepilotdouble-reference-double-heading-double-pitch-double-roll))
 * **EngineCountActive():** `fc.EngineCountActive()` Returns a count of the total num... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcenginecountactive))
 * **EngineCountTotal():** `fc.EngineCountTotal()` Returns a count of the total num... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcenginecounttotal))
@@ -221,6 +225,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **FairingsCount():** `fc.FairingsCount()` Returns the number of stock proc... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcfairingscount))
 * **FlightPathAngle(double altitude):** `fc.FlightPathAngle(double altitude)` Returns the angle between the pr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcflightpathangledouble-altitude))
 * **Floor(double value):** `fc.Floor(double value)` Rounds a number down to the next... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcfloordouble-value))
+* **FormatString(string format, object arg0):** `fc.FormatString(string format, object arg0)` Applies  parameter  to  formatSt... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcformatstringstring-format-object-arg0))
 * **FuelCellCount():** `fc.FuelCellCount()` Returns the number of fuel cells... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcfuelcellcount))
 * **FuelCellOutput():** `fc.FuelCellOutput()` Returns the current output of in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcfuelcelloutput))
 * **GearBrokenCount():** `fc.GearBrokenCount()` Returns the number of landing ge... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgearbrokencount))
@@ -659,7 +664,6 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetGimbalPitch(bool enable):** `fc.SetGimbalPitch(bool enable)` Controls whether active, unlocke... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetgimbalpitchbool-enable))
 * **SetGimbalRoll(bool enable):** `fc.SetGimbalRoll(bool enable)` Controls whether active, unlocke... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetgimbalrollbool-enable))
 * **SetGimbalYaw(bool enable):** `fc.SetGimbalYaw(bool enable)` Controls whether active, unlocke... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetgimbalyawbool-enable))
-* **SetHeading(double reference, double heading, double pitch, double roll):** `fc.SetHeading(double reference, double heading, double pitch, double roll)` Engages SAS and sets the vessel'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetheadingdouble-reference-double-heading-double-pitch-double-roll))
 * **SetIntakesOpen(bool open):** `engine.SetIntakesOpen(bool open)` Sets the state of all intakes ab... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginesetintakesopenbool-open))
 * **SetLights(bool active):** `fc.SetLights(bool active)` Set the state of the lights acti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetlightsbool-active))
 * **SetManeuverPilotActive(bool active):** `fc.SetManeuverPilotActive(bool active)` Sets the maneuver autopilot stat... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetmaneuverpilotactivebool-active))
@@ -814,7 +818,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TimeToAtmosphere():** `fc.TimeToAtmosphere()` Fetch the time until the vessel'... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctimetoatmosphere))
 * **TimeToDNEq():** `fc.TimeToDNEq()` Returns the time to the equatori... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctimetodneq))
 * **TimeToDNTarget():** `fc.TimeToDNTarget()` Returns the time until the next ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctimetodntarget))
-* **TimeToLanding():** `fc.TimeToLanding()` Returns the time until the vesse... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctimetolanding))
+* **TimeToLanding():** `fc.TimeToLanding()` Alias for  fc.LandingTime() ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctimetolanding))
 * **TimeToNextSoI():** `fc.TimeToNextSoI()` Returns the time to the next SoI... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctimetonextsoi))
 * **TimeToPe():** `fc.TimeToPe()` Fetch the time to the next peria... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctimetope))
 * **TimeToSoI():** `fc.TimeToSoI()` Returns the number of seconds un... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctimetosoi))
@@ -1007,4 +1011,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 16:44 UTC on 2/Feb/2019.*
+*This documentation was automatically generated from source code at 14:56 UTC on 16/Feb/2019.*
