@@ -589,6 +589,33 @@
  off position should be 0, use the single-parameter fc.Conditioned.
  
 
+### fc.DebugValue(double index)
+
+* `index`: An integer between 0 and the length of the debug array.
+
+**Returns**: Contents of the debug value, or an empty string.
+
+
+ Returns the value of a debug 'register' in MAS.
+
+ **NOTE:** The debug registers are used for development and debugging purposes.
+ Bugs filed against this method will be summarily dismissed.
+ 
+
+### fc.FormatString(string format, object arg0)
+
+* `format`: The C# format string, with at most one variable field (eg, {0}).
+* `arg0`: The argument to formatString
+
+**Returns**: The formatted string, or an empty string if an invalid parameter was supplied.
+
+
+ Applies `parameter` to `formatString`, returning the result.
+
+ The `formatString` parameter uses normal C# format string delimeters, not the MAS custom delimeters <= and =>.
+ Only one variable placeholder, {0}, may be used in FormatString.
+ 
+
 ### fc.GetThrottleKeyPressed()
 
 **Returns**: 1 if any throttle keys are being pressed, 0 otherwise.
@@ -2325,5 +2352,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:08 UTC on 2/Feb/2019.*
+*This documentation was automatically generated from source code at 23:14 UTC on 13/Feb/2019.*
 
