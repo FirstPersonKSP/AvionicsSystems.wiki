@@ -309,17 +309,66 @@
  The Autopilot region provides information about and control over the MAS Vessel
  Computer Control system (which needs a cool name amenable to acronyms).
 
- The attitude control pilot is very similar to MechJeb's advanced SASS modes.
+ The attitude control pilot is very similar to MechJeb's advanced SASS modes, but
+ it uses the stock SAS module to provide steering control.
 
  Some caveats about the autopilot subsystems:
 
  The attitude control pilot uses the stock SAS feature to provide steering control.
- When it is engaged, SAS is in Stability Control mode.  If SAS is changed to a
+ When it is engaged, SAS is usually in Stability Control mode.  If SAS is changed to a
  different mode (such as Prograde), the attitude control pilot is disengaged.
- Likewise, if Stability Control is selected, the attitude pilot disengages.
+ Likewise, if Stability Control is selected, the attitude pilot disengages.  Turning
+ off SAS will disengage the pilots.
 
- Other autopilots may use the attitude control system to steer the vessel.  If
+ Other MAS autopilots may use the attitude control system to steer the vessel.  If
  the attitude control pilot is disengaged, the other autopilot is also disengaged.
+
+ There are several supported references available to the MAS autopilot system, as detailed
+ here.  "Forward" is defined as the front of the vessel (nose of a space plane, or the top
+ of a vertically-launched rocket).  "Up" is the direction of the heads of kerbals sitting
+ in a conventional orientation relative to the forward direction, such that their heads point
+ away from the surface of the planet in horizontal flight.
+
+ **TODO:** Fully document these reference frames.
+
+ * 0 - Inertial Frame: The reference frame of the universe.
+ * 1 - Orbital Prograde: Forward = orbital prograde, Up = surface-relative up (radial out).
+ * 2 - Orbital Prograde Horizontal: Forward = horizontal, aligned towards orbital prograde, Up = surface-relative up (radial out).
+ * 3 - Surface Prograde: Forward = surface-relative prograde, Up = surface-relative up (radial out).
+ * 4 - Surface Prograde Horizontal: Forward = horizontal, aligned towards surface-relative prograde, Up = surface-relative up (radial out).
+ * 5 - Surface North: Forward = planetary north, Up = surface-relative up.
+ * 6 - Target: Forward = direction towards the target, Up = perpendicular to the target direction and orbit normal.
+ * 7 - Target Prograde: Forward = towards the target-relative velocity vector, Up = perpendicular to the velocity vector and orbit normal.
+ * 8 - Target Orientation: Forward = target's forward direction, Up = target's up direction.
+ * 9 - Maneuver Node: Forward = facing towards the maneuver vector, Up = radial out at the time of the burn.
+ * 10 - Sun: Forward = facing Kerbol, Up = orbital normal of the body orbiting Kerbol.
+ * 11 - Up: Forward = surface-relative up,  Up = planetary north.
+ 
+
+### fc.DisengageAscentPilot()
+
+**Returns**: 1 if the pilot was on, 0 if it was already disengaged.
+
+
+ Disengage the Ascent Control Pilot.
+ 
+
+### fc.EngageAscentPilot(double apoapsis, double periapsis, double inclination, double roll)
+
+* `apoapsis`: Goal apoapsis, in meters.
+* `periapsis`: Goal periapsis, in meters.
+* `inclination`: Orbital inclination.
+* `roll`: Horizon-relative roll to maintain during ascent.
+
+**Returns**: 1 if the pilot is engaged, 0 if it failed to engage.
+
+
+ Engage the Ascent Control Pilot.
+
+ **NOTE: This function is not enabled, and it always returns 0.**
+
+ If invalid parameters are supplied, or the vessel is in flight, the pilot will
+ not activate.
  
 
 ### fc.EngageAttitudePilot(double reference)
@@ -343,8 +392,35 @@
  * 8 - Target Orientation
  * 9 - Maneuver Node
  * 10 - Sun
+ * 11 - Up
 
- This version does not care about the specific vessel orientation.
+ This function is equivalent of `fc.EngageAttitudePilot(reference, 0, 0)`.
+ 
+
+### fc.EngageAttitudePilot(double reference, double heading, double pitch)
+
+* `reference`: Reference vector, as described in the summary.
+
+**Returns**: 1 if the pilot was engaged, otherwise 0.
+
+
+ Engage the MAS Attitude Control Pilot to hold the vessel's heading towards
+ an offset relative to the reference direction vector.  The `reference` field must be one of:
+
+ * 0 - Inertial Frame
+ * 1 - Orbital Prograde
+ * 2 - Orbital Prograde Horizontal
+ * 3 - Surface Prograde
+ * 4 - Surface Prograde Horizontal
+ * 5 - Surface North
+ * 6 - Target
+ * 7 - Target Prograde
+ * 8 - Target Orientation
+ * 9 - Maneuver Node
+ * 10 - Sun
+ * 11 - Up
+
+ This version does not lock the roll of the vessel to a particular orientation.
  
 
 ### fc.EngageAttitudePilot(double reference, double heading, double pitch, double roll)
@@ -360,18 +436,24 @@
  Engages SAS and sets the vessel's heading based on the reference attitude, heading, pitch, and roll.
  The reference attitude is one of the following:
 
- * 0 - Inertial Frame - the universe's inertial frame of reference, relative to no bodies or vessels.
- * 1 - Orbital Prograde - The orbital prograde direction with Radial Out up.
- * 2 - Orbital Prograde Horizontal - The orbital prograde direction with a surface-relative up.
- * 3 - Surface Prograde - The surface prograde direction with Radial Out up.
- * 4 - Surface Prograde Horizontal - The surface prograde direction with a surface-relative up.
- * 5 - Surface North - Local planetary north with a surface-relative up.
- * 6 - Target - Pointed towards the target with an up direction based on Radial Out.
- * 7 - Target Relative Prograde - Target-relative prograde with an up direction based on Radial Out.
- * 8 - Target Orientation - target's "forward" and "up" directions (for celestial bodies, this
- is an arbitrary direction).
- * 9 - Maneuver Node - towards the maneuver node, with up based on Radial Out.
- * 10 - Sun - towards the Sun, with an inertial reference frame "up".
+ * 0 - Inertial Frame
+ * 1 - Orbital Prograde
+ * 2 - Orbital Prograde Horizontal
+ * 3 - Surface Prograde
+ * 4 - Surface Prograde Horizontal
+ * 5 - Surface North
+ * 6 - Target
+ * 7 - Target Prograde
+ * 8 - Target Orientation
+ * 9 - Maneuver Node
+ * 10 - Sun
+ * 11 - Up
+ 
+
+### fc.GetAscentPilotActive()
+
+
+ Returns 1 if the MAS ascent autopilot is active, 0 if it is idle.
  
 
 ### fc.GetAttitudePilotActive()
@@ -428,17 +510,12 @@
  * 8 - Target Orientation
  * 9 - Maneuver Node
  * 10 - Sun
+ * 11 - Up
 
  This reference mode does not indicate whether the attitude control pilot is
  active, but it does indicate which reference attitude will take effect if the
  pilot is engaged.  Refer to the documentation for `fc.SetHeading()` for a
  detailed explanation of the attitude references.
- 
-
-### fc.GetAscentPilotActive()
-
-
- Returns 1 if the MAS ascent autopilot is active, 0 if it is idle.
  
 
 ### fc.GetManeuverPilotActive()
@@ -464,35 +541,9 @@
  the attitude pilot (such as the launch pilot), switching off the attitude
  pilot will disengage the other pilot as well.
 
- **CAUTION:** If the attitude system has not been initialized, it selects an inertial reference
- attitude, which will cause problems during launch or reentry.
- 
-
-### fc.SetHeading(double reference, double heading, double pitch, double roll)
-
-* `reference`: Reference attitude, as described in the summary.
-* `heading`: Heading (yaw) relative to the reference attitude.
-* `pitch`: Pitch relative to the reference attitude.
-* `roll`: Roll relative to the reference attitude.
-
-**Returns**: 1 if the SetHeading command succeeded, 0 otherwise.
-
-
- Engages SAS and sets the vessel's heading based on the reference attitude, heading, pitch, and roll.
- The reference attitude is one of the following:
-
- * 0 - Inertial Frame - the universe's inertial frame of reference, relative to no bodies or vessels.
- * 1 - Orbital Prograde - The orbital prograde direction with Radial Out up.
- * 2 - Orbital Prograde Horizontal - The orbital prograde direction with a surface-relative up.
- * 3 - Surface Prograde - The surface prograde direction with Radial Out up.
- * 4 - Surface Prograde Horizontal - The surface prograde direction with a surface-relative up.
- * 5 - Surface North - Local planetary north with a surface-relative up.
- * 6 - Target - Pointed towards the target with an up direction based on Radial Out.
- * 7 - Target Relative Prograde - Target-relative prograde with an up direction based on Radial Out.
- * 8 - Target Orientation - target's "forward" and "up" directions (for celestial bodies, this
- is an arbitrary direction).
- * 9 - Maneuver Node - towards the maneuver node, with up based on Radial Out.
- * 10 - Sun - towards the Sun, with an inertial reference frame "up".
+ **CAUTION:** If the attitude system has not been initialized, this function
+ may select the orbital prograde
+ attitude, which may cause problems during launch or reentry.
  
 
 ### fc.SetManeuverPilotActive(bool active)
@@ -2635,5 +2686,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:44 UTC on 2/Feb/2019.*
+*This documentation was automatically generated from source code at 14:56 UTC on 16/Feb/2019.*
 
