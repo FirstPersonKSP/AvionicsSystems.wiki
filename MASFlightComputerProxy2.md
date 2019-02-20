@@ -604,7 +604,7 @@
 
 ### fc.FormatString(string format, object arg0)
 
-* `format`: The C# format string, with at most one variable field (eg, {0}).
+* `format`: The C# format string, with at most one variable field (eg, <=0=>).
 * `arg0`: The argument to formatString
 
 **Returns**: The formatted string, or an empty string if an invalid parameter was supplied.
@@ -612,8 +612,12 @@
 
  Applies `parameter` to `formatString`, returning the result.
 
- The `formatString` parameter uses normal C# format string delimeters, not the MAS custom delimeters <= and =>.
- Only one variable placeholder, {0}, may be used in FormatString.
+ The `formatString` parameter uses the MAS custom delimeters <= and =>.
+ Only one variable may be substituted using `formatString`.
+
+ *Ex 1:* `fc.FormatString("<=0:0.0=>", fc.GetAltitude())`
+
+ *Ex 2:* `fc.FormatString(fc.Select(fc.GetPersistentAsNumber("Precision"), "<=0:0.0=>", "<=0:0.000=>"), fc.GetAltitude())`
  
 
 ### fc.GetThrottleKeyPressed()
@@ -2352,5 +2356,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 23:14 UTC on 13/Feb/2019.*
+*This documentation was automatically generated from source code at 13:45 UTC on 20/Feb/2019.*
 
