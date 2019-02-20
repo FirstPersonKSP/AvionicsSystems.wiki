@@ -32,7 +32,8 @@ For KSP 1.6.0-1.6.1, unreleased.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
 
-#### ATTENTION PROP MAKERS
+#### ATTENTION IVA MAKERS
+* The MAS_IndADV_2Scales props have been removed to make way for modernized versions of the props.
 
 #### Fixes
 
