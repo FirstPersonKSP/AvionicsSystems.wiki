@@ -37,6 +37,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 #### Fixes
 
 #### New Features
+* The [ANIMATION_PLAYER](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#animation_player) now supports looped animations and variable animation speeds.
 
 ## Earlier Releases
 
