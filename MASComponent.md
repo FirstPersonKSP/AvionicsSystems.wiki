@@ -61,23 +61,27 @@ ANIMATION
 ## ANIMATION_PLAYER
 
 This action plays an animation in response to the state of a variable.  It also provides control of the animation playback
-speed.  It can operate in Boolean Mode and Threshold Mode.  The animation player plays the entire clip from beginning to end, as opposed to the ANIMATION node, above, which can controls where in the playback the animation will display.
+speed.  It can operate in Boolean Mode and Threshold Mode.  The animation player may be configured to play the entire clip from beginning to end, or to start or stop a continuously-looped animation, as opposed to the ANIMATION node, above, which can controls where in the playback the animation will display.
+
+When `loop` is set to `true`, the animation will be looped as long as the variable in `variable` evaluates to true.  The animation may still be stopped by setting `animationSpeed` to false.  When `loop` is set to `false`, or omitted, the animation will play from beginning to end when `variable` evaluates to true, and from end to beginning when `variable` becomes false.
 
 ```
 ANIMATION_PLAYER
 {
-    name = swToggle
-    animation = SwitchTumbleAnim
-    //externalAnimation = MyPartAnimation
-    //speed = 1.0
-    variable = fc.GetRCS()
+  name = swToggle
+  animation = SwitchTumbleAnim
+  //externalAnimation = MyPartAnimation
+  //animationSpeed = 1.0
+  //loop = false
+  variable = fc.GetRCS()
 }
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
 * **animation**: Optional.  Required if 'externalAnimation' is not present.  The name of the animation on the prop that is controlled by the variable.
 * **externalAnimation**: Optional.  Ignored if 'animation' is present.  The name of an animation on the part the prop is in that is controlled by the variable.
-* **speed**: Optional.  Default 1.0.  Used to adjust animation playback rate.
+* **animationSpeed**: Optional.  Default 1.0.  Used to adjust animation playback rate.  May be either a constant number or a variable.
+* **loop**: Optional.  Default 'false'.  When true, the specified animation will loop continuously until 'variable' becomes false.
 * **variable**: Required.  The name of the variable script to evaluate.
 
 
