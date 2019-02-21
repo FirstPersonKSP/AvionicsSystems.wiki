@@ -1,4 +1,4 @@
-## MOARdV's Avionics Systems Quick Start Guide
+## MOARdV's Avionics Systems Installation Guide
 
 ### Installation
 
@@ -51,3 +51,17 @@ Cameras in MAS behave a little differently than they did in RPM.  Most important
 The SDHI Para-docks and stock Clamp-o-Tron docks have MM patches to add MAS cameras.  The ALCOR external camera part included in the ALCOR advanced lander has a camera installed on it, as well.
 
 Some of the more advanced instruments have user guides in the companion mod [MOARdVPlus](https://github.com/MOARdV/MOARdVPlus/wiki).
+
+### Optional Features
+
+Some features in MAS require other mods in order to function.  If the prerequisite mod is not installed, then MAS will still operate, but that feature will be unavailable.
+
+* **Advanced Jet Engine**: Required for some `engine` features.  Visit [AJE](https://forum.kerbalspaceprogram.com/index.php?/topic/139868-131-advanced-jet-engine-v2100-january-13/) on the KSP forum.
+* **Chatterer**: Required for `chatterer` features.  Visit [Chatterer](https://forum.kerbalspaceprogram.com/index.php?/topic/83290-13x-chatterer-v0993-whos-talked-about-words-27-may-2017/) on the KSP forum.
+* **Docking Port Alignment Indicator**: Optional.  MAS can display the DPAI name for docking ports.  Visit [DPAI](https://forum.kerbalspaceprogram.com/index.php?/topic/40423-143-docking-port-alignment-indicator-version-682-updated-033118/) on the KSP forum.
+* **Ferram Aerospace Research**: Optional for some core features, required for `far` features.  Visit [FAR](https://forum.kerbalspaceprogram.com/index.php?/topic/179445-14-16-ferram-aerospace-research-continued-v01596-lin-241218/) on the KSP forum.
+* **Kerbal Actuators**: Required for `vtol` features.  Visit [Kerbal Flying Saucer](https://forum.kerbalspaceprogram.com/index.php?/topic/173857-14x-pre-release-live-kerbal-flying-saucers-build-flying-saucers-in-ksp/) on the KSP forum or one of the other WBI mods that include VTOL components.
+* **Kerbal Alarm Clock**: Required for `kac` features.  Visit [KAC](https://forum.kerbalspaceprogram.com/index.php?/topic/22809-13x-kerbal-alarm-clock-v3850-may-30/) on the KSP forum.
+* **Kerbal Engineer Redux**: Optional for some core features, required for `ke` features.  Visit [Kerbal Engineer Redux](https://forum.kerbalspaceprogram.com/index.php?/topic/17833-130-kerbal-engineer-redux-1130-2017-05-28/) on the forum or the [jrbudda branch](https://github.com/jrbudda/KerbalEngineer/releases) of KER on GitHub.
+* **MechJeb**: Optional for some core features, required for `mechjeb` features.  Visit [MechJeb](https://forum.kerbalspaceprogram.com/index.php?/topic/154834-130-anatid-robotics-mumech-mechjeb-autopilot-261-27-may-2017/) on the KSP forum.
+* **RealChute**: Required for some `parachute` features.  Visit [RealChute](https://forum.kerbalspaceprogram.com/index.php?/topic/52931-13-realchute-parachute-systems-v144-010617/) on the KSP forum.
