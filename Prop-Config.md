@@ -1,4 +1,4 @@
-Prop Config is a tool designed to automate prop generation.  It allows props to be grouped by arbitrary groups and output into separate folders based on those groups.  Within each group, Prop Config allows the definition of one or more Styles.  A Style is a collection of MODEL elements, MODULE elements, and [[MASComponent]] elements that defines common traits found in props.  Each element in a Style may be overridden in the prop config, and additional fields may be added by a prop to further customize it.
+Prop Config is a tool designed to automate prop generation.  It allows props to be collected into arbitrary groups and output into separate folders based on those groups.  Within each group, Prop Config allows the definition of one or more Styles.  A Style is a collection of MODEL elements, MODULE elements, and [[MASComponent]] elements that defines common traits found in props.  Each element in a Style may be overridden in the prop config, and additional fields may be added by a prop to further customize it.
 
 Prop Config uses XML files for input.  One or more XML files may be provided on the command line, ie. `PropConfig.exe myprops.xml otherprops.xml`.
 
@@ -21,7 +21,7 @@ The root node must be named `PropConfig`:
 
 ## Prop Groups
 
-A prop group is a collection of props that generally share common characteristics, such as ASET modular toggle switches.  Each prop group should include a `folder` attribute.  This folder tells PropConfig to write the config files for that prop group.  If the `folder` attribute is missing, PropConfig will write the group's configs in the current directory.  PropConfig creates these folders relative to the current working directory if they are not a full path.  A prop group can have any name for its element - PropConfig will display that name as part of its output, but the name has no further effect on prop generation.
+A prop group is a collection of props that generally share common characteristics, such as ASET modular toggle switches.  Each prop group should include a `folder` attribute.  This folder tells PropConfig where to write the config files for that prop group.  If the `folder` attribute is missing, PropConfig will write the group's configs in the current directory.  PropConfig creates these folders relative to the current working directory if they are not a full path.  A prop group may have any name for its element - PropConfig will display that name as part of its output, but the name has no effect on prop generation.
 
 The `folder` attribute may consist of a nested folder, eg "Switch_Toggle_Modular/aircraft".  *UNTESTED*
 
@@ -39,7 +39,7 @@ A prop defines an actual prop that will be created by PropConfig.  It consists o
 
 ### Style
 
-A Style defines the common values used in a particular style of prop.  It consists of one or more MODEL elements and any number of other elements that correspond to [[MASComponent]] nodes.  The style defines the default values for all of these common nodes.  A Prop may override these defaults.  Each style *must* include a `name` attribute so that PropConfig can identify it later.  The `name` may be any valid string.
+A Style defines the common values used in a particular style of prop.  It consists of one or more MODEL elements and any number of other elements that correspond to [[MASComponent]] nodes.  The style defines the default values for all of these common nodes.  A Prop may override these defaults.  Each style *must* include a `name` attribute so that PropConfig can identify it later.  The `name` may be any valid string, and it should not be duplicated within a prop group element.  Duplicate style names may be used in different prop groups, however.
 
 ```xml
 <style name="MOARdV Power Switch">
@@ -52,7 +52,7 @@ A Style defines the common values used in a particular style of prop.  It consis
 
 ### Prop
 
-A Prop defines a single prop.  It consists of a name element, a style element, zero or MODEL override elements, and zero or more MASComponent override elements.
+A Prop defines a single prop.  It consists of a name element, a style element, zero or more MODEL override elements, and zero or more MASComponent override elements.
 
 ```xml
 <prop>
@@ -71,7 +71,7 @@ A Prop defines a single prop.  It consists of a name element, a style element, z
 </prop>
 ```
 
-The `name` element may contain any name that can be used for both a file name and a KSP prop name.  PropConfig will automatically replace any empty space (' ') with an underscore ('\_') for the prop name, since ModuleManager is not able to parse whitespace in a name.  When creating the config file, PropConfig will replace any '.' characters with '\_'.  In the example above, the prop is named "MAS.toggle_ARRT_Power".  The config file is named "MAS_toggle_ARRT_Power.cfg".
+The `name` element may contain any name that can be used for both a file name and a KSP prop name.  PropConfig will automatically replace any empty space ` ` or period `.` characters in the name with an underscore `_`.  In the example above, the prop is named "MAS.toggle_ARRT_Power".  The config file is named "MAS_toggle_ARRT_Power.cfg".
 
 The `style` element names the Style that is used as a template for this prop.  If an invalid style is selected, PropConfig will skip the part.
 
@@ -79,7 +79,7 @@ The `startupScript` element is optional, and it may be omitted.  When present, t
 
 Within a prop element, you may add new MODEL, MODULE, or MASComponents by specifying all of the fields that need to be in that config node.  Make sure you use a unique `id` for the new node.  You may also delete nodes from the Style by adding the attribute `delete="true"`:
 
-```
+```xml
 <prop>
   ... // name, style, overrides omitted
   <TEXT_LABEL id="1" delete="true" />
@@ -120,7 +120,7 @@ Both Styles and Props may include MODULE elements.  A MODULE element is converte
 
 Like the `MODEL` element, a MODULE element contains multiple child elements.  The MODULE element also supports the `comment` child element like the `MODEL`.  Each child element is converted into a ConfigNode name/value pair.  For example,
 
-```
+```xml
 <MODULE>
   <name>MASNavBall</name>
   <navBallName>NavSphereRotGO</navBallName>
@@ -149,7 +149,7 @@ Any element in a Style or Prop that is named neither `MODEL` nor `MODULE` is tre
 
 Like the `MODEL` element, a MASComponent element contains multiple child elements.  The MASComponent element also supports the `comment` child element like the `MODEL`.  Each child element is converted into a ConfigNode name/value pair.  For example,
 
-```
+```xml
 <ROTATION>
   <variable>fc.GetPersistentAsNumber("MAS_IMP_On")</variable>
 </ROTATION>
@@ -157,9 +157,15 @@ Like the `MODEL` element, a MASComponent element contains multiple child element
 
 will result in
 ```
-ROTATION
+MODULE
 {
-  variable = fc.GetPersistentAsNumber("MAS_IMP_On")
+  name = MASComponent
+
+  // Other nodes omitted
+  ROTATION
+  {
+    variable = fc.GetPersistentAsNumber("MAS_IMP_On")
+  }
 }
 ```
 
@@ -170,8 +176,8 @@ in the prop config file.
 Because the prop configuration script is an XML file, certain characters are illegal.  These characters are part of MAS variable text processing, so some workarounds must be applied.
 
 * `<=` and `=>` may not be used for string formatting in a `<text>` (or any other) element.  Instead, use the standard C# `{` and `}`.  Prop Config will convert them for you.
-* `&` may not be used, so MAS allows using either `$&$` or `$#$` to separate string formatting information from the variable list (for instance, `{0:0.00} $#$ fc.Apoapsis() * 0.001`).
-* `<` may not be used by itself for comparisons such as `fc.Periapsis() < 0`.  Either the equation needs to be flipped around to use `>`, or you must use the substitution `&lt;`.
+* `&` may not be used, so `$#$` should be used in prop configuration XML files to separate string formatting information from the variable list (for instance, `{0:0.00} $#$ fc.Apoapsis() * 0.001`).
+* `<` may not be used for comparisons such as `fc.Periapsis() < 0`.  Use the substitution `&lt;`.  `>` usually works without a problem, but it may be good practice to use `&gt;` instead.
 
 These restrictions will primarily affect `<text>` and `<variable>`.  For instance, if the text field is supposed to be:
 ```
