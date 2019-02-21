@@ -40,7 +40,9 @@ end
 
 There are no MAS-imposed restrictions on how many functions go in a single script, but it's a good rule-of-thumb to organize each script file around a common theme.  For instance, MAS_Clock.lua has the functions relevant to the Clock / Time panel.
 
-When using the `load()` feature to create functions on the fly, be aware that such functions can not be called directly from variables or other locations outside of the script in which they were created.  If you wish to access those functions externally, you will need to use a wrapper function, such as:
+### Dynamic Functions
+
+When using the `load()` feature to create functions on the fly, be aware that such functions can not be called directly from variables or other locations outside of the script in which they were created.  If you wish to access those functions externally, you must use a wrapper function, such as:
 
 ```Lua
 function myDynamicFunction()
@@ -59,4 +61,10 @@ function MakeNewDynamicFunction()
 end
 ```
 
-In the above example, if a variable in a config file is set to `myDynamicFunction()`, it will *always* return 0, even if `MakeNewDynamicFunction()` replaces it.  However, `DynamicFunctionWrapper()` will reflect changes when `MakeNewDynamicFunction()` changes it.
+In the above example, if a variable in a config file is set to `myDynamicFunction()`, it will *always* return 0, even if `MakeNewDynamicFunction()` replaces it.  However, `DynamicFunctionWrapper()` will reflect the updated version of the function after `MakeNewDynamicFunction()` changes it.
+
+### Lua Tips
+
+First, a warning: Lua is slow.  It is an interpreted language, and functions running in Lua take close to 10x as long to evaluate as a simple C# expression.  Since the whole point of Lua is to provide customized functionality, Lua functions are often complex, as well, which can make the evaluation even slower.  To confound matters, the MoonSharp DLL has a tendency to generate a lot of temporary allocations, leading to more frequent garbage collection.  For these reasons, Lua scripts should be used very sparingly in `variable` and `text` blocks.
+
+On the other hand, Lua is well-suited for triggered events (either as part of a `COLLIDER_EVENT` or a `TRIGGER_EVENT` that doesn't auto-repeat), where the complex behavior of a Lua script can enhance the immersive experience.
