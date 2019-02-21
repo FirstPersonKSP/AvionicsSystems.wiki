@@ -1,7 +1,3 @@
-## Frequently Asked Questions
-
-The following are frequently asked questions (and frequently anticipated questions):
-
 ## How do I make custom action group names?
 
 MAS supports the RasterPropMonitor "AGMEMO" feature.  This feature reads the vessel's description (from the Editor) and interprets specifically-formatted lines as action group memos.  The format of the line is simple: 
@@ -17,22 +13,16 @@ Any action groups that do not have memos specified for them use 'AG#' for the me
 
 ## Where are the IVAs?
 
-MAS previously (version v0.10.0 and earlier) included IVAs for two command pods: The Mk3-9 command
-pod from Nertea's [Near Future Spacecraft](http://forum.kerbalspaceprogram.com/index.php?/topic/155465-130-near-future-technologies-new-pack-nf-launch-vehicles/), and the Kane command pod from
-[Bluedog Design Bureau](http://forum.kerbalspaceprogram.com/index.php?/topic/122020-13-bluedog-design-bureau-stockalike-saturn-apollo-and-more-v12-текстура-3jun2017/).  The Mk3-9 was used for early 2017 testing, and the
-Kane was used for additional MAS development.  Since I was not updating them continuously, and they were incomplete, I removed them from the distribution.
-
-The
-Yarbrough08 [Mk. 1-1 A2](http://forum.kerbalspaceprogram.com/index.php?/topic/88604-wip-105-2-kerbal-command-pod-mk-1-1-a2-alpha-04-spacedock/) was used extensively during development, but it was retired in late December 2017.  The command pod is still included, along with Module Manager patches to update it to work with KSP 1.3.1, since it is complete enough for most gameplay.
-
-The current development command pod is the MRK DM from [Commonwealth Rockets](https://forum.kerbalspaceprogram.com/index.php?/topic/164365-13-commonwealth-rockets-tea-powered-spaceflight-in-development/).  Only the 4-seat DM variant has MAS support at the present.  Once the instrument panel layouts have stabilized, the DM(r) variant will be updated.
-
 Since MAS is a toolkit, like alexustas's [ASET Props](http://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v14-for-the-modders-who-create-iva/) and [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/)
 packs, this mod is geared primarily towards modders who want to create advanced functional IVAs.  I include IVAs to illustrate the mod's capabilities.
 
-## Localization support?
+Currently, MAS includes IVAs for a few stock parts: the Mk1 (Mercury-like) command pod, a partial IVA for the Mk1-3 (Apollo-like) command pod, and the Mk1 lander can.  In addition, there is an IVA for the MRK DM command pod included in MAS. However, I'm not sure that mod is still being developed.
 
-MAS supports the KSP 1.3.0 localization features for user interface features (right-click context menus, the MAS configuration page).  I have not had any offers for translations yet, so these UI features only support en-us.  I do not expect to extend localization to the prop labels, MFDs, and so forth.  The effort required to implement it and support it do not seem to be worth the payoff.  For the MFDs, for instance, it would require someone to re-create all of the pages, and adjust layout, for each language.
+The [MOARdVPlus](https://github.com/MOARdV/MOARdVPlus) mod includes a 1960's-style Apollo command pod for use with the Bluedog Design Bureau, as well as a modernized Apollo IVA (still under development).  The [Kerbal Flying Saucers](https://forum.kerbalspaceprogram.com/index.php?/topic/173857-16x-pre-release-live-kerbal-flying-saucers-build-flying-saucers-in-ksp/) mod includes a MAS cockpit as well.
+
+## Localization?
+
+MAS supports the KSP localization features for user interface features (right-click context menus, the MAS configuration page).  I have not had any offers for translations yet, so these UI features only support en-us.  I do not expect to extend localization to the prop labels, MFDs, and so forth.
 
 ## How to Get Support?
 
@@ -54,21 +44,13 @@ I do not plan on maintaining CKAN metadata.  Any CKAN metadata for this mod was 
 
 This is most commonly asked in association with BD Armory.  Short answer, probably not.  If it is not a mod I use, I really do not want to spend my time learning how to use it, and then figuring out how to write an interface with it, and then coming up with an IVA I can use for testing (much less to demonstrate that support).
 
-MAS allows for interfaces with mods using the same mechanism as RasterPropMonitor.  If someone truly wants to incorporate mod support that works with MAS, I am willing to provide advice on how best to accomplish that.
+MAS allows for interfaces with mods using the same mechanism as RasterPropMonitor.  If someone wants to incorporate mod support that works with MAS, I am willing to provide advice on how best to accomplish that.
 
 ## What about RasterPropMonitor?
 
-The design of RPM placed limitations on what it could do.  I had a choice to bolt on more functionality to that mod, or make a clean break with backwards compatibility and streamline the mod.  Instead of outright breaking RPM for everyone, I started a new mod.
+I have stopped all development work on RPM.  I do not intend to release any more updates for it.
 
-I have stopped all development work on RPM.  I do not intend to continue releasing updates for it.
-
-RPM is GPL, so another author could fork the repo and keep adding features to it if desired.  I am also willing to accept pull requests for additional RPM features, but I don't plan on expending a great deal of effort to support such new features going forward - any work beyond basic maintenance will be the responsibility of those authors.
-
-## What about all the RPM props?
-
-They still work with RPM.
-
-I've released a tool that reduces the effort required to generate MAS props, and I've been converting props as I need them.
+RPM is GPL, so another author could fork the repo and maintain it if desired.
 
 ## Why Lua?  Why MoonSharp?
 
