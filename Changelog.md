@@ -34,6 +34,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 
 #### ATTENTION IVA MAKERS
 * The MAS_IndADV_2Scales props have been removed to make way for modernized versions of the props.
+* The MASContextMenu part module is deprecated.  It will be removed in v0.96.0.
 
 #### Fixes
 
