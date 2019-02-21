@@ -38,20 +38,6 @@ The contents of each directory are:
 * MOARdV/Scripts: Lua scripts used by the props in MOARdV/Props.  You can use these for reference writing your own scripts.
 * MOARdV/Sounds: Sound files bundled as part of the MAS installation.
 
-### Playing
-
-Start KSP.  In the VAB, grab the stock Mk1 command pod. Build the rest of a spaceship.
-
-Once you're done building, launch the ship.  When everything settles down, switch to IVA view.  You'll be in the pilot's seat, with some buttons and instruments.  Look at the [[Operations Manual Mk1]] for a tour of the IVA and some tips for flying a basic suborbital flight.
-
-Some things to note for later builds:
-
-Cameras in MAS behave a little differently than they did in RPM.  Most importantly, you should name each camera or docking port camera.  To do this: in the editor, right-click the part.  There is a button to change its name.  Click that, and type in a name.  Each name should be unique, and you should probably give it a useful name, since that name can be displayed on MFDs.
-
-The SDHI Para-docks and stock Clamp-o-Tron docks have MM patches to add MAS cameras.  The ALCOR external camera part included in the ALCOR advanced lander has a camera installed on it, as well.
-
-Some of the more advanced instruments have user guides in the companion mod [MOARdVPlus](https://github.com/MOARdV/MOARdVPlus/wiki).
-
 ### Optional Features
 
 Some features in MAS require other mods in order to function.  If the prerequisite mod is not installed, then MAS will still operate, but that feature will be unavailable.
@@ -65,3 +51,20 @@ Some features in MAS require other mods in order to function.  If the prerequisi
 * **Kerbal Engineer Redux**: Optional for some core features, required for `ke` features.  Visit [Kerbal Engineer Redux](https://forum.kerbalspaceprogram.com/index.php?/topic/17833-130-kerbal-engineer-redux-1130-2017-05-28/) on the forum or the [jrbudda branch](https://github.com/jrbudda/KerbalEngineer/releases) of KER on GitHub.
 * **MechJeb**: Optional for some core features, required for `mechjeb` features.  Visit [MechJeb](https://forum.kerbalspaceprogram.com/index.php?/topic/154834-130-anatid-robotics-mumech-mechjeb-autopilot-261-27-may-2017/) on the KSP forum.
 * **RealChute**: Required for some `parachute` features.  Visit [RealChute](https://forum.kerbalspaceprogram.com/index.php?/topic/52931-13-realchute-parachute-systems-v144-010617/) on the KSP forum.
+
+
+## Playing
+
+Start KSP.  In the VAB, grab the stock Mk1 command pod. Build the rest of a spaceship.
+
+Once you're done building, launch the ship.  When everything settles down, switch to IVA view.  You'll be in the pilot's seat, with some buttons and instruments.  Look at the [[Operations Manual Mk1]] for a tour of the IVA and some tips for flying a basic suborbital flight.
+
+Some things to note for later builds:
+
+Cameras in MAS behave a little differently than they did in RPM.  Most importantly, you should name each camera or docking port camera.  To do this: in the editor, right-click the part.  There is a button to change its name.  Click that, and type in a name.  Each name should be unique, and you should probably give it a useful name, since that name can be displayed on MFDs.
+
+The SDHI Para-docks and stock Clamp-o-Tron docks have MM patches to add MAS cameras.  The ALCOR external camera part included in the ALCOR advanced lander has a camera installed on it, as well.
+
+Some of the more advanced instruments have user guides in the companion mod [MOARdVPlus](https://github.com/MOARdV/MOARdVPlus/wiki).
+
+MAS supports the AGMEMO feature found in RPM.  This feature allows you to specify memos for the stock action groups.  Some MAS props will display your memo as a caption.  For more info, refer to [the FAQ question](https://github.com/MOARdV/AvionicsSystems/wiki/FAQ#how-do-i-make-custom-action-group-names).
