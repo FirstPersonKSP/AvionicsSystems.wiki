@@ -42,6 +42,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 #### New Features
 * The [ANIMATION_PLAYER](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#animation_player) now supports looped animations and variable animation speeds.
 * `fc.ColorTag(colorName)` returns the [Color Tag](https://github.com/MOARdV/AvionicsSystems/wiki/Formatted-Rich-Text#color-tags-rrggbbaa) that corresponds to the selected named color.  Issue #251.
+* Similarly, `fc.ColorComponent(colorName, channel)` will return the R, G, B, or A value for the named color identified by `colorName`.  Issue #251.
 
 ## Earlier Releases
 
