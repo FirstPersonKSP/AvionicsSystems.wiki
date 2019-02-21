@@ -10,7 +10,7 @@ MAS also assumes that there is an infinite number of radio units on board.  The 
 
 ## Radio Navigation Beacons
 
-MAS includes a number of radio navigation beacons in GameData/MOARdV/AvionicsSystems/MAS-NavAid.cfg by default.  Additional beacons may be added using the format described below.  MAS will automatically add each navaid to the stock custom waypoints system, which makes those beacons available as waypoints for other mods that use KSP's custom waypoint mechanics, such as [Waypoint Manager](https://forum.kerbalspaceprogram.com/index.php?/topic/94432-13x-waypoint-manager-v270-2017-05-27/).  MAS will attempt to avoid duplicating existing beacons by comparing their names with the names of waypoints already stored in the stock waypoints manager.
+MAS includes a number of radio navigation beacons in GameData/MOARdV/AvionicsSystems/MAS-NavAid.cfg by default.  Additional beacons may be added using the format described below.
 
 ### Configuring Beacons
 
