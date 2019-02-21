@@ -38,7 +38,15 @@ The contents of each directory are:
 * MOARdV/Scripts: Lua scripts used by the props in MOARdV/Props.  You can use these for reference writing your own scripts.
 * MOARdV/Sounds: Sound files bundled as part of the MAS installation.
 
-### Optional Features
+### Required Mods
+
+The following mods are required.  They are not included in the MAS distribution.
+
+* **ASET Props**: Required for most of the prop configs included in MAS.  Visit [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/) on the KSP forum.
+* **ASET Avionics**: Required for the rest of the prop configs included in MAS. Visit [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/) on the KSP forum.
+* **Module Manager**: Required to apply MM patches that enable MAS IVAs in existing command pods.  Visit [Module Manager](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-130-module-manager-281-june-29th-2017-with-n-cats-physics/) on the KSP forum.
+
+### Optional Mods
 
 Some features in MAS require other mods in order to function.  If the prerequisite mod is not installed, then MAS will still operate, but that feature will be unavailable.
 
