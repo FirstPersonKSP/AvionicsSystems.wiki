@@ -1,3 +1,9 @@
+MAS Settings can be accessed from the Space Center view using the button on the stock App Launcher:
+
+![MAS Settings Button](http://imageshack.com/a/img922/2494/6U07SR.png)
+
+Pressing this button will bring up the MAS Settings dialog.
+
 ![MAS Settings dialog](https://imageshack.com/a/img924/980/3S288B.jpg)
 
 Settings are stored in a KSP Scenario block in the persistent save file, so settings are per-save game, not per-installation.
@@ -8,15 +14,15 @@ The following settings may be configured through the MAS Settings dialog:
 
 ## General Settings
 
-These are general-purpose settings that may help performance on lower-spec computers.
+This section contains a debug-assistance option and two settings that may help performance on lower-spec computers.
 
 ### Verbose Logging
 
-This setting controls the amount of information MAS will write to the KSP logs.  Checking this option is recommended for support and diagnostics.  During normal game play, unchecking this option will reduce the amount of information being written, and it may help performance.
+This setting controls the amount of information MAS will write to the KSP logs.  Checking this option is recommended for support and diagnostics.  During normal game play, unchecking this option will reduce the amount of information being written, and it may help performance (especially when entering the Flight scene).
 
 ### Lua Update Priority
 
-Because Lua script execution can have a large impact on performance and garbage collection, this slider may be adjusted to reduce the number of Lua scripts executed during each FixedUpdate.  A priority of 1 means all scripts are executed each update, while a 2 means 1/2 of the scripts are executed, and so on.  Setting this to a larger number will help lower-spec computers when playing in an IVA, but it may cause some instruments to appear slightly laggy.
+Because Lua script execution can have a large impact on performance and garbage collection, this slider may be adjusted to reduce the number of Lua scripts executed during each FixedUpdate.  A priority of 1 means all scripts are executed each update, while a 2 means 1/2 of the scripts are executed, and so on.  Setting this to a larger number will help lower-spec computers when playing in an IVA, but it may cause some instruments to appear slightly laggy.  Note that Lua Update Priority only affects scripts that are updated on FixedUpdate - scripts activated by colliders (button presses) are always executed immediately.
 
 ### Camera Texture Size
 
