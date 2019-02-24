@@ -23,6 +23,7 @@ For KSP 1.6.0-1.6.1, 24 February 2019.
 
 #### Miscellaneous
 * MiniAVC is no longer packaged with MAS.  I recommend using KSP-AVC for tracking update availability.
+* The Wiki pages have been reorganized, and some of the older pages removed.  IVA creator and Prop creator pages have been started, although they haven't been updated completely.
 
 ## Under Development
 
