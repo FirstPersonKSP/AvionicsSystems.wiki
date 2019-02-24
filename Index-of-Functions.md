@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 923 functions:
+**Master Function Index**, 927 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -36,7 +36,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **AltitudeBottom():** `fc.AltitudeBottom()` Returns the distance from the lo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcaltitudebottom))
 * **AltitudeTerrain(bool ignoreOcean):** `fc.AltitudeTerrain(bool ignoreOcean)` Returns the height above the gro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcaltitudeterrainbool-ignoreocean))
 * **AltitudeTerrainRate():** `fc.AltitudeTerrainRate()` Returns the rate at which the ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcaltitudeterrainrate))
-* **AmbientTemperature(bool useKelvin):** `fc.AmbientTemperature(bool useKelvin)` Returns the current atmosphere /... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcambienttemperaturebool-usekelvin))
+* **AmbientTemperature(bool useKelvin):** `fc.AmbientTemperature(bool useKelvin)` Returns the static temperature o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcambienttemperaturebool-usekelvin))
 * **AngleOfAttack():** `far.AngleOfAttack()` Returns the vessel's angle of at... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farangleofattack))
 * **AngleOfAttack():** `fc.AngleOfAttack()` Returns the angle of attack of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcangleofattack))
 * **AntennaCount():** `fc.AntennaCount()` Returns the number of antennae o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcantennacount))
@@ -123,8 +123,10 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **CoeffBallistic():** `far.CoeffBallistic()` Return the ballistic coefficient... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoeffballistic))
 * **CoeffDrag():** `far.CoeffDrag()` Return the coefficient of drag f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoeffdrag))
 * **CoeffLift():** `far.CoeffLift()` Return the coefficient of lift f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoefflift))
+* **ColorComponent(string namedColor, double channel):** `fc.ColorComponent(string namedColor, double channel)` Returns the requested color chan... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolorcomponentstring-namedcolor-double-channel))
 * **ColorTag(double red, double green, double blue):** `fc.ColorTag(double red, double green, double blue)` Converts the supplied RGB value ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolortagdouble-red-double-green-double-blue))
 * **ColorTag(double red, double green, double blue, double alpha):** `fc.ColorTag(double red, double green, double blue, double alpha)` Converts the supplied RGBA value... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolortagdouble-red-double-green-double-blue-double-alpha))
+* **ColorTag(string namedColor):** `fc.ColorTag(string namedColor)` Looks up the [Named Color](https... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolortagstring-namedcolor))
 * **CommNetCanCommunicate():** `fc.CommNetCanCommunicate()` Reports if the vessel can commun... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetcancommunicate))
 * **CommNetCanScience():** `fc.CommNetCanScience()` Reports if the vessel can transm... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetcanscience))
 * **CommNetConnected():** `fc.CommNetConnected()` Reports if the vessel is connect... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccommnetconnected))
@@ -212,6 +214,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **EngineFlameout():** `fc.EngineFlameout()` Returns 1 if any active engines ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcengineflameout))
 * **EngineGroupValid(double groupId):** `engine.EngineGroupValid(double groupId)` Returns 1 if the selected groupI... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#engineenginegroupvaliddouble-groupid))
 * **EquivalentAirspeed():** `fc.EquivalentAirspeed()` Compute equivalent airspeed base... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcequivalentairspeed))
+* **ExperimentAvailableCount(double scienceTypeId):** `fc.ExperimentAvailableCount(double scienceTypeId)` Returns a count of the number of... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentavailablecountdouble-sciencetypeid))
 * **ExperimentBiome(double experimentId):** `fc.ExperimentBiome(double experimentId)` Returns the name of the biome wh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentbiomedouble-experimentid))
 * **ExperimentDataSize(double experimentId):** `fc.ExperimentDataSize(double experimentId)` Returns the size of the data for... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentdatasizedouble-experimentid))
 * **ExperimentScienceValue(double experimentId):** `fc.ExperimentScienceValue(double experimentId)` Returns the science value of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentsciencevaluedouble-experimentid))
@@ -220,7 +223,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ExperimentTotal():** `fc.ExperimentTotal()` Returns the total number of scie... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimenttotal))
 * **ExperimentTransmissionScalar(double experimentId):** `fc.ExperimentTransmissionScalar(double experimentId)` Returns the data transmission sc... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimenttransmissionscalardouble-experimentid))
 * **ExperimentType(double experimentId):** `fc.ExperimentType(double experimentId)` Returns the type of experiment t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimenttypedouble-experimentid))
-* **ExternalTemperature(bool useKelvin):** `fc.ExternalTemperature(bool useKelvin)` Returns the current temperature ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexternaltemperaturebool-usekelvin))
+* **ExternalTemperature(bool useKelvin):** `fc.ExternalTemperature(bool useKelvin)` Returns the current actual tempe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexternaltemperaturebool-usekelvin))
 * **FairingsCanDeploy():** `fc.FairingsCanDeploy()` Returns 1 if at least one instal... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcfairingscandeploy))
 * **FairingsCount():** `fc.FairingsCount()` Returns the number of stock proc... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcfairingscount))
 * **FlightPathAngle(double altitude):** `fc.FlightPathAngle(double altitude)` Returns the angle between the pr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcflightpathangledouble-altitude))
@@ -629,6 +632,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SASHasActions():** `fc.SASHasActions()` Returns 1 if the SAS action grou... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsashasactions))
 * **SASSOff():** `mechjeb.SASSOff()` Returns true if SASS is off ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsassoff))
 * **ScienceContainerCount():** `fc.ScienceContainerCount()` Returns the number of science co... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencecontainercount))
+* **ScienceContainerName(double scienceContainerId):** `fc.ScienceContainerName(double scienceContainerId)` Returns the name of the part tha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencecontainernamedouble-sciencecontainerid))
 * **ScienceType(double scienceTypeId):** `fc.ScienceType(double scienceTypeId)` Returns the type of experiment r... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencetypedouble-sciencetypeid))
 * **ScienceTypeTotal():** `fc.ScienceTypeTotal()` Returns the total number of cate... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencetypetotal))
 * **ScrollingMarquee(string inputString, double maxChars, double scrollRate):** `fc.ScrollingMarquee(string inputString, double maxChars, double scrollRate)` The ScrollingMarquee function ta... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcscrollingmarqueestring-inputstring-double-maxchars-double-scrollrate))
@@ -1011,4 +1015,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 14:56 UTC on 16/Feb/2019.*
+*This documentation was automatically generated from source code at 18:09 UTC on 24/Feb/2019.*
