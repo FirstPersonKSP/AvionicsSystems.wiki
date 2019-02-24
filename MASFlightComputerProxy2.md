@@ -500,11 +500,27 @@
  Cancel time warp.
  
 
+### fc.ColorComponent(string namedColor, double channel)
+
+* `namedColor`: The named color to look up.
+* `channel`: The channel to return (0, 1, 2, or 3).
+
+**Returns**: A value between [0, 255].
+
+
+ Returns the requested color channel for the `namedColor` specified.  The parameter
+ `channel` may be 0 (for red), 1 (for green), 2 (for blue), or 3 (for alpha).
+
+ Invalid channels or invalid named colors will result in a 255 being returned.
+ 
+
 ### fc.ColorTag(double red, double green, double blue)
 
 * `red`: Red channel value, [0, 255]
 * `green`: Green channel value, [0, 255]
 * `blue`: Blue channel value, [0, 255]
+
+**Returns**: The color tag that represents the requested color.
 
 
  Converts the supplied RGB value into a MAS text color tag
@@ -522,11 +538,26 @@
 * `blue`: Blue channel value, [0, 255]
 * `alpha`: Alpha channel value, [0, 255]
 
+**Returns**: The color tag that represents the requested color.
+
 
  Converts the supplied RGBA value into a MAS text color tag
  (eg, `fc.ColorTag(255, 255, 0, 255)` returns "[#ffff00ff]").
 
  All values are clamped to the range 0 to 255.
+ 
+
+### fc.ColorTag(string namedColor)
+
+* `namedColor`: The named color to look up.
+
+**Returns**: The color tag that represents the named color.
+
+
+ Looks up the [Named Color](https://github.com/MOARdV/AvionicsSystems/wiki/Named-Colors) `namedColor`, and returns its value as a color tag.
+ For instance, `fc.ColorTag("COLOR_XKCD_KSPUNNAMEDCYAN")` will return "[#5fbdb9ff]".
+
+ If an invalid color is selected, this function returns bright magenta "[#ff00ff]".
  
 
 ### fc.Conditioned(double value)
@@ -1707,17 +1738,20 @@
 
 * `persistentName`: The name of the persistent variable to change.
 
-**Returns**: 0 or 1.  If the variable was a string, and it could not be converted
- to a number, `persistentName` is returned, instead.
+**Returns**: 0 or 1.
 
 
  Toggle a persistent between 0 and 1.
 
- If the persistent is a number, it becomes 0 if it was a
- positive number and it becomes 1 if it was previously %lt;= 0.
+ If the persistent is a number, it becomes 0 if it was already a
+ positive number, and it becomes 1 if it was previously <= 0.
 
- If the persistent was a string, it is converted to a number, and
+ If the persistent is a string, it is converted to a number, and
  the same rule is applied.
+
+ If the persistent did not previously exist, or it is a string that
+ cannot be converted to a number, it is treated as if it
+ were zero.
  
 
 ***
@@ -2356,5 +2390,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:45 UTC on 20/Feb/2019.*
+*This documentation was automatically generated from source code at 18:09 UTC on 24/Feb/2019.*
 
