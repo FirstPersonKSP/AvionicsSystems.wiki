@@ -1,7 +1,9 @@
 ## Current Release
 
-### MAS v0.95.1
+### MAS v0.95.1 and v0.95.2
 For KSP 1.6.0-1.6.1, 24 February 2019.
+
+*NOTE:* v0.95.2 is a hotfix containing a fix to `fc.FormatString()`.  The two releases are otherwise identical.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.  This is a Scatterer issue.
@@ -15,6 +17,9 @@ For KSP 1.6.0-1.6.1, 24 February 2019.
 * The MAS_IndADV_2Scales props have been removed to make way for modernized versions of the props (some have been added).
 * The MASContextMenu part module is deprecated.  It will be removed in v0.96.0.
 * `fc.TogglePersistent(persistentName)` no longer returns a string in the corner case where `persistentName` was a string that could not be converted to a number.  In those cases, the persistent is treated like it was 0, and it allows for more efficient evaluation of `TogglePersistent` (it always returns 0 or 1).
+
+#### Fixes
+* `fc.FormatString()` now may use the MAS custom formatter options.
 
 #### New Features
 * The [ANIMATION_PLAYER](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#animation_player) now supports looped animations and variable animation speeds.
