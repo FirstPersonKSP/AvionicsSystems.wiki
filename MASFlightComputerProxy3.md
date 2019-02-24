@@ -863,6 +863,17 @@
  **NOTE:** This feature is under development.  It is not feature complete.
  
 
+### fc.ExperimentAvailableCount(double scienceTypeId)
+
+* `scienceTypeId`: An integer in the range [0, `fc.ScienceTypeTotal()`).
+
+**Returns**: The number of valid experiments available for the selected science type.
+
+
+ Returns a count of the number of experiments of the specified science type that
+ are available.  If an invalid science type is selected, returns 0.
+ 
+
 ### fc.ExperimentBiome(double experimentId)
 
 * `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
@@ -993,6 +1004,16 @@
 
 
  Returns the number of science containers (ModuleScienceContainer) on the vessel.
+ 
+
+### fc.ScienceContainerName(double scienceContainerId)
+
+* `scienceContainerId`: An integer between [0, `fc.ScienceContainerCount()`).
+
+**Returns**: The part name, or an empty string.
+
+
+ Returns the name of the part that the container is installed on, or an empty string if an invalid ID is provided.
  
 
 ### fc.ScienceType(double scienceTypeId)
@@ -1973,7 +1994,10 @@
 **Returns**: Ambient temperature in Kelvin or Celsius.
 
 
- Returns the current atmosphere / ambient temperature outside the craft.
+ Returns the static temperature of the atmosphere (or vacuum of space) outside the craft.
+
+ Static temperature does not account for compression heating caused by the vessel's passage through an
+ atmosphere.
  
 
 ### fc.ExternalTemperature(bool useKelvin)
@@ -1983,7 +2007,10 @@
 **Returns**: External temperature in Kelvin or Celsius.
 
 
- Returns the current temperature outside the vessel.
+ Returns the current actual temperature outside the vessel.
+
+ In an atmosphere at high speeds, this temperature represents the compression heating as the
+ vessel travels through the atmosphere.  In a vacuum, this temperature is identical to `fc.AmbientTemperature(useKelvin)`.
  
 
 ### fc.HottestEngineTemperatureSign()
@@ -2622,5 +2649,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:12 UTC on 11/Feb/2019.*
+*This documentation was automatically generated from source code at 22:44 UTC on 23/Feb/2019.*
 
