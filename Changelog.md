@@ -32,7 +32,7 @@ For KSP 1.6.0-1.6.1, 24 February 2019.
 
 ## Under Development
 
-### MAS v0.95.2
+### MAS v0.95.3
 For KSP 1.6.0-1.6.1, unreleased.
 
 #### Known Issues
@@ -43,6 +43,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 #### ATTENTION IVA MAKERS
 
 #### Fixes
+* Initialization errors related to IL code generation for certain function signatures has been fixed.  Issue #253.
 
 #### New Features
 
