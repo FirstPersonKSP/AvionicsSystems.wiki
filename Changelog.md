@@ -46,6 +46,8 @@ For KSP 1.6.0-1.6.1, unreleased.
 * Initialization errors related to IL code generation for certain function signatures has been fixed.  Issue #253.
 
 #### New Features
+* `fc.SetPodColorChanger(newState)` and `fc.TogglePodColorChanger()` allow control over a ModuleColorChanger installed on the current IVA's part.  This module typically controls external window glow effects.  `fc.GetPodColorChanger()` returns the current state of the module (on or off), `fc.PodColorChangerExists()` returns 1 if there is a color changer available.
+* `fc.SetColorChanger(newState)`, `fc.ToggleColorChanger()`, and `fc.GetColorChanger()` behave similarly to the pod-specific functions, but they apply to all color changer modules.  See also the Color Changer category in [MASFlightComputerProxy](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy) for further details.
 
 ## Earlier Releases
 
