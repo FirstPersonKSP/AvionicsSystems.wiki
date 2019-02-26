@@ -1842,6 +1842,54 @@
  Return the vessel's longitude.
  
 
+### fc.MASLandingAltitude()
+
+**Returns**: Predicted altitude (meters ASL) of the point of landing.
+
+
+ Returns the predicted altitude of the landing position.
+
+ This version will not use any mods to compute the landing site.
+
+ See the [category description](#description) for limitations on this function.
+ 
+
+### fc.MASLandingLatitude()
+
+**Returns**: Latitude of estimated landing point, or 0 if the orbit does not lithobrake.
+
+
+ Returns the predicted latitude of the landing position.
+
+ This version will not use any mods to compute the landing site.
+
+ See the [category description](#description) for limitations on this function.
+ 
+
+### fc.MASLandingLongitude()
+
+**Returns**: Longitude of estimated landing point, or 0 if the orbit does not lithobrake.
+
+
+ Returns the predicted longitude of the landing position.
+
+ This version will not use any mods to compute the landing site.
+
+ See the [category description](#description) for limitations on this function.
+ 
+
+### fc.MASLandingTime()
+
+**Returns**: Estimated time until landing, or 0 if the orbit does not lithobrake.
+
+
+ Returns the predicted time until landing in seconds.
+
+ This version will not use any mods to compute the landing site.
+
+ See the [category description](#description) for limitations on this function.
+ 
+
 ***
 ## Power Production Category
 
@@ -2390,5 +2438,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:09 UTC on 24/Feb/2019.*
+*This documentation was automatically generated from source code at 20:01 UTC on 25/Feb/2019.*
 
