@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 927 functions:
+**Master Function Index**, 942 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -123,6 +123,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **CoeffBallistic():** `far.CoeffBallistic()` Return the ballistic coefficient... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoeffballistic))
 * **CoeffDrag():** `far.CoeffDrag()` Return the coefficient of drag f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoeffdrag))
 * **CoeffLift():** `far.CoeffLift()` Return the coefficient of lift f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farcoefflift))
+* **ColorChangerCount():** `fc.ColorChangerCount()` Returns the total number of Modu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccolorchangercount))
 * **ColorComponent(string namedColor, double channel):** `fc.ColorComponent(string namedColor, double channel)` Returns the requested color chan... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolorcomponentstring-namedcolor-double-channel))
 * **ColorTag(double red, double green, double blue):** `fc.ColorTag(double red, double green, double blue)` Converts the supplied RGB value ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolortagdouble-red-double-green-double-blue))
 * **ColorTag(double red, double green, double blue, double alpha):** `fc.ColorTag(double red, double green, double blue, double alpha)` Converts the supplied RGBA value... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccolortagdouble-red-double-green-double-blue-double-alpha))
@@ -267,6 +268,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetCameraModeName(double index, double mode):** `fc.GetCameraModeName(double index, double mode)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramodenamedouble-index-double-mode))
 * **GetCameraMoving(double index):** `fc.GetCameraMoving(double index)` Returns -1 if the selected camer... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameramovingdouble-index))
 * **GetCameraName(double index):** `fc.GetCameraName(double index)` Returns the name of the camera s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameranamedouble-index))
+* **GetColorChanger():** `fc.GetColorChanger()` Returns the current state of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcolorchanger))
 * **GetControlPointName(double controlPoint):** `fc.GetControlPointName(double controlPoint)` Get the name for the selected co... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcontrolpointnamedouble-controlpoint))
 * **GetCoreThrottle(double engineId):** `engine.GetCoreThrottle(double engineId)` Returns the core (non-afterburni... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetcorethrottledouble-engineid))
 * **GetCurrentControlPoint():** `fc.GetCurrentControlPoint()` Returns the index of the current... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcurrentcontrolpoint))
@@ -327,6 +329,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetPersistentExists(string persistentName):** `fc.GetPersistentExists(string persistentName)` Returns 1 if the named persisten... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetpersistentexistsstring-persistentname))
 * **GetPilotActive():** `fc.GetPilotActive()` Returns 1 if any MAS autopilot i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpilotactive))
 * **GetPitchTrim():** `fc.GetPitchTrim()` Returns the current pitch trim. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetpitchtrim))
+* **GetPodColorChanger():** `fc.GetPodColorChanger()` Returns the current state of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpodcolorchanger))
 * **GetPodIsReference():** `fc.GetPodIsReference()` Returns 1 if the current IVA pod... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpodisreference))
 * **GetPowerDraw():** `fc.GetPowerDraw()` Returns the amount of power this... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetpowerdraw))
 * **GetPrecisionMode():** `fc.GetPrecisionMode()` Returns whether the controls are... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetprecisionmode))
@@ -473,6 +476,10 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ManeuverNodeTotalDV():** `fc.ManeuverNodeTotalDV()` Total Delta-V required for the n... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaneuvernodetotaldv))
 * **MapIconU(double iconId):** `fc.MapIconU(double iconId)` Returns the U texture shift requ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmapiconudouble-iconid))
 * **MapIconV(double iconId):** `fc.MapIconV(double iconId)` Returns the V texture shift requ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmapiconvdouble-iconid))
+* **MASLandingAltitude():** `fc.MASLandingAltitude()` Returns the predicted altitude o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaslandingaltitude))
+* **MASLandingLatitude():** `fc.MASLandingLatitude()` Returns the predicted latitude o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaslandinglatitude))
+* **MASLandingLongitude():** `fc.MASLandingLongitude()` Returns the predicted longitude ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaslandinglongitude))
+* **MASLandingTime():** `fc.MASLandingTime()` Returns the predicted time until... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmaslandingtime))
 * **Mass(bool wetMass):** `fc.Mass(bool wetMass)` Returns the mass of the vessel i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmassbool-wetmass))
 * **MASVersion():** `fc.MASVersion()` Returns the version number of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmasversion))
 * **MatchPlane():** `transfer.MatchPlane()` Match the plane of the target's ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASITransfer#transfermatchplane))
@@ -532,6 +539,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **PlayMorseSequence(string sequence, double volume, bool stopCurrent):** `fc.PlayMorseSequence(string sequence, double volume, bool stopCurrent)` Play the sequence of letters as ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcplaymorsesequencestring-sequence-double-volume-bool-stopcurrent))
 * **PlayNavAidIdentifier(double radioId, double volume, bool stopCurrent):** `nav.PlayNavAidIdentifier(double radioId, double volume, bool stopCurrent)` Plays the Morse code identifier ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navplaynavaididentifierdouble-radioid-double-volume-bool-stopcurrent))
 * **PlotTransfer():** `mechjeb.PlotTransfer()` When a target is selected and th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebplottransfer))
+* **PodColorChangerCanChange():** `fc.PodColorChangerCanChange()` Returns 1 if the pod's color cha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcpodcolorchangercanchange))
+* **PodColorChangerExists():** `fc.PodColorChangerExists()` Returns 1 if the current IVA has... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcpodcolorchangerexists))
 * **PodMaxTemperature(bool useKelvin):** `fc.PodMaxTemperature(bool useKelvin)` Returns the maximum skin tempera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpodmaxtemperaturebool-usekelvin))
 * **PodTemperature(bool useKelvin):** `fc.PodTemperature(bool useKelvin)` Returns the skin temperature of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpodtemperaturebool-usekelvin))
 * **PodTemperatureSign():** `fc.PodTemperatureSign()` Returns the direction of the tem... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcpodtemperaturesign))
@@ -654,6 +663,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetCameraDeployment(double index, bool deploy):** `fc.SetCameraDeployment(double index, bool deploy)` Extends or retracts a deployable... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetcameradeploymentdouble-index-bool-deploy))
 * **SetCameraMode(double index, double mode):** `fc.SetCameraMode(double index, double mode)` Returns the id number of the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetcameramodedouble-index-double-mode))
 * **SetCargoBay(bool open):** `fc.SetCargoBay(bool open)` Open or close cargo bays.  Will ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetcargobaybool-open))
+* **SetColorChanger(bool newState):** `fc.SetColorChanger(bool newState)` Set the state of all color chang... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetcolorchangerbool-newstate))
 * **SetCurrentControlPoint(double newControlPoint):** `fc.SetCurrentControlPoint(double newControlPoint)` Set the control point to the ind... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetcurrentcontrolpointdouble-newcontrolpoint))
 * **SetDesiredLaunchAltitude(double altitude):** `mechjeb.SetDesiredLaunchAltitude(double altitude)` Set the ascent guidance desired ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetdesiredlaunchaltitudedouble-altitude))
 * **SetDesiredLaunchInclination(double inclination):** `mechjeb.SetDesiredLaunchInclination(double inclination)` Set the desired launch inclinati... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetdesiredlaunchinclinationdouble-inclination))
@@ -677,6 +687,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetPersistent(string persistentName, object value):** `fc.SetPersistent(string persistentName, object value)` Set a persistent to  value .   v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetpersistentstring-persistentname-object-value))
 * **SetPersistentBlended(string persistentName, double value, double maxChangePerSecond):** `fc.SetPersistentBlended(string persistentName, double value, double maxChangePerSecond)` Set a persistent to  value , but... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetpersistentblendedstring-persistentname-double-value-double-maxchangepersecond))
 * **SetPitchTrim(double pitchTrim):** `fc.SetPitchTrim(double pitchTrim)` Returns the current pitch trim. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetpitchtrimdouble-pitchtrim))
+* **SetPodColorChanger(bool newState):** `fc.SetPodColorChanger(bool newState)` Set the state of the pod color c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetpodcolorchangerbool-newstate))
 * **SetPodToReference():** `fc.SetPodToReference()` Set the current IVA pod to be th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetpodtoreference))
 * **SetPrecisionMode(bool state):** `fc.SetPrecisionMode(bool state)` Activates or deactivates precisi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetprecisionmodebool-state))
 * **SetPropellerBoost(double engineId, double newBoost):** `engine.SetPropellerBoost(double engineId, double newBoost)` Sets the turbo/super charger boo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginesetpropellerboostdouble-engineid-double-newboost))
@@ -755,6 +766,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **StickTrimRoll():** `fc.StickTrimRoll()` Returns the current roll trim se... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsticktrimroll))
 * **StickTrimYaw():** `fc.StickTrimYaw()` Returns the current yaw trim set... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsticktrimyaw))
 * **StickYaw():** `fc.StickYaw()` Returns the current yaw control ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcstickyaw))
+* **StockDeltaV():** `fc.StockDeltaV()` Returns the total delta-V remain... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcstockdeltav))
+* **StockDeltaVStage():** `fc.StockDeltaVStage()` Returns an estimate of the delta... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcstockdeltavstage))
 * **SuicideBurnTime():** `fc.SuicideBurnTime()` Returns the time (in seconds) un... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsuicideburntime))
 * **SurfaceForwardSpeed():** `fc.SurfaceForwardSpeed()` Returns the component of surface... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsurfaceforwardspeed))
 * **SurfaceLateralSpeed():** `fc.SurfaceLateralSpeed()` Returns the lateral (right/left)... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsurfacelateralspeed))
@@ -838,6 +851,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ToggleBrakes():** `fc.ToggleBrakes()` Toggle the state of the brake ac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglebrakes))
 * **ToggleCameraDeployment(double index):** `fc.ToggleCameraDeployment(double index)` Toggles a deployable camera (ret... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglecameradeploymentdouble-index))
 * **ToggleCargoBay():** `fc.ToggleCargoBay()` Opens closed cargo bays, closes ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglecargobay))
+* **ToggleColorChanger():** `fc.ToggleColorChanger()` Toggle the color changers on the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglecolorchanger))
 * **ToggleEngines():** `vtol.ToggleEngines()` Toggles engines managed by the V... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtoltoggleengines))
 * **ToggleEnginesEnabled():** `fc.ToggleEnginesEnabled()` Turns on/off engines for the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleenginesenabled))
 * **ToggleEnginesEnabled(double groupId):** `engine.ToggleEnginesEnabled(double groupId)` Toggles all of the engines in th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginetoggleenginesenableddouble-groupid))
@@ -858,6 +872,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ToggleMultiModeEngineMode():** `fc.ToggleMultiModeEngineMode()` Toggles the mode for any multi-m... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglemultimodeenginemode))
 * **ToggleParachuteArmed():** `parachute.ToggleParachuteArmed()` Toggles the armed state of any R... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutetoggleparachutearmed))
 * **TogglePersistent(string persistentName):** `fc.TogglePersistent(string persistentName)` Toggle a persistent between 0 an... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglepersistentstring-persistentname))
+* **TogglePodColorChanger():** `fc.TogglePodColorChanger()` Toggle the pod's color changer. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglepodcolorchanger))
 * **TogglePrecisionMode():** `fc.TogglePrecisionMode()` Toggle precision control mode ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctoggleprecisionmode))
 * **ToggleRadar():** `fc.ToggleRadar()` Toggle any installed radar from ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctoggleradar))
 * **ToggleRadiator():** `fc.ToggleRadiator()` Deploys deployable radiators, or... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctoggleradiator))
@@ -935,7 +950,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 ***
 
 ### Categories
-**Master Category Index**, 76 categories:
+**Master Category Index**, 77 categories:
 
 * **Abort:** `fc` The Abort action and the GetAbort query belong in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#abort-category))
 * **Action Groups:** `fc` Variables and actions related to player-configured action groups... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#action-groups-category))
@@ -948,6 +963,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Brakes:** `fc` Variables related to a vessel's brakes and air brakes are in thi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#brakes-category))
 * **Cameras:** `fc` The methods in this section are focused around controlling exter... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cameras-category))
 * **Cargo Bay:** `fc` The methods in this section provide information on cargo bays, i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#cargo-bay-category))
+* **Color Changer:** `fc` The Color Changer category controls the ModuleColorChanger modul... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#color-changer-category))
 * **CommNet:** `fc` Functions related to CommNet connectivity are in this category, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#commnet-category))
 * **Control Input State:** `fc` Variables and actions related to the controls (roll / pitch / ya... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#control-input-state-category))
 * **Control Point:** `fc` This category allows the current IVA's control point to be chang... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#control-point-category))
@@ -1015,4 +1031,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 18:09 UTC on 24/Feb/2019.*
+*This documentation was automatically generated from source code at 20:32 UTC on 25/Feb/2019.*
