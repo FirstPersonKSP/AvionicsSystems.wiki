@@ -11,6 +11,7 @@
 * [Brakes](#brakes-category)
 * [Cameras](#cameras-category)
 * [Cargo Bay](#cargo-bay-category)
+* [Color Changer](#color-changer-category)
 * [CommNet](#commnet-category)
 * [Control Input State](#control-input-state-category)
 * [Control Point](#control-point-category)
@@ -1343,6 +1344,117 @@
  
 
 ***
+## Color Changer Category
+
+
+ The Color Changer category controls the ModuleColorChanger module on parts.  This module
+ is most commonly used to toggle emissives representing portholes and windows on occupied parts,
+ as well as the charring effect on heat shields.
+
+ There are two groups of functions in this category.  Those functions that contain the
+ name `PodColorChanger` only affect the current command pod / part.  This allows external
+ cockpit glows to be coordinated with interior lighting, for instance.  The other group of
+ functions contain `ColorChanger` without the `Pod` prefix.  Those functions are used to control
+ all ModuleColorChanger installations on the current vessel.
+
+ The `ColorChanger` functions may return inconsistent results if modules are controlled through
+ other interfaces, such as the `PodColorChanger` functions or action groups.
+
+ The Color Changer category only interacts with those modules that have toggleInFlight and toggleAction set
+ to true.
+ 
+
+### fc.ColorChangerCount()
+
+**Returns**: An integer 0 or larger.
+
+
+ Returns the total number of ModuleColorChanger installed on the vessel.
+ 
+
+### fc.GetColorChanger()
+
+**Returns**: 1 if the color changers are on, 0 if they are off, or there are no color changer modules.
+
+
+ Returns the current state of the vessel color changer modules.
+ 
+
+### fc.GetPodColorChanger()
+
+**Returns**: 1 if the color changer is on, 0 if it is off, or there is no color changer module.
+
+
+ Returns the current state of the current part's color changer module.
+ 
+
+### fc.PodColorChangerCanChange()
+
+
+ Returns 1 if the pod's color changer module can currently be changed.
+ Returns 0 if it cannot, or there is no color changer module.
+ 
+
+### fc.PodColorChangerExists()
+
+**Returns**: 1 or 0.
+
+
+ Returns 1 if the current IVA has a color changer module.
+ 
+
+### fc.SetColorChanger(bool newState)
+
+* `newState`: true to switch on the color changers, false to switch them off.
+
+**Returns**: 1 if any color changers were updated.
+
+
+ Set the state of all color changer modules.
+
+ Some color changers may not be able to update under some circumstances,
+ so this function could return 0 with a valid color changer.
+ 
+
+### fc.SetPodColorChanger(bool newState)
+
+* `newState`: true to switch on the color changer, false to switch it off.
+
+**Returns**: 1 if the color changer has been updated, 0 if did not change, or it cannot currently change, or there is no color changer module.
+
+
+ Set the state of the pod color changer.
+
+ Some color changers may not be able to update under some circumstances,
+ so this function could return 0 with a valid color changer.  Query
+ `fc.PodColorChangerCanChange()` to determine in advance if the color
+ changer is able to be updated.
+ 
+
+### fc.ToggleColorChanger()
+
+**Returns**: 1 if any color changers were updated.
+
+
+ Toggle the color changers on the vessel.
+
+ If the current pod has a color changer, its setting is used to decide the toggled
+ setting.  For instance, if the pod's color changer is on, then all color changers
+ will be switched off.
+
+ If the current pod does not have a color changer, the first color changer detected
+ will decide what the new state will be.
+ 
+
+### fc.TogglePodColorChanger()
+
+**Returns**: 1 if the color changer is switching on, 0 if it is switching off, or there is no color changer.
+
+
+ Toggle the pod's color changer.
+ 
+
+***
 ## CommNet Category
 
 
@@ -2466,6 +2578,28 @@
  that range are clamped to [0, 1].
  
 
+### fc.StockDeltaV()
+
+**Returns**: Remaining delta-V in m/s.
+
+
+ Returns the total delta-V remaining for the vessel based on its current
+ altitude.
+
+ This version uses only the stock KSP delta-V computations.
+ 
+
+### fc.StockDeltaVStage()
+
+**Returns**: Remaining delta-V for this stage in m/s.
+
+
+ Returns an estimate of the delta-V remaining for the current stage.  This computation uses
+ the current ISP.
+
+ This version uses only the stock KSP delta-V computations.
+ 
+
 ### fc.ToggleEnginesEnabled()
 
 **Returns**: 1 if engines are now enabled, 0 if they are disabled.
@@ -2686,5 +2820,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:56 UTC on 16/Feb/2019.*
+*This documentation was automatically generated from source code at 20:32 UTC on 25/Feb/2019.*
 
