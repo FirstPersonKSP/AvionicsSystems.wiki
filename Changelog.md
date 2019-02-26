@@ -34,8 +34,11 @@ For KSP 1.6.0-1.6.1, unreleased.
 * The MASContextMenu part module is deprecated. It will be removed in v0.96.0.
 
 #### Fixes
+* `fc.ResourceStageCurrent(resourceId)` now reports the available resources for the active stage, not the entire vessel.
+* `fc.ResourceMax(resourceId)` (and the other 'Max' resource functions) now count the locked resource quantities, not just available quantities.  Issue #256.
 
 #### New Features
+* `fc.ResourceReserve(resourceId)` (and equivalents for Rcs and Propellant) reports the number of units of the selected resource that are locked (present, but not available for consumption).
 
 ## Earlier Releases
 
