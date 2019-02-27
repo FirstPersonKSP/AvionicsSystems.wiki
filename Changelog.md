@@ -39,6 +39,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 
 #### New Features
 * `fc.ResourceReserve(resourceId)` (and equivalents for Rcs and Propellant) reports the number of units of the selected resource that are locked (present, but not available for consumption).
+* More Science progress: `fc.DataTransmitterCount()` and `fc.DataTransmitterAvailable(transmitterId)` tell you how many transmitters on board can send science, and how which ones are currently available.  `fc.TransmitExperiment(transmitterId, experimentId)` sends the data from one experiment.  Issue #141.
 
 ## Earlier Releases
 
