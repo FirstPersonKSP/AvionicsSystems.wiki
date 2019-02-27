@@ -42,6 +42,8 @@ For KSP 1.6.0-1.6.1, unreleased.
 * More Science progress: `fc.DataTransmitterCount()` and `fc.DataTransmitterAvailable(transmitterId)` tell you how many transmitters on board can send science, and how which ones are currently available.  `fc.TransmitExperiment(transmitterId, experimentId)` sends the data from one experiment.  Issue #141.
 * `fc.TransmitScienceContainer(transmitterId, scienceContainerId)` sends the contents of one science container.  That container may be filled using `fc.CollectExperiments(scienceContainerId)`, queried with `fc.ScienceContainerDataCount(scienceContainerId)` and `fc.ScienceContainerCapacity(scienceContainerId)`, and reviewed with `fc.ReviewScienceContainer(scienceContainerId)`.  Issue #141.
 * `fc.RunAvailableExperiment(scienceTypeId)` will run an available experiment (if there is one) for the selected science (experiment) type.  Issue #141.
+* `fc.ResetExperiment(experimentId)` resets the selected experiment, dumping whatever data is stored.  Issue #141.
+* `fc.DumpScienceContainer(scienceContainerId)` discards all of the data stored in the selected science container.  Issue #141.
 
 ## Earlier Releases
 
