@@ -44,6 +44,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 * `fc.RunAvailableExperiment(scienceTypeId)` will run an available experiment (if there is one) for the selected science (experiment) type.  Issue #141.
 * `fc.ResetExperiment(experimentId)` resets the selected experiment, dumping whatever data is stored.  Issue #141.
 * `fc.DumpScienceContainer(scienceContainerId)` discards all of the data stored in the selected science container.  Issue #141.
+* `fc.ExperimentResults(experimentId)` reports the results of an experiment after it has run.  Issue #141.
 
 ## Earlier Releases
 
