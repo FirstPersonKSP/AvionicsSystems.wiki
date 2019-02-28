@@ -38,6 +38,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 #### Fixes
 * `fc.ResourceStageCurrent(resourceId)` now reports the available resources for the active stage, not the entire vessel.
 * `fc.ResourceMax(resourceId)` (and the other 'Max' resource functions) now count the locked resource quantities, not just available quantities.  Issue #256.
+* `parachute.DeploymentSafe()` now correctly reports when stock parachute deployment is unsafe vs. risky.  Issue #259.
 
 #### New Features
 * `fc.ResourceReserve(resourceId)` (and equivalents for Rcs and Propellant) reports the number of units of the selected resource that are locked (present, but not available for consumption).
