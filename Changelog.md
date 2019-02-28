@@ -25,6 +25,8 @@ For KSP 1.6.0-1.6.1, 26 February 2019.
 ### MAS v0.95.4
 For KSP 1.6.0-1.6.1, unreleased.
 
+*The MAS Science update.*
+
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.  This is a Scatterer issue.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
@@ -45,6 +47,7 @@ For KSP 1.6.0-1.6.1, unreleased.
 * `fc.ResetExperiment(experimentId)` resets the selected experiment, dumping whatever data is stored.  Issue #141.
 * `fc.DumpScienceContainer(scienceContainerId)` discards all of the data stored in the selected science container.  Issue #141.
 * `fc.ExperimentResults(experimentId)` reports the results of an experiment after it has run.  Issue #141.
+* `fc.DuplicateExperiment(experimentId)` and `fc.DuplicateScienceType(scienceTypeId)` can be used to determine if a given experiment (or type of experiment) has already been run for the given circumstances.  Issue #141.
 
 ## Earlier Releases
 
