@@ -18,7 +18,7 @@
 
 
  The `fc` group contains the core interface between KSP, Avionics
- Systems, and props in an IVA.  It consists of many 'variable' functions
+ Systems, and props in an IVA.  It consists of many 'information' functions
  that can be used to get information as well as numerous 'action' functions
  that are used to do things.
 
@@ -29,9 +29,21 @@
  * [[MASFlightComputerProxy2]] (Maneuver Node - Reaction Wheel), and
  * [[MASFlightComputerProxy3]] (Resources - Vessel Info).
 
- *NOTE:* If a variable listed below includes an entry for 'Required Mod(s)',
- then the mod listed (or any of the mods, if more than one) must be installed
- for that particular feature to work.
+ **NOTE 1:** If a function listed below includes an entry for 'Supported Mod(s)',
+ then that function will automatically use one of the mods listed to
+ generate the data.  In some cases, it is possible that the function does not work without
+ one of the required mods.  Those instances are noted in the function's description.
+
+ **NOTE 2:** Many descriptions make use of mathetmatical short-hand to describe
+ a range of values.  This short-hand consists of using square brackets `[` and `]`
+ to denote "inclusive range", while parentheses `(` and `)` indicate exclusive range.
+
+ For example, if a parameter says "an integer between [0, `fc.ExperimentCount()`)", it
+ means that the parameter must be an integer greater than or equal to 0, but less
+ than `fc.ExperimentCount()`.
+
+ For another example, if a parameter says "a number in the range [0, 1]", it means that
+ the number must be at least zero, and it must not be larger than 1.
  
 
 ***
@@ -172,7 +184,7 @@
 **Returns**: The current propellant mass, in kg.
 
 
- Reports the current mass of the propellant.
+ Reports the current mass of the propellant, including any locked resource tanks.
  
 
 ### fc.PropellantMax()
@@ -191,6 +203,14 @@
  Reports the current percentage of propellant aboard the vessel.
  
 
+### fc.PropellantReserve()
+
+**Returns**: The locked propellant amount, in U.
+
+
+ Reports the amount of propellant, in U, that is currently locked (unavailable to engines).
+ 
+
 ### fc.PropellantStageCount()
 
 
@@ -202,7 +222,7 @@
 **Returns**: The current quantity of propellant accessible by the current stage, in U.
 
 
- Reports the current amount of propellant available, in U, to active engines on the current stage.
+ Reports the current amount of propellant, in U, available to active engines on the current stage.
  
 
 ### fc.PropellantStageMax()
@@ -210,8 +230,8 @@
 **Returns**: The maximum quantity of propellant accessible by the current stage, in U.
 
 
- Reports the maximum amount of propellant available, in U, to the active engiens on the
- current stage.
+ Reports the maximum amount of propellant available, in U, to the active engines on the
+ current stage.  Note that locked propellant tanks are *not* reported by this function.
  
 
 ### fc.PropellantStageDisplayName(double index)
@@ -278,11 +298,13 @@
 **Returns**: 1 if propellant is between the listed bounds.
 
 
- Reports whether the vessel's propellant percentage falls between the two listed bounds.
+ Reports whether the vessel's available propellant percentage falls between the two listed bounds.
  The bounds do not need to be in numerical order.
 
  If there is no propellant or active engines, returns 0.  Doing so makes this
  function useful for alerts, for example.
+
+ Reserve propellant is not included in this computation.
  
 
 ### fc.RcsCurrent()
@@ -330,7 +352,15 @@
 **Returns**: Current RCS propellant supply, between 0 and 1.
 
 
- Tracks the percentage of total RCS propellant mass currently onboard.
+ Tracks the percentage of total RCS propellant currently onboard.
+ 
+
+### fc.RcsReserve()
+
+**Returns**: Reserve RCS propellant, in U.
+
+
+ Returns the number of units of RCS propellant that is currently locked and unavailable.
  
 
 ### fc.RcsStageCurrent()
@@ -385,6 +415,8 @@
 
  If there is no RCS propellant, returns 0.  Doing so makes this
  function useful for alerts, for example.
+
+ This function does not count reserve quantities.
  
 
 ### fc.ResourceCount()
@@ -398,7 +430,7 @@
 * `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the current amount of the selected resource.
+ Returns the current available amount of the selected resource.
  
 
 ### fc.ResourceDelta(object resourceId)
@@ -421,6 +453,15 @@
 
 
  Returns the density of the selected resource, or zero if it is invalid.
+ 
+
+### fc.ResourceDisplayName(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+
+
+ Returns the display (localized) name of the selected resource, or an empty string if it doesn't
+ exist.
  
 
 ### fc.ResourceExists(object resourceId)
@@ -477,15 +518,6 @@
  Returns the maximum quantity of the selected resource.
  
 
-### fc.ResourceDisplayName(object resourceId)
-
-* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
-
-
- Returns the display (localized) name of the selected resource, or an empty string if it doesn't
- exist.
- 
-
 ### fc.ResourceName(object resourceId)
 
 * `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
@@ -502,6 +534,16 @@
 
  Returns the amount of the selected resource remaining as a percentage in
  the range [0, 1].
+ 
+
+### fc.ResourceReserve(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+
+**Returns**: The amount of the selected resource that is locked, or 0.
+
+
+ Returns the amount of the selected resource that is marked as unavailable for use (locked).
  
 
 ### fc.ResourceStageCurrent(object resourceId)
@@ -855,12 +897,83 @@
 ## Science Category
 
 
- The Science category provides interaction with both science experiments and categories of science experiments.
+ The Science category provides interaction with science experiments, categories of science experiments,
+ and data transmitters.
 
  The `Experiment` functions interact with individual experiments on the vessel, such as a Crew Report in the
  Command Pod.  The `ScienceType` functions interact with categories of experiments.
 
- **NOTE:** This feature is under development.  It is not feature complete.
+ Data Transmitters are any transmitter on the vessel capable of transmitting science.  Not every transmitter
+ can send science, however (such as the default transmitter found in a Command Pod), so the transmitters
+ that MAS reports will not be all of the transmitters on the vessel.
+
+ Note that the functions that run an experiment always trigger the KSP experiment dialog, even if the UI overlays
+ are switched off.  The dialog's buttons do not intercept the button presses, so it won't have any side-effects other
+ than possibly confusion when he player enables the UI later.
+ 
+
+### fc.CollectExperiments(double scienceContainerId)
+
+* `scienceContainerId`: An integer between [0, `fc.ScienceContainerCount()`).
+
+**Returns**: 1 if a valid science container was selected, 0 otherwise.
+
+
+ Tell the science container identified by `scienceContainerId` to fill itself
+ with as many experiments as possible.
+ 
+
+### fc.DataTransmitterAvailable(double transmitterId)
+
+* `transmitterId`: An integer in the range [0, `fc.DataTransmitterCount()`).
+
+**Returns**: 1 if the selected transmitter is available to send data, 0 if it is not, or an invalid `transmitterId` was provided.
+
+
+ Indicates whether the selected transmitter is available for transmitting science.
+
+ **TODO:** This function only checks if the transmitter is busy.  It should also check
+ transmission ranges, once I find out how to do that.
+ 
+
+### fc.DataTransmitterCount()
+
+**Returns**: An integer 0 or larger.
+
+
+ Returns the number of data transmitters aboard the vessel that are capable of transmitting science.
+ 
+
+### fc.DumpScienceContainer(double scienceContainerId)
+
+* `scienceContainerId`: An integer between [0, `fc.ScienceContainerCount()`).
+
+**Returns**: 1 if data was dumped, 0 if the container was empty or an invalid container was selected.
+
+
+ Dump all of the data stored in the selected science container.
+ 
+
+### fc.DuplicateExperiment(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: 1 if the vessel already has equivalent data stored, 0 if it does not, or the experimentId is invalid.
+
+
+ Checks to see if the vessel currently has data for the selected experiment in the
+ current circumstances (situation, biome, etc).
+ 
+
+### fc.DuplicateScienceType(double scienceTypeId)
+
+* `scienceTypeId`: An integer in the range [0, `fc.ScienceTypeTotal()`).
+
+**Returns**: 1 if the vessel already has equivalent data stored, 0 if it does not, or the scienceTypeId is invalid.
+
+
+ Checks to see if the vessel already has data for the selected science type in the current circumstances
+ (situation, biome).
  
 
 ### fc.ExperimentAvailableCount(double scienceTypeId)
@@ -898,6 +1011,18 @@
 
  If `experimentId` is an invalid experiment id, or the experiment has not run,
  returns 0.
+ 
+
+### fc.ExperimentResults(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: The results of the experiment, or an empty string.
+
+
+ Returns the results of the selected experiment.
+
+ Note that this string may be lengthy - using `fc.ScrollingMarquee()` is recommended.
  
 
 ### fc.ExperimentScienceValue(double experimentId)
@@ -971,6 +1096,17 @@
  Returns the total number of science experiments aboard the vessel.
  
 
+### fc.ResetExperiment(double experimentId)
+
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: 1 if the experiment was reset, 0 otherwise.
+
+
+ Resets the selected experiment.  If the experiment has not been run, or it requires
+ a scientist to clean it first, this function has no effect.
+ 
+
 ### fc.ReviewExperiment(double experimentId)
 
 * `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
@@ -982,6 +1118,27 @@
 
  If the experiment has not been run, or `experimentId` selects an
  invalid experiment, nothing happens.
+ 
+
+### fc.ReviewScienceContainer(double scienceContainerId)
+
+* `scienceContainerId`: An integer between [0, `fc.ScienceContainerCount()`).
+
+**Returns**: 1 if the container review dialog was launched, 0 otherwise.
+
+
+ Trigger the stock "Review Science" dialog for the given container.
+ 
+
+### fc.RunAvailableExperiment(double scienceTypeId)
+
+* `scienceTypeId`: An integer in the range [0, `fc.ScienceTypeTotal()`).
+
+**Returns**: 1 if an experiment was run, 0 otherwise.
+
+
+ Run the first available experiment of the type selected by `scienceTypeId`.  If no experiments
+ are available, then nothing happens.
  
 
 ### fc.RunExperiment(double experimentId)
@@ -998,12 +1155,47 @@
  Note that the science dialog is displayed after running an experiment.
  
 
+### fc.ScienceContainerCapacity(double scienceContainerId)
+
+* `scienceContainerId`: An integer between [0, `fc.ScienceContainerCount()`).
+
+**Returns**: The storage capacity, or 0.
+
+
+ Returns the number of experiments that may be stored in the container, or 0 if an invalid ID is provided.
+
+ A capacity of 0 indicates unlimited storage capacity.
+ 
+
 ### fc.ScienceContainerCount()
 
 **Returns**: The number of science containers.
 
 
  Returns the number of science containers (ModuleScienceContainer) on the vessel.
+ 
+
+### fc.ScienceContainerDataCount(double scienceContainerId)
+
+* `scienceContainerId`: An integer between [0, `fc.ScienceContainerCount()`).
+
+**Returns**: The number of stored experiments, or 0.
+
+
+ Returns the number of experiments stored in the container, or 0 if an invalid ID is provided.
+ 
+
+### fc.ScienceContainerDataSize(double scienceContainerId)
+
+* `scienceContainerId`: An integer between [0, `fc.ScienceContainerCount()`).
+
+**Returns**: The data size of all experiments stored in the container, in Mits, or 0.
+
+
+ Returns the size of all the data stored in the science container.
+
+ If `scienceContainerId` is an invalid science container id, or there is
+ no data in the container, it returns 0.
  
 
 ### fc.ScienceContainerName(double scienceContainerId)
@@ -1034,6 +1226,36 @@
 
 
  Returns the total number of categories of science experiments aboard the vessel.
+ 
+
+### fc.TransmitScienceContainer(double transmitterId, double scienceContainerId)
+
+* `transmitterId`: An integer in the range [0, `fc.DataTransmitterCount()`).
+* `scienceContainerId`: An integer between [0, `fc.ScienceContainerCount()`).
+
+**Returns**: 1 if the container's data was sent, 0 if it could not be sent or an invalid ID was provided.
+
+
+ Transmit all of the contents of the selected science container using the transmitter
+ identified by `transitterId`.
+
+ Does nothing if there is no data in the container, or if an invalid or busy
+ transmitter is selected.
+ 
+
+### fc.TransmitExperiment(double transmitterId, double experimentId)
+
+* `transmitterId`: An integer in the range [0, `fc.DataTransmitterCount()`).
+* `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
+
+**Returns**: 1 if the experiment was sent, 0 if it could not be sent or an invalid ID was provided.
+
+
+ Transmit the experiment selected by `experimentId` using the transmitter
+ `transmitterId`.
+
+ Does nothing if there is no data in the experiment, or if an invalid or busy
+ transmitter is selected.
  
 
 ***
@@ -1399,7 +1621,7 @@
 
 **Returns**: Time in seconds until the burn must start, or 0.
 
-**Required Mod(s)**: MechJeb, Kerbal Engineer Redux
+**Supported Mod(s)**: MechJeb, Kerbal Engineer Redux
 
 
  Returns the time (in seconds) until a suicide burn (maximum thrust burn) must
@@ -2649,5 +2871,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:19 UTC on 25/Feb/2019.*
+*This documentation was automatically generated from source code at 17:17 UTC on 1/Mar/2019.*
 
