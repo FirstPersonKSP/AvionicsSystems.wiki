@@ -2,15 +2,17 @@
 
 ### Installation
 
-1) Delete any existing GameData/MOARdV/AvionicsSystems directory.  I recommend this approach over copying over an existing installation because sometimes I move files around, and having multiple copies could have side-effects that look like bugs.
+1) Download the latest version of MAS from Releases (from the "Code" tab).  Do not select the green "Clone or Download" button - all you will do is download the data stored on GitHub, not the compiled DLL that you need to use MAS.
 
-2) Unzip the GameData directory in the zip file into your GameData directory. The only directory in this zip file's GameData directory is the MOARdV directory, so telling it to overwrite the existing folder is safe (refer to step 1 above).
+2) Delete any existing GameData/MOARdV/AvionicsSystems directory.  I recommend this approach over copying over an existing installation because sometimes I move files around, and having multiple copies could have side-effects that look like bugs.
 
-3) Download and install the current version of Module Manager from [the forum](http://forum.kerbalspaceprogram.com/index.php?/topic/50533-112-module-manager-2625-may-19th-where-the-singularity-started/) if you do not already have it.
+3) Unzip the GameData directory in the zip file into your GameData directory. The only directory in this zip file's GameData directory is the MOARdV directory, so telling it to overwrite the existing folder is safe (refer to step 1 above).
 
-4) Download and install both [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/) and [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/).
+4) Download and install the current version of Module Manager from [the forum](http://forum.kerbalspaceprogram.com/index.php?/topic/50533-112-module-manager-2625-may-19th-where-the-singularity-started/) if you do not already have it.
 
-5) If you have any questions, read the [[FAQ]].  If your question is not answered, ask me on [the forum](http://forum.kerbalspaceprogram.com/index.php?/topic/160856-wip-130-moardvs-avionics-systems-mas-interactive-iva-v020-29-may-2017/).
+5) Download and install both [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/) and [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/).
+
+6) If you have any questions, read the [[FAQ]].  If your question is not answered, ask me on [the forum](http://forum.kerbalspaceprogram.com/index.php?/topic/160856-wip-130-moardvs-avionics-systems-mas-interactive-iva-v020-29-may-2017/).
 
 Avionics Systems does not require MM to function, but most IVA creators use MM to replace a stock IVA with a MAS-enabled version (including the example IVAs included in this distribution).  There is a good chance you've installed MM already, so make sure you have the current version.  It is *not* included in the MAS distribution.
 
