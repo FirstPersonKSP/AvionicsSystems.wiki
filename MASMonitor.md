@@ -830,7 +830,7 @@ MAS is able to reproduce that behavior, although the prop config maker will need
 
 ### Prop Configuration
 
-The first important difference is that the config maker *must* include the internal modules that the monitor uses in the *prop's* configuration.  MAS will not magically add those modules at run time.  If the module is not already present in the prop, that module will be treated as non-functional.
+The first important difference is that the config maker *must* include the internal modules that the monitor uses in the *prop's* configuration.  MAS does not add those modules at run time.  If the module is not already present in the prop, that module will be treated as non-functional.
 
 To add the module configuration, simply copy the `BACKGROUNDHANDLER` OR `PAGEHANDLER` from an RPM config, change the node name to `MODULE`, and add it to the prop.  Note that some mods, such as DPAI, have both `BACKGROUNDHANDLER` and `PAGEHANDLER` nodes.  Include only the one that has most of the data.  You do not need to include two MODULEs.
 
@@ -874,9 +874,11 @@ If the source node was a `BACKGROUNDHANDLER`, copy the 'method' field to 'render
 
 The 'renderSize' field applies only if there is a 'renderMethod'.  If the mod does not have a 'renderMethod', the following information does not apply.
 
-The 'renderSize' field is used because some mods assumed MFDs were always 640x640, since the RPM example MFDs used those dimensions.  If those mods render to a texture with different dimensions, the result will be incomplete.
+The primary reason that the 'renderSize' field is used because some mods assumed MFDs were always 640x640, since the RPM example MFDs used those dimensions.  If those mods render to a texture with different dimensions, part of the image will be missing.
 
 If 'renderSize' is omitted, and the RPM module does not appear to render correctly, add 'renderSize = 640, 640' to the `RPM_MODULE` configuration and see if the module renders correctly.
+
+A second reason to use 'renderSize' is to change the aspect ratio of the image being displayed.  One scenario where this may be handy is rendering SCANsat images on multiple pages of the same monitor using different aspect ratios (square on one page, rectangular on another).  If the aspect ratio of 'renderSize' and 'size' are different, MAS will automatically crop and center the image before displaying it.
 
 ### Module Fields
 ```
