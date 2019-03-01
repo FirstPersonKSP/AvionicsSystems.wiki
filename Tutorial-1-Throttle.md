@@ -21,18 +21,18 @@ As a general rule, MAS will display
 
 > [AvionicsSystems]: INITIALIZATION ERROR, CHECK MESSAGE LOG
 
-when loading a vessel with an error with prop configuration.  Searching in the KSP.log file for "INITIALIZATION ERROR" will report the failure.
+when loading a vessel with an error with prop configuration.  Searching in the KSP.log file for "INITIALIZATION ERROR" will locate the error, which will have additional information to help understand why it caused an error.
 
-The `transform` entry tells MAS what transform in the prop's model will be rotated by this node.  In this case, the transform is `throttleLever_001`, which happens to be why this node was named the way it was.
+The `transform` entry tells MAS which transform in the prop's model will be rotated by this node.  In this case, the transform is `throttleLever_001`, which happens to be why this node was named the way it was.
 
 ```
     variable = fc.GetThrottle()
     range = 0.0, 1.0
     blend = true
 ```
-These entries tell MAS what variable will control the rotation, and how to interpret the values.
+These entries tell MAS what function will control the rotation, and how to interpret the value results of the function.
 
-`variable` identifies the controlling variable.  In this case, `fc.GetThrottle()`.  The `fc.` identifies `GetThrottle()` as part of the [[MASFlightComputerProxy]] module.  The majority if MAS functionality comes from the flight computer module, although there are other modules built in to MAS to interact with natively-supported mods, such as `mechjeb.`, `far.`, and `realchute.`.  If we look at the documentation for [fc.GetThrottle()](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetthrottle), we see that it returns the current throttle position, between 0 (engines off) and 1 (full power).
+`variable` identifies the controlling variable.  In this case, `fc.GetThrottle()`.  The `fc.` identifies `GetThrottle()` as part of the [[MASFlightComputerProxy]] module.  The majority of MAS functionality comes from the flight computer module, although there are other modules for specialized features or interaction with mods such as `mechjeb.`, `far.`, and `parachute.`.  If we look at the documentation for [fc.GetThrottle()](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetthrottle), we see that it returns the current throttle position, between 0 (engines off) and 1 (full power).
 
 `range` tells MAS how the variable will be used.  Many MASComponent nodes can be configured in one of several different [modes](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#modes).  The simplest mode is called "Boolean mode".  In Boolean mode, the only thing that matters is whether the variable is greater than zero or not.  This mode is useful when the exact value of the variable is not important.  The next mode is "Threshold mode".  In threshold mode, we add the `range` variable to stipulate what range of values will trigger the action.  For instance, we could have a warning lamp that switches on when a vessel's fuel is between 0% and 10% by using `range = 0, 0.1` (with the appropriate variable, of course).
 
@@ -63,9 +63,9 @@ Here, we see a [COLOR_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASC
     range = 0, 1
     blend = true
 ```
-The `passiveColor` indicates the color that applies when the controlling variable is out of range, or at the first value in the `range` field (as in this case).  It lists and RGBA sequence using 8-bit color values (0 through 255).  In this case, the color is opaque black (0, 0, 0, alpha = 255).  Since this node does not indicate otherwise, this color is applied to the emissive color of the prop.  A black color means "no emissive" - so this part of the prop is not illuminated.
+The `passiveColor` indicates the color that applies when the controlling variable is out of range, or at the first value in the `range` field (as in this case).  It lists an RGBA sequence using 8-bit color values (0 through 255).  In this case, the color is opaque black (0, 0, 0, alpha = 255).  Since this node does not indicate otherwise, this color is applied to the emissive color of the prop.  A black color means "no emissive" - so this part of the prop does not glow.
 
-The `activeColor` indicates the value to apply when the variable is at the last value of the range (1, in this example).  This value is an example of the [[Named Colors]].  Named Colors have two important benefits: they allow a group of props to use a common color scheme, and they allow IVA creators to override those colors without having to create copies of the props.
+The `activeColor` indicates the value to apply when the variable is at the maximum value of the range (1, in this example).  This value is an example of the [[Named Colors]].  Named Colors have two important benefits: they allow a group of props to use a common color scheme, and they allow IVA creators to override those colors without having to create copies of the props.
 
 The `range` and `blend` fields indicate that this node is using a blended (interpolated) mode, like the previous node.
 
@@ -81,8 +81,8 @@ In this case, the name of the variable is "Backlight".  This variable is used to
 
 `fc.Conditioned` is an immersion method.  MAS uses [fc.Conditioned](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcconditionedobject-value) to simulate the effects of loss of power or electrical disruption due to high g-forces on the vessel.  A prop installed in a pod that is configured to support [power disruption](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputer#power-disruption) may use `fc.Conditioned` to cause variables to randomly go to zero during high g-loads, or when the vessel's power is disrupted.
 
-Clearly, this effect should not be applied to every variable: having the throttle lever move around when the power is out, for instance, would look weird.  However, having the illuminated bands on the throttle flicker does not.
+Clearly, this effect should not be applied to every variable: having the throttle lever suddenly go to the 0% throttle position if the power goes out, for instance, would look weird.  However, having the illuminated bands on the throttle flicker is reasonable.
 
 The second COLOR_SHIFT node is identical to this one, other than controlling a different transform.
 
-Hopefully, this introduction to MAS prop configuration helps to make sense of other MAS prop config files.
+The next step in creating a prop is to create an interactive prop.  For that, take a look at [[Tutorial 2 Action Group Button]].
