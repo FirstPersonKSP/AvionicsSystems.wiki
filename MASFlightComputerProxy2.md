@@ -20,7 +20,7 @@
 
 
  The `fc` group contains the core interface between KSP, Avionics
- Systems, and props in an IVA.  It consists of many 'variable' functions
+ Systems, and props in an IVA.  It consists of many 'information' functions
  that can be used to get information as well as numerous 'action' functions
  that are used to do things.
 
@@ -31,9 +31,21 @@
  * [[MASFlightComputerProxy2]] (Maneuver Node - Reaction Wheel), and
  * [[MASFlightComputerProxy3]] (Resources - Vessel Info).
 
- *NOTE:* If a variable listed below includes an entry for 'Required Mod(s)',
- then the mod listed (or any of the mods, if more than one) must be installed
- for that particular feature to work.
+ **NOTE 1:** If a function listed below includes an entry for 'Supported Mod(s)',
+ then that function will automatically use one of the mods listed to
+ generate the data.  In some cases, it is possible that the function does not work without
+ one of the required mods.  Those instances are noted in the function's description.
+
+ **NOTE 2:** Many descriptions make use of mathetmatical short-hand to describe
+ a range of values.  This short-hand consists of using square brackets `[` and `]`
+ to denote "inclusive range", while parentheses `(` and `)` indicate exclusive range.
+
+ For example, if a parameter says "an integer between [0, `fc.ExperimentCount()`)", it
+ means that the parameter must be an integer greater than or equal to 0, but less
+ than `fc.ExperimentCount()`.
+
+ For another example, if a parameter says "a number in the range [0, 1]", it means that
+ the number must be at least zero, and it must not be larger than 1.
  
 
 ***
@@ -1775,7 +1787,7 @@
 
 **Returns**: Predicted altitude (meters ASL) of the point of landing.
 
-**Required Mod(s)**: MechJeb, Kerbal Engineer Redux
+**Supported Mod(s)**: MechJeb, Kerbal Engineer Redux
 
 
  Returns the predicted altitude of the landing position.
@@ -1787,7 +1799,7 @@
 
 **Returns**: Latitude of estimated landing point, or 0 if the orbit does not lithobrake.
 
-**Required Mod(s)**: MechJeb, Kerbal Engineer Redux
+**Supported Mod(s)**: MechJeb, Kerbal Engineer Redux
 
 
  Returns the predicted latitude of the landing position.
@@ -1799,7 +1811,7 @@
 
 **Returns**: Longitude of estimated landing point, or 0 if the orbit does not lithobrake.
 
-**Required Mod(s)**: MechJeb, Kerbal Engineer Redux
+**Supported Mod(s)**: MechJeb, Kerbal Engineer Redux
 
 
  Returns the predicted longitude of the landing position.
@@ -1811,7 +1823,7 @@
 
 **Returns**: Estimated time until landing, or 0 if the orbit does not lithobrake.
 
-**Required Mod(s)**: MechJeb, Kerbal Engineer Redux
+**Supported Mod(s)**: MechJeb, Kerbal Engineer Redux
 
 
  Returns the predicted time until landing in seconds.
@@ -1821,7 +1833,7 @@
 
 ### fc.LandingPredictorActive()
 
-**Required Mod(s)**: MechJeb, Kerbal Engineer Redux
+**Supported Mod(s)**: MechJeb, Kerbal Engineer Redux
 
 
  Returns 1 if landing predictions are valid.  If Kerbal Engineer Redux is installed,
@@ -2438,5 +2450,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 20:01 UTC on 25/Feb/2019.*
+*This documentation was automatically generated from source code at 16:51 UTC on 1/Mar/2019.*
 
