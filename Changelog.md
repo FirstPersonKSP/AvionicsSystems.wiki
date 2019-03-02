@@ -31,8 +31,10 @@ For KSP 1.6.0-1.6.1, 1 March 2019.
 
 ## Under Development
 
-### MAS v0.96.0
+### MAS v0.95.5
 For KSP 1.6.0-1.6.1, unreleased.
+
+*Uno MAS Science update*
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.  This is a Scatterer issue.
@@ -41,11 +43,15 @@ For KSP 1.6.0-1.6.1, unreleased.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
 
 #### ATTENTION IVA MAKERS
-* The MASContextMenu part module was removed.
+* The MASContextMenu part module is deprecated. It will be removed in v0.96.0.
 
 #### Fixes
 
 #### New Features
+* The experiments and science types are now sorted based on the experiment ID.
+* `fc.ExperimentCount(scienceTypeId)` provides information on how many experiments of the selected type are installed.  Issue #260.
+* `fc.ExperimentId(scienceTypeId, experimentIndex)` provides a number suitable for the `experimentId` of various science functions.  Issue #260.
+* `fc.ScienceTypeId(scienceTypeName)` provides a number suitable as the `scienceTypeId` parameter for science functions.  Issue #260.
 
 ## Earlier Releases
 
