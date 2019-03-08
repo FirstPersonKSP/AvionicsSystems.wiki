@@ -1000,6 +1000,17 @@
  has not been run, or a biome does not apply (such as when in orbit), an empty string is returned.
  
 
+### fc.ExperimentCount(double scienceTypeId)
+
+* `scienceTypeId`: An integer in the range [0, `fc.ScienceTypeTotal()`).
+
+**Returns**: The total number of experiments for the selected science type.
+
+
+ Returns a count of the total number of experiments of the specified science type.
+ If an invalid science type is selected, returns 0.
+ 
+
 ### fc.ExperimentDataSize(double experimentId)
 
 * `experimentId`: An integer between 0 and `fc.ExperimentTotal()` - 1, inclusive.
@@ -1011,6 +1022,19 @@
 
  If `experimentId` is an invalid experiment id, or the experiment has not run,
  returns 0.
+ 
+
+### fc.ExperimentId(double scienceTypeId, double experimentIndex)
+
+* `scienceTypeId`: An integer in the range [0, `fc.ScienceTypeTotal()`).
+* `experimentIndex`: An integer in the range [0, `fc.ExperimentCount(scienceTypeId)`).
+
+**Returns**: The experimentId for the selected experiment, or -1 if an invalid id or index was provided.
+
+
+ Returns the `experimentId` value for the selected experiment for the science type ID.  This
+ value may then be used as the parameter for science fields that require `experimentId`.  If
+ an invalid `scienceTypeId` or `experimentIndex` is used, this function returns -1.
  
 
 ### fc.ExperimentResults(double experimentId)
@@ -1218,6 +1242,21 @@
  Returns the type of experiment recorded as category `scienceTypeId`.
 
  Returns an empty string if `scienceTypeId` does not refer to a valid category.
+ 
+
+### fc.ScienceTypeId(string scienceTypeName)
+
+* `scienceTypeName`: The id of the science.
+
+**Returns**: An integer in the range [0, `fc.ScienceTypeTotal()`), or -1.
+
+
+ Returns a number usable as the `scienceTypeId` parameter in science functions
+ based on the `scienceTypeName` parameter.  If an invalid name is supplied, or
+ there are no experiments of the named type, returns -1.
+
+ Note that `scienceTypeName` is the "id" field for the corresponding EXPERIMENT_DEFINITION
+ from ScienceDefs.cfg (or another science definition config file).
  
 
 ### fc.ScienceTypeTotal()
@@ -2871,5 +2910,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 17:17 UTC on 1/Mar/2019.*
+*This documentation was automatically generated from source code at 18:09 UTC on 2/Mar/2019.*
 
