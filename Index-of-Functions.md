@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 961 functions:
+**Master Function Index**, 964 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -224,7 +224,9 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **EquivalentAirspeed():** `fc.EquivalentAirspeed()` Compute equivalent airspeed base... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcequivalentairspeed))
 * **ExperimentAvailableCount(double scienceTypeId):** `fc.ExperimentAvailableCount(double scienceTypeId)` Returns a count of the number of... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentavailablecountdouble-sciencetypeid))
 * **ExperimentBiome(double experimentId):** `fc.ExperimentBiome(double experimentId)` Returns the name of the biome wh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentbiomedouble-experimentid))
+* **ExperimentCount(double scienceTypeId):** `fc.ExperimentCount(double scienceTypeId)` Returns a count of the total num... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentcountdouble-sciencetypeid))
 * **ExperimentDataSize(double experimentId):** `fc.ExperimentDataSize(double experimentId)` Returns the size of the data for... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentdatasizedouble-experimentid))
+* **ExperimentId(double scienceTypeId, double experimentIndex):** `fc.ExperimentId(double scienceTypeId, double experimentIndex)` Returns the  experimentId  value... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentiddouble-sciencetypeid-double-experimentindex))
 * **ExperimentResults(double experimentId):** `fc.ExperimentResults(double experimentId)` Returns the results of the selec... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentresultsdouble-experimentid))
 * **ExperimentScienceValue(double experimentId):** `fc.ExperimentScienceValue(double experimentId)` Returns the science value of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentsciencevaluedouble-experimentid))
 * **ExperimentSituation(double experimentId):** `fc.ExperimentSituation(double experimentId)` Returns the name of the situatio... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcexperimentsituationdouble-experimentid))
@@ -660,6 +662,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ScienceContainerDataSize(double scienceContainerId):** `fc.ScienceContainerDataSize(double scienceContainerId)` Returns the size of all the data... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencecontainerdatasizedouble-sciencecontainerid))
 * **ScienceContainerName(double scienceContainerId):** `fc.ScienceContainerName(double scienceContainerId)` Returns the name of the part tha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencecontainernamedouble-sciencecontainerid))
 * **ScienceType(double scienceTypeId):** `fc.ScienceType(double scienceTypeId)` Returns the type of experiment r... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencetypedouble-sciencetypeid))
+* **ScienceTypeId(string scienceTypeName):** `fc.ScienceTypeId(string scienceTypeName)` Returns a number usable as the  ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencetypeidstring-sciencetypename))
 * **ScienceTypeTotal():** `fc.ScienceTypeTotal()` Returns the total number of cate... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencetypetotal))
 * **ScrollingMarquee(string inputString, double maxChars, double scrollRate):** `fc.ScrollingMarquee(string inputString, double maxChars, double scrollRate)` The ScrollingMarquee function ta... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcscrollingmarqueestring-inputstring-double-maxchars-double-scrollrate))
 * **SeatOccupied(double seatNumber):** `fc.SeatOccupied(double seatNumber)` Indicates whether a given seat i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcseatoccupieddouble-seatnumber))
@@ -1050,4 +1053,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 17:17 UTC on 1/Mar/2019.*
+*This documentation was automatically generated from source code at 18:57 UTC on 6/Mar/2019.*
