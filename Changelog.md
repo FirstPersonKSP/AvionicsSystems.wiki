@@ -25,20 +25,20 @@ For KSP 1.6.0-1.6.1, 8 March 2019.
 ## Under Development
 
 ### MAS v0.97.0
-For KSP 1.6.0-1.6.1, unreleased.
+For KSP 1.6.0-1.7.0, unreleased.
 
 #### Known Issues
-* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.  This is a Scatterer issue.
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.  This is a Scatterer issue that may be fixed.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * Map View lines occasionally are visible in MFD Camera views.  Issue #238.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
 
 #### ATTENTION IVA MAKERS
-* The MAS_ACTION_GROUP feature is being completely redesigned for v0.97.0.  This change will require updates to any configs that use the feature.
-
-#### Fixes
+* The MAS_ACTION_GROUP feature is being completely redesigned for v0.98.0.  This change will require updates to any configs that use the feature.
 
 #### New Features
+* Compiled for KSP 1.7.0.
+* When Galileo's Planet Pack is installed, the Globus instrument displays Gael instead of Kerbin (MFDs are not updated).  Map courtesy snakeru.  Issue #210.
 
 ## Earlier Releases
 
