@@ -36,6 +36,9 @@ For KSP 1.6.0-1.7.0, unreleased.
 #### ATTENTION IVA MAKERS
 * The MAS_ACTION_GROUP feature is being completely redesigned for v0.98.0.  This change will require updates to any configs that use the feature.
 
+#### Fixes
+* NREs triggered when in an IVA that is no longer the active vessel after staging have been corrected.  Issue #269.
+
 #### New Features
 * Compiled for KSP 1.7.0.
 * When Galileo's Planet Pack is installed, the Globus instrument displays Gael instead of Kerbin (MFDs are not updated).  Map courtesy snakeru.  Issue #210.
