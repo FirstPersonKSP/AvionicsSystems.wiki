@@ -22,7 +22,7 @@ For KSP 1.6.0-1.7.0, 27 April 2019.
 
 ## Under Development
 
-### MAS v0.98.0
+### MAS v0.97.1
 For KSP 1.6.0-1.7.0, unreleased.
 
 #### Known Issues
@@ -37,6 +37,7 @@ For KSP 1.6.0-1.7.0, unreleased.
 #### Fixes
 
 #### New Features
+* `fc.VesselDescription()` returns the vessel description entered in the editor.  Issue #266.
 
 ## Earlier Releases
 
