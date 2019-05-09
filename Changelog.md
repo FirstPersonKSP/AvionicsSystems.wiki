@@ -9,9 +9,6 @@ For KSP 1.6.0-1.7.0, 27 April 2019.
 * Map View lines occasionally are visible in MFD Camera views.  Issue #238.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
 
-#### ATTENTION IVA MAKERS
-* The MAS_ACTION_GROUP feature is being completely redesigned in a future update.  This change will require updates to any configs that use the feature.
-
 #### Fixes
 * NREs triggered when in an IVA that is no longer the active vessel after staging have been corrected.  Issue #269.
 * Some potential NREs related to coroutines have been addressed.  Issue #270.
@@ -30,9 +27,6 @@ For KSP 1.6.0-1.7.0, unreleased.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * Map View lines occasionally are visible in MFD Camera views.  Issue #238.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
-
-#### ATTENTION IVA MAKERS
-* The MAS_ACTION_GROUP feature is being completely redesigned a future update.  This change will require updates to any configs that use the feature.
 
 #### Fixes
 
