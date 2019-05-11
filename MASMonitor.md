@@ -60,6 +60,26 @@ Many MFDs contain softkeys that have different effects depending on the active p
 
 If the currently-active page on the given monitor includes a `softkey` field corresponding to the `softkeyNumber` (see the next section), then the page will trigger the listed action.  If there is no `softkey` field for the given number, then the key event is passed to each of the components of that page.  At present, only `RPM_MODULE` components will consume a softkey event, although future modules may do so, as well.
 
+### Hitboxes
+
+Some MFDs have a collider situated over the screen.  This collider, when configured using [COLLIDER_ADVANCED](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_advanced), will send X and Y coordinates for where in the collider the player clicked.  These click events are processed by the page using information in `hitbox` nodes, allowing for the emulation of a touch screen display.  For more information on using hitboxes, see [[Touch Screens]].
+
+Note that hitbox bounds *must* be in order.  xMin must be less than xMax, and yMin must be less than yMax.  Behavior is undefined if either of those requirements are not met.  All four bounds values must be numbers (integer or real) - MAS variables and mathematical equations are not currently supported.
+
+The hitboxes for a page are processed in the order that they are listed in the MAS_PAGE node.  The first hitbox that contains the coordinates of the click will consume the click, meaning that no hitboxes listed later in the page's config node will process the event.  This allows for a default hitbox to be placed last in the config that is activated if no other hitbox covers the click coordinates.
+
+Each hitbox node is configured as follows:
+
+```
+hitbox
+{
+  bounds = xMin, yMin, xMax, yMax
+  onClick = myClickHandler()
+}
+```
+* **bounds**: Required.  Contains the X and Y coordinates of the rectangle that the hitbox covers.  If the touch screen click takes place within these bounds, the `onClick` event is processed.  Note that bounds values must all be numbers - variables and mathematical expressions are *not* supported.
+* **onClick**: Required.  The event that is triggered when a click takes place within the bounds of the hit box.
+
 ### Pages
 
 ```
@@ -71,6 +91,13 @@ MAS_PAGE
   //softkey = 1, fc.SetPersistent("%AUTOID%", "MAS_ALCOR_MFD_A_Launch")
   ...
 
+  //hitbox
+  //{
+  //  bounds = 904, 0, 1016, 40
+  //  onClick = fc.SetPersistent("%AUTOID%", "MAS_KFS_TS_Standby")
+  //}
+  ...
+
   //onEntry = CustomPageEntry("%AUTOID%")
   //onExit = CustomPageExit("%AUTOID%")
 }
@@ -80,7 +107,7 @@ Monitor pages are defined in config files using the MAS_PAGE node type.  Each pa
 
 Individual nodes may be optionally disabled and enabled by querying a variable, in much the way that MASComponent actions use variables.  Page nodes only support the Boolean and Threshold Modes.
 
-In addition to the component nodes, a page may have a number of `softkey = ` entries.  Each of these entries map a softkey number to an action, allowing each page on the MFD to have customizable behavior attached to soft keys.
+In addition to the component nodes, a page may have a number of `softkey = ` entries.  Each of these entries map a softkey number to an action, allowing each page on the MFD to have customizable behavior attached to soft keys.  Additionally, a page may have `hitbox` nodes to define locations within an [Advanced Collider](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_advanced) boundary that will respond to taps.  These hitboxes are used to emulate touch screen MFDs.  For more information on using hitboxes, see [[Touch Screens]].
 
 Each page may include one or both of the optional `onEntry` and `onExit` entries.  Each of these entries references an action (either a MAS function or a custom script) that is executed when the page becomes active (for `onEntry`) or becomes no longer active (`onExit`).  The `onEntry` action is called for the default page when the craft is first loaded, and for every active page when the craft is reloaded.  The `onExit` action is called when switching to a new page, prior to the new page's `onEntry` call.  This feature could be used, for instance, to allow the new page to know which page was previously active, allowing a "back" feature.
 
