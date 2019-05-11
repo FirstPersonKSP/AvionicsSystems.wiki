@@ -124,6 +124,59 @@ out of range.  Not valid with trigger = LOOP.
 * **pitch**: Optional.  Default 1.0.  The pitch for the audio playback.  May be a variable or a constant number.
 
 
+## COLLIDER_ADVANCED
+
+A Advanced Collider action is used to respond to button presses and releases.  Where the COLLIDER_EVENT (see below) is reports simple click/release (and some click-and-drag) events, the Advanced Collider provides the coordinates within the collider that were hit.  This feature is primarily designed for supporting Touch Screen MFD emulation within a MAS IVA.
+
+The Advanced Collider may use a variable to disable it.
+
+Because the Unity Collider may not be oriented the same way as the coordinate system of the MFD screen, the Advanced Collider provides configuration options to report the normalized coordinates of each hit it detects, as well as functions that may be applied to the Unity Collider coordinates to convert them to screen space coordinates.
+
+The `logHits` option, when set to `true`, will report the X, Y, and Z coordinates of each click that intersects the collider.  These coordinates are *normalized* coordinates, meaning each number ranges between 0 and 1.  These messages are written to the KSP.log - search for "Normalized click at" or "AdvancedButtonObject".  Note that MAS Verbose Logging must be enabled (accessible from the MAS configuration app on the Space Centre scene).
+
+To convert the Unity Collider coordinates into values used by the touch screen MFD, equations must be defined for `clickX` and `clickY`.  These equations tell MAS how to convert normalized coordinates to X and Y coordinates for the click location on the MFD.  These equations use the special keywords `%X%`, `%Y%`, and `%Z%` to represent the three values of the normalized coordinate.  For instance,
+
+```
+  clickX = %X%
+  clickY = %Y%
+```
+will send the X and Y values that are reported when `logHits` is `true`, unchanged.  These values are not the most convenient to work with, so it is usually a good idea to convert the values into screen coordinates.
+
+```
+  clickX = %X% * 1024
+  clickY = %Z% * 1024
+```
+converts the normalized X coordinate to a value between 0 and 1024 for the X hit location, and it converts the normalized Z coordinate to a value between 0 and 1024 for the Y hit location.
+
+For more information on how to use this component to create a touch screen display, refer to [[Touch Screens]].
+
+```
+COLLIDER_ADVANCED
+{
+  name = TouchScreen Collider
+  collider = pb_Collider
+  monitorID = %AUTOID%
+  clickX = %X% * 1024
+  clickY = %Z% * 1024
+  //sound = 
+  //volume = 
+  //variable = 
+  //logHits =
+}
+```
+
+* **name**: Optional.  Default '(anonymous)'.  A name for the action.
+* **collider**: Required.  The transform in the prop that contains a collider.
+* **monitorID**: Required.  The `monitorID` of the monitor that will receive clicks.  Since the current implementation of Advanced Colliders is coupled to touchscreen monitors, MAS assumes that this component is part of the monitor's MASComponent module.
+* **clickX**: Required.  The equation used to convert the Unity collider's hit location into the X coordinate used by the MASpage.
+* **clickY**: Required.  The equation used to convert the Unity collider's hit location into the Y coordinate used by the MASpage.
+* **sound**: Optional.  Required if 'volume' is present.  When present, plays the specified audio when the click event
+fires.
+* **volume**: Optional.  Required if 'sound' is present.  Adjusts the volume of the click sound.
+* **variable**: Optional.  When a 'variable' is used, the collider is only processed when the variable is 'true' (greater than 0).  If no 'variable' is defined, the collider always works.
+* **logHits**: Optional.  Default `false`.  When `true`, and Verbose Logging is enabled for MAS, each click on this collider is recorded to KSP.log with the normalized coordinates of the hit location.
+
+
 ## COLLIDER_EVENT
 
 A Collider Event action is used to respond to button presses and releases.  The Collider may use a variable to disable it.
@@ -161,7 +214,7 @@ COLLIDER_EVENT
 ```
 
 * **name**: Optional.  Default '(anonymous)'.  A name for the action.
-* **transform**: Required.  The transform in the prop that contains a collider.
+* **collider**: Required.  The transform in the prop that contains a collider.
 * **onClick**: Optional.  Function that is triggered when the collider is clicked.
 * **onRelease**: Optional.  Function that is triggered when the collider is released.
 * **onDragX**: Optional. Function that is called when the collider is clicked and the mouse is moved to the left or right.
