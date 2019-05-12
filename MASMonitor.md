@@ -73,12 +73,12 @@ Each hitbox node is configured as follows:
 ```
 hitbox
 {
-  corner = x, y
+  position = x, y
   size = width, height
   onClick = myClickHandler()
 }
 ```
-* **corner**: Required.  Contains the X and Y corner of the rectangle that the hitbox covers.  Note that corner values must be numbers - variables and mathematical expressions are *not* supported.
+* **position**: Required.  Contains the X and Y corner of the rectangle that the hitbox covers.  Note that corner values must be numbers - variables and mathematical expressions are *not* supported.
 * **size**: Required.  Contains the width and height of the rectangle that the hitbox covers.  Note that size values must be positive numbers - variables and mathematical expressions are *not* supported, and sizes equal to or smaller than 0 are not supported.
 * **onClick**: Required.  The event that is triggered when a click takes place within the bounds of the hit box.
 
