@@ -68,6 +68,12 @@ Note that hitbox sizes *must* be positive values.
 
 The hitboxes for a page are processed in the order that they are listed in the MAS_PAGE node.  The first hitbox that contains the coordinates of the click will consume the click, meaning that no hitboxes listed later in the page's config node will process the event.  This allows for a default hitbox to be placed last in the config that is activated if no other hitbox covers the click coordinates.
 
+Each hitbox may have one or more event handlers.  The `onClick` event is generated when the player taps the page within the bounds of the hitbox.  The `onDrag` event is generated each time the mouse is moved after clicking within the hitbox, and the `onRelease` event is generated when the mouse is released.  Note that `onDrag` and `onRelease` events will be generated even if the mouse leaves the bounds of the hitbox as long as the mouse is held down.  One of `onClick`, `onDrag`, or `onRelease` must be defined for each hitbox.  Any combination of the three functions can be used.
+
+The behaviors defined for `onClick`, `onDrag`, and `onRelease` may use the special keywords `%X%` and/or `%Y%`.  These keywords will report the X and Y coordinate of the event, as adjusted to the hitbox position.  For example, if a hitbox uses `position = 32, 32` and `size = 64, 64`, then a mouse click that hits at 43, 38 will set `%X%` to 11 and `%Y%` to 6.
+
+Be aware that it is possible for the mouse to be dragged outside the bounds of the hitbox while it is pressed.  If the mouse moves out of bounds, `%X%` and `%Y%` are both set to -1.  If you plan on using these keywords in an `onDrag` or `onRelease` event, make sure the script handles these cases.
+
 Each hitbox node is configured as follows:
 
 ```
@@ -76,11 +82,15 @@ hitbox
   position = x, y
   size = width, height
   onClick = myClickHandler()
+  onDrag = myDragHandler()
+  onRelease = myReleaseHandler()
 }
 ```
 * **position**: Required.  Contains the X and Y corner of the rectangle that the hitbox covers.  Note that corner values must be numbers - variables and mathematical expressions are *not* supported.
 * **size**: Required.  Contains the width and height of the rectangle that the hitbox covers.  Note that size values must be positive numbers - variables and mathematical expressions are *not* supported, and sizes equal to or smaller than 0 are not supported.
-* **onClick**: Required.  The event that is triggered when a click takes place within the bounds of the hit box.
+* **onClick**: See notes above.  The event that is triggered when a click takes place within the bounds of the hit box.
+* **onDrag**: See notes above.  The event that is triggered when the mouse moves after being clickede within the bounds of the hit box.
+* **onRelease**: See notes above.  The event that is triggered when the mouse is released after being clicked within the bounds of the hit box.
 
 ### Pages
 
