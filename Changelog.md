@@ -36,6 +36,7 @@ For KSP 1.6.0-1.7.0, unreleased.
 * [COLLIDER_ADVANCED](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_advanced) allows a collider to report where it was hit.  This feature currently supports touch screen MFDs, but a future update will allow it to be used to control props.  Issue #271.
 * MAS_PAGE configurations now support [hitbox](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#hitboxes) nodes.  These nodes accept a coordinate and size, and they can trigger events when a click takes place within the hitbox, when the mouse is dragged within the hitbox, and/or when the mouse is released within the hitbox.  This feature supports touch screen MFDs.  Issue #271.
 * `fc.CanSetSASMode(mode)` can be used to determine if a specified SAS mode is currently valid.
+* `fc.GetCameraCanPan(index)`, `fc.GetCameraCanTilt(index)`, and `fc.GetCameraCanZoom(index)` indicate whether the selected camera is capable of panning, tilting, or zooming, respectively.
 
 ## Earlier Releases
 
