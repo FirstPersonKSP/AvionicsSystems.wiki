@@ -84,6 +84,7 @@ hitbox
   onClick = myClickHandler()
   onDrag = myDragHandler()
   onRelease = myReleaseHandler()
+  variable = myEnableVariable()
 }
 ```
 * **position**: Required.  Contains the X and Y corner of the rectangle that the hitbox covers.  Note that corner values must be numbers - variables and mathematical expressions are *not* supported.
@@ -91,6 +92,7 @@ hitbox
 * **onClick**: See notes above.  The event that is triggered when a click takes place within the bounds of the hit box.
 * **onDrag**: See notes above.  The event that is triggered when the mouse moves after being clickede within the bounds of the hit box.
 * **onRelease**: See notes above.  The event that is triggered when the mouse is released after being clicked within the bounds of the hit box.
+* **variable**: Optional.  When present, the variable will control whether this hitbox processes taps or not.
 
 ### Pages
 
