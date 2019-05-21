@@ -126,13 +126,13 @@ out of range.  Not valid with trigger = LOOP.
 
 ## COLLIDER_ADVANCED
 
-A Advanced Collider action is used to respond to button presses and releases.  Where the COLLIDER_EVENT (see below) is reports simple click/release (and some click-and-drag) events, the Advanced Collider provides the coordinates within the collider that were hit.  This feature is primarily designed for supporting Touch Screen MFD emulation within a MAS IVA.
+A Advanced Collider action is used to respond to button presses and releases.  Where the COLLIDER_EVENT (see below) is reports simple click/release (and some click-and-drag) events, the Advanced Collider provides the coordinates within the collider that were hit.  This feature is primarily designed for supporting Touch Screen MFD emulation within a MAS IVA.  Only BoxColliders are supported for COLLIDER_ADVANCED.
 
 The Advanced Collider may use a variable to disable it.
 
 Because the Unity Collider may not be oriented the same way as the coordinate system of the MFD screen, the Advanced Collider provides configuration options to report the normalized coordinates of each hit it detects, as well as functions that may be applied to the Unity Collider coordinates to convert them to screen space coordinates.
 
-The `logHits` option, when set to `true`, will report the X, Y, and Z coordinates of each click that intersects the collider.  These coordinates are *normalized* coordinates, meaning each number ranges between 0 and 1.  These messages are written to the KSP.log - search for "Normalized click at" or "AdvancedButtonObject".  Note that MAS Verbose Logging must be enabled (accessible from the MAS configuration app on the Space Centre scene).
+The `logHits` option, when set to `true`, will report the X, Y, and Z coordinates of each click that intersects the collider, as well as the X and Y coordinates after conversion.  The X, Y, and Z coordinates are *normalized* coordinates, meaning each number ranges between 0 and 1.  These messages are written to the KSP.log - search for "Normalized click at" or "AdvancedButtonObject".  Note that MAS Verbose Logging must be enabled (accessible from the MAS configuration app on the Space Centre scene).
 
 To convert the Unity Collider coordinates into values used by the touch screen MFD, equations must be defined for `clickX` and `clickY`.  These equations tell MAS how to convert normalized coordinates to X and Y coordinates for the click location on the MFD.  These equations use the special keywords `%X%`, `%Y%`, and `%Z%` to represent the three values of the normalized coordinate.  For instance,
 
