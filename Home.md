@@ -32,6 +32,21 @@ There are several options available on the [[MAS Settings]] page, which is acces
 
 There are guides available for some MAS instrumentation.  The [[MFD2 Operations Guide]] covers one modern MFD.  Other instruments are explained on the MOARdVPlus companion mod [wiki](https://github.com/MOARdV/MOARdVPlus/wiki).  This documentation is still work-in-progress.
 
+### Where are the IVAs?
+
+MAS is primarily intended to be a toolkit to allow other modders to create enhanced IVA gameplay, not a turnkey IVA replacement mod.  There are IVAs included in MAS, some of which are fully featured:
+
+* The stock Mk 1 v2 Command Pod, which demonstrates a retro-NASA style stripped-down IVA suitable for suborbital or short orbital flights.  A flight manual is available [on the wiki](https://github.com/MOARdV/AvionicsSystems/wiki/Operations-Manual-Mk1).
+* The original Mk 1 Command Pod IVA is still included, since the original pod and IVA are still available (as of KSP 1.5.0).
+* The stock Mk 1-3 Command Pod, which includes a more complete retro-NASA IVA for the center seat (with stock props still in place on the rest of the panel). This IVA *is not* complete, and I do not expect to finish it, since the seating arrangement for the three crew is suboptimal.
+* The stock Mk1 Lander Can by snakeru, a conversion of the [ASET Mk1 Lander Can](https://forum.kerbalspaceprogram.com/index.php?/topic/156131-mk1-lander-can-iva-replacement-by-aset11/).  Note that if the ASET mod is installed, the MAS version of the IVA is switched off.  You must uninstall the ASET IVA to use the MAS IVA.
+* The MRK DM command pod, part of the [Commonwealth Rockets](https://forum.kerbalspaceprogram.com/index.php?/topic/164365-13-commonwealth-rockets-tea-powered-spaceflight-in-development/) mod.
+This command pod demonstrates a modern partial-glass cockpit design good for activity around Kerbin and its moons.  Since development of this pod appears to have stopped, the included IVA is deprecated, and it may be removed in a future MAS update.
+
+For some additional IVAs, the Flapjack cockpit in the [Kerbal Flying Saucer](https://forum.kerbalspaceprogram.com/index.php?/topic/173857-14x-pre-release-live-kerbal-flying-saucers-build-flying-saucers-in-ksp/) mod shows a glass cockpit design, including HUD.
+Additionally, the [MOARdVPlus](https://github.com/MOARdV/MOARdVPlus) mod includes a complete 1960s-style Apollo IVA compatible with
+the Bluedog Design Bureau mod, as well as a glass Apollo cockpit.
+
 ## MAS for IVA Makers
 
 MAS IVA creation is not substantially different than RPM IVA creation.  The main difference is that you're going to use MAS-enabled props instead of RPM-enabled props.  The props included in the MAS distribution all use the prefix "MAS_".  However, to get the most out of a MAS IVA, you may want to use some of the MAS-related part modules.  Take a look at [[For IVA Makers]] to get more details.
@@ -50,4 +65,4 @@ Review the [[Changelog]] for updates and a list of known issues.  Releases are o
 
 ## Credits
 
-MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  The prop documentation PDF files in the Documents folder are also the work of alexustas.  MOARdV thanks alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS much better.  MOARdV also thanks DeputyLOL, theonegalen, dragon01, and snakeru for feedback and bug reports during this mod's development.
+MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  The prop documentation PDF files in the Documents folder are also the work of alexustas.  MOARdV thanks alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS much better.  snakerun provided the Gael orbital map used by the Globus/IMP instrument when GPP is installed, as well as the Mk1 lander can and Mk2 (Making History Expansion) command pod.  MOARdV also thanks DeputyLOL, theonegalen, and dragon01 for feedback and bug reports during this mod's development.
