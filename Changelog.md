@@ -1,7 +1,7 @@
 ## Current Release
 
-### MAS v0.97.0
-For KSP 1.6.0-1.7.0, 27 April 2019.
+### MAS v0.98.0
+For KSP 1.6.0-1.7.0, 27 May 2019.
 
 #### Known Issues
 * [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) nodes display artifacts when the Scatterer mod is installed.  This is a Scatterer issue that may have been fixed (untested).  Issue #263.
@@ -9,17 +9,17 @@ For KSP 1.6.0-1.7.0, 27 April 2019.
 * Map View lines occasionally are visible in MFD Camera views.  Issue #238.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
 
-#### Fixes
-* NREs triggered when in an IVA that is no longer the active vessel after staging have been corrected.  Issue #269.
-* Some potential NREs related to coroutines have been addressed.  Issue #270.
-
 #### New Features
-* When Galileo's Planet Pack is installed, the Globus instrument displays Gael instead of Kerbin (MFDs are not updated).  Map courtesy snakeru.  Issue #210.
-
+* `fc.VesselDescription()` returns the vessel description entered in the editor.  Issue #266.
+* `vtol.SetVerticalSpeed(speed)` allows setting the WBI VTOL Manager's Hover Mode vertical speed directly.
+* [COLLIDER_ADVANCED](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_advanced) allows a collider to report where it was hit.  This feature currently supports touch screen MFDs, but a future update will allow it to be used to control props.  Issue #271.
+* MAS_PAGE configurations now support [hitbox](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#hitboxes) nodes.  These nodes accept a coordinate and size, and they can trigger events when a click takes place within the hitbox, when the mouse is dragged within the hitbox, and/or when the mouse is released within the hitbox.  This feature supports touch screen MFDs.  Issue #271.
+* `fc.CanSetSASMode(mode)` can be used to determine if a specified SAS mode is currently valid.
+* `fc.GetCameraCanPan(index)`, `fc.GetCameraCanTilt(index)`, and `fc.GetCameraCanZoom(index)` indicate whether the selected camera is capable of panning, tilting, or zooming, respectively.
 
 ## Under Development
 
-### MAS v0.98.0
+### MAS v0.99.0
 For KSP 1.6.0-1.7.0, unreleased.
 
 #### Known Issues
@@ -31,14 +31,8 @@ For KSP 1.6.0-1.7.0, unreleased.
 #### Fixes
 
 #### New Features
-* `fc.VesselDescription()` returns the vessel description entered in the editor.  Issue #266.
-* `vtol.SetVerticalSpeed(speed)` allows setting the WBI VTOL Manager's Hover Mode vertical speed directly.
-* [COLLIDER_ADVANCED](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_advanced) allows a collider to report where it was hit.  This feature currently supports touch screen MFDs, but a future update will allow it to be used to control props.  Issue #271.
-* MAS_PAGE configurations now support [hitbox](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#hitboxes) nodes.  These nodes accept a coordinate and size, and they can trigger events when a click takes place within the hitbox, when the mouse is dragged within the hitbox, and/or when the mouse is released within the hitbox.  This feature supports touch screen MFDs.  Issue #271.
-* `fc.CanSetSASMode(mode)` can be used to determine if a specified SAS mode is currently valid.
-* `fc.GetCameraCanPan(index)`, `fc.GetCameraCanTilt(index)`, and `fc.GetCameraCanZoom(index)` indicate whether the selected camera is capable of panning, tilting, or zooming, respectively.
 
 ## Earlier Releases
 
-* [Releases for KSP 1.6.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.6.x)
-* [Releases for KSP 1.5.x and earlier](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.5.x-and-older)
+* [Releases for KSP 1.7.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.7.x)
+* [Releases for KSP 1.6.x and earlier](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.6.x-and-older)
