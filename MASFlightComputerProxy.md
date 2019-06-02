@@ -1065,6 +1065,36 @@
  Adjusts the tilt setting on the selected camera.
  
 
+### fc.GetCameraCanPan(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: 1 if the camera can pan, 0 if it cannot pan or an invalid `index` is provided.
+
+
+ Returns 1 if the camera is capable of panning left/right.
+ 
+
+### fc.GetCameraCanTilt(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: 1 if the camera can tilt, 0 if it cannot tilt or an invalid `index` is provided.
+
+
+ Returns 1 if the camera is capable of tilting up/down.
+ 
+
+### fc.GetCameraCanZoom(double index)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
+**Returns**: 1 if the camera can zoom, 0 if it cannot zoom or an invalid `index` is provided.
+
+
+ Returns 1 if the camera is capable of zooming.
+ 
+
 ### fc.CameraCount()
 
 **Returns**: The number of valid MASCamera modules installed on this vessel.
@@ -2844,5 +2874,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 16:51 UTC on 1/Mar/2019.*
+*This documentation was automatically generated from source code at 12:48 UTC on 19/May/2019.*
 
