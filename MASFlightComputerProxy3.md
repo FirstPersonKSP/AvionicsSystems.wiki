@@ -783,6 +783,17 @@
  a vessel's SAS stability system.
  
 
+### fc.CanSetSASMode(double mode)
+
+**Returns**: 1 if the selected mode is currently selectable, 0 otherwise.
+
+
+ Query if a select SAS mode is may be selected.  For example, mode 9
+ (Maneuver Node) is not valid if there is no maneuver node.
+
+ If SAS is off, this function always returns 0.
+ 
+
 ### fc.GetPrecisionMode()
 
 **Returns**: 1 if the controls are in precision mode, 0 if they are not.
@@ -2873,6 +2884,17 @@
  as vessel name, type, etc.).
  
 
+### fc.VesselDescription()
+
+**Returns**: The (possibly multi-line) vessel description, or an empty string if no description was provided.
+
+
+ Returns the text entered into the vessel description in the Editor.
+
+ Line breaks are preserved, so this text may display as multiple lines.
+ Any Action Group Memos (lines that begin with "AG") are removed.
+ 
+
 ### fc.VesselName()
 
 
@@ -2910,5 +2932,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 18:09 UTC on 2/Mar/2019.*
+*This documentation was automatically generated from source code at 19:05 UTC on 14/May/2019.*
 
