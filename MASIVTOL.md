@@ -159,14 +159,28 @@
 
 ### vtol.GetVerticalSpeed()
 
+**Returns**: The vertical speed the VTOL manager is trying to hold, or 0.
+
 
  Returns the commanded vertical speed in m/s.
  
 
 ### vtol.KillVerticalSpeed()
 
+**Returns**: 1 if the speed was updated, 0 otherwise.
+
 
  Set the commanded vertical speed to zero.
+ 
+
+### vtol.SetVerticalSpeed(double vSpeed)
+
+* `vSpeed`: The new vertical speed, in m/s.
+
+**Returns**: 1 if the speed was updated, 0 otherwise.
+
+
+ Set the commanded vertical speed to the rate selected.
  
 
 ### vtol.ToggleEngines()
@@ -256,5 +270,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:44 UTC on 14/Jun/2018.*
+*This documentation was automatically generated from source code at 14:05 UTC on 13/May/2019.*
 
