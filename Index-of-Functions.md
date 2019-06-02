@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 964 functions:
+**Master Function Index**, 970 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -100,6 +100,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **BrakesHasActions():** `fc.BrakesHasActions()` Returns 1 if the brakes action g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbrakeshasactions))
 * **CameraCount():** `fc.CameraCount()` Returns a count of the valid MAS... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccameracount))
 * **CancelTimeWarp(bool instantCancel):** `fc.CancelTimeWarp(bool instantCancel)` Cancel time warp. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fccanceltimewarpbool-instantcancel))
+* **CanSetSASMode(double mode):** `fc.CanSetSASMode(double mode)` Query if a select SAS mode is ma... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fccansetsasmodedouble-mode))
 * **CargoBayCount():** `fc.CargoBayCount()` Returns a count of the number of... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccargobaycount))
 * **CargoBayMoving():** `fc.CargoBayMoving()` Returns -1 if any cargo bay door... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccargobaymoving))
 * **CargoBayPosition():** `fc.CargoBayPosition()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fccargobayposition))
@@ -264,6 +265,9 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetAttitudeReference():** `fc.GetAttitudeReference()` Returns the current attitude ref... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetattitudereference))
 * **GetBrakeForce():** `fc.GetBrakeForce()` Returns the average brake force ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetbrakeforce))
 * **GetBrakes():** `fc.GetBrakes()` Returns the current state of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetbrakes))
+* **GetCameraCanPan(double index):** `fc.GetCameraCanPan(double index)` Returns 1 if the camera is capab... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameracanpandouble-index))
+* **GetCameraCanTilt(double index):** `fc.GetCameraCanTilt(double index)` Returns 1 if the camera is capab... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameracantiltdouble-index))
+* **GetCameraCanZoom(double index):** `fc.GetCameraCanZoom(double index)` Returns 1 if the camera is capab... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameracanzoomdouble-index))
 * **GetCameraDamaged(double index):** `fc.GetCameraDamaged(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradamageddouble-index))
 * **GetCameraDeployable(double index):** `fc.GetCameraDeployable(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradeployabledouble-index))
 * **GetCameraDeployed(double index):** `fc.GetCameraDeployed(double index)` Returns 1 if the selected camera... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetcameradeployeddouble-index))
@@ -744,6 +748,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetTrim(double yawTrim, double pitchTrim, double rollTrim):** `fc.SetTrim(double yawTrim, double pitchTrim, double rollTrim)` Update all trim settings at once... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsettrimdouble-yawtrim-double-pitchtrim-double-rolltrim))
 * **SetTurnRoll(double turnRoll):** `mechjeb.SetTurnRoll(double turnRoll)` Set the ascent autopilot's turn ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetturnrolldouble-turnroll))
 * **SetVerticalRoll(double verticalRoll):** `mechjeb.SetVerticalRoll(double verticalRoll)` Set the ascent autopilot's verti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetverticalrolldouble-verticalroll))
+* **SetVerticalSpeed(double vSpeed):** `vtol.SetVerticalSpeed(double vSpeed)` Set the commanded vertical speed... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolsetverticalspeeddouble-vspeed))
 * **SetWarp(double warpRate, bool instantChange):** `fc.SetWarp(double warpRate, bool instantChange)` Attempt to set time warp rate to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetwarpdouble-warprate-bool-instantchange))
 * **SetWarpDirection(double direction):** `vtol.SetWarpDirection(double direction)` Set the Crazy Mode Warp Directio... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolsetwarpdirectiondouble-direction))
 * **SetWaypoint(double waypointIndex):** `nav.SetWaypoint(double waypointIndex)` Set the stock waypoint system to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navsetwaypointdouble-waypointindex))
@@ -930,6 +935,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **VesselCrewStupidity(double crewIndex):** `fc.VesselCrewStupidity(double crewIndex)` Returns the stupidity rating of ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewstupiditydouble-crewindex))
 * **VesselCrewTitle(double crewIndex):** `fc.VesselCrewTitle(double crewIndex)` Returns the job title of the sel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewtitledouble-crewindex))
 * **VesselCrewWhee(double crewIndex):** `fc.VesselCrewWhee(double crewIndex)` Returns the 'WHEE' level of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselcrewwheedouble-crewindex))
+* **VesselDescription():** `fc.VesselDescription()` Returns the text entered into th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesseldescription))
 * **VesselFlying():** `fc.VesselFlying()` Returns 1 if the vessel is in a ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselflying))
 * **VesselLanded():** `fc.VesselLanded()` Returns 1 if the vessel is in a ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvessellanded))
 * **VesselName():** `fc.VesselName()` Returns the name of the vessel. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesselname))
@@ -1053,4 +1059,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 18:57 UTC on 6/Mar/2019.*
+*This documentation was automatically generated from source code at 12:48 UTC on 19/May/2019.*
