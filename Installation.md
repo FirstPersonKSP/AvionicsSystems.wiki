@@ -25,6 +25,7 @@ GameData +
 		  + FlightSystems
 		  + MAS_ASET
 		  + MFD
+		  + Patches
 		  + Props
 		  + Scripts
 		  + Sounds
@@ -36,6 +37,7 @@ The contents of each directory are:
 * MOARdV/FlightSystems: Config files for MAS-enabled example IVAs, and MM configs to supplement the IVAs.  A text file is included for each IVA that provides supplemental information about that IVA.
 * MOARdV/MAS_ASET: MAS-enabled props using alexustas's [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/) and [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/) packs.  These props DO NOT replace RPM props.
 * MOARdV/MFD: Page definitions, text, and textures for MFDs.
+* MOARdV/Patches: Optional patches to support other mods.
 * MOARdV/Props: Props developed by alexustas that are not part of his official props packs.
 * MOARdV/Scripts: Lua scripts used by the props in MOARdV/Props.  You can use these for reference writing your own scripts.
 * MOARdV/Sounds: Sound files bundled as part of the MAS installation.
