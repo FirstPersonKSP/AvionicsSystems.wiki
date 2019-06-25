@@ -47,14 +47,30 @@ The keyword can be part of a string, eg `fc.TogglePersistent("%AUTOID%-value1")`
 
 Be aware that if the order of props in an IVA is changed, or props are added or removed, the automatic ID for the props may change.  This won't make much difference once an IVA has been released, but you likely will notice it when you're still working on the IVA prior to release.
 
+### %DRAG%
+
+This keyword is used with `onDragX` and `onDragY` in a [COLLIDER_EVENT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_event).
+
 ### %FLAG%
 
 The `%FLAG%` keyword tells MAS to use the current part's flagURL for the texture.  Most of the time, the flagURL is the flag that was set for the part when the craft was launched.  You can use this keyword to display the flag texture on a [[MASMonitor]] using the IMAGE page node, or you can use it on other props with the [[MASComponent]] IMAGE node.
+
+### %ITEMID%
+
+This keyword is used in dynamically-sized [MENU](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#menu-item) nodes in a MASMonitor page.
 
 ### %MAP_ICON%
 
 The `%MAP_ICON%` keyword may be used in an IMAGE node of a [[MASMonitor]] page to select KSP's map icons texture atlas.  This atlas can then be used to display various icons seen in from the Map View of KSP, such as vessel types, node markers, and so forth.  To display specific icons from the atlas, the `tiling` field for the IMAGE node needs to be set to `0.2, 0.2`, and the `uvShift` field should be set to `fc.MapIconU(iconId), fc.MapIconV(iconId)`([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcmapiconudouble-iconid)).
 
+### %NAVBALL_ICON%
+
+The `%NAVBALL_ICON%` keyword is used in IMAGE nodes of a [[MASMonitor]] page to select KSP's built-in navball icons atlas (the icons for prograde, retrograde, normal +, etc.).  It is used in conjunction with `fc.NavballU(iconId)` and `fc.NavballV(iconId)`, as described in the [IMAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#image) entry.
+
 ### %PROPID%
 
 The `%PROPID%` keyword only provides the prop ID, which is a number that tells you the index of the prop in the IVA's config.  It provides a shorter unique identifier for a given prop.  Be aware that if the order of props in an IVA is changed, or props are added or removed, the prop ID for props may change.
+
+### %X%, %Y%, %Z
+
+Used in conjunction with the [COLLIDER_ADVANCED](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_advanced) MASComponent node, these three keywords are used to transform a collider's hit location into values used for touch screen or other touch-enabled props.
