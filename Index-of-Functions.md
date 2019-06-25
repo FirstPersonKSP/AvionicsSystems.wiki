@@ -298,7 +298,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetEnginesEnabled():** `fc.GetEnginesEnabled()` Returns 1 if at least one engine... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetenginesenabled))
 * **GetFlapSetting():** `far.GetFlapSetting()` Returns the current flap setting... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fargetflapsetting))
 * **GetForceRoll():** `mechjeb.GetForceRoll()` Returns 1 if MechJeb is installe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetforceroll))
-* **GetFoV(double index):** `fc.GetFoV(double index)` Retrieve the field of view setti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetfovdouble-index))
+* **GetFoV(double index):** `fc.GetFoV(double index)` Retrieve the current field of vi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetfovdouble-index))
 * **GetFuelCellActive():** `fc.GetFuelCellActive()` Returns 1 if at least one fuel c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcgetfuelcellactive))
 * **GetGear():** `fc.GetGear()` Returns 1 if the landing gear ac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetgear))
 * **GetGimbalDeflectionX():** `fc.GetGimbalDeflectionX()` Returns the normalized (-1 to +1... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetgimbaldeflectionx))
@@ -333,7 +333,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetNavAidType(double radioId):** `nav.GetNavAidType(double radioId)` Returns the type of radio beacon... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetnavaidtypedouble-radioid))
 * **GetNDBBearing(double radioId):** `nav.GetNDBBearing(double radioId)` Returns the NDB bearing for the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetndbbearingdouble-radioid))
 * **GetNumControlPoints():** `fc.GetNumControlPoints()` Returns the number of control po... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetnumcontrolpoints))
-* **GetPan(double index):** `fc.GetPan(double index)` Retrieve the pan setting on the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpandouble-index))
+* **GetPan(double index):** `fc.GetPan(double index)` Retrieve the current pan setting... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetpandouble-index))
 * **GetParachuteArmed():** `parachute.GetParachuteArmed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutearmed))
 * **GetParachuteArmedOrDeployed():** `parachute.GetParachuteArmedOrDeployed()` Returns 1 is at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutearmedordeployed))
 * **GetParachuteDeployed():** `parachute.GetParachuteDeployed()` Returns 1 if at least one RealCh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutegetparachutedeployed))
@@ -383,7 +383,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetThrottleLimit():** `fc.GetThrottleLimit()` Returns the average of the throt... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetthrottlelimit))
 * **GetThrottleLimit(double groupId):** `engine.GetThrottleLimit(double groupId)` Returns the average of the throt... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginegetthrottlelimitdouble-groupid))
 * **GetThrustMode():** `vtol.GetThrustMode()` Returns the current thrust mode ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolgetthrustmode))
-* **GetTilt(double index):** `fc.GetTilt(double index)` Retrieve the tilt setting on the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgettiltdouble-index))
+* **GetTilt(double index):** `fc.GetTilt(double index)` Retrieve the current tilt settin... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgettiltdouble-index))
 * **GetTurnRoll():** `mechjeb.GetTurnRoll()` Return the current ascent autopi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetturnroll))
 * **GetVerticalRoll():** `mechjeb.GetVerticalRoll()` Return the current ascent autopi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetverticalroll))
 * **GetVerticalSpeed():** `vtol.GetVerticalSpeed()` Returns the commanded vertical s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolgetverticalspeed))
@@ -706,7 +706,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetLights(bool active):** `fc.SetLights(bool active)` Set the state of the lights acti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetlightsbool-active))
 * **SetManeuverPilotActive(bool active):** `fc.SetManeuverPilotActive(bool active)` Sets the maneuver autopilot stat... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetmaneuverpilotactivebool-active))
 * **SetMultiModeEngineMode(bool runPrimary):** `fc.SetMultiModeEngineMode(bool runPrimary)` Selects the primary or secondary... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetmultimodeenginemodebool-runprimary))
-* **SetPan(double index, double setPan):** `fc.SetPan(double index, double setPan)` Adjusts the pan setting on the s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetpandouble-index-double-setpan))
+* **SetPan(double index, double newPan):** `fc.SetPan(double index, double newPan)` Adjusts the pan setting on the s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetpandouble-index-double-newpan))
 * **SetParachuteArmed(bool arm):** `parachute.SetParachuteArmed(bool arm)` Arms or disarms parachutes for a... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachutesetparachutearmedbool-arm))
 * **SetPersistent(string persistentName, object value):** `fc.SetPersistent(string persistentName, object value)` Set a persistent to  value .   v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetpersistentstring-persistentname-object-value))
 * **SetPersistentBlended(string persistentName, double value, double maxChangePerSecond):** `fc.SetPersistentBlended(string persistentName, double value, double maxChangePerSecond)` Set a persistent to  value , but... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetpersistentblendedstring-persistentname-double-value-double-maxchangepersecond))
@@ -744,7 +744,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetThrottleLimit(double newLimit):** `fc.SetThrottleLimit(double newLimit)` Set the throttle limit.  May be ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetthrottlelimitdouble-newlimit))
 * **SetThrustMode(double mode):** `vtol.SetThrustMode(double mode)` Set the VTOL manager thrust mode... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolsetthrustmodedouble-mode))
 * **SetThrustReverser(bool active):** `engine.SetThrustReverser(bool active)` Sets the state of thrust reverse... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginesetthrustreverserbool-active))
-* **SetTilt(double index, double setTilt):** `fc.SetTilt(double index, double setTilt)` Adjusts the tilt setting on the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsettiltdouble-index-double-settilt))
+* **SetTilt(double index, double newTilt):** `fc.SetTilt(double index, double newTilt)` Adjusts the tilt setting on the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsettiltdouble-index-double-newtilt))
 * **SetTrim(double yawTrim, double pitchTrim, double rollTrim):** `fc.SetTrim(double yawTrim, double pitchTrim, double rollTrim)` Update all trim settings at once... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsettrimdouble-yawtrim-double-pitchtrim-double-rolltrim))
 * **SetTurnRoll(double turnRoll):** `mechjeb.SetTurnRoll(double turnRoll)` Set the ascent autopilot's turn ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetturnrolldouble-turnroll))
 * **SetVerticalRoll(double verticalRoll):** `mechjeb.SetVerticalRoll(double verticalRoll)` Set the ascent autopilot's verti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetverticalrolldouble-verticalroll))
@@ -1059,4 +1059,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 12:48 UTC on 19/May/2019.*
+*This documentation was automatically generated from source code at 15:05 UTC on 2/Jun/2019.*
