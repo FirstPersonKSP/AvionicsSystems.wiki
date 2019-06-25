@@ -28,7 +28,7 @@ MAS uses two prop modules to provide functionality in IVA, and one to extend sto
 
 ### Avionics Systems Function Documentation
 
-This documentation is automatically generated from the source code.  In addition to the detailed listing below, there is the [[Index of Functions]] that lists all functions / methods / variables available in MAS in a single, alphabetized index (surpassing 900 functions in January 2019). Generally, I update the wiki documentation at about the same time that I release an update.  In addition to the documentation below, there's also a mapping of RPM variables to MAS variables in [this document](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/RPM-VariableList.txt).
+This documentation is automatically generated from the source code.  In addition to the detailed listing below, there is the [[Index of Functions]] that lists all functions / methods / variables available in MAS in a single, alphabetized index (surpassing 900 functions in January 2019). Generally, I update the wiki documentation at about the same time that I release an update.
 
 * [[MASFlightComputerProxy]], [[MASFlightComputerProxy2]], and [[MASFlightComputerProxy3]] - `fc` - The interface with the core Flight Computer module.  The module is split across three pages, grouped by category.
 * [[MASIChatterer]] - `chatterer` - The interface with the Chatterer mod.
