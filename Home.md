@@ -2,7 +2,7 @@
 
 MAS is a plugin for Kerbal Space Program that greatly enhances the IVA experience in-game.  It makes it possible (and hopefully fun) to fly entire missions from the perspective of the Kerbal crew aboard the spacecraft.  MAS replaces [RasterPropMonitor](https://forum.kerbalspaceprogram.com/index.php?/topic/105821-131-rasterpropmonitor-still-putting-the-a-in-iva-v0292-18-october-2017/) as the premier IVA experience.
 
-From a player's perspective, MAS has a couple of advantages.  First, it feels more responsive. Second, it allows for more immersive IVA designs.
+From a player's perspective, MAS has a couple of advantages.  First, it feels more responsive. Second, it allows for more immersive IVA gameplay.
 
 For IVA makers, MAS provides a look similar to RPM, since it includes config files for many of the same ASET Props and ASET Avionics models that are used in RPM IVAs.  However, the MAS IVA brings a better experience to the player.
 
@@ -22,8 +22,6 @@ The following mods are required.  They are not included in the MAS distribution.
 
 Additional optional mod support is listed on the [[Installation]] page.
 
-Versions v0.95.0 and earlier of this mod included version checking using [MiniAVC](https://forum.kerbalspaceprogram.com/index.php?/topic/173126-141-ksp-avc-add-on-version-checker-plugin-120-miniavc/). If you opt-in, it will use the internet to check whether there is a new version available. Data is only read from the internet and no personal information is sent.
-
 ## MAS for Players
 
 If you want to jump into flight,  Take a look at the [[Operations Manual Mk1]] for the Mk1 (Mercury-like) command pod.
@@ -34,7 +32,7 @@ There are guides available for some MAS instrumentation.  The [[MFD2 Operations 
 
 ### Where are the IVAs?
 
-MAS is primarily intended to be a toolkit to allow other modders to create enhanced IVA gameplay, not a turnkey IVA replacement mod.  There are IVAs included in MAS, some of which are fully featured:
+MAS is primarily intended to be a toolkit to allow other modders to create enhanced IVA gameplay.  It is not a turnkey IVA replacement mod.  There are a few example IVAs included in MAS, some of which are fully featured:
 
 * The stock Mk 1 v2 Command Pod, which demonstrates a retro-NASA style stripped-down IVA suitable for suborbital or short orbital flights.  A flight manual is available [on the wiki](https://github.com/MOARdV/AvionicsSystems/wiki/Operations-Manual-Mk1).
 * The original Mk 1 Command Pod IVA is still included, since the original pod and IVA are still available (as of KSP 1.5.0).
@@ -65,4 +63,4 @@ Review the [[Changelog]] for updates and a list of known issues.  Releases are o
 
 ## Credits
 
-MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  The prop documentation PDF files in the Documents folder are also the work of alexustas.  MOARdV thanks alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS much better.  snakerun provided the Gael orbital map used by the Globus/IMP instrument when GPP is installed, as well as the Mk1 lander can and Mk2 (Making History Expansion) command pod.  MOARdV also thanks DeputyLOL, theonegalen, and dragon01 for feedback and bug reports during this mod's development.
+MOARdV's Avionics Systems coding is primarily the work of MOARdV.  Alexustas created the prop models included in the mod, as well as the Mun and Minmus maps used on the MAS MFD.  The prop documentation PDF files in the Documents folder are also the work of alexustas.  MOARdV thanks alexustas for the high quality props in the ASET mods, as well as for the many feature requests and bug reports that have made MAS much better.  snakeru provided the Gael orbital map used by the Globus/IMP instrument when GPP is installed, as well as the Mk1 lander can and Mk2 (Making History Expansion) command pod.  MOARdV also thanks DeputyLOL, theonegalen, and dragon01 for feedback and bug reports during this mod's development.
