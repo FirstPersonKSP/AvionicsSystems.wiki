@@ -1043,26 +1043,41 @@
 
 ### fc.AddFoV(double index, double deltaFoV)
 
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+* `deltaFoV`: The number of degrees to add or subtract from the current FoV.
+
 **Returns**: The new field of view setting, or 0 if an invalid index was supplied.
 
 
- Adjusts the field of view setting on the selected camera.
+ Adjusts the field of view setting on the selected camera.  The change in `deltaFoV` is clamped
+ to the selected camera's range.  A negative value reduces the FoV, which is equivalent to zooming
+ in; a positive value increases the FoV (zooms out).
  
 
 ### fc.AddPan(double index, double deltaPan)
 
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+* `deltaPan`: The number of degrees to increase or decrease the pan position.
+
 **Returns**: The new pan setting, or 0 if an invalid index was supplied.
 
 
- Adjusts the pan setting on the selected camera.
+ Adjusts the pan setting on the selected camera.  `deltaPan` is clamped to the
+ pan range of the selected camera.  A negative value pans the camera left, while a
+ positive value pans right.
  
 
 ### fc.AddTilt(double index, double deltaTilt)
 
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+* `deltaTilt`: The number of degrees to increase or decrease the pan position.
+
 **Returns**: The new tilt setting, or 0 if an invalid index was supplied.
 
 
- Adjusts the tilt setting on the selected camera.
+ Adjusts the tilt setting on the selected camera.  `deltaTilt` is clamped to the
+ tilt range of the selected camera.  A negative value tilts the camera up, while a
+ positive value tils the camera down. **Verify these directions**
  
 
 ### fc.GetCameraCanPan(double index)
@@ -1242,26 +1257,32 @@
 
 ### fc.GetFoV(double index)
 
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
 **Returns**: The current field of view setting, or 0 if an invalid index was supplied.
 
 
- Retrieve the field of view setting on the selected camera.
+ Retrieve the current field of view setting on the selected camera.
  
 
 ### fc.GetPan(double index)
 
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
 **Returns**: The current pan setting, or 0 if an invalid index was supplied.
 
 
- Retrieve the pan setting on the selected camera.
+ Retrieve the current pan setting on the selected camera.
  
 
 ### fc.GetTilt(double index)
 
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+
 **Returns**: The current tilt setting, or 0 if an invalid index was supplied.
 
 
- Retrieve the tilt setting on the selected camera.
+ Retrieve the current tilt setting on the selected camera.
  
 
 ### fc.SetCameraDeployment(double index, bool deploy)
@@ -1289,26 +1310,38 @@
 
 ### fc.SetFoV(double index, double newFoV)
 
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+* `newFoV`: The new field of view of the selected camera.
+
 **Returns**: The new field of view setting, or 0 if an invalid index was supplied.
 
 
- Adjusts the field of view setting on the selected camera.
+ Adjusts the field of view setting on the selected camera.  `newFoV` is clamped to
+ the FoV range.
  
 
-### fc.SetPan(double index, double setPan)
+### fc.SetPan(double index, double newPan)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+* `newPan`: The new pan position of the camera.  Use 0 to send it to the camera's home position.
 
 **Returns**: The new pan setting, or 0 if an invalid index was supplied.
 
 
- Adjusts the pan setting on the selected camera.
+ Adjusts the pan setting on the selected camera.  `newPan` is clamped to
+ the pan range.
  
 
-### fc.SetTilt(double index, double setTilt)
+### fc.SetTilt(double index, double newTilt)
+
+* `index`: A number between 0 and `fc.CameraCount()` - 1.
+* `newTilt`: The new tilt position for the camera.  Use 0 to send it to the home position.
 
 **Returns**: The new tilt setting, or 0 if an invalid index was supplied.
 
 
- Adjusts the tilt setting on the selected camera.
+ Adjusts the tilt setting on the selected camera.  `newTilt` is clamped
+ to the camera's tilt range.
  
 
 ### fc.ToggleCameraDeployment(double index)
@@ -2874,5 +2907,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:48 UTC on 19/May/2019.*
+*This documentation was automatically generated from source code at 15:05 UTC on 2/Jun/2019.*
 
