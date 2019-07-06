@@ -1,7 +1,7 @@
 ## Current Release
 
 ### MAS v1.0.0
-For KSP 1.6.0-1.7.0, release pending.
+For KSP 1.7.x, release pending.
 
 #### Known Issues
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
