@@ -1,4 +1,15 @@
+### MAS v1.0.0
+For KSP 1.7.x, 6 July 2019
 
+#### Known Issues
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* Map View lines occasionally are visible in MFD Camera views.  Issue #238.
+* KSP resets the reference transform when switching seats in IVA.  Issue #243.
+
+#### New Features
+* [COLLIDER_ADVANCED](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_advanced) supports actions directly, allowing it to be used for non-MFD props.  For example, the prop MAS_IndADV_Touch_Throttle is an ASET Advanced Indicator that allows the throttle setting to be changed by clicking and dragging on the indicator bar.
+
+---
 ### MAS v0.98.0
 For KSP 1.6.0-1.7.0, 27 May 2019.
 
