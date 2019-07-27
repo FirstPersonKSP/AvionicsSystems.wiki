@@ -334,7 +334,7 @@ The Rotation action is used to rotate part of a prop.  This feature is useful fo
 dial gauges.  Rotations may be Static (single rotation during initialization), Boolean, Threshold,
 or Blended.
 
-When in Blended Mode, Rotations can have their movement limited by 'cycleRate', which indicates how many seconds the
+When in Blended Mode, Rotations can have their movement limited by 'speed', which indicates how many seconds the
 animation should require to cycle from startRotation to endRotation.  This capability may be used to simulate
 mechanical limitations of instruments, for instance.
 
@@ -363,7 +363,6 @@ ROTATION
 	variable = fc.GetThrottle()
 	range = 0.0, 1.0
 	blend = true
-	cycleRate = 1.0
 	//longPath = true
 	//modulo = 1000
 	//speed = 1.0
