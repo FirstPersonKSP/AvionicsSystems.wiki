@@ -20,6 +20,8 @@ The following mods are required.  They are not included in the MAS distribution.
 * **ASET Avionics**: Required for the rest of the prop configs included in MAS. Visit [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/) on the KSP forum.
 * **Module Manager**: Required to apply MM patches that enable MAS IVAs in existing command pods.  Visit [Module Manager](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-130-module-manager-281-june-29th-2017-with-n-cats-physics/) on the KSP forum.
 
+**NOTE:** Both ASET mods list RasterPropMonitor as a dependency.  If you are using MAS, and not RPM, you do not need to install RasterPropMonitor.
+
 Additional optional mod support is listed on the [[Installation]] page.
 
 ## MAS for Players
