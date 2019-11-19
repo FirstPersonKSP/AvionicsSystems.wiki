@@ -22,6 +22,7 @@ For KSP 1.8.x, unreleased.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
 
 #### Fixes
+* ASET_ClockTimer prop config now points at the correct location (the prop is finally visible), thanks to SingABrightSong.  Issue #283.
 
 #### New Features
 
