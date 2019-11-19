@@ -25,6 +25,7 @@ For KSP 1.8.x, unreleased.
 * ASET_ClockTimer prop config now points at the correct location (the prop is finally visible), thanks to SingABrightSong.  Issue #283.
 
 #### New Features
+* VesselViewer is now accessible on the MAS MFD1 prop (when VV is installed), thanks to Kerbas-ad-astra.  Issue #282.
 
 ## Earlier Releases
 
