@@ -13,8 +13,8 @@ For KSP 1.8.x, 4 November 2019
 
 ## Under Development
 
-### MAS v1.2.0
-For KSP 1.8.x, unreleased.
+### MAS v1.1.1
+For KSP 1.9.1, unreleased.
 
 #### Known Issues
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
@@ -23,6 +23,8 @@ For KSP 1.8.x, unreleased.
 
 #### Fixes
 * ASET_ClockTimer prop config now points at the correct location (the prop is finally visible), thanks to SingABrightSong.  Issue #283.
+* MAS no longer reports an error in the log if MechJeb is not installed.  Issue #290.
+* Multi-mode engines no longer trigger an index out of range exception, courtesy forum member Manul.
 
 #### New Features
 * VesselViewer is now accessible on the MAS MFD1 prop (when VV is installed), thanks to Kerbas-ad-astra.  Issue #282.
