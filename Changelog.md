@@ -22,9 +22,12 @@ For KSP 1.9.1, unreleased.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
 
 #### Fixes
+* Compiled against KSP 1.9.1
 * ASET_ClockTimer prop config now points at the correct location (the prop is finally visible), thanks to SingABrightSong.  Issue #283.
 * MAS no longer reports an error in the log if MechJeb is not installed.  Issue #290.
 * Multi-mode engines no longer trigger an index out of range exception, courtesy forum member Manul.
+* KSP 1.10.0 NRE related to changing SAS modes in IVA has been fixed.  Issue #291.
+* Navball and atmosphere gauge values work in KSP 1.10.0 IVA, instead of freezing.  Issue #291.
 
 #### New Features
 * VesselViewer is now accessible on the MAS MFD1 prop (when VV is installed), thanks to Kerbas-ad-astra.  Issue #282.
