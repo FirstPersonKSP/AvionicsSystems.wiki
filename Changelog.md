@@ -28,6 +28,7 @@ For KSP 1.9.1, unreleased.
 * Multi-mode engines no longer trigger an index out of range exception, courtesy forum member Manul.
 * KSP 1.10.0 NRE related to changing SAS modes in IVA has been fixed.  Issue #291.
 * Navball and atmosphere gauge values work in KSP 1.10.0 IVA, instead of freezing.  Issue #291.
+* MAS no longer fails to initialize when launching from launch sites added by mods.  Issue #293.
 
 #### New Features
 * VesselViewer is now accessible on the MAS MFD1 prop (when VV is installed), thanks to Kerbas-ad-astra.  Issue #282.
