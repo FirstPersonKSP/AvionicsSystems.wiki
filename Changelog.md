@@ -13,6 +13,7 @@ For KSP 1.9.1, 14 July 2020. May work in 1.10.0.
 #### Fixes
 * Compiled against KSP 1.9.1
 * MAS_ASET_ClockTimer prop config now points at the correct location (the prop is finally visible), thanks to SingABrightSong.  Issue #283.
+* Cameras now work in Windows.  Issue #285.
 * MAS no longer reports an error in the log if MechJeb is not installed.  Issue #290.
 * Multi-mode engines no longer trigger an index out of range exception, courtesy forum member Manul.
 * KSP 1.10.0 NRE related to changing SAS modes in IVA has been fixed.  Issue #291.
