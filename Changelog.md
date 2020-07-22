@@ -3,7 +3,7 @@
 ### MAS v1.1.1
 For KSP 1.9.1, 14 July 2020. May work in 1.10.0.
 
-**NOTE:** The beginning of a RasterPropMonitor to MAS upgrade patch is included in this update.  When enabled, it will add a basic MASFlightComputer to any part that includes a RasterPropMonitorComputer module.  This patch will also replace RPM-enabled props with MAS-enabled props.  However, since the patch is not complete, it is disabled by default.  The patch is in GameData/MOARdV/Patches/RpmToMasUpgrade.nocfg.  Renaming this file to RpmToMasUpgrade.cfg will enable it.  Because the RPM and MAS do not share data, some props may not work as intended when this patch is enabled.
+**NOTE:** The beginning of a RasterPropMonitor to MAS upgrade patch is included in this update.  When enabled, it will add a basic MASFlightComputer to any part that includes a RasterPropMonitorComputer module.  This patch will also replace RPM-enabled props with MAS-enabled props.  However, since the patch is not complete, it is disabled by default.  The patch is in GameData/MOARdV/Patches/RpmToMasUpgrade.nocfg.  Renaming this file to RpmToMasUpgrade.cfg will enable it.  Because RPM and MAS do not share data, and this patch is not complete, some props may not work as intended when this patch is enabled.
 
 #### Known Issues
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
@@ -28,6 +28,8 @@ For KSP 1.9.1, 14 July 2020. May work in 1.10.0.
 ### MAS v1.1.2
 For KSP 1.9.1, unreleased.
 
+**NOTE:** The beginning of a RasterPropMonitor to MAS upgrade patch is included in this update.  When enabled, it will add a basic MASFlightComputer to any part that includes a RasterPropMonitorComputer module.  This patch will also replace RPM-enabled props with MAS-enabled props.  However, since the patch is not complete, it is disabled by default.  The patch is in GameData/MOARdV/Patches/RpmToMasUpgrade.nocfg.  Renaming this file to RpmToMasUpgrade.cfg will enable it.  Because RPM and MAS do not share data, and this patch is not complete, some props may not work as intended when this patch is enabled.  Progress on the patch and ASET props conversion can be tracked under Issue #277.
+
 #### Known Issues
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * Map View lines occasionally are visible in MFD Camera views.  Issue #238.
@@ -36,6 +38,7 @@ For KSP 1.9.1, unreleased.
 #### Fixes
 
 #### New Features
+* MAS can control the MechJeb SmartASS Force Roll feature.  Functions are available to set the roll angle, query the roll angle, and query or change the state of the Enable feature.  Issue #294.
 
 ## Earlier Releases
 
