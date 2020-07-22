@@ -466,6 +466,26 @@ the color of the text when 'variable' is defined and it is out of range.
 
 If 'variable' and 'activeColor' are omitted, the Text Label operates in Static Mode.
 
+## TEXTURE_REPLACEMENT
+
+This action is used to replace the texture on a given transform with a different texture.  Its primary use is to add flag decals to specific parts, although it could be used for other purposes as well.
+
+```
+TEXTURE_REPLACEMENT
+{
+  name = Flag
+  transform = MissionLabelObj
+  texture = %Flag%
+  //layers = _MainTex _Emissive
+}
+```
+
+* **name**: Optional.  Default '(anonymous)'.  A name for the action.
+* **transform**: Required.  The transform in the prop where you want to replace the texture.
+* **texture**: Required.  The path to the texture that should be used.  May use `%FLAG%` to select the current mission flag.
+* **layers**: Optional.  Default '_MainTex'.  A space-delimited list of which layers the texture should be replace.  Known valid options are '_MainTex' and '_Emissive'.
+
+
 ## TEXTURE_SCALE
 
 This action is used to change the texture scale values attached to a specified Transform in the prop object.
