@@ -180,7 +180,7 @@ COLLIDER_ADVANCED
 * **clickY**: Required.  The equation used to convert the Unity collider's hit location into the Y coordinate used by the MASpage.
 * **sound**: Optional.  Required if 'volume' is present.  When present, plays the specified audio when the click event
 fires.
-* **volume**: Optional.  Required if 'sound' is present.  Adjusts the volume of the click sound.
+* **volume**: Optional.  Default 1.0.  Adjusts the volume of the click sound.
 * **variable**: Optional.  When a 'variable' is used, the collider is only processed when the variable is 'true' (greater than 0).  If no 'variable' is defined, the collider always works.
 * **logHits**: Optional.  Default `false`.  When `true`, and Verbose Logging is enabled for MAS, each click on this collider is recorded to KSP.log with the normalized coordinates of the hit location.
 
@@ -232,7 +232,7 @@ COLLIDER_EVENT
 * **singleAxisDrag**: Optional.  Default false.  Ignored if either 'onDragX' or 'onDragY' is missing.  When 'true', only one of onDragX or onDragY will execute while the mouse is being dragged.
 * **sound**: Optional.  Required if 'volume' is present.  When present, plays the specified audio when the click event
 fires.
-* **volume**: Optional.  Required if 'sound' is present.  Adjusts the volume of the click sound.
+* **volume**: Optional.  Default 1.0.  Adjusts the volume of the click sound.
 * **variable**: Optional.  When a 'variable' is used, the collider is only processed when the variable is 'true' (greater than 0).  If no 'variable' is defined, the collider always works.
 
 
