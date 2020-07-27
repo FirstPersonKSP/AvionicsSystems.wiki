@@ -419,6 +419,22 @@ MASIMechJeb provides the interface for controlling and querying
  methods from this category.
  
 
+### mechjeb.GetSASSRollAngle()
+
+**Returns**: The current roll angle for the SASS Force Roll control.
+
+
+ Reports the current SASS Force Roll angle.
+ 
+
+### mechjeb.GetSASSForceRollEnabled()
+
+**Returns**: 1 if SASS Force Roll is enabled, 0 otherwise.
+
+
+ Reports if the SASS Force Roll control is enabled.
+ 
+
 ### mechjeb.GetSASSMode()
 
 
@@ -480,6 +496,16 @@ MASIMechJeb provides the interface for controlling and querying
  * VERTICAL_PLUS = 22,
  
 
+### mechjeb.SetSASSForceRoll(bool enabled)
+
+* `enabled`: If `true`, Force Roll is enabled; if `false`, it is disabled.
+
+**Returns**: 1 if Force Roll is now enabled, 0 if it is disabled or MechJeb is unavailable.
+
+
+ Enable or disable the SASS Force Roll control.
+ 
+
 ### mechjeb.SASSOff()
 
 
@@ -487,6 +513,10 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ### mechjeb.SetSASSMode(double mode)
+
+* `mode`: The mode from the table.
+
+**Returns**: The selected mode, or 0 if MechJeb is unavailable.
 
 
  Set the SASS pilot to the specified mode.  Some modes may not
@@ -517,6 +547,28 @@ MASIMechJeb provides the interface for controlling and querying
  * VERTICAL_PLUS = 22,
  
 
+### mechjeb.SetSASSRollAngle(double angle)
+
+* `angle`: The desired angle for SASS Force Roll.
+
+**Returns**: 1 if the angle was set, 0 if it was not, or if MechJeb is not installed.
+
+
+ Set the SASS Force Roll angle to the value specified.  This number is normalized to
+ the range [-180, +180].
+
+ Note that this function does not automatically enable Force Roll, unlike the RasterPropMonitor
+ equivalent controls.
+ 
+
+### mechjeb.ToggleSASSForceRoll()
+
+**Returns**: 1 if Force Roll is now enabled, 0 if it is disabled or MechJeb is not installed.
+
+
+ Toggles the SASS Force Roll controls (enable / disable).
+ 
+
 ***
-*This documentation was automatically generated from source code at 13:43 UTC on 5/Feb/2019.*
+*This documentation was automatically generated from source code at 15:28 UTC on 22/Jul/2020.*
 
