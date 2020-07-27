@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 970 functions:
+**Master Function Index**, 976 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -371,9 +371,11 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetRollTrim():** `fc.GetRollTrim()` Returns the current roll trim. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetrolltrim))
 * **GetSAS():** `fc.GetSAS()` Returns 1 if SAS is on, 0 otherw... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsas))
 * **GetSASMode():** `fc.GetSASMode()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsasmode))
+* **GetSASSForceRollEnabled():** `mechjeb.GetSASSForceRollEnabled()` Reports if the SASS Force Roll c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetsassforcerollenabled))
 * **GetSASSMode():** `mechjeb.GetSASSMode()` Returns the number of the curren... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetsassmode))
 * **GetSASSModeActive(double mode):** `mechjeb.GetSASSModeActive(double mode)` Returns 1 if the current SASS mo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetsassmodeactivedouble-mode))
 * **GetSASSpeedMode():** `fc.GetSASSpeedMode()` Return the current speed display... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsasspeedmode))
+* **GetSASSRollAngle():** `mechjeb.GetSASSRollAngle()` Reports the current SASS Force R... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetsassrollangle))
 * **GetSpoilerSetting():** `far.GetSpoilerSetting()` Returns 1 if spoilers are deploy... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fargetspoilersetting))
 * **GetStageLocked():** `fc.GetStageLocked()` Returns 1 if staging is locked, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetstagelocked))
 * **GetTargetDockIndex():** `fc.GetTargetDockIndex()` Returns the index of the docking... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgettargetdockindex))
@@ -425,6 +427,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **HottestPartTemperature(bool useKelvin):** `fc.HottestPartTemperature(bool useKelvin)` Returns the hottest part on the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fchottestparttemperaturebool-usekelvin))
 * **HourOfDay(double time):** `fc.HourOfDay(double time)` Returns the hour of the day (0-5... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fchourofdaydouble-time))
 * **HoursPerDay():** `fc.HoursPerDay()` Returns the number of hours per ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fchoursperday))
+* **ImpactSpeed():** `fc.ImpactSpeed()` Returns an estimate of the speed... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcimpactspeed))
 * **Inclination():** `fc.Inclination()` Return the vessel's orbital incl... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcinclination))
 * **IncreaseFlapSetting():** `far.IncreaseFlapSetting()` Increase flap setting one step, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farincreaseflapsetting))
 * **IndicatedAirspeed():** `fc.IndicatedAirspeed()` Returns the indicated airspeed i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcindicatedairspeed))
@@ -732,7 +735,9 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetRotation(double position):** `vtol.SetRotation(double position)` Instructs the rotation controlle... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolsetrotationdouble-position))
 * **SetSAS(bool active):** `fc.SetSAS(bool active)` Set the SAS state to on or off p... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetsasbool-active))
 * **SetSASMode(double mode):** `fc.SetSASMode(double mode)` Set the SAS mode.  Note that whi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetsasmodedouble-mode))
+* **SetSASSForceRoll(bool enabled):** `mechjeb.SetSASSForceRoll(bool enabled)` Enable or disable the SASS Force... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetsassforcerollbool-enabled))
 * **SetSASSMode(double mode):** `mechjeb.SetSASSMode(double mode)` Set the SASS pilot to the specif... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetsassmodedouble-mode))
+* **SetSASSRollAngle(double angle):** `mechjeb.SetSASSRollAngle(double angle)` Set the SASS Force Roll angle to... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebsetsassrollangledouble-angle))
 * **SetSolarPanelDeploy(bool deploy):** `fc.SetSolarPanelDeploy(bool deploy)` Deploys / undeploys solar panels... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcsetsolarpaneldeploybool-deploy))
 * **SetSpoilers(bool newState):** `far.SetSpoilers(bool newState)` Deploy or retract spoilers. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farsetspoilersbool-newstate))
 * **SetStageLocked(bool locked):** `fc.SetStageLocked(bool locked)` Sets stage locking to the specif... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsetstagelockedbool-locked))
@@ -909,6 +914,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ToggleResourceConverterActive(double id):** `fc.ToggleResourceConverterActive(double id)` Toggles the resource converter g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctoggleresourceconverteractivedouble-id))
 * **ToggleResourceLock(object resourceId):** `fc.ToggleResourceLock(object resourceId)` Toggles the lock / unlock state ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctoggleresourcelockobject-resourceid))
 * **ToggleSAS():** `fc.ToggleSAS()` Toggles SAS on-to-off or vice-ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctogglesas))
+* **ToggleSASSForceRoll():** `mechjeb.ToggleSASSForceRoll()` Toggles the SASS Force Roll cont... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtogglesassforceroll))
 * **ToggleSASSpeedMode():** `fc.ToggleSASSpeedMode()` Toggles the SAS speed mode. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctogglesasspeedmode))
 * **ToggleSolarPanel():** `fc.ToggleSolarPanel()` Deploys / undeploys solar panels... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fctogglesolarpanel))
 * **ToggleStageLocked():** `fc.ToggleStageLocked()` Toggle the stage lock on or off.... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctogglestagelocked))
@@ -1059,4 +1065,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 15:05 UTC on 2/Jun/2019.*
+*This documentation was automatically generated from source code at 22:49 UTC on 27/Jul/2020.*
