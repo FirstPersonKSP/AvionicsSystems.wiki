@@ -1476,6 +1476,19 @@
  vertical component, in m/s.
  
 
+### fc.ImpactSpeed()
+
+**Returns**: Impact speed in m/s, or 0 if the vessel's orbit does not impact the surface.
+
+
+ Returns an estimate of the speed of the vessel when it impacts the surface of the body.
+
+ If the vessel will not hit the surface, or it has adequate thrust to reduce speed, this function
+ returns 0.
+
+ NOTE: This function is currently a place-holder, and it always returns 0.
+ 
+
 ### fc.IndicatedAirspeed()
 
 **Returns**: IAS in m/s.
@@ -2932,5 +2945,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 19:05 UTC on 14/May/2019.*
+*This documentation was automatically generated from source code at 22:49 UTC on 27/Jul/2020.*
 
