@@ -462,7 +462,7 @@ flashRate of 0.5 means "on for 0.5 seconds, off for 0.5 seconds").
 the variable is in range.
 * **passiveColor**: Required.  Defines the default color of the text if 'variable' is not defined, and
 the color of the text when 'variable' is defined and it is out of range.
-'text**: Formatted rich text (see Formatted Rich Text).
+* **text**: Formatted rich text (see Formatted Rich Text).
 
 If 'variable' and 'activeColor' are omitted, the Text Label operates in Static Mode.
 
