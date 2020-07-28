@@ -41,6 +41,7 @@ For KSP 1.9.1, unreleased.
 * MAS can control the MechJeb SmartASS Force Roll feature.  Functions are available to set the roll angle, query the roll angle, and query or change the state of the Enable feature.  Issue #294.
 * The [TEXTURE_REPLACEMENT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_replacement) MASComponent allows parts of a prop's texture to be replaced.  This feature is a more flexible version of the JSIInternalFlagDecal in RPM that allows textures other than the current mission flag to be used.  Issue #297.
 * COLLIDER_EVENT and COLLIDER_ADVANCED no longer require `volume` if `sound` is used.  `volume` defaults to 1.0 if it is omitted.
+* **fc.GetSASModeName(double mode)** returns the localized name for the SAS mode selected by the mode parameter.
 
 ## Earlier Releases
 
