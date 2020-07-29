@@ -4,6 +4,8 @@ Prop Config uses XML files for input.  One or more XML files may be provided on 
 
 One caveat about Prop Config: it is a fairly dumb tool.  You can tell it to create invalid MASComponent nodes, and you can reference textures and models that don't exist.  Making it smart enough to ensure the models and textures exist in the KSP installation, and that only valid MASComponent nodes are created would make it run slower, and it would mean that it must be updated at the same time that new features are added.
 
+Starting with Prop Config v1.1.2, config files are written only if they did not already exist, or if the XML file is newer than an existing config file.
+
 **NOTE:** Capitalization matters.  An element named `model` is not the same as an element named `MODEL`.
 
 # XML Layout
