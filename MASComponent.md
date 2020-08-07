@@ -475,7 +475,7 @@ TEXTURE_REPLACEMENT
 {
   name = Flag
   transform = MissionLabelObj
-  texture = %Flag%
+  texture = %FLAG%
   //layers = _MainTex _Emissive
 }
 ```
