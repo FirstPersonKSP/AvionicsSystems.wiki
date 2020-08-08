@@ -43,6 +43,7 @@ For KSP 1.9.1, unreleased.
 * COLLIDER_EVENT and COLLIDER_ADVANCED no longer require `volume` if `sound` is used.  `volume` defaults to 1.0 if it is omitted.
 * **fc.GetSASModeName(double mode)** returns the localized name for the SAS mode selected by the mode parameter.
 * The [Prop Config](https://github.com/MOARdV/AvionicsSystems/wiki/Prop-Config) tool generates config files only if the config file is missing, or it is older than the XML file that defines it.  The `--force` parameter will force the config files to regenerate, even if they are newer.
+* **fc.PeriodRandom(double period)** returns a random number in the range of 0 to 1 that changes at `period` frequency in Hertz.
 
 ## Earlier Releases
 
