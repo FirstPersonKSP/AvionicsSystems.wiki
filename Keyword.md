@@ -67,6 +67,10 @@ The `%MAP_ICON%` keyword may be used in an IMAGE node of a [[MASMonitor]] page t
 
 The `%NAVBALL_ICON%` keyword is used in IMAGE nodes of a [[MASMonitor]] page to select KSP's built-in navball icons atlas (the icons for prograde, retrograde, normal +, etc.).  It is used in conjunction with `fc.NavballU(iconId)` and `fc.NavballV(iconId)`, as described in the [IMAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#image) entry.
 
+### %PROPCOUNT%
+
+The `%PROPCOUNT%` keyword provides the number of props in the IVA's config.  If the count can not be queried for some reason, it returns `1`.
+
 ### %PROPID%
 
 The `%PROPID%` keyword only provides the prop ID, which is a number that tells you the index of the prop in the IVA's config.  It provides a shorter unique identifier for a given prop.  Be aware that if the order of props in an IVA is changed, or props are added or removed, the prop ID for props may change.
