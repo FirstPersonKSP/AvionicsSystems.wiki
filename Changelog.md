@@ -25,15 +25,18 @@ For KSP 1.9.1, 14 July 2020. May work in 1.10.0.
 
 ## Under Development
 
-### MAS v1.1.2
+### MAS v1.2.0
 For KSP 1.9.1, unreleased.
 
-**NOTE:** A partial RasterPropMonitor to MAS upgrade patch is included in this update.  When enabled, it will add a basic MASFlightComputer to any part that includes a RasterPropMonitorComputer module.  This patch will also replace RPM-enabled props with MAS-enabled props.  However, since the patch is not complete, it is disabled by default.  The patch is in GameData/MOARdV/Patches/RpmToMasUpgrade.nocfg.  Renaming this file to RpmToMasUpgrade.cfg will enable it.  Because RPM and MAS do not share data, and this patch is not complete, some props may not work as intended when this patch is enabled.  Progress on the patch and prop conversions can be tracked under Issue #277 for ASET props and Issue #295 for JSI/RPM props.
+**ATTENTION PLAYERS:** Starting with MAS 1.2.0, MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg.
+
+**NOTE:** A partial ASET Avionics and ASET Props upgrade patch is in progress.  It is disabled by default.  To experiment with it, please rename GameData/MOARdV/Patches/AsetToMasUpgrade.nocfg to GameData/MOARdV/Patches/AsetToMasUpgrade.cfg.
 
 #### Known Issues
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * Map View lines occasionally are visible in MFD Camera views.  Issue #238.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
+* ASET Avionics and ASET Props RPM to MAS upgrade is incomplete.  Issue #277.
 
 #### Fixes
 
