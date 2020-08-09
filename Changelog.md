@@ -37,6 +37,7 @@ For KSP 1.9.1, unreleased.
 * Map View lines occasionally are visible in MFD Camera views.  Issue #238.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
 * ASET Avionics and ASET Props RPM to MAS upgrade is incomplete.  Issue #277.
+* The HORIZON MASMonitor component is not working correctly.  Issue #302.
 
 #### Fixes
 
