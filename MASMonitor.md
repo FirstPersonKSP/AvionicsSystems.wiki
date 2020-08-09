@@ -1072,7 +1072,7 @@ VERTICAL_STRIP
 	input = fc.PseudoLog10(fc.VerticalSpeed())
 	inputRange = -5, 5
 	displayRange = 1845,208
-	displayWidth = 640
+	displayHeight = 640
 	//wrap = false
 	//variable = fc.GetBrakes()
 }
