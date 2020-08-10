@@ -714,7 +714,7 @@ ITEM
 
 A NavBall node is used to render a navball on the monitor.  This can be used to create a primary flight display, or, with the right configuration, a 3D spherical HUD navigation aid.
 
-Note that, at present, MAS does not include a NavBall model and texture.  The example below assumes that RPM is installed.  The ASET Props pack also includes a navball model.
+Note that MAS does not include a NavBall model and texture.  The example below assumes that RPM is installed.  The ASET Props pack also includes a navball model.
 
 ```
 NAVBALL
@@ -722,7 +722,7 @@ NAVBALL
 	name = PFD navball
 	model = JSI/RasterPropMonitor/Library/Components/NavBall/NavBall
 	texture = JSI/RasterPropMonitor/Library/Components/NavBall/NavBall000
-	//position = 256, 256
+	position = 256, 256
 	size = 340, 340
 	//iconScale = 1.0
 	//opacity = 0.9
@@ -733,7 +733,7 @@ NAVBALL
 * **name**: Optional.  Default '(anonymous)'.  A name for the node.
 * **model**: Required.  The URI to the navball model.  While this is typically a simple sphere, there is no requirement to use a ball for this component.
 * **texture**: Required.  The texture that is applied to the navball model.
-* **position**: Optional.  Default the middle of the screen.  A displacement to move the navball on the screen.  The 'position' is the center of the navball.
+* **position**: Required.  The 'position' is the **center** of the navball.
 * **size**: Required.  Specifies the pixel width and height of the image. Note that the navball is rendered to a square, so using a non-square size here will distort the shape of the navball.
 * **iconScale**: Optional.  Default 1.0.  Controls the relative size of the icons on the navball.  An `iconScale` of 1.0 is approximately 1/6 the size of the navball.
 * **opacity**: Optional.  Defaults to 1.0.  Controls the alpha value of the navball. Setting this value less than one will make the navball partially transparent.
