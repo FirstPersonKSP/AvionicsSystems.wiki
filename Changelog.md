@@ -53,7 +53,8 @@ For KSP 1.9.1, unreleased.
 * The [`%PROPCOUNT%`](https://github.com/MOARdV/AvionicsSystems/wiki/Keyword#propcount) keyword provides the number of props in the current IVA.
 * `fc.TargetVesselIndex()` returns the index of the currently-targeted vessel for use with the other TargetVessel queries.
 * `fc.BodyDistance(id)` returns the distance from the active vessel to the selected celestial body.
-* MAS can interact with grapples (arming/disarming, releasing them, reporting status).
+* MAS can interact with grapples (arming/disarming, releasing them, reporting status). See the Grapple category for available functions.
+* `fc.HasDock()` returns 1 if a primary dock is installed on the current vessel.
 
 ## Earlier Releases
 
