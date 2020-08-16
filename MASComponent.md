@@ -300,6 +300,24 @@ INT_LIGHT
 * **intensity**: Optional.  When present, the intensity of the interior light may be changed using a variable for this field.  MAS clamps the values to between 0 and 8 (although 1 is probably a good maximum).
 * **variable**: Required.  The name of the variable script to evaluate.
 
+## INTERNAL_TEXT
+
+This component is used to create KSP InternalText objects on the stock prop found in Squad/Props/ledPanelSpeed, which is used to display vessel speed in stock IVAs.  It is an extremely limited text renderer, since there is minimal documentation on how to interact with the InternalText objects.  As such, unless making props using the ledPanelSpeed model, prop makers should always use TEXT_LABEL.
+
+```
+INTERNAL_TEXT
+{
+  name = Stock LED Panel text
+  transform = textLabel
+  passiveColor = 255, 255, 255, 255
+  text = Fuel: <=0:P0=> $#$ fc.PropellantPercent()
+}
+```
+
+* **name**: Optional.  Default '(anonymous)'.  A name for the internal text node.
+* **transform**: Required.  The transform to which the internal text object will be attached.
+* **passiveColor**: Required.  The color of the text.  At present, INTERNAL_TEXT does not support color changing, so only numbers are accepted for `passiveColor`.
+* **text**: Required.  The text that will be displayed.  INTERNAL_TEXT supports a single line of text.
 
 ## MODEL_SCALE
 
