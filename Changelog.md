@@ -55,6 +55,7 @@ For KSP 1.9.1, unreleased.
 * `fc.BodyDistance(id)` returns the distance from the active vessel to the selected celestial body.
 * MAS can interact with grapples (arming/disarming, releasing them, reporting status). See the Grapple category for available functions.
 * `fc.HasDock()` returns 1 if a primary dock is installed on the current vessel.
+* `fc.DockedObjectName()` returns the name of the object that the vessel is docked to.
 * `fc.LandingSpeed()` returns a rough estimate of the speed of the vessel when it impacts the surface, based on current thrust.  Issue #298.
 * INTERNAL_TEXT has been added to allow MAS to interact with the KSP stock "LED Speed Panel" prop.  Prop makers should not use it under normal circumstances.  It's intended to be used only with this specific prop to allow RPM feature parity.  Issue #301.
 
