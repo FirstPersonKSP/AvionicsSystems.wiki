@@ -59,6 +59,7 @@ For KSP 1.9.1, unreleased.
 * `fc.LandingSpeed()` returns a rough estimate of the speed of the vessel when it impacts the surface, based on current thrust.  Issue #298.
 * INTERNAL_TEXT has been added to allow MAS to interact with the KSP stock "LED Speed Panel" prop.  Prop makers should not use it under normal circumstances.  It's intended to be used only with this specific prop to allow RPM feature parity.  Issue #301.
 * `fc.TargetOrbitPeriod()` returns the orbital period of the current target, in seconds.
+* `fc.ScienceDataTotal()` returns the total size of the science data carried aboard the vessel, in Mits.
 
 ## Earlier Releases
 
