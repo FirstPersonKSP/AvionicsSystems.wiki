@@ -101,7 +101,7 @@ With MAS, each "background" handler is a node added to the [[MASMonitor]].  They
 
 Even better, MAS has a "backwards compatibility" mode where it can interact with mods that include RPM background handlers, and it can display those images arbitrarily on-screen (such as a SCANsat display in one quadrant of the screen, with other data rendered in the other three quadrants).
 
-Lua comes with a downside, however.  It's an interpreted language running in C#, and it is **S-L-O-W**, and the MoonSharp interpreter generates a lot of temporary allocations, which lead to garbage collection.  As such, I strongly recommend minimizing the use of full-on Lua scripting in variables.  For actions (responses to clicks), it's less of an issue, since those do not fire every FixedUpdate.
+Lua scripting is powerful and flexible, but it comes with a downside.  It's an interpreted language running in C#, and it is **S-L-O-W**, and the MoonSharp interpreter generates a lot of temporary allocations, which lead to garbage collection.  As such, I strongly recommend minimizing the use of full-on Lua scripting in variables.  For actions (responses to clicks), it's less of an issue, since those do not fire every FixedUpdate.
 
 To help minimize the use of Lua, MAS is able to parse quite a few variables into lambda functions that run natively in C#.  This capability is done automatically on any variable found in a config file.  For instance, the retro button backlight
 variable mentioned earlier that called `PodBacklightOn()` could also be expressed as 
