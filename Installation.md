@@ -24,6 +24,7 @@ GameData +
 	          + AvionicsSystems
 		  + FlightSystems
 		  + MAS_ASET
+		  + MAS_JSI
 		  + MFD
 		  + Patches
 		  + Props
@@ -36,10 +37,11 @@ The contents of each directory are:
 * MOARdV/AvionicsSystems: The MAS plugin, the MoonSharp Lua interpreter, and other required files.  If you delete this directory, the mod will not work.
 * MOARdV/FlightSystems: Config files for MAS-enabled example IVAs, and MM configs to supplement the IVAs.  A text file is included for each IVA that provides supplemental information about that IVA.
 * MOARdV/MAS_ASET: MAS-enabled props using alexustas's [ASET Props](https://forum.kerbalspaceprogram.com/index.php?/topic/116430-aset-props-pack-v15-for-the-modders-who-create-iva/) and [ASET Avionics](http://forum.kerbalspaceprogram.com/index.php?/topic/116479-aset-avionics-pack-v-20-for-the-modders-who-create-iva/) packs.  These props DO NOT replace RPM props.
+* MOARdV/MAS_JSI: MAS-enabled replacement props for the RasterPropMonitor basic props (the props included in the core RPM distribution).  A Module Manager patch under MOARdV/Patches replaces the RPM props with their MAS equivalents, and it ensures that the MAS part modules are added to IVAs.
 * MOARdV/MFD: Page definitions, text, and textures for MFDs.
-* MOARdV/Patches: Optional patches to support other mods.
+* MOARdV/Patches: Optional patches to support other mods, as well as the RPM-to-MAS and ASET-to-MAS upgrade patches.
 * MOARdV/Props: Props developed by alexustas that are not part of his official props packs.
-* MOARdV/Scripts: Lua scripts used by the props in MOARdV/Props.  You can use these for reference writing your own scripts.
+* MOARdV/Scripts: Lua scripts used by the props in MOARdV/Props.  You may use these for reference writing your own scripts.
 * MOARdV/Sounds: Sound files bundled as part of the MAS installation.
 
 ### Required Mods
