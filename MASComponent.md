@@ -26,17 +26,37 @@ CAUTION: Only use one MASComponent per prop.  Multiple MASComponent modules will
 
 Many of the MASAction objects may operate in several modes.
 
-Static Mode: Static mode does not use a variable.  It is used to make a one-time change to a value at initialization,
+**Static Mode:** Static mode does not use a variable.  It is used to make a one-time change to a value at initialization,
 which is useful for techniques such as texture atlasing and color shifting.
 
-Boolean Mode: In boolean mode, the variable is assumed to be either true or false.  Since all variables in MAS are
+**Boolean Mode:** In boolean mode, the variable is assumed to be either true or false.  Since all variables in MAS are
 a number or string, this means that strings are always treated as 'false'. Numbers are treated as 'true' if
 they are greater than 0 and 'false' if they are equal to or less than zero.  This mode is good for simple animated
 switches and actions (illuminating backlights or signal flags, for instance).
 
-Blend Mode: In blend mode, the variable is treated as a value between 0 and 1, allowing finer control of the behavior (such as dimmable lights).
+**Blend Mode:** In blend mode, the variable is treated as a value between 0 and 1, allowing finer control of the behavior (such as dimmable lights).
 
-There are many MASAction objects:
+## MASAction Objects
+
+The MASAction objects are summarized here, and described below in full detail.
+
+* [ANIMATION](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#animation) - Allows an animation to be set at a specific time.
+* [ANIMATION_PLAYER](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#animation_player) - Plays an animation from beginning to end, or end to beginning, depending on the speed.  Animations may also be looped.
+* [AUDIO_PLAYER](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#audio_player) - Plays an audio clip when triggered
+* [COLLIDER_ADVANCED](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_advanced) - A collider than can provide the coordinates of where a click happened.  This collider is primarily intended for touch screens, but may have other applications.
+* [COLLIDER_EVENT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_event) - A basic collider than can activate actions when clicked, released, or dragged.
+* [COLOR_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#color_shift) - Changes the color of a specified transform.  Supports hard-coded color values or dynamic color values.
+* [INT_LIGHT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#int_light) - Used to control Unity Light components attached to the IVA model.  Color and brightness can be changed.
+* [INTERNAL_TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#internal_text) - This object is used solely to add text to the stock KSP ledPanelSpeed prop.  It should not be used otherwise.
+* [MODEL_SCALE](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#model_scale) - Changes the scaling of part of a prop.
+* [ROTATION](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#rotation) - Rotates part of a prop.
+* [TEXT_LABEL](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#text_label) - Very configurable text rendering system.
+* [TEXTURE_REPLACEMENT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_replacement) - Replaces the texture at a spot on a transform with a different texture, such as a flag decal.
+* [TEXTURE_SCALE](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_scale) - Changes the UV scaling of a texture.
+* [TEXTURE_SHIFT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#texture_shift) - Adds a bias value to the UV components of a texture.
+* [TRANSLATION](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#translation) - Translates (moves) part of a prop.
+* [TRIGGER_EVENT](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#trigger_event) - Automatically activates an event when the specified conditions are met.
+
 
 ## ANIMATION
 
