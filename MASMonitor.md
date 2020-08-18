@@ -58,7 +58,7 @@ use %AUTOID%, but a unique name might be better for a monitor controlled by prop
 
 Many MFDs contain softkeys that have different effects depending on the active page.  To support this capability in MAS, there is an action `fc.SendSoftkey(monitorName, softkeyNumber)` ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsendsoftkeystring-monitorname-double-softkeynumber)).  This action sends a number to the monitor whose `monitorID` is set to `monitorName`.
 
-If the currently-active page on the given monitor includes a `softkey` field corresponding to the `softkeyNumber` (see the next section), then the page will trigger the listed action.  If there is no `softkey` field for the given number, then the key event is passed to each of the components of that page.  At present, only `RPM_MODULE` components will consume a softkey event, although future modules may do so, as well.
+If the currently-active page on the given monitor includes a `softkey` field corresponding to the `softkeyNumber` (see below), then the page will trigger the listed action.  If there is no `softkey` field for the given number, then the key event is passed to each of the components of that page.  At present, only `RPM_MODULE` components will consume a softkey event, although future modules may do so, as well.
 
 ### Hitboxes
 
@@ -131,6 +131,32 @@ Because fonts are treated as fixed-width, there is the possibility that scaling 
 Pages are selected by setting the persistent identified by `monitorID` to the name (string) of the desired page.  In the example config above, for instance, a button on the same prop could use `fc.SetPersistent("%AUTOID%", "Orbit_Page")` to select the second page in the list.
 
 Note that all nodes in a page support the `variable` parameter to control whether the node is visible.  This variable only operates in Boolean Mode - that is, if the variable is greater than zero, the node is visible.  If it is less than or equal to zero, the node is not rendered.  To only make the node visible within a specific range of values, use `fc.Between(variable, range1, range2)`.
+
+### Nodes
+
+The following nodes may be placed within a MASMonitor.
+
+* [CAMERA](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#camera) - Displays the contents of a MASCamera
+* [COMPOUND_TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#compound_text) - Displays multiple rows of text, each of which are shown or hidden by separate variables.
+* [ELLIPSE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#ellipse) - Draws an ellipse, circle, or arc of specified width and color.
+* [GROUND_TRACK](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#ground_track) - Renders ground track lines suitable for placing over a map.
+* [HORIZON](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#horizon) - Renders the "ladder" component of an artificial horizon (note that the IMAGE node, below, can do very nearly the same thing).
+* [HORIZONTAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#horizontal_bar) - Draws a filled configurable horizontal bar graph.
+* [HORIZONTAL_STRIP](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#horizontal_strip) - Draw a horizontally-scrolling texture, such as for a heading strip on a HUD.
+* [IMAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#image) - A highly-configurable image renderer.  Color, size, rotation, and position can all be specified using variables in addition to hard-coded numbers.
+* [LINE_GRAPH](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_graph) - Draws a line graph displaying the value of a variable over a period of time.
+* [LINE_STRING](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#line_string) - Draws a sequence of connected line segments.
+* [MENU](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#menu) - Provides a menu drawing and processing system.
+* [NAVBALL](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#navball) - Draws a navball.
+* [ORBIT_DISPLAY](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#orbit_display) - Draws a line art schematic of the current body, its atmosphere, and the vessel's orbit.
+* [POLYGON](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#polygon) - Draws an arbitrary two-dimensions closed simple polygon.
+* [ROLLING_DIGIT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rolling_digit) - Simulates a mechanical odometer or other numeric display.
+* [RPM_MODULE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rpm_module) - Provides an interface to existing RasterPropMonitor modules included in other mods (such as SCANsat or DPAI).
+* [SUB_PAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#sub_page) - Inserts a [MAS_SUB_NODE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#mas_sub_page) into the page, simplifying reuse of commons design patterns.
+* [TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#text) - Renders text.  Note that monitor text is always fixed-width.
+* [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) - Renders a vertically-oriented bar graph.
+* [VERTICAL_STRIP](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_strip) - Renders a portion of a texture that scrolls vertically, such as the altitude or speed strips on a HUD.
+* [VIEWPORT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#viewport) - Used to mask sections of a display.
 
 ## CAMERA
 
