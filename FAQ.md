@@ -48,7 +48,7 @@ Please follow these basic troubleshooting steps before asking for help on the fo
 
 I have stopped all development work on RPM.  I do not intend to release any more updates for it.
 
-RPM is GPL, so another author could fork the repo and maintain it if desired.
+JohnnyOThan adopted RPM, and continues maintaining it.  Refer [here](forum.kerbalspaceprogram.com/index.php?/topic/190737-18x-110x-rasterpropmonitor-adopted/) on the forum for more information.
 
 ## Localization?
 
