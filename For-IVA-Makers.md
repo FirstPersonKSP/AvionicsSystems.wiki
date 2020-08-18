@@ -1,5 +1,7 @@
 MAS IVA creation is not substantially different than RPM IVA creation.  The main difference is that you're going to use MAS-enabled props instead of RPM-enabled props.  The props included in the MAS distribution all use the prefix "MAS_".  However, to get the most out of a MAS IVA, you may want to use some of the MAS-related part modules.
 
+Documentation of the hundreds of props is in progress, and it will be provided once it is complete.
+
 While most of the gameplay experience with MAS takes place in the IVA, there are many part modules available.  Some of these modules are used to enable features within the IVA, such as the MASIdEngine and MASIdEngineGroup.  Some modules enhance gameplay even without using MAS IVAs, such as MASRadar.
 
 Additionally, custom radio navigation beacons may be added using `MAS_NAVAID` config files, as described under [[Radio Navigation]].
