@@ -75,6 +75,6 @@ The `%PROPCOUNT%` keyword provides the number of props in the IVA's config.  If 
 
 The `%PROPID%` keyword only provides the prop ID, which is a number that tells you the index of the prop in the IVA's config.  It provides a shorter unique identifier for a given prop.  Be aware that if the order of props in an IVA is changed, or props are added or removed, the prop ID for props may change.
 
-### %X%, %Y%, %Z
+### %X%, %Y%, %Z%
 
 Used in conjunction with the [COLLIDER_ADVANCED](https://github.com/MOARdV/AvionicsSystems/wiki/MASComponent#collider_advanced) MASComponent node, these three keywords are used to transform a collider's hit location into values used for touch screen or other touch-enabled props.
