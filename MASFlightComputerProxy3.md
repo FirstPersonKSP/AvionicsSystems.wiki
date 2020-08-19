@@ -827,6 +827,17 @@
  * 9 = Maneuver Node
  
 
+### fc.GetSASModeName(double mode)
+
+* `mode`: The SAS mode that is being queried
+
+**Returns**: Returns the localized string for the selected mode, or "???" for an invalid mode.
+
+
+ Returns the *localized* name for the mode number provided.  Invalid modes
+ return "???"
+ 
+
 ### fc.GetSASSpeedMode()
 
 
@@ -1278,6 +1289,14 @@
  Returns the total number of categories of science experiments aboard the vessel.
  
 
+### fc.ScienceDataTotal()
+
+**Returns**: Total science data, in Mits.
+
+
+ Returns the total science data stored on the vessel, in Mits.
+ 
+
 ### fc.TransmitScienceContainer(double transmitterId, double scienceContainerId)
 
 * `transmitterId`: An integer in the range [0, `fc.DataTransmitterCount()`).
@@ -1474,19 +1493,6 @@
 
  Measure of the surface speed of the vessel after removing the
  vertical component, in m/s.
- 
-
-### fc.ImpactSpeed()
-
-**Returns**: Impact speed in m/s, or 0 if the vessel's orbit does not impact the surface.
-
-
- Returns an estimate of the speed of the vessel when it impacts the surface of the body.
-
- If the vessel will not hit the surface, or it has adequate thrust to reduce speed, this function
- returns 0.
-
- NOTE: This function is currently a place-holder, and it always returns 0.
  
 
 ### fc.IndicatedAirspeed()
@@ -2048,6 +2054,13 @@
  is selected.
  
 
+### fc.TargetOrbitPeriod()
+
+
+ Returns the orbital period, in seconds, of the current target.  If there is no target,
+ returns 0.
+ 
+
 ### fc.TargetOrbitSpeed()
 
 **Returns**: Current orbital speed of the target, or 0.
@@ -2216,6 +2229,16 @@
 
  Returns the distance to the non-debris target selected by id.  Distance
  is in meters.  The id parameter must be between 0 and fc.TargetVesselCount() - 1.
+ 
+
+### fc.TargetVesselIndex()
+
+**Returns**: An integer between 0 and fc.TargetVesselCount() - 1, or -1 if the none of the vessels is the current target.
+
+
+ Returns the index of the non-debris vessel that is currently targeted, between
+ 0 and fc.TargetVesselCount() - 1.  If none of those vessels are targeted, returns
+ -1.
  
 
 ### fc.TargetVesselName(double id)
@@ -2945,5 +2968,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 22:49 UTC on 27/Jul/2020.*
+*This documentation was automatically generated from source code at 14:39 UTC on 17/Aug/2020.*
 
