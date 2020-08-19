@@ -20,6 +20,7 @@
 * [Engine](#engine-category)
 * [Flight Status](#flight-status-category)
 * [Gear](#gear-category)
+* [Grapple](#grapple-category)
 * [Lights](#lights-category)
 
 
@@ -645,6 +646,16 @@
 
 
  The number of Celestial Bodies in the database.
+ 
+
+### fc.BodyDistance(object id)
+
+* `id`: The name or index of the body of interest.
+
+**Returns**: Distance in meters, or 0 if invalid.
+
+
+ Returns the distance to the requested body, in meters.
  
 
 ### fc.BodyEscapeVelocity(object id)
@@ -2197,6 +2208,14 @@
  To determine if the dock is connected to a compatible docking port, use fc.Docked().
  
 
+### fc.DockedObjectName()
+
+**Returns**: The name of the docked vessel.
+
+
+ Returns the name of the object docked to the vessel.  Returns an empty string if fc.Docked() returns 0.
+ 
+
 ### fc.Docked()
 
 
@@ -2221,6 +2240,15 @@
  or if a docking port other than the primary port is the reference transform.
  
 
+### fc.GetGrappleIsReference()
+
+
+ Returns 1 if the primary grapple on the vessel is the current reference transform.
+
+ Returns 0 if the grapple is not the reference transform, or if there is no grapple,
+ or if a grapple other than the primary grapple is the reference transform.
+ 
+
 ### fc.GetPodIsReference()
 
 
@@ -2237,12 +2265,28 @@
  If no port is being tracked, returns -1.
  
 
+### fc.HasDock()
+
+**Returns**: 1 if a node was found, 0 otherwise.
+
+
+ Indicates whether a primary docking port was found on this vessel.
+ 
+
 ### fc.SetDockToReference()
 
 **Returns**: 1 if the reference was changed, 0 otherwise.
 
 
  Set the primary docking port to be the reference transform.
+ 
+
+### fc.SetGrappleToReference()
+
+**Returns**: 1 if the reference was changed, 0 otherwise.
+
+
+ Set the primary grapple to be the reference transform.
  
 
 ### fc.SetPodToReference()
@@ -2323,7 +2367,7 @@
 
 ### fc.Undock()
 
-**Returns**: If the active dock undocked from something.
+**Returns**: 1 if the active dock undocked from something, 0 otherwise.
 
 
  Undock / detach (if pre-attached) the active docking node.
@@ -2773,6 +2817,12 @@
  * 7 - DOCKED
  
 
+### fc.VesselSituationName()
+
+
+ Returns the name of the vessel's situation.
+ 
+
 ***
 ## Gear Category
 
@@ -2870,6 +2920,120 @@
  
 
 ***
+## Grapple Category
+
+
+ The Grapple category controls grappling nodes ("The Claw").
+
+ Like the Dock category, many of these methods use the concept of "Primary Grapple".
+ The primary grapple is defined as the first or only grapple
+ found on the vessel.
+
+ Grapples may be made reference transforms.  The functions related to that are found
+ under the Dock category to be consistent with the existing reference transform
+ functionality.
+ 
+
+### fc.GetGrapplePivotLocked()
+
+
+ Returns 1 if the primary grapple's pivot is locked, returns 0 if it is unlocked, or
+ there is no grapple.
+ 
+
+### fc.GrappleArmed()
+
+**Returns**: 1 if the primary grapple is ready, 0 if it is not ready (in use, not armed), or there is no grapple.
+
+
+ Returns 1 if the primary grapple is armed and ready for use.  Returns 0 otherwise.
+ 
+
+### fc.Grappled()
+
+
+ Returns 1 if the primary grapple is holding something.  Returns 0 if it is not, or no grapple
+ is installed.
+ 
+
+### fc.GrappledObjectName()
+
+**Returns**: The name of the grappled object.
+
+
+ Returns the name of the object grappled by the vessel.  Returns an empty string if fc.Grappled() returns 0.
+ 
+
+### fc.GrappleMoving()
+
+**Returns**: -1 if the grapple is disarming, +1 if the grapple is arming, 0 otherwise.
+
+
+ Returns a number representing whether the primary grapple is arming, or disarming, or not changing.
+ 
+
+### fc.GrappleReady()
+
+**Returns**: 1 if the primary grapple is ready, 0 if it is not ready, or there is no grapple.
+
+
+ Returns 1 if the primary grapple is armed and ready for use.  Returns 0 otherwise.
+ 
+
+### fc.GrappleRelease()
+
+**Returns**: 1 if the grapple released, 0 if it did not, or there is no grapple.
+
+
+ Release the primary grapple from whatever it's connected to.
+ 
+
+### fc.HasGrapple()
+
+**Returns**: 1 if a grapple is available, 0 if none were detected.
+
+
+ Indicates whether a primary grapple was found on the vessel.
+ 
+
+### fc.SetGrappleArmed(bool armGrapple)
+
+* `armGrapple`: If true, and the grapple is disarmed, arm the grapple.  If false, and the grapple can be disarmed, disarm the grapple.
+
+**Returns**: 1 if the state was changed.  0 otherwise.
+
+
+ Sets the arming state of the primary grapple.  Has no effect if there is no grapple, or if it can not
+ be armed or disarmed, such as when it is grappling something.
+ 
+
+### fc.SetGrapplePivot(bool locked)
+
+* `locked`: If true, the joint is locked.  If loose, it is unlocked.
+
+**Returns**: 1 if the state is changed, 0 otherwise.
+
+
+ Change whether the primary grapple's pivot is locked on loose.
+ 
+
+### fc.ToggleGrappleArmed()
+
+**Returns**: 1 if the grapple is arming or disarming, 0 if the grapple does not have an arming behavior, or if there is no grapple.
+
+
+ Arm or disarm the installed primary grapple.
+ 
+
+### fc.ToggleGrapplePivot()
+
+**Returns**: 1 if the state qas changed, 0 otherwise.
+
+
+ Toggle the state of the primary grapple's pivot
+ 
+
+***
 ## Lights Category
 
 
@@ -2907,5 +3071,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:41 UTC on 13/Jul/2020.*
+*This documentation was automatically generated from source code at 15:19 UTC on 17/Aug/2020.*
 
