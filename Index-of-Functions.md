@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 976 functions:
+**Master Function Index**, 1001 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -73,6 +73,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **BodyAtmosphereTop(object id):** `fc.BodyAtmosphereTop(object id)` Returns the altitude of the top ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyatmospheretopobject-id))
 * **BodyBiome(object id, double latitude, double longitude):** `fc.BodyBiome(object id, double latitude, double longitude)` Returns the name of the biome at... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodybiomeobject-id-double-latitude-double-longitude))
 * **BodyCount():** `fc.BodyCount()` The number of Celestial Bodies i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodycount))
+* **BodyDistance(object id):** `fc.BodyDistance(object id)` Returns the distance to the requ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodydistanceobject-id))
 * **BodyEscapeVelocity(object id):** `fc.BodyEscapeVelocity(object id)` Returns the escape velocity of t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodyescapevelocityobject-id))
 * **BodyGeeASL(object id):** `fc.BodyGeeASL(object id)` Returns the acceleration from gr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodygeeaslobject-id))
 * **BodyGM(object id):** `fc.BodyGM(object id)` Returns the standard gravitation... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcbodygmobject-id))
@@ -202,6 +203,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **DisengageAscentPilot():** `fc.DisengageAscentPilot()` Disengage the Ascent Control Pil... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdisengageascentpilot))
 * **DockConnected():** `fc.DockConnected()` Return 1 if the dock is attached... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdockconnected))
 * **Docked():** `fc.Docked()` Return 1 if the dock is attached... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdocked))
+* **DockedObjectName():** `fc.DockedObjectName()` Returns the name of the object d... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdockedobjectname))
+* **DockingAutopilotActive():** `mechjeb.DockingAutopilotActive()` Returns 1 if the Docking Autopil... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebdockingautopilotactive))
 * **DockReady():** `fc.DockReady()` Return 1 if the dock is ready; r... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdockready))
 * **Drag():** `fc.Drag()` Returns the drag force on the ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdrag))
 * **DragAccel():** `fc.DragAccel()` Returns the drag effect on the v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdragaccel))
@@ -309,6 +312,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetGimbalsActive():** `fc.GetGimbalsActive()` Returns 1 if any gimbals are cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetgimbalsactive))
 * **GetGimbalsLocked():** `fc.GetGimbalsLocked()` Returns 1 if at least one active... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetgimbalslocked))
 * **GetGimbalYaw():** `fc.GetGimbalYaw()` Returns 1 if any active, unlocke... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetgimbalyaw))
+* **GetGrappleIsReference():** `fc.GetGrappleIsReference()` Returns 1 if the primary grapple... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetgrappleisreference))
+* **GetGrapplePivotLocked():** `fc.GetGrapplePivotLocked()` Returns 1 if the primary grapple... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgetgrapplepivotlocked))
 * **GetHover():** `vtol.GetHover()` Returns 1 if the VTOL manager re... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolgethover))
 * **GetILSGlideSlopeDefault(double radioId):** `nav.GetILSGlideSlopeDefault(double radioId)` Return the default glide slope f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilsglideslopedefaultdouble-radioid))
 * **GetILSGlideSlopeError(double radioId, double glideSlope):** `nav.GetILSGlideSlopeError(double radioId, double glideSlope)` Returns the vertical deviation f... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgetilsglideslopeerrordouble-radioid-double-glideslope))
@@ -371,6 +376,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetRollTrim():** `fc.GetRollTrim()` Returns the current roll trim. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetrolltrim))
 * **GetSAS():** `fc.GetSAS()` Returns 1 if SAS is on, 0 otherw... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsas))
 * **GetSASMode():** `fc.GetSASMode()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsasmode))
+* **GetSASModeName(double mode):** `fc.GetSASModeName(double mode)` Returns the *localized* name for... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetsasmodenamedouble-mode))
 * **GetSASSForceRollEnabled():** `mechjeb.GetSASSForceRollEnabled()` Reports if the SASS Force Roll c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetsassforcerollenabled))
 * **GetSASSMode():** `mechjeb.GetSASSMode()` Returns the number of the curren... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetsassmode))
 * **GetSASSModeActive(double mode):** `mechjeb.GetSASSModeActive(double mode)` Returns 1 if the current SASS mo... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebgetsassmodeactivedouble-mode))
@@ -396,6 +402,12 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **GetYawTrim():** `fc.GetYawTrim()` Returns the current yaw trim. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgetyawtrim))
 * **GForce():** `fc.GForce()` Returns the magnitude of g-force... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgforce))
 * **GForceVertical():** `fc.GForceVertical()` Returns the magnitude of g-force... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcgforcevertical))
+* **GrappleArmed():** `fc.GrappleArmed()` Returns 1 if the primary grapple... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgrapplearmed))
+* **Grappled():** `fc.Grappled()` Returns 1 if the primary grapple... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgrappled))
+* **GrappledObjectName():** `fc.GrappledObjectName()` Returns the name of the object g... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgrappledobjectname))
+* **GrappleMoving():** `fc.GrappleMoving()` Returns a number representing wh... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgrapplemoving))
+* **GrappleReady():** `fc.GrappleReady()` Returns 1 if the primary grapple... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgrappleready))
+* **GrappleRelease():** `fc.GrappleRelease()` Release the primary grapple from... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgrapplerelease))
 * **GravityForce():** `fc.GravityForce()` Returns the force of gravity aff... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcgravityforce))
 * **GroundDistance(double latitude1, double longitude1, double latitude2, double longitude2):** `nav.GroundDistance(double latitude1, double longitude1, double latitude2, double longitude2)` Return the ground distance betwe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgrounddistancedouble-latitude1-double-longitude1-double-latitude2-double-longitude2))
 * **GroundDistanceFromVessel(double latitude, double longitude):** `nav.GroundDistanceFromVessel(double latitude, double longitude)` Return the ground distance betwe... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#navgrounddistancefromvesseldouble-latitude-double-longitude))
@@ -407,6 +419,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **HasAirPark():** `vtol.HasAirPark()` Returns 1 if the current vessel ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhasairpark))
 * **HasAtmosphere():** `fc.HasAtmosphere()` Returns 1 if the body the vessel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fchasatmosphere))
 * **HasCrazyMode():** `vtol.HasCrazyMode()` Returns 1 if the current vessel ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhascrazymode))
+* **HasDock():** `fc.HasDock()` Indicates whether a primary dock... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fchasdock))
+* **HasGrapple():** `fc.HasGrapple()` Indicates whether a primary grap... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fchasgrapple))
 * **HasHover():** `vtol.HasHover()` Returns 1 if the current vessel ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhashover))
 * **HasRCS():** `fc.HasRCS()` Returns 1 if there is at least o... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fchasrcs))
 * **HasRotationController():** `vtol.HasRotationController()` Returns 1 if at least one WBI Ro... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtolhasrotationcontroller))
@@ -427,7 +441,6 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **HottestPartTemperature(bool useKelvin):** `fc.HottestPartTemperature(bool useKelvin)` Returns the hottest part on the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fchottestparttemperaturebool-usekelvin))
 * **HourOfDay(double time):** `fc.HourOfDay(double time)` Returns the hour of the day (0-5... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fchourofdaydouble-time))
 * **HoursPerDay():** `fc.HoursPerDay()` Returns the number of hours per ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fchoursperday))
-* **ImpactSpeed():** `fc.ImpactSpeed()` Returns an estimate of the speed... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcimpactspeed))
 * **Inclination():** `fc.Inclination()` Return the vessel's orbital incl... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcinclination))
 * **IncreaseFlapSetting():** `far.IncreaseFlapSetting()` Increase flap setting one step, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farincreaseflapsetting))
 * **IndicatedAirspeed():** `fc.IndicatedAirspeed()` Returns the indicated airspeed i... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcindicatedairspeed))
@@ -456,6 +469,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **LandingSiteLatitude(double siteIndex):** `mechjeb.LandingSiteLatitude(double siteIndex)` Returns the latitude of the sele... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingsitelatitudedouble-siteindex))
 * **LandingSiteLongitude(double siteIndex):** `mechjeb.LandingSiteLongitude(double siteIndex)` Returns the longitude of the sel... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingsitelongitudedouble-siteindex))
 * **LandingSiteName(double siteIndex):** `mechjeb.LandingSiteName(double siteIndex)` Returns the name of the selected... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingsitenamedouble-siteindex))
+* **LandingSpeed():** `fc.LandingSpeed()` Returns an estimate of the speed... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclandingspeed))
 * **LandingTime():** `fc.LandingTime()` Returns the predicted time until... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fclandingtime))
 * **LandingTime():** `ke.LandingTime()` Returns the projected time of la... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#kelandingtime))
 * **LandingTime():** `mechjeb.LandingTime()` When the prediction computer is ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeblandingtime))
@@ -531,6 +545,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ParachuteCount():** `parachute.ParachuteCount()` Returns the total number of para... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIRealChute#parachuteparachutecount))
 * **Periapsis():** `fc.Periapsis()` Returns the orbits periapsis (fr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiapsis))
 * **PeriodCount(double period, double countTo):** `fc.PeriodCount(double period, double countTo)` Returns a periodic variable that... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiodcountdouble-period-double-countto))
+* **PeriodRandom(double period):** `fc.PeriodRandom(double period)` Returns a random number in the r... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiodrandomdouble-period))
 * **PeriodSine(double period):** `fc.PeriodSine(double period)` Returns a periodic variable that... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiodsinedouble-period))
 * **PeriodStep(double period):** `fc.PeriodStep(double period)` Returns a stair-step periodic va... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcperiodstepdouble-period))
 * **Pitch():** `fc.Pitch()` Return pitch relative to the sur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcpitch))
@@ -668,6 +683,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ScienceContainerDataCount(double scienceContainerId):** `fc.ScienceContainerDataCount(double scienceContainerId)` Returns the number of experiment... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencecontainerdatacountdouble-sciencecontainerid))
 * **ScienceContainerDataSize(double scienceContainerId):** `fc.ScienceContainerDataSize(double scienceContainerId)` Returns the size of all the data... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencecontainerdatasizedouble-sciencecontainerid))
 * **ScienceContainerName(double scienceContainerId):** `fc.ScienceContainerName(double scienceContainerId)` Returns the name of the part tha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencecontainernamedouble-sciencecontainerid))
+* **ScienceDataTotal():** `fc.ScienceDataTotal()` Returns the total science data s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencedatatotal))
 * **ScienceType(double scienceTypeId):** `fc.ScienceType(double scienceTypeId)` Returns the type of experiment r... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencetypedouble-sciencetypeid))
 * **ScienceTypeId(string scienceTypeName):** `fc.ScienceTypeId(string scienceTypeName)` Returns a number usable as the  ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencetypeidstring-sciencetypename))
 * **ScienceTypeTotal():** `fc.ScienceTypeTotal()` Returns the total number of cate... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcsciencetypetotal))
@@ -705,6 +721,9 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **SetGimbalPitch(bool enable):** `fc.SetGimbalPitch(bool enable)` Controls whether active, unlocke... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetgimbalpitchbool-enable))
 * **SetGimbalRoll(bool enable):** `fc.SetGimbalRoll(bool enable)` Controls whether active, unlocke... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetgimbalrollbool-enable))
 * **SetGimbalYaw(bool enable):** `fc.SetGimbalYaw(bool enable)` Controls whether active, unlocke... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetgimbalyawbool-enable))
+* **SetGrappleArmed(bool armGrapple):** `fc.SetGrappleArmed(bool armGrapple)` Sets the arming state of the pri... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetgrapplearmedbool-armgrapple))
+* **SetGrapplePivot(bool locked):** `fc.SetGrapplePivot(bool locked)` Change whether the primary grapp... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetgrapplepivotbool-locked))
+* **SetGrappleToReference():** `fc.SetGrappleToReference()` Set the primary grapple to be th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetgrappletoreference))
 * **SetIntakesOpen(bool open):** `engine.SetIntakesOpen(bool open)` Sets the state of all intakes ab... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginesetintakesopenbool-open))
 * **SetLights(bool active):** `fc.SetLights(bool active)` Set the state of the lights acti... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetlightsbool-active))
 * **SetManeuverPilotActive(bool active):** `fc.SetManeuverPilotActive(bool active)` Sets the maneuver autopilot stat... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcsetmaneuverpilotactivebool-active))
@@ -832,6 +851,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TargetNextDock():** `fc.TargetNextDock()` Targets the next valid docking p... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctargetnextdock))
 * **TargetNextMoon():** `fc.TargetNextMoon()` Sets the target to the next moon... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetnextmoon))
 * **TargetNextVessel():** `fc.TargetNextVessel()` Sets the target to the nearest v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetnextvessel))
+* **TargetOrbitPeriod():** `fc.TargetOrbitPeriod()` Returns the orbital period, in s... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetorbitperiod))
 * **TargetOrbitSpeed():** `fc.TargetOrbitSpeed()` Returns the orbital speed of the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetorbitspeed))
 * **TargetPeriapsis():** `fc.TargetPeriapsis()` Returns the target's periapsis. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetperiapsis))
 * **TargetRelativeInclination():** `fc.TargetRelativeInclination()` Returns the relative inclination... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetrelativeinclination))
@@ -848,6 +868,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **TargetVelocityZ():** `fc.TargetVelocityZ()` Returns the target's velocity re... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvelocityz))
 * **TargetVesselCount():** `fc.TargetVesselCount()` Returns the number of other non-... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvesselcount))
 * **TargetVesselDistance(double id):** `fc.TargetVesselDistance(double id)` Returns the distance to the non-... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvesseldistancedouble-id))
+* **TargetVesselIndex():** `fc.TargetVesselIndex()` Returns the index of the non-deb... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvesselindex))
 * **TargetVesselName(double id):** `fc.TargetVesselName(double id)` Returns the name of the non-debr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvesselnamedouble-id))
 * **TargetVesselType():** `fc.TargetVesselType()` Returns the name of the target v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fctargetvesseltype))
 * **TerminalVelocity():** `far.TerminalVelocity()` Returns an estimate of the termi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#farterminalvelocity))
@@ -882,6 +903,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ToggleCameraDeployment(double index):** `fc.ToggleCameraDeployment(double index)` Toggles a deployable camera (ret... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglecameradeploymentdouble-index))
 * **ToggleCargoBay():** `fc.ToggleCargoBay()` Opens closed cargo bays, closes ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglecargobay))
 * **ToggleColorChanger():** `fc.ToggleColorChanger()` Toggle the color changers on the... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglecolorchanger))
+* **ToggleDockingAutopilot():** `mechjeb.ToggleDockingAutopilot()` Toggles the Docking Autopilot on... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtoggledockingautopilot))
 * **ToggleEngines():** `vtol.ToggleEngines()` Toggles engines managed by the V... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtoltoggleengines))
 * **ToggleEnginesEnabled():** `fc.ToggleEnginesEnabled()` Turns on/off engines for the cur... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctoggleenginesenabled))
 * **ToggleEnginesEnabled(double groupId):** `engine.ToggleEnginesEnabled(double groupId)` Toggles all of the engines in th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginetoggleenginesenableddouble-groupid))
@@ -892,6 +914,8 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ToggleGimbalPitch():** `fc.ToggleGimbalPitch()` Toggles pitch control for active... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglegimbalpitch))
 * **ToggleGimbalRoll():** `fc.ToggleGimbalRoll()` Toggles roll control for active,... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglegimbalroll))
 * **ToggleGimbalYaw():** `fc.ToggleGimbalYaw()` Toggles yaw control for active, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglegimbalyaw))
+* **ToggleGrappleArmed():** `fc.ToggleGrappleArmed()` Arm or disarm the installed prim... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglegrapplearmed))
+* **ToggleGrapplePivot():** `fc.ToggleGrapplePivot()` Toggle the state of the primary ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fctogglegrapplepivot))
 * **ToggleHover():** `vtol.ToggleHover()` Toggles VTOL hover mode. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIVTOL#vtoltogglehover))
 * **ToggleIntakes():** `engine.ToggleIntakes()` Toggles intakes (opens them if t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#enginetoggleintakes))
 * **ToggleLandingAutopilot():** `mechjeb.ToggleLandingAutopilot()` Toggles the MechJeb landing auto... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebtogglelandingautopilot))
@@ -948,6 +972,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **VesselPowered():** `fc.VesselPowered()` Returns 1 when there is at least... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesselpowered))
 * **VesselRecoverable():** `fc.VesselRecoverable()` Returns 1 if the vessel is recov... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcvesselrecoverable))
 * **VesselSituation():** `fc.VesselSituation()` Returns the vessel's situation, ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselsituation))
+* **VesselSituationName():** `fc.VesselSituationName()` Returns the name of the vessel's... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcvesselsituationname))
 * **VesselType():** `fc.VesselType()` Returns a string naming the type... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesseltype))
 * **VesselTypeId():** `fc.VesselTypeId()` Returns a number representing th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcvesseltypeid))
 * **WarpRate():** `fc.WarpRate()` Returns the current time warp mu... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcwarprate))
@@ -984,7 +1009,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 ***
 
 ### Categories
-**Master Category Index**, 77 categories:
+**Master Category Index**, 79 categories:
 
 * **Abort:** `fc` The Abort action and the GetAbort query belong in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#abort-category))
 * **Action Groups:** `fc` Variables and actions related to player-configured action groups... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#action-groups-category))
@@ -1008,6 +1033,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Flight Status:** `fc` Flight status variables are in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#flight-status-category))
 * **Gear:** `fc` Variables and control methods for the Gear action group are in t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#gear-category))
 * **General Navigation:** `nav` The General Navigation section contains general-purpose navigati... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#general-navigation-category))
+* **Grapple:** `fc` The Grapple category controls grappling nodes ("The Claw").   Li... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#grapple-category))
 * **Intakes:** `engine` The Intakes region allows management of resource intakes aboard ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#intakes-category))
 * **KER Simulation:** `ke` The KER Simulation category reports information from Kerbal Engi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#ker-simulation-category))
 * **Kerbal Alarm:** `kac` The functions for interacting with the Kerbal Alarm Clock are li... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kerbal-alarm-category))
@@ -1017,6 +1043,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Mass:** `fc` Vessel mass may be queried with these methods. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#mass-category))
 * **Math:** `fc` Provides MAS-native methods for common math primitives.  These m... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#math-category))
 * **MechJeb Ascent Autopilot and Guidance:** `mechjeb` The Ascent Autopilot and Guidance methods provide an interface t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-ascent-autopilot-and-guidance-category))
+* **MechJeb Docking Autopilot:** `mechjeb` Interface for the MechJeb Docking Autopilot. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-docking-autopilot-category))
 * **MechJeb General:** `mechjeb` The General category provides some non-specific queries and  act... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-general-category))
 * **MechJeb Landing Autopilot and Computer:** `mechjeb` The Landing Autopilot and Computer methods provide an interface ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-landing-autopilot-and-computer-category))
 * **MechJeb Landing Sites:** `mechjeb` The Landing Sites category provides a way to access landing site... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjeb-landing-sites-category))
@@ -1065,4 +1092,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 22:49 UTC on 27/Jul/2020.*
+*This documentation was automatically generated from source code at 15:19 UTC on 17/Aug/2020.*
