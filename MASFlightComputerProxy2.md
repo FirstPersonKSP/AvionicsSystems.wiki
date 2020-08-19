@@ -1281,13 +1281,15 @@
 
 ### fc.ReferenceTransformType()
 
+**Returns**: A number as specified in the summary.
+
 
  Returns a number identifying what the current reference transform is:
- 1: The current IVA pod (if in IVA)
- 2: A command pod or probe control part.
- 3: A docking port
- 4: A Grapple Node (Claw)
- 0: Unknown.
+ * 1: The current IVA pod (if in IVA)
+ * 2: A command pod or probe control part.
+ * 3: A docking port
+ * 4: A Grapple Node (Claw)
+ * 0: Unknown.
  
 
 ### fc.Roll()
@@ -1461,6 +1463,18 @@
  Returns a periodic variable that counts upwards from 0 to 'countTo'-1 before repeating,
  with each change based on the 'period'.  Note that the counter is not guaranteed to start
  at zero, since it is based on universal time.
+ 
+
+### fc.PeriodRandom(double period)
+
+* `period`: The period between updates, in cycles/second (Hertz).
+
+**Returns**: A number between 0 and 1, inclusive.  0 if period is not a positive value.
+
+
+ Returns a random number in the range [0, 1] that updates based on `period`.
+
+ Note that all props using the same `period` will see the same value from this function.
  
 
 ### fc.PeriodSine(double period)
@@ -1817,6 +1831,21 @@
  Returns the predicted longitude of the landing position.
 
  See the [category description](#description) for limitations on this function.
+ 
+
+### fc.LandingSpeed()
+
+**Returns**: Impact speed in m/s, or 0 if the vessel will not intersect the planet.
+
+
+ Returns an estimate of the speed of the vessel at landing, based on current speed
+ and current thrust.
+
+ This is purely an estimate, and it does not account for atmospheric drag or maximum
+ available thrust.
+
+ If the vessel will not lithobrake, or if the current thrust is adequate, the speed
+ estimate is 0.
  
 
 ### fc.LandingTime()
@@ -2450,5 +2479,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 13:19 UTC on 12/Jul/2020.*
+*This documentation was automatically generated from source code at 14:56 UTC on 16/Aug/2020.*
 
