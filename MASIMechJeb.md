@@ -4,6 +4,7 @@
 
 * [MechJeb General](#mechjeb-general-category)
 * [MechJeb Ascent Autopilot and Guidance](#mechjeb-ascent-autopilot-and-guidance-category)
+* [MechJeb Docking Autopilot](#mechjeb-docking-autopilot-category)
 * [MechJeb Landing Autopilot and Computer](#mechjeb-landing-autopilot-and-computer-category)
 * [MechJeb Landing Sites](#mechjeb-landing-sites-category)
 * [MechJeb Maneuver Planner and Node Executor](#mechjeb-maneuver-planner-and-node-executor-category)
@@ -141,6 +142,29 @@ MASIMechJeb provides the interface for controlling and querying
 
 
  Toggle the Ascent Autopilot's "Force Roll" option.
+ 
+
+***
+## MechJeb Docking Autopilot Category
+
+
+ Interface for the MechJeb Docking Autopilot.
+ 
+
+### mechjeb.DockingAutopilotActive()
+
+**Returns**: 1 or 0, as described in the summary.
+
+
+ Returns 1 if the Docking Autopilot is enabled.  Returns 0 otherwise.
+ 
+
+### mechjeb.ToggleDockingAutopilot()
+
+**Returns**: 1 if the autopilot was engaged, 0 if it was disengaged or unavailable.
+
+
+ Toggles the Docking Autopilot on or off.
  
 
 ***
@@ -570,5 +594,5 @@ MASIMechJeb provides the interface for controlling and querying
  
 
 ***
-*This documentation was automatically generated from source code at 15:28 UTC on 22/Jul/2020.*
+*This documentation was automatically generated from source code at 20:39 UTC on 16/Aug/2020.*
 
