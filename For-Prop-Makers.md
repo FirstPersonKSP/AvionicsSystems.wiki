@@ -35,6 +35,12 @@ A few other pages to look at as you develop props:
 * Multiple [[Fonts]] are available for use on [[MASMonitor]] displays, and [MASComponent]] TEXT.
 * [[Shaders]] are included to apply post-processing effects to [[MASCamera]] output.
 
+Important documentation that alexustas provided for the modular props:
+
+* [Modular Push Buttons](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/ModularPushButton_V0.2.pdf) - For designing many different styles of modern push buttons.
+* [Modular Toggle Switch](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/ModularToggleSwitch_v0.2.pdf) - For designing many different styles of mechanical switches.
+* [Advanced Indicators](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/IndicatorADV_1_Scale_v0.2.pdf) - An upgrade to the Advanced Indicator (colored bar graph instrument) that provides a fully-configurable caption/label panel.
+
 ### Avionics Systems Prop Modules
 
 MAS uses two prop modules to provide functionality in IVA, and one to extend stock behavior.  The first two modules can contain multiple components.  The modules are:
