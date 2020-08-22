@@ -4,6 +4,7 @@
 
 * [Resources](#resources-category)
 * [Resource Converter](#resource-converter-category)
+* [Harvester](#harvester-category)
 * [SAS](#sas-category)
 * [Science](#science-category)
 * [Speed, Velocity, and Acceleration](#speed-velocity-and-acceleration-category)
@@ -773,6 +774,76 @@
  is provided (for instance, if it is for a resource included in a mod that is not installed),
  there are no errors - MAS behaves as if there are no relevant resource converters.
 
+ 
+
+***
+## Harvester Category
+
+
+ The Harvester section provides methods to query the state of
+ a vessel's drills or resource abundance.
+
+ **NOTE:** A future update may split the resource scanning into a separate section.
+ 
+
+### fc.DrillTemperature(bool useKelvin)
+
+* `useKelvin`: If true, temperature is returned in Kelvin; if false, temperature is Celsius.
+
+**Returns**: Average drill temperature. 0 if no drills installed.
+
+
+ Query returns the average temperature of all drills.
+
+ If any drills are active, the result is for active drills.
+
+ If no drills are active, the result is for all drills.
+
+ If the vessel has no drills, this function returns 0.
+ 
+
+### fc.DrillThermalEfficiency()
+
+**Returns**: Thermal efficiency of active drills, in the range of 0 and 1, inclusive.
+
+
+ Query returns the thermal efficiency of active drills.
+ If the vessel has no drills, this function returns 0.0;
+ 
+
+### fc.DrillActiveCount()
+
+**Returns**: The number of active drill modules on the vessel.
+
+
+ Returns the number of active drills on the vessel.
+ 
+
+### fc.DrillDeployedCount()
+
+
+ Returns the number of drills that are currently deployed.
+ 
+
+### fc.ResourceScannerInRange(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+
+**Returns**: 1 if the resource is in range, otherwise 0.
+
+
+ Returns 1 if the selected resource is in scanner range.  If no resource scanners are installed,
+ or the resource is not in range, returns 0.
+ 
+
+### fc.ResourceAbundance(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+
+**Returns**: The abundance of the specified resource, or 0.
+
+
+ Returns a resource abundance rating for the requested resource.
  
 
 ***
@@ -2968,5 +3039,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:39 UTC on 17/Aug/2020.*
+*This documentation was automatically generated from source code at 12:40 UTC on 21/Aug/2020.*
 
