@@ -2,7 +2,7 @@ The following is an index to all functions available in MOARdV's Avionics System
 
 The list of all categories is found [here](https://github.com/MOARdV/AvionicsSystems/wiki/Index-of-Functions#categories).
 
-**Master Function Index**, 1001 functions:
+**Master Function Index**, 1007 functions:
 
 * **Abort():** `fc.Abort()` Trigger the Abort action group. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcabort))
 * **Abs(double value):** `fc.Abs(double value)` Returns the absolute value of  v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy2#fcabsdouble-value))
@@ -209,6 +209,10 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Drag():** `fc.Drag()` Returns the drag force on the ve... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdrag))
 * **DragAccel():** `fc.DragAccel()` Returns the drag effect on the v... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#fcdragaccel))
 * **DragForce():** `far.DragForce()` Return the total force applied t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIFAR#fardragforce))
+* **DrillActiveCount():** `fc.DrillActiveCount()` Returns the number of active dri... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcdrillactivecount))
+* **DrillDeployedCount():** `fc.DrillDeployedCount()` Returns the number of drills tha... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcdrilldeployedcount))
+* **DrillTemperature(bool useKelvin):** `fc.DrillTemperature(bool useKelvin)` Query returns the average temper... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcdrilltemperaturebool-usekelvin))
+* **DrillThermalEfficiency():** `fc.DrillThermalEfficiency()` Query returns the thermal effici... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcdrillthermalefficiency))
 * **DumpScienceContainer(double scienceContainerId):** `fc.DumpScienceContainer(double scienceContainerId)` Dump all of the data stored in t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcdumpsciencecontainerdouble-sciencecontainerid))
 * **DuplicateExperiment(double experimentId):** `fc.DuplicateExperiment(double experimentId)` Checks to see if the vessel curr... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcduplicateexperimentdouble-experimentid))
 * **DuplicateScienceType(double scienceTypeId):** `fc.DuplicateScienceType(double scienceTypeId)` Checks to see if the vessel alre... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcduplicatesciencetypedouble-sciencetypeid))
@@ -641,6 +645,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **RendezvousAutopilotActive():** `mechjeb.RendezvousAutopilotActive()` Returns 1 if the rendezvous auto... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebrendezvousautopilotactive))
 * **Reset():** `mechjeb.Reset()` Resets / disables all auto pilot... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIMechJeb#mechjebreset))
 * **ResetExperiment(double experimentId):** `fc.ResetExperiment(double experimentId)` Resets the selected experiment. ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresetexperimentdouble-experimentid))
+* **ResourceAbundance(object resourceId):** `fc.ResourceAbundance(object resourceId)` Returns a resource abundance rat... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourceabundanceobject-resourceid))
 * **ResourceConverterCount(double id):** `fc.ResourceConverterCount(double id)` Returns the number of resource c... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourceconvertercountdouble-id))
 * **ResourceConverterOutput(double id):** `fc.ResourceConverterOutput(double id)` Returns the current output of in... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourceconverteroutputdouble-id))
 * **ResourceCount():** `fc.ResourceCount()` Returns the total number of reso... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcecount))
@@ -657,6 +662,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **ResourceName(object resourceId):** `fc.ResourceName(object resourceId)` Returns the name of the selected... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcenameobject-resourceid))
 * **ResourcePercent(object resourceId):** `fc.ResourcePercent(object resourceId)` Returns the amount of the select... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcepercentobject-resourceid))
 * **ResourceReserve(object resourceId):** `fc.ResourceReserve(object resourceId)` Returns the amount of the select... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcereserveobject-resourceid))
+* **ResourceScannerInRange(object resourceId):** `fc.ResourceScannerInRange(object resourceId)` Returns 1 if the selected resour... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcescannerinrangeobject-resourceid))
 * **ResourceStageCurrent(object resourceId):** `fc.ResourceStageCurrent(object resourceId)` Returns the current amount of th... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagecurrentobject-resourceid))
 * **ResourceStageMass(object resourceId):** `fc.ResourceStageMass(object resourceId)` Returns the current mass of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagemassobject-resourceid))
 * **ResourceStageMassMax(object resourceId):** `fc.ResourceStageMassMax(object resourceId)` Returns the maximum mass of the ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#fcresourcestagemassmaxobject-resourceid))
@@ -1009,7 +1015,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 ***
 
 ### Categories
-**Master Category Index**, 79 categories:
+**Master Category Index**, 80 categories:
 
 * **Abort:** `fc` The Abort action and the GetAbort query belong in this category. ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#abort-category))
 * **Action Groups:** `fc` Variables and actions related to player-configured action groups... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#action-groups-category))
@@ -1034,6 +1040,7 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Gear:** `fc` Variables and control methods for the Gear action group are in t... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#gear-category))
 * **General Navigation:** `nav` The General Navigation section contains general-purpose navigati... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#general-navigation-category))
 * **Grapple:** `fc` The Grapple category controls grappling nodes ("The Claw").   Li... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy#grapple-category))
+* **Harvester:** `fc` The Harvester section provides methods to query the state of  a ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASFlightComputerProxy3#harvester-category))
 * **Intakes:** `engine` The Intakes region allows management of resource intakes aboard ... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIEngine#intakes-category))
 * **KER Simulation:** `ke` The KER Simulation category reports information from Kerbal Engi... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKerbalEngineer#ker-simulation-category))
 * **Kerbal Alarm:** `kac` The functions for interacting with the Kerbal Alarm Clock are li... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASIKAC#kerbal-alarm-category))
@@ -1092,4 +1099,4 @@ The list of all categories is found [here](https://github.com/MOARdV/AvionicsSys
 * **Waypoint Navigation:** `nav` The Waypoint Navigation section provides methods used to interac... ([see](https://github.com/MOARdV/AvionicsSystems/wiki/MASINavigation#waypoint-navigation-category))
 
 ***
-*This documentation was automatically generated from source code at 15:19 UTC on 17/Aug/2020.*
+*This documentation was automatically generated from source code at 12:40 UTC on 21/Aug/2020.*
