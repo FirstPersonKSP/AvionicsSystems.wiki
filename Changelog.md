@@ -39,6 +39,7 @@ For KSP 1.9.1, unreleased.
 #### Fixes
 
 #### New Features
+* `fc.FlightUIMode()` returns a number indicating which mode the KSP UI is currently in (staging, docking, map, etc).
 
 ## Earlier Releases
 
