@@ -40,6 +40,7 @@ For KSP 1.9.1, unreleased.
 
 #### New Features
 * `fc.FlightUIMode()` returns a number indicating which mode the KSP UI is currently in (staging, docking, map, etc).
+* More props, including a number of ASET Avionics conversion by theonegalen.
 
 ## Earlier Releases
 
