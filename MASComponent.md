@@ -272,9 +272,9 @@ COLOR_SHIFT
     passiveColor = 0,0,0,255
     activeColor = COLOR_MOARdV_BacklightColor
     variable = fc.GetRCS()
-	//blend = true
-	//flashRate = 0.5
-	//colorName = _EmissiveColor
+    //blend = true
+    //flashRate = 0.5
+    //colorName = _EmissiveColor
 }
 ```
 
@@ -282,9 +282,9 @@ COLOR_SHIFT
 * **transform**: Required.  The name of a transform or a comma-separated list of transforms whose color will be shifted.
 * **passiveColor**: Required.  The RGBA quadruplet or RasterPropMonitor-compatible Named Color
 to use when the variable is out of bounds.
-* **activeColor**: Required.  The RGBA quadruplet or RasterPropMonitor-compatible Named Color
+* **activeColor**: Optional.  Required if `variable`, `blend`, or `flashRate` is included.  The RGBA quadruplet or RasterPropMonitor-compatible Named Color
 to use when the variable is in bounds.
-* **variable**: Required.  The name of the variable script to evaluate.
+* **variable**: Optional.  Required if `activeColor` is included.  The name of the variable script to evaluate.
 * **blend**: Optional. Default false.  When true, the color is linearly interpolated between passiveColor and activeColor.
 * **flashRate**: Optional.  Default 0.0.  Ignored if 'blend' is enabled.  Specifies one-half of the duty
 cycle for a blinking light (in other words, a flashRate of 0.5 means the light is on 0.5 seconds, and then
