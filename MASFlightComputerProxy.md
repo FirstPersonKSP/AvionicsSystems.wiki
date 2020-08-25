@@ -295,7 +295,7 @@
 ### fc.StaticPressureAtm()
 
 
- Returns the static atmospheric pressure in standard atmospheres.
+ Returns the static atmospheric pressure outside the vessel in standard atmospheres.
  
 
 ### fc.StaticPressureKPa()
@@ -303,7 +303,7 @@
 **Returns**: Static pressure in kPa.
 
 
- Returns the static atmospheric pressure in kiloPascals.
+ Returns the static atmospheric pressure outside the vessel in kiloPascals.
  
 
 ### fc.TerminalVelocity()
@@ -3071,5 +3071,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 15:19 UTC on 17/Aug/2020.*
+*This documentation was automatically generated from source code at 15:10 UTC on 23/Aug/2020.*
 
