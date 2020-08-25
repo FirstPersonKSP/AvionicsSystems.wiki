@@ -371,11 +371,12 @@
 **Returns**: A value in the range [0, 1] as described in the summary.
 
 
- Provides an "inverse lerp" of value, returning a value between 0 and 1 if
- the value is between `range1` and range2`.  If `range1` < `range2`,
- it returns 0 if value < range1, and 1 if value > range2.  If range1 >
- range2, the out-of-range values are reversed.  If range1 == range2, this
- function returns 0.
+ Provides an "inverse lerp" of value, returning a value between 0 and 1
+ depending on where `value` falls between `range1` and `range2`.
+
+ If `range1` == `range2`, or if `value` < `range1`, it returns 0.
+
+ If `value` > `range2`, it returns 1.
  
 
 ### fc.Max(double a, double b)
@@ -643,6 +644,23 @@
 
  **NOTE:** The debug registers are used for development and debugging purposes.
  Bugs filed against this method will be summarily dismissed.
+ 
+
+### fc.FlightUIMode()
+
+**Returns**: A mode number as described above, or -1 if the mode cannot be queried.
+
+
+ Returns the current Flight UI Mode.
+
+ The Flight UI mode is the UI typically in the lower-left corner of the
+ screen during flight when not in IVA.  It may be one of the following
+ values:
+ * 0 - Staging Mode
+ * 1 - Docking Mode
+ * 2 = Map Mode
+ * 3 = Maneuver Edit Mode
+ * 4 = Maneuver Info Mode
  
 
 ### fc.FormatString(string format, object arg0)
@@ -2479,5 +2497,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 14:56 UTC on 16/Aug/2020.*
+*This documentation was automatically generated from source code at 19:51 UTC on 22/Aug/2020.*
 
