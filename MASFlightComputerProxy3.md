@@ -420,6 +420,19 @@
  This function does not count reserve quantities.
  
 
+### fc.ResourceAbbreviatedName(object resourceId)
+
+* `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
+
+
+ Returns the abbreviation for the selected resource, or an empty string if the resource selected
+ is invalid.
+
+ Some mod resources may not have an abbreviation.  For those resources, the first three letters of
+ the localized name are returned.  If the resource does not have a localized name, either, then the
+ first three letters of the internal name are returned.
+ 
+
 ### fc.ResourceCount()
 
 
@@ -524,7 +537,7 @@
 * `resourceId`: A number between 0 and `fc.ResourceCount()`-1 or the name of a resource.
 
 
- Returns the name of the selected resource, or an empty string if it doesn't
+ Returns the internal name of the selected resource, or an empty string if it doesn't
  exist.
  
 
@@ -3039,5 +3052,5 @@
  
 
 ***
-*This documentation was automatically generated from source code at 12:40 UTC on 21/Aug/2020.*
+*This documentation was automatically generated from source code at 13:21 UTC on 23/Aug/2020.*
 
