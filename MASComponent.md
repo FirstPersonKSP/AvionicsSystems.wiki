@@ -432,17 +432,11 @@ Thus, numbers larger than one are faster, while smaller numbers are slower.  If 
 
 ## TEXT_LABEL
 
-The Text Label action is used to display text.  The text can be static (text that is generated once,
-and then never altered), or it can be dynamic.  In addition, the text can be configured several
-different ways to switch between emissive and non-emissive modes.  There are many configuration options
-available for a Text Label.
+The Text Label action is used to display text.  The text can be static (text that is generated once, and then never altered), or it can be dynamic.  In addition, the text can be configured several different ways to switch between emissive and non-emissive modes.  There are many configuration options available for a Text Label.
 
-The 'emissive' field controls when or if the text is emissive.  When set to 'always', the text
-will glow at all times.  When set to 'active', the text glows when the variable is greater than
-zero.  The 'passive' setting causes the text to glow only when the variable is zero (the opposite
-of 'active').  Use 'never' is the text should never glow, and use 'flash' to make the text glow
-when the when the text is in the "flash on" state.  If the Text Label is configured in Static Mode,
-the default for 'emissive' is 'always'.  For all other modes, the default is 'active'.
+The 'emissive' field controls when or if the text is emissive.  When set to 'always', the text will glow at all times.  When set to 'active', the text glows when the variable is greater than zero.  The 'passive' setting causes the text to glow only when the variable is zero (the opposite of 'active').  Use 'never' is the text should never glow, and use 'flash' to make the text glow when the when the text is in the "flash on" state.  If the Text Label is configured in Static Mode, the default for 'emissive' is 'always'.  For all other modes, the default is 'active'.
+
+If the first character of `text` is a quotation mark (`"`), then the TEXT_LABEL will preserve any whitespace it encounters.  This capability is primarily intended for use with ASET RPM to MAS upgrades.
 
 The Text Label supports Boolean Mode, Threshold Mode, Blend Mode, and Static Mode.
 
