@@ -152,7 +152,7 @@ The following nodes may be placed within a MASMonitor.
 * [POLYGON](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#polygon) - Draws an arbitrary two-dimensions closed simple polygon.
 * [ROLLING_DIGIT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rolling_digit) - Simulates a mechanical odometer or other numeric display.
 * [RPM_MODULE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#rpm_module) - Provides an interface to existing RasterPropMonitor modules included in other mods (such as SCANsat or DPAI).
-* [SUB_PAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#sub_page) - Inserts a [MAS_SUB_NODE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#mas_sub_page) into the page, simplifying reuse of commons design patterns.
+* [SUB_PAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#sub_page) - Inserts a [MAS_SUB_PAGE](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#mas_sub_page) node into the page, simplifying reuse of common design patterns.
 * [TEXT](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#text) - Renders text.  Note that monitor text is always fixed-width.
 * [VERTICAL_BAR](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_bar) - Renders a vertically-oriented bar graph.
 * [VERTICAL_STRIP](https://github.com/MOARdV/AvionicsSystems/wiki/MASMonitor#vertical_strip) - Renders a portion of a texture that scrolls vertically, such as the altitude or speed strips on a HUD.
