@@ -44,6 +44,7 @@ For KSP 1.9.1, unreleased.
 * `fc.FlightUIMode()` returns a number indicating which mode the KSP UI is currently in (staging, docking, map, etc).
 * `fc.TimeInDays(time)` converts time (in seconds) into days, accounting for Kerbin's day length.
 * `fc.SeekCameraHome(index)` tells the selected camera to reset both its tilt and pan positions to 0.
+* `fc.CrewCourage(seatNumber)` and `fc.VesselCrewCourage(crewIndex)` return the courage rating of the Kerbal occupying the selected pod or vessel seat, respectively.
 * More props, including a number of ASET Avionics conversion by theonegalen.
 
 ## Earlier Releases
