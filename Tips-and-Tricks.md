@@ -36,6 +36,22 @@ changed.  This is much more costly than simply changing the color for non-tagged
 Markup should be avoided for static labels that use color changing.
 
 
+### Config File Colors are Flexible
+
+Most color parameters in config files may be configure in any of the following ways:
+
+* Static numbers, such as `255, 255, 255` (for RGB, with A=255) or `255, 255, 255, 128` (for RGBA).
+* [[Named Colors]], which allow prop colors to be changed by editing one number, instead of hundreds of props.
+* HTML-style color tags, such as `#ffff00` (for RGB, with A=255) or `#ffffff7f` (for RGBA).
+* Variable numbers, such as `127 + 128 * fc.GetThrottle(), 128, 128`, which allow the color to change in response to another variable.
+
+There are some exceptions to the above:
+
+* `textColor` in a MASMonitor TEXT node may never be a variable number.
+* (other exceptions will be added as I remember them)
+
+If a particular color does not work as expected, please contact me - it may be a bug, or it may be an exception that I have not documented.
+
 ### Automatic Scripted Action Can Be Created in Variables
 
 If you want an automatically-triggered action to take place, it needs to reside in a variable
