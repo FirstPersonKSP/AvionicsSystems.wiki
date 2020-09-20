@@ -45,6 +45,7 @@ For KSP 1.9.1, unreleased.
 * `fc.TimeInDays(time)` converts time (in seconds) into days, accounting for Kerbin's day length.
 * `fc.SeekCameraHome(index)` tells the selected camera to reset both its tilt and pan positions to 0.
 * `fc.CrewCourage(seatNumber)` and `fc.VesselCrewCourage(crewIndex)` return the courage rating of the Kerbal occupying the selected pod or vessel seat, respectively.
+* MAS parses correctly-formatted HTML-style colors in configs (such as the `textColor` field of a MASMonitor TEXT node), such as `#FFFF00` for yellow.  Colors must be either 6 hexadecimal digits (for RGB with an alpha of 255), or 8 hexadecimal digits (for RGBA).
 * More props, including a number of ASET Avionics conversion by theonegalen.
 
 ## Earlier Releases
