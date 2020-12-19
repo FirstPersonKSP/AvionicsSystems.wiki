@@ -1,30 +1,7 @@
 ## Current Release
 
-### MAS v1.2.1
-For KSP 1.9.1, 21 August 2020.
-
-**ATTENTION PLAYERS:** Starting with MAS 1.2.0, MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg.
-
-**NOTE:** A partial ASET Avionics and ASET Props upgrade patch is in progress.  It was accidentally enabled in this release of MAS.  To disable it, please rename GameData/MOARdV/Patches/AsetToMasUpgrade.cfg to GameData/MOARdV/Patches/AsetToMasUpgrade.nocfg or delete the file.
-
-#### Known Issues
-* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
-* Map View lines occasionally are visible in MFD Camera views.  Issue #238.
-* KSP resets the reference transform when switching seats in IVA.  Issue #243.
-* ASET Avionics and ASET Props RPM to MAS upgrade is incomplete.  Issue #277.
-* The HORIZON MASMonitor component is not working correctly.  Issue #302.
-
-#### Fixes
-* The alignment crosshairs on the JSI Basic MFD have been fixed (and the associated exception resolved).  Issue #310.
-
-#### New Features
-* Some initial resource harvester and resource scanner functions have been added, courtesy cyberKerb.  Pull Request #309.
-
-
-## Under Development
-
 ### MAS 1.2.2
-For KSP 1.11.0, unreleased.
+For KSP 1.11.0, 19 December 2020.
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg.
 
@@ -39,6 +16,8 @@ For KSP 1.11.0, unreleased.
 * The HORIZON MASMonitor component is not working correctly.  Issue #302.
 
 #### Fixes
+* Setting or toggling multi-mode engine modes no longer triggers an exception.  Thanks to vulkans22 for finding and diagnosing the issue.  Issue #324.
+* Radio Navigation functionality should be working again.  Thanks (again!) to vulkans22 for finding and diagnosing the issue.  Issue #325.
 
 #### New Features
 * `fc.FlightUIMode()` returns a number indicating which mode the KSP UI is currently in (staging, docking, map, etc).
@@ -46,7 +25,9 @@ For KSP 1.11.0, unreleased.
 * `fc.SeekCameraHome(index)` tells the selected camera to reset both its tilt and pan positions to 0.
 * `fc.CrewCourage(seatNumber)` and `fc.VesselCrewCourage(crewIndex)` return the courage rating of the Kerbal occupying the selected pod or vessel seat, respectively.
 * MAS parses correctly-formatted HTML-style colors in configs (such as the `textColor` field of a MASMonitor TEXT node), such as `#FFFF00` for yellow.  Colors must be either 6 hexadecimal digits (for RGB with an alpha of 255), or 8 hexadecimal digits (for RGBA).
-* More props, including a number of ASET Avionics conversion by theonegalen.
+* Many more props, including a number of ASET Avionics conversions by theonegalen.
+
+## Under Development
 
 ### MAS v1.3.0
 For KSP 1.11.0, unreleased.
