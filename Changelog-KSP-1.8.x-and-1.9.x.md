@@ -1,3 +1,24 @@
+### MAS v1.2.1
+For KSP 1.9.1, 21 August 2020.
+
+**ATTENTION PLAYERS:** Starting with MAS 1.2.0, MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg.
+
+**NOTE:** A partial ASET Avionics and ASET Props upgrade patch is in progress.  It was accidentally enabled in this release of MAS.  To disable it, please rename GameData/MOARdV/Patches/AsetToMasUpgrade.cfg to GameData/MOARdV/Patches/AsetToMasUpgrade.nocfg or delete the file.
+
+#### Known Issues
+* Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
+* Map View lines occasionally are visible in MFD Camera views.  Issue #238.
+* KSP resets the reference transform when switching seats in IVA.  Issue #243.
+* ASET Avionics and ASET Props RPM to MAS upgrade is incomplete.  Issue #277.
+* The HORIZON MASMonitor component is not working correctly.  Issue #302.
+
+#### Fixes
+* The alignment crosshairs on the JSI Basic MFD have been fixed (and the associated exception resolved).  Issue #310.
+
+#### New Features
+* Some initial resource harvester and resource scanner functions have been added, courtesy cyberKerb.  Pull Request #309.
+
+---
 ### MAS v1.2.0
 For KSP 1.9.1, 19 August 2020.
 
