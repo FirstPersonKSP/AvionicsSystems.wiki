@@ -16,7 +16,7 @@ For KSP 1.11.x, release in progress
 * The HORIZON MASMonitor component is not working correctly.  Issue #302.
 
 #### Fixes
-* Incorrect model paths for the 2m Omni Lights have been fixed.
+* Incorrect model paths for the 2m interior Spotlights have been fixed.
 
 #### New Features
 * Most of the remaining ASET Avionics props have been converted, courtesy a large contribution from vulkans22.
