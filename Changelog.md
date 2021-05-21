@@ -1,7 +1,7 @@
 ## Current Release
 
 ### MAS 1.2.3
-For KSP 1.11.x, release in progress
+For KSP 1.11.x, 21 May 2021
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg.
 
