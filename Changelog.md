@@ -1,7 +1,7 @@
 ## Current Release
 
 ### MAS 1.2.3
-For KSP 1.11.0, release in progress
+For KSP 1.11.x, release in progress
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg.
 
@@ -14,6 +14,9 @@ For KSP 1.11.0, release in progress
 * Map View lines occasionally are visible in MFD Camera views.  Issue #238.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
 * The HORIZON MASMonitor component is not working correctly.  Issue #302.
+
+#### Fixes
+* Incorrect model paths for the 2m Omni Lights have been fixed.
 
 #### New Features
 * Most of the remaining ASET Avionics props have been converted, courtesy a large contribution from vulkans22.
