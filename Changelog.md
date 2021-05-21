@@ -22,6 +22,10 @@ For KSP 1.11.x, release in progress
 * Most of the remaining ASET Avionics props have been converted, courtesy a large contribution from vulkans22.
 * IVA for the OPT-J HT cockpit, courtesy vulkans22.
 
+## Older Releases
+
+The [changelog](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/Changelog.md) for older releases is available in the Documents folder of this repo.
+
 ## Under Development
 
 ### MAS v1.3.0
