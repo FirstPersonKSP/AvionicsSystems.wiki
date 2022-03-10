@@ -29,7 +29,7 @@ The [changelog](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/
 ## Under Development
 
 ### MAS v1.3.0
-For KSP 1.11.0, unreleased.
+For KSP 1.12.3, unreleased.
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg.
 
@@ -44,10 +44,6 @@ For KSP 1.11.0, unreleased.
 * The HORIZON MASMonitor component is not working correctly.  Issue #302.
 
 #### Fixes
+* MAS has been updated to work with the current release of MechJeb.  Thanks to forum user 610yesnolovely.
 
 #### New Features
-
-## Earlier Releases
-
-* [Releases for KSP 1.8.x and 1.9.x](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.8.x-and-1.9.x)
-* [Releases for KSP 1.7.x and earlier](https://github.com/MOARdV/AvionicsSystems/wiki/Changelog-KSP-1.7.x-and-older)
