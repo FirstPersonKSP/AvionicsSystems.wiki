@@ -10,11 +10,14 @@ MAS also assumes that there is an infinite number of radio units on board.  The 
 
 ## Radio Navigation Beacons
 
-MAS includes a number of radio navigation beacons in GameData/MOARdV/AvionicsSystems/MAS-NavAid.cfg by default.  Additional beacons may be added using the format described below.
+MAS includes a number of radio navigation beacons in GameData/MOARdV/AvionicsSystems/MAS-NavAid.cfg by default.  These beacons are all defined in the [Jebbesen Guide](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/ASET-%20Kerbin%20AEROCHARTS%20v17-11-25.pdf) by alexustas.
+
+Additional beacons may be defined in additional config files using the format described below.
 
 ### Configuring Beacons
 
-All beacons must be placed in a config file, under a top-level node of `MAS_NAVAID`.  Each beacon is in its own `NAVAID` config node, as shown below.  Unless otherwise noted, all nodes are required.
+All beacons must be placed in a config file under a top-level node of `MAS_NAVAID`.  Each beacon is in its own `NAVAID` config node, as shown below.  Unless otherwise noted, all nodes are required.  MAS will detect multiple config files that define MAS_NAVAID, so navigation beacon creators may create their own mod-specific MAS_NAVAID config file.  There is no need to add NAVAIDs to an existing config file.
+
 ```
 MAS_NAVAID
 {
