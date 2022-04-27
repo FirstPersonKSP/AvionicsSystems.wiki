@@ -1,7 +1,7 @@
 ## Current Release
 
-### MAS v1.3.0
-For KSP 1.12.3, 22 April 2022.
+### MAS v1.3.1
+For KSP 1.12.3, 27 April 2022.
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg to JsiToMasUpgrade.nocfg.
 
@@ -16,8 +16,8 @@ For KSP 1.12.3, 22 April 2022.
 * The HORIZON MASMonitor component is not working correctly.  Issue #302.
 
 #### Fixes
-* MAS has been built against KSP version 1.2.3.
-* MAS has been updated to work with the current release of MechJeb.  Thanks to forum user 610yesnolovely.
+* Multi-mode engines should now behave correctly when changing modes.
+* Assorted Tablo props that were causing initialization errors have been updated.
 
 ## Older Releases
 
@@ -25,7 +25,7 @@ The [changelog](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/
 
 ## Under Development
 
-### MAS v1.3.1
+### MAS v1.3.2
 For KSP 1.12.3, unreleased.
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg to JsiToMasUpgrade.nocfg.
