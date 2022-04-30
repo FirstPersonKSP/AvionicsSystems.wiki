@@ -41,5 +41,6 @@ For KSP 1.12.3, unreleased.
 * The HORIZON MASMonitor component is not working correctly.  Issue #302.
 
 #### Fixes
+* The ASET Props upgrade patch has been disabled.  It was accidentally enabled in 1.3.0 and 1.3.1.
 
 #### New Features
