@@ -16,7 +16,7 @@ For KSP 1.12.3, 27 April 2022.
 * The HORIZON MASMonitor component is not working correctly.  Issue #302.
 
 #### Fixes
-* Multi-mode engines should now behave correctly when changing modes.
+* Multi-mode engines should now behave correctly when changing modes.  Issue #341.
 * Assorted Tablo props that were causing initialization errors have been updated.
 
 ## Older Releases
@@ -38,9 +38,11 @@ For KSP 1.12.3, unreleased.
 * Docking / undocking occasionally causes the MAS system to become unresponsive.  Changing scenes or switching to an unloaded vessel will reset it.
 * Map View lines occasionally are visible in MFD Camera views.  Issue #238.
 * KSP resets the reference transform when switching seats in IVA.  Issue #243.
-* The HORIZON MASMonitor component is not working correctly.  Issue #302.
 
 #### Fixes
 * The ASET Props upgrade patch has been disabled.  It was accidentally enabled in 1.3.0 and 1.3.1.
+* All MFD map displays use correct dimensions for the map, even if the map isn't the assumed 1024x512 dimensions.
+* Another stab at fixing multi-mode engine behavior.  Issue #341.
 
 #### New Features
+* The former touch screen MFD prop is in the process of being replaced.  It is *not* flight-ready, but the work-in-progress design is being provided for people wanting to experiment with it.
