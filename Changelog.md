@@ -45,4 +45,4 @@ For KSP 1.12.3, unreleased.
 * Another stab at fixing multi-mode engine behavior.  Issue #341.
 
 #### New Features
-* The former touch screen MFD prop is in the process of being replaced.  It is *not* flight-ready, but the work-in-progress design is being provided for people wanting to experiment with it.
+* A prototype touch screen MFD prop is now available (MAS_MFD_Touch1).  It is *not* flight-ready, but the work-in-progress design is available for people wanting to experiment with it.  Issue #288.
