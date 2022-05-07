@@ -1,7 +1,7 @@
 ## Current Release
 
-### MAS v1.3.2
-For KSP 1.12.3, 1 May 2022.
+### MAS v1.3.3
+For KSP 1.12.3, 7 May 2022.
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg to JsiToMasUpgrade.nocfg.
 
@@ -9,13 +9,9 @@ For KSP 1.12.3, 1 May 2022.
 
 Outstanding known issues are logged at the [GitHub Issues](https://github.com/MOARdV/AvionicsSystems/issues) page.
 
-#### Fixes
-* The ASET Props upgrade patch has been disabled.  It was accidentally enabled in 1.3.0 and 1.3.1.
-* All MFD map displays use correct dimensions for the map, even if the map isn't the assumed 1024x512 dimensions.
-* Another stab at fixing multi-mode engine behavior.  Issue #341.
-
 #### New Features
-* A prototype touch screen MFD prop is now available (MAS_MFD_Touch1).  It is *not* flight-ready, but the work-in-progress design is available for people wanting to experiment with it.  Issue #288.
+* The MAS MFD2 now can display maps of Dres, Duna, Eeloo, Eve, and Laythe courtesy forum user Manul.  PR #347
+* The MAS TS1 touchscreen (MAS_MFD_Touch1) MFD Flight page is close to flight-ready.  Issue #288.
 
 ## Older Releases
 
@@ -23,7 +19,7 @@ The [changelog](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/
 
 ## Under Development
 
-### MAS v1.3.2
+### MAS v1.3.4
 For KSP 1.12.3, unreleased.
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg to JsiToMasUpgrade.nocfg.
@@ -35,5 +31,3 @@ Outstanding known issues are logged at the [GitHub Issues](https://github.com/MO
 #### Fixes
 
 #### New Features
-* The MAS MFD2 now can display maps of Dres, Duna, Eeloo, Eve, and Laythe courtesy forum user Manul.  PR #347
-* The MAS TS1 touchscreen MFD Flight page is closer to flight-ready.  Issue #288.
