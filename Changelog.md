@@ -36,3 +36,4 @@ Outstanding known issues are logged at the [GitHub Issues](https://github.com/MO
 
 #### New Features
 * The MAS MFD2 now can display maps of Dres, Duna, Eeloo, Eve, and Laythe courtesy forum user Manul.  PR #347
+* The MAS TS1 touchscreen MFD Flight page is closer to flight-ready.  Issue #288.
