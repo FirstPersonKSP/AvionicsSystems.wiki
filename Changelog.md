@@ -29,5 +29,6 @@ For KSP 1.12.3, unreleased.
 Outstanding known issues are logged at the [GitHub Issues](https://github.com/MOARdV/AvionicsSystems/issues) page.
 
 #### Fixes
+* MM patches have been updated to remove log spam when the relevant IVAs are not installed, courtesy StoneBlue.  PR #351.
 
 #### New Features
