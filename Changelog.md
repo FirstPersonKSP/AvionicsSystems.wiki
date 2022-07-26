@@ -30,5 +30,6 @@ Outstanding known issues are logged at the [GitHub Issues](https://github.com/MO
 
 #### Fixes
 * MM patches have been updated to remove log spam when the relevant IVAs are not installed, courtesy StoneBlue.  PR #351.
+* Exceptions caused by MAS creating game objects in a constructor have been fixed, courtesy Angel-125.  PR #352.
 
 #### New Features
