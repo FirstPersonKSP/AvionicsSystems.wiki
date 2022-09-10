@@ -1,7 +1,7 @@
 ## Current Release
 
-### MAS v1.3.4
-For KSP 1.12.3, 20 August 2022.
+### MAS v1.3.5
+For KSP 1.12.3, 10 September 2022.
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg to JsiToMasUpgrade.nocfg.
 
@@ -9,12 +9,9 @@ For KSP 1.12.3, 20 August 2022.
 
 Outstanding known issues are logged at the [GitHub Issues](https://github.com/MOARdV/AvionicsSystems/issues) page.
 
-#### Fixes
-* MM patches have been updated to remove log spam when the relevant IVAs are not installed, courtesy StoneBlue.  PR #351.
-* Exceptions caused by MAS creating game objects in a constructor have been fixed, courtesy Angel-125.  PR #352.
-* Occasional soft-locks during vessel recovery have been fixed, courtesy pointers from JohnnyOThan.  Issue #214.
-* Reverted IAS computation to use the KSP-reported IAS, since the MAS equation was very wrong.  Issue #350.
-
+#### New Features
+* MAS provides additional logging when Verbose Logging is enabled in the MAS App menu to list the MAS_PAGE and MAS_SUB_PAGE nodes found in the game database.
+* MAS_PAGE loading should be faster for IVAs using multiple MFDs.  This improvement will manifest as quicker transitions to the Flight scene.
 
 ## Older Releases
 
@@ -22,7 +19,7 @@ The [changelog](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/
 
 ## Under Development
 
-### MAS v1.3.5
+### MAS v1.3.6
 For KSP 1.12.3, unreleased.
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg to JsiToMasUpgrade.nocfg.
