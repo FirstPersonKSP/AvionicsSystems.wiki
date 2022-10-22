@@ -30,3 +30,6 @@ Outstanding known issues are logged at the [GitHub Issues](https://github.com/MO
 
 
 #### New Features
+
+#### Fixes
+* The RCS control stick has had its dorsal/ventral movement swapped to correspond to KSP inputs and the RPM version of the control.  Courtesy JonnyOThan.
