@@ -20,7 +20,7 @@ The [changelog](https://github.com/MOARdV/AvionicsSystems/blob/master/Documents/
 ## Under Development
 
 ### MAS v1.3.6
-For KSP 1.12.3, unreleased.
+For KSP 1.12.4, unreleased.
 
 **ATTENTION PLAYERS:** MAS includes a Module Manager patch that replaces all of the stock RPM props with MAS-enabled props.  If, for some reason, you do not want your RPM IVAs upgraded, you will need to rename GameData/MOARdV/Patches/JsiToMasUpgrade.cfg to JsiToMasUpgrade.nocfg.
 
@@ -30,6 +30,7 @@ Outstanding known issues are logged at the [GitHub Issues](https://github.com/MO
 
 #### Fixes
 * The RCS control stick has had its dorsal/ventral movement swapped to correspond to KSP inputs and the RPM version of the control.  Courtesy JonnyOThan.
+* Possible exception when sorting degenerate lists of nearby vessels should be resolved.
 
 #### New Features
 * MAS now uses the KSPAssembly feature to make it easier to develop dependencies.  Issue #354.
