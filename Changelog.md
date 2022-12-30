@@ -34,3 +34,4 @@ Outstanding known issues are logged at the [GitHub Issues](https://github.com/MO
 
 #### New Features
 * MAS now uses the KSPAssembly feature to make it easier to develop dependencies.  Issue #354.
+* New props based on Vulkan's M2X Angler props, courtesy Stone Blue.  PR #360.
