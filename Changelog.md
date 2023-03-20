@@ -33,5 +33,7 @@ For KSP 1.12.5, unreleased.
 Outstanding known issues are logged at the [GitHub Issues](https://github.com/MOARdV/AvionicsSystems/issues) page.
 
 #### Fixes
+* Extensive cleanup of Module Manager patches to help MAS play nicer with other mods (and with MM), thanks to StoneBlue.  PR #363.
 
 #### New Features
+* Simplified and Traditional Chinese translations added thanks to ZhaoFJx.  PR #362.
